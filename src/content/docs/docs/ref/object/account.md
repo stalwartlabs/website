@@ -6,7 +6,7 @@ custom_edit_url: null
 
 Defines a user or group account for authentication and email access.
 
-This object can be configured from the [WebUI](/docs/management/webui/) under <span data-target="Account/Group"><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> Management › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg> Directory › Groups</span>, <span data-target="Account/User"><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> Management › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg> Directory › Accounts</span>
+This object can be configured from the [WebUI](/docs/management/webui/) under <span data-target="Account/Group"><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> Management › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg> Directory › Groups</span>, <span data-target="Account/Resource"><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> Management › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg> Directory › Resources</span>, <span data-target="Account/User"><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> Management › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg> Directory › Accounts</span>
 
 ## Fields
 
@@ -232,6 +232,145 @@ Group account
 > Type: [<code>TimeZone</code>](/docs/ref/enum/time-zone)<code>?</code>
 >
 > Preferred time zone for the account
+
+
+##### `externalId`
+
+> Type: <code>String?</code> · [enterprise](/docs/server/enterprise)
+>
+> Identifier assigned by an external provisioning client such as a SCIM identity provider
+
+
+
+### `@type: "Resource"`
+
+Resource account
+
+
+##### `name`
+
+> Type: <code>EmailLocalPart</code> · required
+>
+> Name of the resource, typically an email address local part.
+
+
+##### `domainId`
+
+> Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
+>
+> Identifier for the domain this resource belongs to. This is used to determine the email address of the resource, which is formed as name@domain.
+
+
+##### `emailAddress`
+
+> Type: <code>EmailAddress</code> · server-set
+>
+> Email address of the resource, formed as name@domain.
+
+
+##### `description`
+
+> Type: <code>String?</code>
+>
+> Display name of the resource
+
+
+##### `kind`
+
+> Type: [<code>ResourceKind</code>](#resourcekind) · default: `"room"`
+>
+> Whether the resource is a room or a piece of equipment
+
+
+##### `capacity`
+
+> Type: <code>UnsignedInt?</code>
+>
+> Number of people the room holds
+
+
+##### `location`
+
+> Type: <code>String?</code>
+>
+> Where the resource is, such as the building and floor
+
+
+##### `booking`
+
+> Type: [<code>ResourceBooking</code>](#resourcebooking) · default: `{"@type":"Automatic"}`
+>
+> How booking requests sent to the resource are answered
+
+
+##### `delegateIds`
+
+> Type: <code>Set&lt;Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;&gt;</code>
+>
+> Accounts that manage the resource calendar, seeing its bookings and answering booking requests
+
+
+##### `createdAt`
+
+> Type: <code>UTCDateTime</code> · server-set
+>
+> Creation date of the account
+
+
+##### `memberTenantId`
+
+> Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
+>
+> Identifier for the tenant this resource belongs to
+
+
+##### `roles`
+
+> Type: [<code>Roles</code>](#roles) · default: `{"@type":"Default"}`
+>
+> Roles assigned to this resource
+
+
+##### `quotas`
+
+> Type: <code>Map&lt;</code>[<code>StorageQuota</code>](#storagequota)<code>, UnsignedInt&gt;</code>
+>
+> Quotas for different object types within this resource
+
+
+##### `usedDiskQuota`
+
+> Type: <code>Size</code> · server-set
+>
+> Amount of disk space currently used by this account (bytes)
+
+
+##### `permissions`
+
+> Type: [<code>Permissions</code>](#permissions) · default: `{"@type":"Inherit"}`
+>
+> Permissions assigned to this resource
+
+
+##### `aliases`
+
+> Type: <code>List&lt;</code>[<code>EmailAlias</code>](#emailalias)<code>&gt;</code>
+>
+> List of email aliases for the resource
+
+
+##### `locale`
+
+> Type: [<code>Locale</code>](/docs/ref/enum/locale) · default: `"en-US"`
+>
+> Preferred locale for the resource
+
+
+##### `timeZone`
+
+> Type: [<code>TimeZone</code>](/docs/ref/enum/time-zone)<code>?</code>
+>
+> Preferred time zone for the resource
 
 
 ##### `externalId`
@@ -805,6 +944,61 @@ Role assignment for groups and tenants.
 
 
 
+### ResourceBooking
+
+How booking requests sent to a resource are answered.
+
+
+- **`Automatic`**: Accept or decline automatically. Carries the fields of [`AutomaticBooking`](#automaticbooking).
+- **`Manual`**: Delegates accept or decline. No additional fields.
+
+
+
+
+#### AutomaticBooking
+
+Booking requests are accepted or declined by the server according to these rules.
+
+
+
+##### `allowConflicts`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Accept requests that overlap an existing booking
+
+
+##### `allowRecurring`
+
+> Type: <code>Boolean</code> · default: `true`
+>
+> Accept recurring requests
+
+
+##### `allowExternal`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Accept requests from organizers outside this server
+
+
+##### `bookingWindow`
+
+> Type: <code>Duration?</code>
+>
+> How far into the future the resource can be booked
+
+
+##### `maxDuration`
+
+> Type: <code>Duration?</code>
+>
+> Longest booking accepted
+
+
+
+
+
 ## Enums
 
 
@@ -856,5 +1050,15 @@ Role assignment for groups and tenants.
 | `none` | None |
 | `noConfidentiality` | Protected, headers visible |
 | `baseline` | Protected, Subject hidden |
+
+
+### ResourceKind
+
+
+
+| Value | Label |
+|---|---|
+| `room` | Room |
+| `equipment` | Equipment |
 
 

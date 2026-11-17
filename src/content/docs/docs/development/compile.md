@@ -25,7 +25,7 @@ Some parts of Stalwart are built from C and C++ code, so a few tools and librari
 | A C and C++ compiler and `make` (`build-essential` on Debian and Ubuntu) | every build |
 | `libclang` (`libclang-dev` on Debian and Ubuntu) | the `rocks` feature, which generates the RocksDB bindings |
 | `cmake` | the `kafka` feature |
-| The [FoundationDB client library](https://github.com/apple/foundationdb/releases), version 7.4 | the `foundationdb` feature |
+| The [FoundationDB client library](https://github.com/apple/foundationdb/releases) (`libfdb_c`), version 7.4 | the `foundationdb-c` feature |
 
 ## Clone the repository
 
@@ -76,7 +76,8 @@ Data store backends:
 
 - `rocks`: RocksDB
 - `sqlite`: SQLite
-- `foundationdb`: FoundationDB
+- `foundationdb`: FoundationDB, through Stalwart's native client, which needs no FoundationDB library on the build host or on the server
+- `foundationdb-c`: FoundationDB through the official C client library (`libfdb_c`), for installations that need it instead of the native client
 - `postgres`: PostgreSQL
 - `mysql`: MySQL and MariaDB
 
@@ -100,8 +101,8 @@ Other features:
 
 - `enterprise`: the Enterprise edition features
 
-Some backends need no feature at all. The ElasticSearch and Meilisearch search stores and the file system blob store are included in every build. Other features cover more than one store: `postgres`, `mysql` and `foundationdb` also provide the blob and search stores of the same backend.
+Some backends need no feature at all. The ElasticSearch and Meilisearch search stores and the file system blob store are included in every build. Other features cover more than one store: `postgres`, `mysql`, `foundationdb` and `foundationdb-c` also provide the blob and search stores of the same backend.
 
 A binary meant for a cluster must include `keep` or `redis`. A cluster coordinator requires a Stalwart Keep or Redis in-memory store, so a cluster cannot be formed without one ([In-memory store](/docs/storage/in-memory)).
 
-Official releases are built with `sqlite postgres mysql rocks s3 keep redis azure nats enterprise`.
+Official releases are built with `sqlite postgres mysql rocks foundationdb s3 keep redis azure nats enterprise`.

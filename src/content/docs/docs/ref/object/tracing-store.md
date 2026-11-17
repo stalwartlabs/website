@@ -34,11 +34,25 @@ Use data store
 FoundationDB
 
 
-##### `clusterFile`
+##### `cluster`
 
-> Type: <code>String?</code>
+> Type: [<code>FoundationDbCluster</code>](#foundationdbcluster) · default: `{"@type":"File"}`
 >
-> Path to the cluster file for the FoundationDB cluster
+> How the FoundationDB cluster is located: from a cluster file or from coordinators entered manually
+
+
+##### `tls`
+
+> Type: [<code>FoundationDbTls</code>](#foundationdbtls) · default: `{"@type":"Default"}`
+>
+> TLS certificates and policy used for coordinators and servers with a ':tls' address
+
+
+##### `protocol`
+
+> Type: [<code>FoundationDbProtocol</code>](#foundationdbprotocol) · default: `"negotiate"`
+>
+> FoundationDB protocol version to speak. Negotiate accepts every supported version; a fixed version refuses clusters running any other
 
 
 ##### `datacenterId`
@@ -364,6 +378,244 @@ stalwart-cli update TracingStore --field description='updated value'
 ## Nested types
 
 
+### FoundationDbCluster
+
+How the FoundationDB cluster is located.
+
+
+- **`File`**: Cluster file. Carries the fields of [`FoundationDbClusterFile`](#foundationdbclusterfile).
+- **`Manual`**: Manual. Carries the fields of [`FoundationDbClusterManual`](#foundationdbclustermanual).
+
+
+
+
+#### FoundationDbClusterFile
+
+Locates the cluster from a FoundationDB cluster file. FoundationDB environment variables such as FDB_CLUSTER_FILE are not read.
+
+
+
+##### `path`
+
+> Type: <code>String?</code>
+>
+> Path to the cluster file. When empty, the platform default (/etc/foundationdb/fdb.cluster on Linux, /usr/local/etc/foundationdb/fdb.cluster on macOS and FreeBSD, C:\ProgramData\foundationdb\fdb.cluster on Windows)
+
+
+
+
+
+#### FoundationDbClusterManual
+
+Locates the cluster from coordinators entered manually, without a cluster file. Coordinator changes made in the cluster are followed until restart only, so update these settings after changing coordinators.
+
+
+
+##### `description`
+
+> Type: <code>String</code> · required
+>
+> Cluster description, the part of the connection string before ':' (letters, digits and underscores)
+
+
+##### `id`
+
+> Type: <code>String</code> · required
+>
+> Cluster ID, the part of the connection string between ':' and '@' (letters and digits)
+
+
+##### `coordinators`
+
+> Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 64
+>
+> Coordinators as ip:port or hostname:port, with a ':tls' suffix for coordinators that require TLS
+
+
+
+
+
+### FoundationDbTls
+
+TLS settings for connections to FoundationDB.
+
+
+- **`Default`**: FoundationDB default files. No additional fields.
+- **`Manual`**: Manual. Carries the fields of [`FoundationDbTlsManual`](#foundationdbtlsmanual).
+
+
+
+
+#### FoundationDbTlsManual
+
+TLS settings entered manually. Only the values given here are used: no default files and no FoundationDB environment variables (FDB_TLS_*) are read.
+
+
+
+##### `certificate`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Client certificate chain in PEM format, leaf certificate first. Certificates read from a file are reloaded when the file changes
+
+
+##### `privateKey`
+
+> Type: [<code>SecretTextOptional</code>](#secrettextoptional) · default: `{"@type":"None"}`
+>
+> Client private key in PEM format (PKCS#8, optionally encrypted). Keys read from a file are reloaded when the file changes
+
+
+##### `privateKeyPassword`
+
+> Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
+>
+> Passphrase of an encrypted private key
+
+
+##### `caCertificate`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Trusted CA certificates in PEM format. When empty, the last certificate of the client chain is the trusted certificate
+
+
+##### `verifyPeers`
+
+> Type: <code>Set&lt;String&gt;</code> · max items: 16
+>
+> Peer verification rules in FoundationDB tls_verify_peers syntax; a peer is accepted when any rule matches. When empty, Check.Valid=1
+
+
+##### `disablePlaintextConnection`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Refuse coordinators and servers that do not use TLS
+
+
+
+
+
+##### PublicTextOptional
+
+An optional text value provided directly, from an environment variable, or from a file, or none.
+
+
+- **`None`**: No value. No additional fields.
+- **`Text`**: Text value. Carries the fields of [`PublicTextValue`](#publictextvalue).
+- **`EnvironmentVariable`**: Text value read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Text value read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+##### PublicTextValue
+
+A text value provided directly.
+
+
+
+##### `value`
+
+> Type: <code>Text</code> · required
+>
+> Text value
+
+
+
+
+
+##### SecretKeyEnvironmentVariable
+
+A secret value read from an environment variable.
+
+
+
+##### `variableName`
+
+> Type: <code>String</code> · required
+>
+> Environment variable name to read the secret from
+
+
+
+
+
+##### SecretKeyFile
+
+A secret value read from a file.
+
+
+
+##### `filePath`
+
+> Type: <code>String</code> · required
+>
+> File path to read the secret from
+
+
+
+
+
+##### SecretTextOptional
+
+An optional secret text value, or none.
+
+
+- **`None`**: No secret. No additional fields.
+- **`Text`**: Secret value. Carries the fields of [`SecretTextValue`](#secrettextvalue).
+- **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+##### SecretTextValue
+
+A secret text value provided directly.
+
+
+
+##### `secret`
+
+> Type: <code>Text</code> · required · secret
+>
+> Password or secret value
+
+
+
+
+
+##### SecretKeyOptional
+
+An optional secret value, or none.
+
+
+- **`None`**: No secret. No additional fields.
+- **`Value`**: Secret value. Carries the fields of [`SecretKeyValue`](#secretkeyvalue).
+- **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+##### SecretKeyValue
+
+A secret value provided directly.
+
+
+
+##### `secret`
+
+> Type: <code>String</code> · required · secret
+>
+> Password or secret value
+
+
+
+
+
 ### PostgreSqlSettings
 
 PostgreSQL connection settings.
@@ -415,67 +667,6 @@ PostgreSQL connection settings.
 
 
 
-#### SecretKeyOptional
-
-An optional secret value, or none.
-
-
-- **`None`**: No secret. No additional fields.
-- **`Value`**: Secret value. Carries the fields of [`SecretKeyValue`](#secretkeyvalue).
-- **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
-- **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
-
-
-
-
-##### SecretKeyValue
-
-A secret value provided directly.
-
-
-
-##### `secret`
-
-> Type: <code>String</code> · required · secret
->
-> Password or secret value
-
-
-
-
-
-##### SecretKeyEnvironmentVariable
-
-A secret value read from an environment variable.
-
-
-
-##### `variableName`
-
-> Type: <code>String</code> · required
->
-> Environment variable name to read the secret from
-
-
-
-
-
-##### SecretKeyFile
-
-A secret value read from a file.
-
-
-
-##### `filePath`
-
-> Type: <code>String</code> · required
->
-> File path to read the secret from
-
-
-
-
-
 ### MySqlSettings
 
 MySQL connection settings.
@@ -521,6 +712,20 @@ MySQL connection settings.
 
 
 ## Enums
+
+
+### FoundationDbProtocol
+
+
+
+| Value | Label |
+|---|---|
+| `negotiate` | Negotiate with the cluster |
+| `v71` | FoundationDB 7.1 |
+| `v72` | FoundationDB 7.2 |
+| `v73` | FoundationDB 7.3 |
+| `v74` | FoundationDB 7.4 |
+| `v80` | FoundationDB 8.0 |
 
 
 ### PostgreSqlRecyclingMethod

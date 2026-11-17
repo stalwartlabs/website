@@ -26,6 +26,3 @@ Messages and attachments account for most of the stored bytes. Keeping them in t
 
 `config.json` holds the data store settings, while the other three stores are configuration objects inside the data store, which the administrator edits in the WebUI. All four can be changed after installation, but a change does not move existing data: the new backend starts empty. [Database migration](/docs/management/maintenance/migration) describes how to move the data of an existing installation.
 
-## FoundationDB
-
-FoundationDB is not included in the standard build. [FoundationDB](/docs/storage/backends/foundationdb) describes the separate build, installed with the installation script's `--fdb` option, and the client library it needs.

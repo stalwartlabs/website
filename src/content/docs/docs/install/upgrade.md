@@ -33,7 +33,7 @@ $ curl --proto '=https' --tlsv1.2 -sSf https://get.stalw.art/install.sh -o insta
 $ sudo sh install.sh
 ```
 
-Pass the same arguments as for the original installation, such as the prefix directory or `--fdb`, because otherwise the script installs the binary to the default location. Because `config.json` already exists, the script ends with `Upgrade complete! The service was restarted with the new binary.` and prints no bootstrap instructions.
+Pass the same arguments as for the original installation, such as the prefix directory, because otherwise the script installs the binary to the default location. Because `config.json` already exists, the script ends with `Upgrade complete! The service was restarted with the new binary.` and prints no bootstrap instructions.
 
 ## Upgrading a container
 

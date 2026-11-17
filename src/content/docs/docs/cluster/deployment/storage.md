@@ -22,7 +22,7 @@ The data store holds every structured record of the server and its configuration
 
 [PostgreSQL](/docs/storage/backends/postgresql) and [MySQL or MariaDB](/docs/storage/backends/mysql) are widely operated, and they suit most clusters. Their availability depends on the replication and failover arrangement chosen for the database, such as a PostgreSQL primary with a standby and a failover manager, or a Galera cluster. Read queries can also be distributed across [read replicas](/docs/storage/backends/composite#sql-read-replicas), which is an Enterprise feature.
 
-[FoundationDB](/docs/storage/backends/foundationdb) takes a different approach. It is a distributed transactional database that replicates its data itself and scales by adding servers. It suits large clusters, at the cost of operating a FoundationDB cluster and of using the separate FoundationDB build of Stalwart.
+[FoundationDB](/docs/storage/backends/foundationdb) takes a different approach. It is a distributed transactional database that replicates its data itself and scales by adding servers. It suits large clusters, at the cost of operating a FoundationDB cluster.
 
 RocksDB and SQLite are embedded databases that only one process can open, so they cannot be shared.
 

@@ -1234,6 +1234,7 @@ Encrypts each blob with a symmetric key.
 |---|---|
 | `User` | User account |
 | `Group` | Group account |
+| `Resource` | Resource account |
 
 
 ### TaskAccountMaintenanceType

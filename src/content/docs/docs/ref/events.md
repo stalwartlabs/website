@@ -853,6 +853,7 @@ Metrics reported alongside events are listed on the [Metrics](/docs/ref/metrics)
 |---|---|---|---|
 | `store.assert-value-failed` | `error` | Another process modified the record | An optimistic locking conflict was detected; another process updated the same record concurrently and the operation must be retried. |
 | `store.foundationdb-error` | `error` | FoundationDB error | An error was returned by the FoundationDB backend; check FoundationDB cluster health and connectivity. |
+| `store.foundationdb-cluster-opened` | `info` | FoundationDB cluster opened | A FoundationDB store opened its cluster; check the cluster file path and the cluster description and ID to confirm it is the intended cluster. |
 | `store.mysql-error` | `error` | MySQL error | An error was returned by the MySQL backend; check database connectivity, credentials, and query logs. |
 | `store.postgresql-error` | `error` | PostgreSQL error | An error was returned by the PostgreSQL backend; check database connectivity, credentials, and query logs. |
 | `store.rocksdb-error` | `error` | RocksDB error | An error was returned by the RocksDB embedded store; this may indicate disk issues or a corrupted database file. |

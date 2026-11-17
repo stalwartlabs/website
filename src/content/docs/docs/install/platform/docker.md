@@ -304,10 +304,6 @@ $ stalwart-cli get domain <id> --fields dnsZoneFile
 
 When the container's port 443 is published on another host port, for example `-p 8443:443`, clients reach the server at a URL with that port. The server must then be configured with that URL, as described in [Reverse proxy](/docs/server/reverse-proxy/), because otherwise the sign-in in Step 5 fails with `Client metadata documents are disabled`: the server accepts the WebUI only on its published host and port.
 
-### FoundationDB
-
-The image does not include support for FoundationDB as the data store, and no FoundationDB image is published. Build one from the `Dockerfile.fdb` file in the [Stalwart repository](https://github.com/stalwartlabs/stalwart). [FoundationDB](/docs/storage/backends/foundationdb) describes the client library it needs.
-
 ## Container details
 
 The tutorial does not depend on the following details, but a deployment that later upgrades the image or changes its listeners must take them into account.

@@ -23,7 +23,7 @@ $ curl --proto '=https' --tlsv1.2 -sSf https://get.stalw.art/install.sh -o insta
 $ sudo sh install.sh
 ```
 
-The script downloads the latest release for the host's architecture and creates an unprivileged service account for the server, so that the server does not run as root. It then installs the binary and its directories, registers a service with the host's service manager, which starts the server at boot, and starts the server. To install under a directory of choice instead of the standard locations, or to install the FoundationDB build, see [Other installation options](#other-installation-options) before running the script.
+The script downloads the latest release for the host's architecture and creates an unprivileged service account for the server, so that the server does not run as root. It then installs the binary and its directories, registers a service with the host's service manager, which starts the server at boot, and starts the server. To install under a directory of choice instead of the standard locations, see [Other installation options](#other-installation-options) before running the script.
 
 When it finishes, the script prints `Installation complete!`, followed by the command that shows the temporary administrator password, which Step 2 needs, and the address of the setup wizard, `Finish setup at: http://<host>:8080/admin`.
 
@@ -305,7 +305,7 @@ The systemd unit also declares a conflict with `postfix.service`, `sendmail.serv
 
 ### Other installation options
 
-Given a directory as its only argument, for example `sudo sh install.sh /opt/stalwart`, the script installs everything under that prefix, in `<prefix>/bin`, `<prefix>/etc`, `<prefix>/data` and `<prefix>/logs`, and SysV init and rc.d send the server output to `<prefix>/logs/stalwart.log`. Such an installation needs different directories in the setup wizard. On the storage screen of Step 3, replace the proposed directory with `<prefix>/data`, the directory the script created. On the logging screen, keep *Log file* and replace the proposed directory with `<prefix>/logs`, because the script creates no `/var/log/stalwart/` directory for such an installation. The `--fdb` option installs the build for FoundationDB data stores, described in [FoundationDB](/docs/install/store#foundationdb), and `--help` prints the usage.
+Given a directory as its only argument, for example `sudo sh install.sh /opt/stalwart`, the script installs everything under that prefix, in `<prefix>/bin`, `<prefix>/etc`, `<prefix>/data` and `<prefix>/logs`, and SysV init and rc.d send the server output to `<prefix>/logs/stalwart.log`. Such an installation needs different directories in the setup wizard. On the storage screen of Step 3, replace the proposed directory with `<prefix>/data`, the directory the script created. On the logging screen, keep *Log file* and replace the proposed directory with `<prefix>/logs`, because the script creates no `/var/log/stalwart/` directory for such an installation. The `--help` option prints the usage.
 
 <!-- include:common-problems-intro -->
 ## Common problems

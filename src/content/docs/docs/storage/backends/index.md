@@ -28,7 +28,7 @@ The in-memory store's `Default` variant is different again: it is a local store 
 
 ## Official binaries
 
-The official binaries and Docker images include every backend in the table except FoundationDB. FoundationDB requires the separate FoundationDB build of Stalwart, and the FoundationDB client library on the host. Two cluster coordinators are also missing from the official builds: [Zenoh](/docs/cluster/coordination/peer-to-peer) and [Kafka](/docs/cluster/coordination/kafka) require [compiling Stalwart](/docs/development/compile) with the corresponding feature.
+The official binaries and Docker images include every backend in the table, FoundationDB among them; Stalwart connects to FoundationDB through its own native client, so no FoundationDB client library is needed on the host. Two cluster coordinators are missing from the official builds: [Zenoh](/docs/cluster/coordination/peer-to-peer) and [Kafka](/docs/cluster/coordination/kafka) require [compiling Stalwart](/docs/development/compile) with the corresponding feature.
 
 ## Clusters
 
