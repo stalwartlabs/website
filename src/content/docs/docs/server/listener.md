@@ -26,7 +26,7 @@ The set contains no listener for submission with STARTTLS on 587, IMAP on 143 or
 
 On a host without IPv6, an unspecified IPv6 bind address falls back to `0.0.0.0`, and the server logs the fallback as a warning.
 
-The listeners are not started during [bootstrap](/docs/configuration/bootstrap-mode) and [recovery mode](/docs/configuration/recovery-mode). In those modes, the server opens only a plain HTTP listener on port 8080, or the port set by `STALWART_RECOVERY_MODE_PORT`. That listener is always bound to `[::]`, and its address cannot be changed.
+The listeners are not started during [bootstrap](/docs/configuration/bootstrap-mode) and [recovery mode](/docs/configuration/recovery-mode). In those modes, the server opens only a plain HTTP listener on port 8080, or the port set by `STALWART_RECOVERY_MODE_PORT`. That listener binds to `[::]` unless the `STALWART_RECOVERY_MODE_BIND` [environment variable](/docs/configuration/environment-variables#recovery-and-bootstrap) names another IP address.
 
 ## Bind addresses and protocol
 

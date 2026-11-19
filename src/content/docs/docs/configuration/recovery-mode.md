@@ -12,7 +12,7 @@ The server enters recovery mode only when the environment variable `STALWART_REC
 
 ## Behaviour in recovery mode
 
-The configured listeners are not started. Instead, the server opens a single plain HTTP listener, bound to all interfaces, on port 8080 or on the port set by `STALWART_RECOVERY_MODE_PORT`. The WebUI and the full management API are available on it. The startup output names the port:
+The configured listeners are not started. Instead, the server opens a single plain HTTP listener on port 8080, or on the port set by `STALWART_RECOVERY_MODE_PORT`. The listener binds to all interfaces unless `STALWART_RECOVERY_MODE_BIND` names an IP address. The WebUI and the full management API are available on it. The startup output names the port:
 
 ```text
 Port <port> is open for troubleshooting and recovery.
@@ -24,7 +24,7 @@ None of the background services run. The mail queue and delivery, report sending
 
 Logging changes as well. The configured log destinations are replaced by console output, at the level set by `STALWART_RECOVERY_MODE_LOG_LEVEL`.
 
-The server also drops its protection against abuse. Auto-ban, stored IP blocks, rate limits and HTTP access control rules are not applied, and permissive CORS headers are sent. The listener therefore accepts administrator sign-in without brute-force protection, and it must stay unreachable from the internet while recovery mode is active. With Docker, publish it as `-p 127.0.0.1:8080:8080` and reach it through an SSH tunnel. On other hosts, restrict it with a firewall rule. [Protect the setup listener](/docs/install/security#protect-the-setup-listener) gives the details.
+The server also drops its protection against abuse. Auto-ban, stored IP blocks, rate limits and HTTP access control rules are not applied, and permissive CORS headers are sent. The listener therefore accepts administrator sign-in without brute-force protection, and it must stay unreachable from the internet while recovery mode is active. With Docker, publish it as `-p 127.0.0.1:8080:8080` and reach it through an SSH tunnel. On other hosts, set `STALWART_RECOVERY_MODE_BIND=127.0.0.1` or restrict the port with a firewall rule. [Protect the setup listener](/docs/install/security#protect-the-setup-listener) gives the details.
 
 ## Recovery administrator
 

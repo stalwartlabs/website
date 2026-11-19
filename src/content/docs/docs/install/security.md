@@ -40,12 +40,12 @@ Deleting a listener's [NetworkListener](/docs/ref/object/network-listener) objec
 
 ## Protect the setup listener
 
-During [bootstrap](/docs/configuration/bootstrap-mode) and [recovery mode](/docs/configuration/recovery-mode), the server replaces every listener with a single plain HTTP listener on port 8080 (or the port set by `STALWART_RECOVERY_MODE_PORT`) bound to all interfaces, `[::]`, or `0.0.0.0` on hosts without IPv6. The bind address cannot be changed. In these modes auto-ban, rate limits and HTTP access control rules are not applied, and permissive CORS headers are sent, so the listener has no protection against password guessing. Anyone who reaches it during bootstrap and knows or guesses the temporary password can configure the server.
+During [bootstrap](/docs/configuration/bootstrap-mode) and [recovery mode](/docs/configuration/recovery-mode), the server replaces every listener with a single plain HTTP listener on port 8080 (or the port set by `STALWART_RECOVERY_MODE_PORT`). By default it binds to all interfaces, `[::]`, or `0.0.0.0` on hosts without IPv6; `STALWART_RECOVERY_MODE_BIND` binds it to a single IP address instead. In these modes auto-ban, rate limits and HTTP access control rules are not applied, and permissive CORS headers are sent, so the listener has no protection against password guessing. Anyone who reaches it during bootstrap and knows or guesses the temporary password can configure the server.
 
 Keep the listener off the internet while these modes are active:
 
 - With Docker, publish the port on the loopback interface of the host only, `-p 127.0.0.1:8080:8080`, and reach it from another machine through an SSH tunnel (`ssh -L 8080:127.0.0.1:8080 <host>`). Do not change the bind address inside the container: the image health check connects to `127.0.0.1:8080` inside the container, and Docker forwards published ports to the container's network interface.
-- On a host installed with the installation script, block port 8080 in the host firewall for every source except the administrator's address, or use an SSH tunnel as above.
+- On a host installed with the installation script, set `STALWART_RECOVERY_MODE_BIND=127.0.0.1` in the environment file and reach the listener through an SSH tunnel as above, or block port 8080 in the host firewall for every source except the administrator's address.
 - In either case the host can stay unreachable from the internet until the setup wizard is completed.
 
 ## Separate administrator accounts

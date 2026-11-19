@@ -10,7 +10,7 @@ The server enters bootstrap mode whenever the configuration file named by `--con
 
 ## Services in bootstrap mode
 
-The listeners are part of the configuration, and since there is no configuration yet, they cannot be started. The server opens a single plain HTTP listener instead. It uses port 8080, or the port set by `STALWART_RECOVERY_MODE_PORT`, and it is bound to all interfaces: `[::]`, or `0.0.0.0` on hosts without IPv6. The startup output names the port:
+The listeners are part of the configuration, and since there is no configuration yet, they cannot be started. The server opens a single plain HTTP listener instead. It uses port 8080, or the port set by `STALWART_RECOVERY_MODE_PORT`. It binds to the IP address set by `STALWART_RECOVERY_MODE_BIND`, or by default to all interfaces: `[::]`, or `0.0.0.0` on hosts without IPv6. The startup output names the port:
 
 ```text
 No configuration file was found. Port <port> is open for initial setup.

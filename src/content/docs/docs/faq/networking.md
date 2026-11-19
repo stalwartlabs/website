@@ -94,7 +94,7 @@ Log-parsing filters written for such tools may need adjusting after an upgrade, 
 
 Set the `bind` addresses of the [NetworkListener](/docs/ref/object/network-listener). For example, `127.0.0.1:8080` restricts the default `http` listener to loopback.
 
-One listener is an exception. The listener used in bootstrap and recovery mode always binds to all interfaces, on port 8080 or the port set by `STALWART_RECOVERY_MODE_PORT`. In Docker, keep it local by publishing it as `-p 127.0.0.1:8080:8080`. See [Bind addresses and protocol](/docs/server/listener#bind-addresses-and-protocol).
+One listener is an exception. The listener used in bootstrap and recovery mode is not a NetworkListener: it listens on port 8080 or the port set by `STALWART_RECOVERY_MODE_PORT`, and binds to all interfaces unless `STALWART_RECOVERY_MODE_BIND` names an IP address. In Docker, leave the bind address alone and keep the listener local by publishing it as `-p 127.0.0.1:8080:8080`. See [Bind addresses and protocol](/docs/server/listener#bind-addresses-and-protocol).
 
 ### Why don't autoconfig and autodiscover work for my clients?
 

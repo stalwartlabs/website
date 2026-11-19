@@ -18,7 +18,8 @@ The server reads the following variables:
 |---|---|---|
 | `CONFIG_PATH` | none | Path of the configuration file. When set, it is used instead of the command line, which is then not read at all. |
 | `STALWART_RECOVERY_MODE` | off | `1` or `true` starts the server in [recovery mode](/docs/configuration/recovery-mode). Any other value is ignored. |
-| `STALWART_RECOVERY_MODE_PORT` | `8080` | Port of the plain HTTP listener used in recovery and [bootstrap mode](/docs/configuration/bootstrap-mode). The listener always binds all interfaces, as explained in [Protect the setup listener](/docs/install/security#protect-the-setup-listener). |
+| `STALWART_RECOVERY_MODE_PORT` | `8080` | Port of the plain HTTP listener used in recovery and [bootstrap mode](/docs/configuration/bootstrap-mode). |
+| `STALWART_RECOVERY_MODE_BIND` | all interfaces | IP address the same listener binds to, for example `127.0.0.1`; see [Protect the setup listener](/docs/install/security#protect-the-setup-listener). |
 | `STALWART_RECOVERY_MODE_LOG_LEVEL` | `info` | Level of the console log in recovery and bootstrap mode. |
 | `STALWART_RECOVERY_ADMIN` | none | The [recovery administrator](/docs/configuration/recovery-mode#recovery-administrator), as `username:password`. Accepted in every mode while set. |
 | `STALWART_UPDATE_ROLE_PERMISSIONS` | off | `1` or `true` adds missing permissions to the default roles at startup; see [Default role permissions](#default-role-permissions). |
@@ -34,7 +35,9 @@ The server reads the following variables:
 
 ## Recovery and bootstrap
 
-Four variables control [recovery mode](/docs/configuration/recovery-mode) and [bootstrap mode](/docs/configuration/bootstrap-mode): `STALWART_RECOVERY_MODE`, `STALWART_RECOVERY_MODE_PORT`, `STALWART_RECOVERY_MODE_LOG_LEVEL` and `STALWART_RECOVERY_ADMIN`.
+Five variables control [recovery mode](/docs/configuration/recovery-mode) and [bootstrap mode](/docs/configuration/bootstrap-mode): `STALWART_RECOVERY_MODE`, `STALWART_RECOVERY_MODE_PORT`, `STALWART_RECOVERY_MODE_BIND`, `STALWART_RECOVERY_MODE_LOG_LEVEL` and `STALWART_RECOVERY_ADMIN`.
+
+`STALWART_RECOVERY_MODE_PORT` and `STALWART_RECOVERY_MODE_BIND` together give the address of the listener that replaces the configured ones in these modes. The server checks both values when it enters either mode: a port that is not a number between 0 and 65535, or a bind address that is not an IP address, stops the startup with an error naming the variable. Refusing to start is deliberate, since silently falling back to all interfaces would expose a listener that the administrator meant to keep local. An empty variable counts as unset.
 
 One of them needs particular care. `STALWART_RECOVERY_ADMIN` is also accepted in normal operation, where it acts as a full-access credential. It must therefore be removed from the environment once it is no longer needed, as described in [Retire the recovery administrator](/docs/install/security#retire-the-recovery-administrator).
 
