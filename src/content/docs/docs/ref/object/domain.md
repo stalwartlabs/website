@@ -395,11 +395,11 @@ Automatic TLS certificate management settings using an ACME provider.
 
 > Type: <code>Set&lt;String&gt;</code>
 >
-> Additional hostnames to include in the certificate as Subject Alternative Names (SANs).
+> Hostnames to include in the certificate as Subject Alternative Names (SANs), replacing the default names.
 > Enter hostnames only (e.g. `mta-sts`, `autoconfig`), the domain is appended automatically.
 > Entries containing a dot are used as written.
 > To include the apex domain, enter it in full (e.g. `example.org`).
-> Leave empty to request a wildcard certificate when possible, or to use the default SANs.
+> Leave empty to use the default names: the domain and a wildcard with DNS-01, otherwise the names Stalwart serves under the domain.
 
 
 

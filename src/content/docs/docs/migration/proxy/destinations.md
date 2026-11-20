@@ -28,7 +28,7 @@ tls = "starttls"
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `host` | string | required | Host name or IP address of the backend. A host name is resolved at each connection. |
+| `host` | string | required | Host name or IP address of the backend. A host name is resolved at each connection, unless `dns_cache_ttl` is set. |
 | `tls_server_name` | string | `host` | Name expected in the backend's certificate. Required when `host` is an IP address and any protocol of the destination uses TLS. |
 | `proxy_protocol` | boolean | `true` | Default client announcement when `forwarding` is not set: `true` selects `proxy`, `false` selects `none`. |
 | `forwarding` | `proxy`, `xclient`, `none` | unset | How the client is announced to the backend. |
@@ -38,6 +38,7 @@ tls = "starttls"
 | `tls_client_cert` | path | unset | PEM client certificate for mutual TLS. Set together with `tls_client_key`. |
 | `tls_client_key` | path | unset | PEM private key of the client certificate. |
 | `source_ips` | list of addresses | `[]` | Local addresses that connections to the backend are made from. |
+| `dns_cache_ttl` | duration | unset | How long the resolved addresses of a host name are reused, regardless of the TTL of the DNS records. Unset resolves at each connection. Ignored when `host` is an IP address. |
 | `hide_auth_errors` | boolean | `false` | Replaces the backend's authentication failure message with a generic one. |
 | `allow_plaintext_auth` | boolean | `false` | Allows credentials to be sent over a `plain` connection. |
 | `protocol.<p>.port` | port | required | Port of protocol `<p>` on the backend. |
@@ -139,7 +140,7 @@ An outage affects every client, and still trips the breaker, whereas a banned cl
 
 The management API reports two values for each destination that help tell these cases apart. `failure_sources` is the number of distinct client addresses in the current streak, counted up to 64. `host_level_failure` is true when the streak includes a failure that counts on its own. A count that climbs while `failure_sources` stays at 1 points at one banned or misbehaving client, not at the backend.
 
-Each connection attempt is limited by `server.backend_timeout`. An attempt that fails for a reason that can be retried is repeated up to `server.backend_connect_retries` times, and only the final failure counts towards the circuit breaker.
+Each connection attempt is limited by `server.backend_timeout`. When a host name resolves to several addresses, the proxy tries them in turn, and gives each address except the last 2 seconds to accept the connection, so that an address that does not answer at all cannot use up the whole timeout. The last address keeps the time that remains. An attempt that fails for a reason that can be retried is repeated up to `server.backend_connect_retries` times, and only the final failure counts towards the circuit breaker.
 
 When the backend cannot be reached, the client receives a failure suited to its protocol. A mail client receives the protocol's temporary failure response, such as `[UNAVAILABLE]` in IMAP. An HTTP client receives `502 Bad Gateway`, and a pass-through SMTP connection is closed without a reply.
 
@@ -152,6 +153,18 @@ When the backend cannot be reached, the client receives a failure suited to its 
 host = "10.0.1.10"
 source_ips = ["10.0.2.5", "10.0.2.6"]
 ```
+
+## DNS caching
+
+By default the proxy resolves a host name each time it connects to the backend, so a DNS change (for example a failover record) takes effect on the next connection. On busy proxies the lookups add latency to every connection. `dns_cache_ttl` reuses the resolved addresses for the given duration and resolves again on the first connection after it expires. The configured duration replaces the TTL published in the DNS records, so it should not be longer than the time a DNS change is allowed to take to reach the proxy:
+
+```toml
+[destination.stalwart]
+host = "mail.internal.example"
+dns_cache_ttl = "60s"
+```
+
+When none of the cached addresses accepts a connection, or `server.backend_timeout` ends the attempt first, the cached entry is discarded, so the next connection resolves the name again instead of waiting for the duration to expire. When the duration expires, a single connection resolves the name again, and the connections that arrive meanwhile keep using the previous addresses, so a busy proxy does not send a burst of lookups at each expiry. The value must be greater than zero. It has no effect when `host` is an IP address.
 
 ## Hiding backend authentication errors
 

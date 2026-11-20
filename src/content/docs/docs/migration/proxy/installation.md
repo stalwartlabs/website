@@ -6,7 +6,7 @@ description: "Install the migration proxy as a container image or with the insta
 
 The proxy is distributed in two forms: as a single binary, and as a container image. Both read the same configuration file and behave identically.
 
-At startup, the proxy parses and validates the configuration. It refuses to start when a destination, certificate or credential setting is invalid, so that a configuration error stops the proxy before it serves any session. Binding is the exception. An address that cannot be bound, for a listener or for the management API, is logged, and the proxy keeps running without it.
+At startup, the proxy parses and validates the configuration. It refuses to start when a destination, certificate or credential setting is invalid, so that a configuration error stops the proxy before it serves any session. An address that cannot be bound, for a listener or for the management API, also stops the proxy.
 
 The configuration file is in TOML, the proxy's own format, which is unrelated to how Stalwart itself is configured.
 

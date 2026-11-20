@@ -12,9 +12,20 @@ Mail transfer between servers, inbound SMTP and LMTP, is handled differently. Th
 
 ## Submission
 
-A submission listener serves clients that send mail, usually on port 587 with STARTTLS, or on port 465 with implicit TLS. On connection, the proxy sends a `220` greeting with `server.hostname`. Before authentication, it answers `EHLO`, `HELO`, `NOOP`, `RSET`, `STARTTLS` and `QUIT` itself. The `EHLO` response lists the `ehlo` keywords of `[capabilities.submission]`, the available `AUTH` mechanisms and, on a STARTTLS listener before the upgrade, `STARTTLS`.
+A submission listener serves clients that send mail, usually on port 587 with STARTTLS, or on port 465 with implicit TLS. On connection, the proxy sends a `220` greeting with `server.hostname`. Before authentication, it answers `EHLO`, `HELO`, `NOOP`, `RSET`, `STARTTLS` and `QUIT` itself. `LHLO` belongs to LMTP, and is refused with `502 5.5.1`. The `EHLO` response lists the `ehlo` keywords of `[capabilities.submission]`, the available `AUTH` mechanisms and, on a STARTTLS listener before the upgrade, `STARTTLS`.
 
 The proxy accepts `AUTH` with `PLAIN`, `LOGIN`, `OAUTHBEARER` or `XOAUTH2`, with the initial response either on the command line or after a `334` continuation. Offering `LOGIN` keeps clients working that support only that mechanism, and the proxy replays it as `PLAIN`, as described under [Authentication replay](/docs/migration/proxy/routing/#authentication-replay). Until the connection is encrypted, cleartext mechanisms are refused with `538 5.7.11 Encryption required for requested authentication mechanism`, unless `allow_plain_auth_without_tls` is set.
+
+Errors the proxy detects itself are answered with the reply codes of RFC 4954, so that clients can tell them apart:
+
+| Reply | Cause |
+|---|---|
+| `504 5.5.4` | The mechanism is unknown, or not in the `sasl` list |
+| `501 5.5.2` | The response is not valid Base64 |
+| `501 5.7.0` | The client cancelled the exchange with `*` |
+| `535 5.7.8` | The credentials are malformed, so no account can be derived from them |
+
+A rejection by the backend is relayed as the backend sent it, or replaced by a generic `535` when the destination sets `hide_auth_errors`.
 
 Once the destination is resolved, the proxy connects to its submission endpoint, reads the `220` greeting, and sends its own `EHLO`. On a STARTTLS endpoint, it then upgrades the connection and sends `EHLO` again.
 

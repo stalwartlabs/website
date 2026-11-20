@@ -32,6 +32,7 @@ path = "/etc/proxy/mappings.tsv"
 | `positive_ttl` | `600s` | How long a lookup that found a mapping is cached. |
 | `negative_ttl` | `30s` | How long a lookup that found no mapping is cached. |
 | `cache_max_entries` | `1000000` | Maximum number of cached lookups. |
+| `cache_max_bytes` | unset | Approximate memory budget of the cache in bytes; when set, it replaces `cache_max_entries` as the bound. |
 | `lookup_timeout` | `5s` | Time limit for one lookup in the store. |
 
 The destination for accounts without a mapping is `routing.default_destination`, set in `[routing]`:
@@ -47,7 +48,7 @@ The store may return a destination that is not declared in the configuration. Th
 
 Clients present addresses and login names with varying case. With `normalize = "lowercase"`, every identifier is lowercased before it is looked up, and before it is written through the management API. `Alice@Example.com` and `alice@example.com` then resolve to the same entry. With the default, `none`, identifiers are compared exactly as presented. Lowercase normalisation is recommended for accounts identified by address.
 
-The stores treat their own contents differently. The file store lowercases the identifiers in the file as it reads them. The Redis and SQL stores, however, are queried with the normalised identifier, so entries written to them directly must already be lowercase. The user name of HTTP Basic authentication is always lowercased.
+The stores treat their own contents differently. The file store applies the same normalisation to the identifiers in the file as it reads them. The Redis and SQL stores, however, are queried with the normalised identifier, so with `normalize = "lowercase"` entries written to them directly must already be lowercase. The normalisation applies to every protocol alike, including the user name of HTTP Basic authentication. Versions before 2.0.0 always lowercased the HTTP Basic user name; a deployment that relied on this while leaving `normalize` unset should set `normalize = "lowercase"` when upgrading.
 
 The comparison is exact after normalisation. The proxy relates no bare name to an address, so `alice` and `alice@example.org` are separate entries.
 
@@ -59,7 +60,7 @@ Lookups are served from an in-memory cache. The store is consulted for an accoun
 - A lookup that found no mapping, and therefore uses the default destination, is cached for `negative_ttl`, 30 seconds by default, so that a newly added mapping takes effect quickly.
 - A lookup that failed, because the store was unreachable or did not answer within `lookup_timeout`, uses the default destination and is cached for 5 seconds or `negative_ttl`, whichever is shorter, so that the store is asked again soon after it recovers.
 
-`cache_max_entries` bounds the memory used, and the cache evicts entries when the limit is reached.
+`cache_max_entries` bounds the memory used, and the cache evicts entries when the limit is reached. Identifiers can be up to 320 bytes long, so a cache full of long identifiers uses more memory than one of short addresses. To bound memory directly, set `cache_max_bytes`: each entry then counts as the length of its identifier plus 128 bytes of overhead, and entries are evicted when the total reaches the budget. With `cache_max_bytes` set, `cache_max_entries` is ignored. Both are applied by `POST /config/reload`.
 
 Caching means that a change in the store is not seen at once. The [management API](/docs/migration/proxy/management/api#mappings) changes mappings and invalidates their cache entries, and the [cache invalidation](/docs/migration/proxy/management/cache) page describes when to clear the cache.
 
@@ -107,7 +108,9 @@ dave@new.example.com        stalwart
 
 The file can be changed in two ways: through the API, or by editing it.
 
-The file source can be written through the [management API](/docs/migration/proxy/management/api#mappings). When a mapping changes through the API, the proxy writes the whole table to `<path>.tmp` and renames it over the file, so the file on disk is always complete. The rewritten file holds one sorted entry per line, with a tab between identifier and destination. Comments, empty lines and further fields are not kept. The proxy's user needs write access to the file's directory.
+The file source can be written through the [management API](/docs/migration/proxy/management/api#mappings). When a mapping changes through the API, the proxy writes the whole table to `<path>.tmp`, flushes it to disk, renames it over the file and then flushes the directory, so the file on disk is always complete, even after a power loss. The rewritten file holds one sorted entry per line, with a tab between identifier and destination. Comments, empty lines and further fields are not kept. The proxy's user needs write access to the file's directory. A batch of changes, such as an import, is applied to the table and written to the file once. A change that leaves the table as it was does not rewrite the file.
+
+An identifier that the file format cannot hold is rejected before anything is written: one that contains white space, or one that starts with `#`, which would turn its line into a comment. Writes through the API and reloads run one at a time, so a reload never discards a change made through the API while it runs.
 
 The file can also be edited directly, and reloaded without a restart, with `POST /mappings/reload`. A reload reads the file, checks that every destination is declared, and replaces the table in memory only when the file is valid. A file with an undeclared destination is therefore rejected, and the previous table stays in use. When an identifier appears twice, the later line wins.
 
@@ -154,7 +157,7 @@ redis-cli DEL route:alice@example.com
 
 ### Updates
 
-The Redis source can be written through the management API, which uses `SET` and `DEL` on the prefixed keys. A change made in Redis by another tool is seen by a proxy when the cache entry expires, or at once when the entry is invalidated through the management API.
+The Redis source can be written through the management API, which uses `SET` and `DEL` on the prefixed keys. The API lists Redis mappings with `SCAN`, matching the keys that start with the prefix. Redis cannot count the keys of one prefix cheaply, so the number of mappings, in total and per destination, is not reported for this source. A change made in Redis by another tool is seen by a proxy when the cache entry expires, or at once when the entry is invalidated through the management API.
 
 ## SQL source
 
@@ -178,6 +181,8 @@ pool_size = 16
 | `pool_size` | `16` | Maximum number of pooled connections. |
 | `upsert_query` | unset | Statement that creates or replaces a mapping. Required for writes. |
 | `delete_query` | unset | Statement that removes a mapping. Required for writes. |
+| `list_query` | unset | Query that returns one page of mappings. Required for listing. |
+| `count_query` | unset | Query that returns the number of mappings per destination. |
 
 ### Lookup query
 
@@ -206,6 +211,22 @@ delete_query = "DELETE FROM mailbox_routes WHERE identifier = $1"
 ```
 
 Leaving the write statements unset is appropriate when the table belongs to another system and the proxy only reads it.
+
+To tell a new mapping from a replaced one, the proxy runs the lookup `query` for each identifier before the upsert statement. A batch of writes runs in one transaction.
+
+### Listing and counting
+
+The management API can browse the mappings and show how many accounts each destination holds. A SQL store supports this only when it is given the queries for it, because the proxy cannot derive them from the lookup query.
+
+The `list_query` returns one page of mappings as rows of identifier and destination, ordered by identifier. It receives three parameters. The first is a `LIKE` pattern that matches the identifiers starting with the requested prefix, with `%`, `_` and `\` escaped by a backslash, so the query declares `ESCAPE '\'`. The second is the last identifier of the previous page, or an empty string for the first page, and the query returns only identifiers after it. The third is the maximum number of rows. The proxy asks for one row more than the page holds, to learn whether another page follows, and rows with an empty or null destination are skipped:
+
+```toml
+[mapping.sql]
+list_query = "SELECT identifier, destination FROM mailbox_routes WHERE identifier LIKE $1 ESCAPE '\\' AND identifier > $2 ORDER BY identifier LIMIT $3"
+count_query = "SELECT destination, COUNT(*) FROM mailbox_routes WHERE destination IS NOT NULL GROUP BY destination"
+```
+
+The `count_query` takes no parameter and returns rows of destination and count. The total number of mappings is the sum of these counts, and rows naming an undeclared destination are left out of the per-destination figures. Without `list_query` the store is reported as not listable, and without `count_query` the counts are reported as unknown; lookups and writes work either way.
 
 ### Destination checks
 

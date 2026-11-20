@@ -27,15 +27,17 @@ The capabilities are the `advertise` list of `[capabilities.imap]`, followed by 
 
 ### Authentication
 
-The proxy accepts two commands. `AUTHENTICATE` works with `PLAIN`, `LOGIN`, `OAUTHBEARER` or `XOAUTH2`, with the initial response either on the command line (`SASL-IR`) or after a continuation. The `LOGIN` command is treated as `PLAIN`.
+The proxy accepts two commands. `AUTHENTICATE` works with `PLAIN`, `LOGIN`, `OAUTHBEARER` or `XOAUTH2`, with the initial response either on the command line (`SASL-IR`) or after a continuation. An initial response on the command line may be as large as the 64 KiB request limit, which leaves room for large OAuth tokens. The `LOGIN` command is treated as `PLAIN`.
+
+A malformed command receives one `BAD` reply, and the proxy discards the rest of its line before reading the next command.
 
 ### Backend session
 
-The proxy connects to the destination's IMAP endpoint and reads the greeting. On a STARTTLS endpoint, it issues `STARTTLS` and upgrades the connection. When the greeting carries a capability list, the proxy first checks that `STARTTLS` is advertised in it. It then checks that the connection is encrypted, unless the destination allows plaintext authentication.
+The proxy connects to the destination's IMAP endpoint and reads the greeting. On a STARTTLS endpoint, it issues `STARTTLS` and upgrades the connection. When the greeting carries a capability list, the proxy first checks that `STARTTLS` is advertised in it. After the upgrade, it sends `CAPABILITY`, and from then on relies only on that list, as RFC 2595 requires. It then checks that the connection is encrypted, unless the destination allows plaintext authentication.
 
-When the destination uses XCLIENT forwarding and the backend's greeting lists `ID`, the proxy announces the client with an `ID` command. The command carries the client's and the proxy's addresses and ports, the forwarding time-to-live, a session identifier and the transport security.
+When the destination uses XCLIENT forwarding and the backend's capabilities list `ID`, the proxy announces the client with an `ID` command. The command carries the client's and the proxy's addresses and ports, the forwarding time-to-live, a session identifier and the transport security.
 
-The proxy then replays the authentication, adapting it to what the backend supports. The initial response is sent on the command line only when the backend advertised `SASL-IR`, either in its greeting or, on a STARTTLS endpoint, in its reply to `STARTTLS`. Otherwise, it is sent after the backend's continuation, which servers without `SASL-IR` require.
+The proxy then replays the authentication, adapting it to what the backend supports. The initial response is sent on the command line only when the backend advertised `SASL-IR`, either in its greeting or, on a STARTTLS endpoint, in its capabilities after the upgrade. Otherwise, it is sent after the backend's continuation, which servers without `SASL-IR` require.
 
 The proxy relays the result and, on success, joins the connections. From then on, client and backend exchange IMAP directly, including long `IDLE` sessions, until the connection closes or stays idle for longer than `server.bridge_idle`.
 
@@ -55,9 +57,9 @@ The proxy accepts two forms of authentication. The `USER` and `PASS` commands ar
 
 ### Backend session
 
-The proxy connects to the destination's POP3 endpoint and reads the `+OK` greeting. On a STARTTLS endpoint, it sends `CAPA`, checks that `STLS` is advertised, and upgrades the connection. It then checks that the connection is encrypted.
+The proxy connects to the destination's POP3 endpoint and reads the `+OK` greeting. On a STARTTLS endpoint, it sends `CAPA`, checks that `STLS` is advertised, upgrades the connection, and sends `CAPA` again over TLS. It then checks that the connection is encrypted.
 
-When the destination uses XCLIENT forwarding and the backend's greeting contains `XCLIENT`, the proxy announces the client with an `XCLIENT` command. The command carries the client's and the proxy's addresses, a session identifier and the transport security. The proxy then replays the authentication, relays the result, and on success joins the connections.
+When the destination uses XCLIENT forwarding and the backend advertises `XCLIENT` (in its greeting, or on a STARTTLS endpoint in its `CAPA` reply after the upgrade), the proxy announces the client with an `XCLIENT` command. The command carries the client's and the proxy's addresses, a session identifier and the transport security. The proxy then replays the authentication, relays the result, and on success joins the connections.
 
 ## ManageSieve
 
@@ -76,7 +78,7 @@ The proxy answers `CAPABILITY` (by sending the block again), `NOOP`, `LOGOUT` an
 
 ### Authentication
 
-The proxy accepts `AUTHENTICATE` with `PLAIN`, `LOGIN`, `OAUTHBEARER` or `XOAUTH2`. The initial response may be given on the command line, as a quoted string, or as a literal after the proxy's continuation, following the ManageSieve literal syntax. In a `LOGIN` exchange, the proxy sends its prompts as literals.
+The proxy accepts `AUTHENTICATE` with `PLAIN`, `LOGIN`, `OAUTHBEARER` or `XOAUTH2`. The initial response may be given on the command line, as a quoted string, or as a literal after the proxy's continuation, following the ManageSieve literal syntax. In a `LOGIN` exchange, the proxy sends its prompts as literals. Clients send literals in the non-synchronizing form (`{N+}`), as RFC 5804 requires; a synchronizing literal (`{N}`) is read as well, but the proxy sends no continuation for it.
 
 ### Backend session
 

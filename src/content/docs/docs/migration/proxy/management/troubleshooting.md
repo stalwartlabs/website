@@ -28,7 +28,7 @@ The configuration is validated at startup, and the error is reported in one of t
 - **The mapping file is missing, names an unknown destination, or has a line with a single field.** The file must exist at startup, even when it holds no entries yet. Every destination named in it must also declare the mail protocols of the listeners (`mapped destination ... does not declare protocol ...`).
 - **The management token is missing or short** (`admin requires bearer_token_file, bearer_token, or PROXY_ADMIN_TOKEN`, `admin token is shorter than min_token_len (<n>)`).
 
-Some mistakes do not stop the proxy. Unknown keys are not reported: a misspelled key is ignored, and takes its default value. When a setting seems to have no effect, check its spelling against the reference pages. A listener whose address cannot be bound is logged and skipped, while the proxy keeps running with its other listeners.
+Unknown keys stop startup: a misspelled key is reported as `unknown field` with the key's name and the line it is on. An address that cannot be bound also stops startup, with `listener <name>: failed to bind <address>`; the usual causes are another process holding the port, or a port below 1024 without the `CAP_NET_BIND_SERVICE` capability.
 
 `POST /config/reload` runs the same validation on an edited file, and reports the error without affecting the running proxy. This makes it a way to check a change before relying on it.
 
@@ -58,7 +58,7 @@ TLS is negotiated separately with the client and with the backend, so the first 
 - **Name mismatch.** The backend's certificate must cover `tls_server_name`, so set it to a name the certificate carries.
 - **The backend does not offer STARTTLS.** A `starttls` endpoint requires the backend to advertise and accept STARTTLS. Otherwise, the connection is closed, and never continued without encryption. Check the backend's port, or use `implicit` or `plain` as appropriate.
 - **The backend does not expect a PROXY header.** A destination sends a PROXY header on every connection by default, including HTTP. A backend that does not expect one fails to read the connection, often reported as a TLS decode error. Set `forwarding` to the mode the backend understands, as described under [Destinations](/docs/migration/proxy/destinations#client-address-forwarding).
-- **Clients do not trust the proxy's certificate.** Configure a certificate for the name that clients use. A single certificate is presented for every name. With several, configure a default: when none matches and no default exists, the proxy presents a self-signed certificate.
+- **Clients do not trust the proxy's certificate.** Configure a certificate for the name that clients use. A single certificate is presented for every name. With several, configure a default: when none matches and no default exists, the handshake fails (or, with `tls.allow_self_signed`, the proxy presents an untrusted self-signed certificate).
 
 ## Client addresses are those of a load balancer
 

@@ -44,7 +44,7 @@ Since PostgreSQL 15, ordinary roles no longer have `CREATE` on the `public` sche
 
 ### What happens when the S3 blob store is unreachable?
 
-Incoming mail is deferred rather than lost. Stalwart has no local spool for blobs, so it cannot hold a message until the store returns. A request that fails with an HTTP 5xx status is retried, up to `maxRetries` times, while connection errors and timeouts fail at once.
+Incoming mail is deferred rather than lost. Stalwart has no local spool for blobs, so it cannot hold a message until the store returns. A request that fails with an HTTP 5xx status, a connection error or a timeout is retried up to `maxRetries` times before the operation fails.
 
 An incoming SMTP message whose blob cannot be written is then refused with `451 4.3.5 Unable to accept message at this time.` This is a temporary error, so the sender retries later. See [Failures and retries](/docs/storage/backends/s3#failures-and-retries).
 

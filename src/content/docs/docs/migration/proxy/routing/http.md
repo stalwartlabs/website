@@ -44,10 +44,12 @@ The protocols of the default destination, by contrast, are not checked for HTTP 
 
 The `extract` table names where in the request the account identifier is found:
 
-- `from = "authorization"` reads the `Authorization` header. For `Basic` credentials, the user name, lowercased, is the identifier. A `Bearer` token is read as for the mail protocols, as described under [Routing identifier](/docs/migration/proxy/routing/#routing-identifier).
+- `from = "authorization"` reads the `Authorization` header. For `Basic` credentials, the user name is the identifier, normalised according to [`mapping.normalize`](/docs/migration/proxy/mappings/#identifier-normalisation). A `Bearer` token is read as for the mail protocols, as described under [Routing identifier](/docs/migration/proxy/routing/#routing-identifier).
 - `from = "query"` reads the query parameter named by `param`, URL-decoded. This suits endpoints such as an OAuth authorisation request that carries a `login_hint`.
 - `from = "header"` reads the request header named by `header`.
 - `from = "body"` applies the regular expression in `regex` to the request body and uses its first capture group, form-decoded. This suits form-encoded endpoints such as an OAuth token request.
+
+An identifier that is not valid (it contains control characters, spaces or quotes, or is too long) or that is ambiguous (the extract header or query parameter appears more than once) is treated as absent: the request goes to the route's `fallback`, or to the default destination. A header the proxy does not forward, such as an untrusted `X-Forwarded-For`, is never read as an identifier.
 
 ```toml
 [[http.route]]
@@ -77,7 +79,7 @@ Independently, when the destination sets `forwarded = true`, the proxy appends t
 
 ## Connection handling
 
-The proxy keeps HTTP connections open for further requests, and reuses the backend connection while the requests resolve to the same destination. When a later request on the same connection resolves to another destination, the proxy answers `421 Misdirected Request` and closes the connection, because one backend connection cannot serve two destinations. A connection is also tied to the first account whose credentials it carries, and a request with another account's credentials receives the same status. Requests without an identifier are not affected.
+The proxy keeps HTTP connections open for further requests, and reuses the backend connection while the requests resolve to the same destination. When a later request on the same connection resolves to another destination, the proxy answers `421 Misdirected Request` and closes the connection, because one backend connection cannot serve two destinations. A connection is also tied to the first account whose credentials it carries, and a request with another account's credentials, or with an invalid or ambiguous identifier, receives the same status. Requests without an identifier are not affected.
 
 Once a request identifies an account, the connection is registered for that account, so that [`POST /connections/kick`](/docs/migration/proxy/management/api#connections) closes it. The registration remains after a WebSocket upgrade, which is how a kick reaches a JMAP session over WebSocket. Requests routed by a pinned rule identify no account, and are not registered.
 
@@ -96,13 +98,13 @@ Besides passing on the responses of the backends, the proxy returns some statuse
 
 | Status | Cause |
 | --- | --- |
-| `400 Bad Request` | A malformed request head, such as a bare line feed, a folded header, conflicting `Content-Length` and `Transfer-Encoding` headers, or not exactly one `Host` header |
+| `400 Bad Request` | A malformed request head, such as a bare line feed, a folded header, conflicting `Content-Length` and `Transfer-Encoding` headers, or not exactly one `Host` header; a malformed chunked request body; a WebSocket upgrade request that carries a body |
 | `404 Not Found` | No route matches the path |
 | `405 Method Not Allowed` | A `CONNECT` request |
-| `408 Request Timeout` | No request head within the listener's `preauth_timeout` |
-| `421 Misdirected Request` | A request on a kept-alive connection resolves to another destination or account |
+| `408 Request Timeout` | No request head within the listener's `preauth_timeout`, or a request body that stalls for longer than `relay_idle` |
+| `421 Misdirected Request` | A request on a kept-alive connection resolves to another destination or account, or carries an invalid or ambiguous identifier |
 | `431 Request Header Fields Too Large` | A request head larger than `max_head_size`, or more than 100 header fields |
-| `502 Bad Gateway` | The backend cannot be reached or is marked down, the destination has no `http` endpoint, or the endpoint uses `starttls` |
+| `502 Bad Gateway` | The backend cannot be reached or is marked down, the destination has no `http` endpoint, or the endpoint uses `starttls`; the backend sends a malformed response head or closes before responding |
 | `505 HTTP Version Not Supported` | A version other than HTTP/1.1 |
 
 ## HTTP options
@@ -113,6 +115,6 @@ The `[http]` table holds the HTTP options:
 | --- | --- | --- |
 | `body_extract_cap` | `65536` | Maximum number of body bytes read for body extraction. |
 | `max_head_size` | `65536` | Maximum size, in bytes, of a request or response head. |
-| `relay_idle` | `60s` | Maximum idle time while a request or response head or body is being relayed. Server-sent event streams and streams that last until the connection closes use `server.bridge_idle`. |
+| `relay_idle` | `60s` | Maximum idle time while a request or response head or body is being read or written, in either direction. Server-sent event streams and streams that last until the connection closes use `server.bridge_idle`. |
 | `keepalive_timeout` | `75s` | Time within which the next request head on a kept-alive connection must arrive. After it, the connection is closed without a response. |
 | `max_keepalive_requests` | `1000` | Maximum number of requests on one connection. `0` removes the limit. |

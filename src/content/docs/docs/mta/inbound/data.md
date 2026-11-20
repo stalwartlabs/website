@@ -23,7 +23,7 @@ After the message has been received, the following steps run in order. A step th
 9. **[Spam filter](/docs/spamfilter/)**: the message is scored, and the `X-Spam-Result` and `X-Spam-Score` headers are added. A message above the reject or discard threshold is refused or dropped here.
 10. **[Milters](/docs/mta/filter/milter)**, then **[MTA hooks](/docs/mta/filter/mtahooks)**: external filters can accept, reject or modify the message.
 11. **Sieve script**: the DATA-stage [system script](#sieve-script) runs on the message as modified by the milters and hooks.
-12. **Final headers**: `Return-Path` is added when configured, and `Date` and `Message-ID` when configured and missing.
+12. **Final headers**: `Return-Path` is added when configured, and `Date` and `Message-ID` when configured and missing. Messages for local mailboxes receive a `Return-Path` at delivery even when it is not configured here ([Headers](#headers)).
 13. **Queue**: the [queue quotas](/docs/mta/outbound/quota) are checked, the message is [signed](#dkim-signing) with DKIM and DKIM2, and it is queued. The client receives `250 2.0.0 Message queued with id <id>.`
 
 The order explains what each step can rely on. The authentication checks run before the spam filter, so their results are among the evidence that the filter scores. Milters, MTA hooks and the Sieve script receive the message as the client sent it, without the headers added in steps 8 and 9. The Sieve script runs after the milters and hooks, so it sees their changes, and it receives the authentication results and the spam score as variables.
@@ -114,11 +114,13 @@ Stalwart adds trace headers to the messages it accepts. These headers record whe
 | [`addReceivedHeader`](/docs/ref/object/mta-stage-data#addreceivedheader) | `Received`, with the client's name and address and the TLS version used. |
 | [`addAuthResultsHeader`](/docs/ref/object/mta-stage-data#addauthresultsheader) | `Authentication-Results`, with the SPF, DKIM, DKIM2, DMARC and reverse DNS results. |
 | [`addReceivedSpfHeader`](/docs/ref/object/mta-stage-data#addreceivedspfheader) | `Received-SPF`, with the SPF result for the sender, when SPF was checked. |
-| [`addReturnPathHeader`](/docs/ref/object/mta-stage-data#addreturnpathheader) | `Return-Path`, with the envelope sender. |
+| [`addReturnPathHeader`](/docs/ref/object/mta-stage-data#addreturnpathheader) | `Return-Path`, with the envelope sender, on relayed messages. |
 | [`addDateHeader`](/docs/ref/object/mta-stage-data#adddateheader) | `Date`, when the message has none. |
 | [`addMessageIdHeader`](/docs/ref/object/mta-stage-data#addmessageidheader) | `Message-ID`, when the message has none. |
 
 One header is controlled differently. [`addDeliveredToHeader`](/docs/ref/object/mta-stage-data#adddeliveredtoheader) is a plain Boolean rather than an expression, and it is <!-- default:MtaStageData.addDeliveredToHeader as=enabled -->enabled<!-- /default --> by default. It adds a `Delivered-To` header with the recipient's address when a message is stored in a local mailbox.
+
+The `Return-Path` header of local mailboxes does not depend on `addReturnPathHeader` either. RFC 5321 asks the server that makes the final delivery to record the envelope sender, so Stalwart adds `Return-Path` with the envelope sender whenever it stores a message in a local mailbox, whichever port the message arrived on, unless the message already carries one. Without it, a message sent from one local user to another would arrive with no `Return-Path`, and automatic read receipts, which require a `Return-Path` that matches the address requesting the receipt, could not be sent. The setting therefore only decides whether relayed messages carry the header when they leave the server.
 
 Mail clients normally create the `Date` and `Message-ID` headers themselves. Some applications submit messages without them, and for these the two headers can be enabled on the submission ports as well. The following object body adds them for every message:
 

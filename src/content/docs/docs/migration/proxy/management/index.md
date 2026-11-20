@@ -4,7 +4,7 @@ title: "Overview"
 description: "How a running proxy is managed: process lifecycle, configuration reload and what it resets, and environment overrides."
 ---
 
-The proxy is managed through two channels. The configuration file defines the deployment, and is read at startup. The optional management API is an authenticated HTTP interface for observing and changing a running proxy.
+The proxy is managed through two channels. The configuration file defines the deployment, and is read at startup. The optional management API is an authenticated HTTP interface for observing and changing a running proxy. The same listener serves a built-in [web interface](/docs/migration/proxy/management/api#web-interface) on top of the API, and, when `admin.config_write` is enabled, both can [edit the configuration file](/docs/migration/proxy/management/api#configuration-editing), validating and applying each change like a reload.
 
 Each channel has its own kind of work. Migration work, such as moving an account to another destination and disconnecting its sessions, is done through the API. Structural changes, such as adding a destination, are made in the configuration file, and applied with a reload or a restart.
 
@@ -22,9 +22,11 @@ Choosing `shutdown_grace` is a tradeoff. A long grace period avoids interrupting
 
 `POST /config/reload` on the management API reads the configuration file again, without a restart. The new file is validated in full, and the running configuration is replaced only when it is valid. An invalid file is rejected, the response names the error, and the proxy keeps its previous configuration. A reload is therefore safe on a live deployment, and it is also a way to check an edited file.
 
-A reload applies destinations, routing, mappings and the mapping cache settings, capabilities, certificates and HTTP routes, and it reads the mapping file again. It also resets some state: it starts with an empty lookup cache, resets the statistics of `GET /stats`, and resets the health state of every destination. Open sessions are kept, and so is the registry of connections that kick and delay act on.
+A reload applies destinations, routing, mappings and the mapping cache settings, capabilities, certificates and HTTP routes, and it reads the mapping file again. The lookup cache is kept when `[mapping]`, `routing.default_destination` and the set of declared destination names are all unchanged, and the content of the mapping file is the same; any change starts with an empty cache. The health state of a destination is kept when its host, TLS settings, protocol endpoints, forwarding mode and source addresses are unchanged, and starts fresh otherwise. The cache hit and miss counters of `GET /stats` restart only when `[mapping]`, the default destination or the destination names change. Open sessions are kept, and so is the registry of connections that kick and delay act on.
 
-Settings that are read at startup need a restart instead. They are all settings of `[listener.*]`, the whole `[admin]` table including the management token, and `server.threads`, `server.log_level` and `server.shutdown_grace`. To change them, edit the file and restart the service.
+A reload also applies the listener settings `proxy_protocol`, `proxy_trusted`, `preauth_timeout`, `max_auth_attempts` and `forwarded`. They take effect for connections accepted after the reload; sessions already open keep the values they started with.
+
+Settings that are read at startup need a restart instead. They are `bind`, `protocol`, `tls` and `max_connections` of each `[listener.*]`, adding or removing a listener, `admin.bind` (the rest of `[admin]`, including the management token, the lockout settings and the certificate the API presents, is applied by a reload), and `server.threads` and `server.log_level`. A reloaded `server.shutdown_grace` applies to the next shutdown. To change them, edit the file and restart the service.
 
 ## Environment overrides
 

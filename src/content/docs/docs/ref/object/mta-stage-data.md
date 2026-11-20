@@ -67,7 +67,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"local_port == 25","then":"true"}}}`
 >
-> Whether to add a Return-Path header to the message
+> Whether to add a Return-Path header to relayed messages received over SMTP; messages delivered to a local mailbox always receive one with the envelope sender
 >
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 

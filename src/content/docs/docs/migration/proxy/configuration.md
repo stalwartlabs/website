@@ -13,7 +13,7 @@ The file is parsed and validated in full at startup, and the proxy does not star
 - A TLS connection to a backend addressed by IP address has a server name.
 - The selected mapping store has its configuration section.
 
-Validation does not catch everything. Keys that the proxy does not know are ignored without a warning, so a misspelled key silently takes its default value.
+Keys that the proxy does not know are rejected: a misspelled key stops startup with an `unknown field` error that names the key, instead of silently taking its default value. Startup reports every problem it finds at once, each prefixed with the dotted path of the offending key, for example `listener.imap.max_connections: must be between 1 and 1000000`.
 
 This page covers the layout of the file, the server options and inbound TLS. Backend [destinations](/docs/migration/proxy/destinations), [listeners](/docs/migration/proxy/listeners), [mappings](/docs/migration/proxy/mappings/) and [routing](/docs/migration/proxy/routing/) each have their own page.
 
@@ -78,13 +78,22 @@ The `cert` file holds the leaf certificate followed by the intermediate certific
 
 With a single certificate, that certificate is presented for every connection. When several certificates are declared, the proxy selects one per connection, from the Server Name Indication of the client, in this order:
 
-1. An exact match on the requested name
-2. A match on the name with its first label removed, so that an entry for `example.com`, or for `*.example.com`, serves `host.example.com`
-3. The default certificate
+1. An exact match on the requested name, ignoring case
+2. A wildcard subject: `*.example.com` serves `host.example.com`, but neither `example.com` itself nor `a.host.example.com`
+3. The default certificate, set with `default = true` or with the subject `*`
 
-A wildcard subject `*.example.com` is registered as `example.com`, and therefore also matches the name `example.com` itself.
+When two certificates claim the same subject, or both are marked as the default, the one whose table name sorts first is used, and the proxy logs a warning at startup.
 
-When nothing matches and no default is set, the proxy presents a self-signed certificate that clients do not trust. A production configuration therefore always sets a default.
+When nothing matches and no default is set, the handshake fails, because the proxy has no certificate to present. This includes clients that send no SNI name, for example when they connect by IP address. A production configuration therefore sets a default, and the proxy logs a warning at startup when several certificates are declared and none is the default.
+
+A listener that uses implicit TLS or STARTTLS, and the management API, need at least one certificate: without one, startup fails with an error at `tls.certificate`. For tests and first trials, `allow_self_signed` lets the proxy generate a self-signed certificate for `localhost`, which clients do not trust:
+
+```toml
+[tls]
+allow_self_signed = true
+```
+
+With this option set, the self-signed certificate is also presented when several certificates are declared and none of them matches, instead of failing the handshake. A new key pair is generated every time the configuration is loaded, including on each reload, so a client that accepted the self-signed certificate sees a different one afterwards.
 
 ### Protocol policy
 
@@ -97,7 +106,7 @@ ignore_client_order = false
 disable_cipher_suites = []
 ```
 
-`min_version` is `"1.2"` (the default, which allows TLS 1.2 and 1.3) or `"1.3"`. With `ignore_client_order = true`, the server's cipher suite order takes precedence over the client's. `disable_cipher_suites` lists cipher suites, by their standard names, to remove from the negotiated set. Unknown names are ignored, and a list that removes every suite is rejected at startup.
+`min_version` is `"1.2"` (the default, which allows TLS 1.2 and 1.3) or `"1.3"`. With `ignore_client_order = true`, the server's cipher suite order takes precedence over the client's. `disable_cipher_suites` lists cipher suites, by their standard names, to remove from the negotiated set. An unknown name, or a list that removes every suite, is rejected at startup.
 
 The policy applies to client connections and to the management API, not to backends. Connections to backends always use TLS 1.2 or later, and their TLS is configured per destination, as described under [Destinations](/docs/migration/proxy/destinations#backend-certificate-verification).
 

@@ -20,7 +20,7 @@ bind = ["[::]:143"]
 tls = "starttls"
 ```
 
-Listener settings are read only at startup, so changing them requires restarting the proxy.
+`bind`, `protocol`, `tls` and `max_connections` are read only at startup, so changing them, or adding or removing a listener, requires restarting the proxy. The other listener settings are applied by a [configuration reload](/docs/migration/proxy/management#configuration-reload) to connections accepted after it.
 
 ## Listener options
 
@@ -38,7 +38,7 @@ Listener settings are read only at startup, so changing them requires restarting
 
 `bind` accepts IPv4 and IPv6 addresses, and the right list depends on the system. On Linux, with the default `net.ipv6.bindv6only = 0`, binding `[::]` accepts both IPv4 and IPv6 connections. An additional `0.0.0.0` entry for the same port then fails, because the port is already in use. The examples in this section therefore bind `[::]` only. On a system where IPv6 sockets accept only IPv6, list both `0.0.0.0` and `[::]`.
 
-An address that cannot be bound is skipped, with `failed to bind` in the log, and the proxy runs with the other addresses and listeners. Binding ports below 1024 requires the `CAP_NET_BIND_SERVICE` capability, which the service unit of the install script and the container image grant.
+An address that cannot be bound stops startup with `listener <name>: failed to bind <address>`, so a port taken by another process or a missing capability is noticed at once instead of leaving the proxy running without that listener. The proxy also exits with an error when a listener stops accepting while it runs, so that the service manager can restart it. Binding ports below 1024 requires the `CAP_NET_BIND_SERVICE` capability, which the service unit of the install script and the container image grant.
 
 ## TLS modes
 
@@ -61,7 +61,7 @@ The default destination must offer every mail protocol (IMAP, POP3, ManageSieve 
 
 `max_connections` limits the number of concurrent connections on a listener. Further connections are refused until existing ones close.
 
-`preauth_timeout` limits each step before authentication, and starts again after each rejected attempt. It bounds how long an idle, unauthenticated connection holds resources. An HTTP client that sends no request head in time receives `408 Request Timeout`.
+`preauth_timeout` limits each step before authentication, and starts again after each rejected attempt. It bounds how long an idle, unauthenticated connection holds resources. When it expires, a mail client receives a closing reply before the connection is closed: `* BYE` in IMAP, `-ERR` in POP3, `BYE` in ManageSieve and `421 4.4.2` in submission. An HTTP client that sends no request head in time receives `408 Request Timeout`.
 
 `max_auth_attempts` closes a connection after the given number of failed authentications. It counts both the attempts that the proxy rejects itself and the credentials that the backend rejects. This slows down password guessing through the proxy, and limits the number of backend connections that one client connection can cause.
 
@@ -129,9 +129,9 @@ sasl = ["PLAIN", "LOGIN", "OAUTHBEARER", "XOAUTH2"]
 
 ### Authentication mechanisms
 
-The `sasl` list decides only what is advertised, so the proxy accepts `PLAIN`, `OAUTHBEARER` and `XOAUTH2` whether or not they are in it. `LOGIN` is the exception: when it is removed from the list, it is neither advertised nor accepted. The proxy conducts a `LOGIN` exchange itself, and passes the result to the backend as `PLAIN`, as described under [Routing](/docs/migration/proxy/routing/#authentication-replay). Remove `LOGIN` only when every client supports `PLAIN`, because some older clients authenticate with `LOGIN` only.
+The `sasl` list decides both what is advertised and what is accepted: a mechanism removed from the list is refused like an unknown one. For `LOGIN` this matters most, since the proxy conducts a `LOGIN` exchange itself, and passes the result to the backend as `PLAIN`, as described under [Routing](/docs/migration/proxy/routing/#authentication-replay). Remove `LOGIN` only when every client supports `PLAIN`, because some older clients authenticate with `LOGIN` only.
 
-Removing `PLAIN` from the list, by contrast, does not disable password logins. The IMAP `LOGIN` command and the POP3 `USER` and `PASS` commands are governed only by the TLS rule below.
+Removing `PLAIN` from the list does not disable password logins, however. The IMAP `LOGIN` command and the POP3 `USER` and `PASS` commands are governed only by the TLS rule below.
 
 Cleartext authentication covers the `PLAIN` and `LOGIN` mechanisms, the IMAP `LOGIN` command, and the POP3 `USER` and `PASS` commands. It is permitted when the connection is encrypted, or when `allow_plain_auth_without_tls` is `true`. On an implicit TLS listener, it is therefore always available. On a STARTTLS listener, it becomes available after the upgrade. Before the upgrade, the proxy advertises `LOGINDISABLED` in IMAP, and rejects the attempt with a protocol-specific reply:
 

@@ -12,7 +12,7 @@ The lifetimes are set in `[mapping]`. `positive_ttl`, 10 minutes by default, app
 
 Without intervention, an account whose mapping changes in the store picks up its new destination within one of these lifetimes: within `positive_ttl` when it had a mapping before, and within `negative_ttl` when it resolved to the default destination.
 
-Not every change needs intervention. Changes made through `PUT /mappings` and `DELETE /mappings` on the [management API](/docs/migration/proxy/management/api#mappings) invalidate the account's cache entry themselves, and need no further step. A configuration reload also empties the cache, and applies changed lifetimes.
+Not every change needs intervention. Changes made through `PUT /mappings` and `DELETE /mappings` on the [management API](/docs/migration/proxy/management/api#mappings) invalidate the account's cache entry themselves, and need no further step. A configuration reload that changes `[mapping]` (including the lifetimes), `routing.default_destination` or the set of declared destinations empties the cache. So does a reload that finds the mapping file changed. A reload that changes none of these keeps the cache.
 
 ## Invalidating one account or the whole cache
 
