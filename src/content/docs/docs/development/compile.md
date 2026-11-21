@@ -50,19 +50,19 @@ Do not compile Stalwart from the `main` branch, which may contain unfinished cha
 
 ## Compile
 
-A build is a `cargo build` command whose `--features` option selects the backends to include. The following command builds Stalwart with the RocksDB data store, the Redis in-memory store and the Enterprise features:
+A build is a `cargo build` command whose `--features` option selects the backends to include. The following command builds Stalwart with the RocksDB data store, the Redis in-memory store, the Enterprise features and the Exchange protocols:
 
 ```bash
-$ cargo build --release -p stalwart --no-default-features --features "rocks redis enterprise"
+$ cargo build --release -p stalwart --no-default-features --features "rocks redis enterprise exchange"
 ```
 
 The following command builds with the FoundationDB data store instead:
 
 ```bash
-$ cargo build --release -p stalwart --no-default-features --features "foundationdb redis enterprise"
+$ cargo build --release -p stalwart --no-default-features --features "foundationdb redis enterprise exchange"
 ```
 
-Without `--no-default-features` and `--features`, the build includes only `rocks` and `enterprise`. In every case, the resulting binary is written to `target/release/stalwart`.
+Without `--no-default-features` and `--features`, the build includes `rocks`, `keep`, `enterprise` and `exchange`. In every case, the resulting binary is written to `target/release/stalwart`.
 
 The `enterprise` feature includes the features of the [Enterprise edition](/docs/server/enterprise). These features are activated by a subscription rather than by a separate build, so the Community and Enterprise editions are the same binary.
 
@@ -100,9 +100,10 @@ Cluster coordination backends:
 Other features:
 
 - `enterprise`: the Enterprise edition features
+- `exchange`: the [Exchange protocols](/docs/email/exchange/) (MAPI over HTTP, EWS, ActiveSync, Exchange Autodiscover and the offline address book); a build without it ignores the setting that enables them
 
 Some backends need no feature at all. The ElasticSearch and Meilisearch search stores and the file system blob store are included in every build. Other features cover more than one store: `postgres`, `mysql`, `foundationdb` and `foundationdb-c` also provide the blob and search stores of the same backend.
 
 A binary meant for a cluster must include `keep` or `redis`. A cluster coordinator requires a Stalwart Keep or Redis in-memory store, so a cluster cannot be formed without one ([In-memory store](/docs/storage/in-memory)).
 
-Official releases are built with `sqlite postgres mysql rocks foundationdb s3 keep redis azure nats enterprise`.
+Official releases are built with `sqlite postgres mysql rocks foundationdb s3 keep redis azure nats enterprise exchange`.

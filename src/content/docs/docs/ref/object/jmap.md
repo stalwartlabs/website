@@ -64,7 +64,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 
 > Type: <code>UnsignedInt?</code> · default: `4` · min: 1
 >
-> Restricts the number of concurrent requests a user can make to the JMAP server
+> Maximum number of authenticated HTTP requests an account can have in progress at the same time, counted together across JMAP (including WebSocket and EventSource), WebDAV, CalDAV, CardDAV, Exchange, SCIM, OAuth and the management API. Accounts with the unlimitedRequests permission are exempt. The value is also advertised to JMAP clients in the session capabilities
 
 
 ##### `maxRequestSize`

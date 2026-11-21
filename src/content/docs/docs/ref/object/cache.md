@@ -102,6 +102,13 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Maximum size of the file storage data cache
 
 
+##### `exchange`
+
+> Type: <code>Size</code> · default: `33554432` · min: 2048
+>
+> Maximum size of the Exchange account cache, which holds for each account the identifiers that Exchange clients use for messages, calendar and contact items and folders and their mapping to the stored items, along with the account's replica GUIDs, named properties, categories, ActiveSync devices and folder change numbers
+
+
 ##### `httpAuth`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048

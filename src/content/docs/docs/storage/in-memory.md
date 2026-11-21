@@ -20,6 +20,7 @@ The in-memory store holds the following data:
 - OAuth authorization codes, device codes and user codes, and a cache of OAuth client metadata documents fetched from client URLs.
 - ACME challenge data used while a TLS certificate is being issued.
 - Counters for the space used by blobs uploaded through JMAP before they are attached to a message.
+- [Exchange](/docs/email/exchange/) state: Outlook's MAPI over HTTP sessions, and the keys with which ActiveSync recognises a message that a device sends twice.
 - Keys and counters written by expressions and Sieve scripts with the `key_set` and `key_incr` functions.
 
 Sieve vacation and `duplicate` tracking are not part of this list. They are kept in the data store, so they survive restarts.
@@ -49,7 +50,7 @@ The local store is visible only to its own process, and every restart empties it
 
 In a cluster, the nodes must share their rate-limit counters and locks, and a store that lives inside one process cannot provide that. The local store can therefore not be used in a cluster. When the [Coordinator](/docs/ref/object/coordinator), which connects the nodes of a cluster, is set to anything other than `Disabled`, the in-memory store must be `Keep`, `Redis`, `RedisCluster`, `RedisSentinel` or `Sharded`.
 
-The server enforces this rule by refusing any change that would combine a coordinator with the `Default` store. The two settings are therefore changed in the order described in [Order of configuration](/docs/cluster/configuration/coordination#order-of-configuration). The [cluster overview](/docs/cluster/) lists the other stores that every node of a cluster must share.
+The server enforces this rule by refusing any change that would combine a coordinator with the `Default` store. The two settings are therefore changed in the order described in [Order of configuration](/docs/cluster/coordination/configuration#order-of-configuration). The [cluster overview](/docs/cluster/) lists the other stores that every node of a cluster must share.
 
 Changes to the in-memory store take effect after a restart. Switching from the local store to Keep or Redis does not carry over the entries the local store held. They are rebuilt as traffic arrives.
 

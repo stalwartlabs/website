@@ -20,9 +20,9 @@ A script can strain the server in two ways: by its size and structure, which mat
 
 | Field | Default | Limit |
 |---|---|---|
-| [`maxScriptSize`](/docs/ref/object/sieve-user-interpreter#maxscriptsize) | <!-- default:SieveUserInterpreter.maxScriptSize -->100 KiB<!-- /default --> | Size of a script. |
+| [`maxScriptSize`](/docs/ref/object/sieve-user-interpreter#maxscriptsize) | <!-- default:SieveUserInterpreter.maxScriptSize -->512 KiB<!-- /default --> | Size of a script. |
 | [`maxScriptNameLength`](/docs/ref/object/sieve-user-interpreter#maxscriptnamelength) | <!-- default:SieveUserInterpreter.maxScriptNameLength -->512<!-- /default --> | Length of a script name. |
-| [`maxStringLength`](/docs/ref/object/sieve-user-interpreter#maxstringlength) | <!-- default:SieveUserInterpreter.maxStringLength -->4096<!-- /default --> | Length of a string constant. |
+| [`maxStringLength`](/docs/ref/object/sieve-user-interpreter#maxstringlength) | <!-- default:SieveUserInterpreter.maxStringLength -->8192<!-- /default --> | Length of a string constant. |
 | [`maxNestedBlocks`](/docs/ref/object/sieve-user-interpreter#maxnestedblocks) | <!-- default:SieveUserInterpreter.maxNestedBlocks -->15<!-- /default --> | Depth of nested `if`, `elsif` and `else` blocks. |
 | [`maxNestedTests`](/docs/ref/object/sieve-user-interpreter#maxnestedtests) | <!-- default:SieveUserInterpreter.maxNestedTests -->15<!-- /default --> | Depth of nested tests. |
 | [`maxNestedForEvery`](/docs/ref/object/sieve-user-interpreter#maxnestedforevery) | <!-- default:SieveUserInterpreter.maxNestedForEvery -->3<!-- /default --> | Depth of nested `foreverypart` loops. |
@@ -38,14 +38,14 @@ The second group bounds a script while it runs, which it does for every message 
 |---|---|---|
 | [`maxCpuCycles`](/docs/ref/object/sieve-user-interpreter#maxcpucycles) | <!-- default:SieveUserInterpreter.maxCpuCycles -->5000<!-- /default --> | Instructions executed in one run, including those of included scripts. |
 | [`maxNestedIncludes`](/docs/ref/object/sieve-user-interpreter#maxnestedincludes) | <!-- default:SieveUserInterpreter.maxNestedIncludes -->3<!-- /default --> | Depth of nested `include` commands. |
-| [`maxVarSize`](/docs/ref/object/sieve-user-interpreter#maxvarsize) | <!-- default:SieveUserInterpreter.maxVarSize -->4096<!-- /default --> | Size of a variable in bytes; longer values are truncated. |
+| [`maxVarSize`](/docs/ref/object/sieve-user-interpreter#maxvarsize) | <!-- default:SieveUserInterpreter.maxVarSize -->4096<!-- /default --> | Size of a variable in bytes, and of a value built with the `+` operator; longer values are truncated. |
 | [`maxRedirects`](/docs/ref/object/sieve-user-interpreter#maxredirects) | <!-- default:SieveUserInterpreter.maxRedirects -->1<!-- /default --> | `redirect` actions per run. |
 | [`maxOutMessages`](/docs/ref/object/sieve-user-interpreter#maxoutmessages) | <!-- default:SieveUserInterpreter.maxOutMessages -->3<!-- /default --> | Messages a script may send per run, counting vacation replies, notifications and redirects. |
-| [`maxReceivedHeaders`](/docs/ref/object/sieve-user-interpreter#maxreceivedheaders) | <!-- default:SieveUserInterpreter.maxReceivedHeaders -->50<!-- /default --> | `Received` headers a message may carry before the script treats it as looping and sends no message for it. |
+| [`maxReceivedHeaders`](/docs/ref/object/sieve-user-interpreter#maxreceivedheaders) | <!-- default:SieveUserInterpreter.maxReceivedHeaders -->50<!-- /default --> | `Received` headers a message may carry before the script treats it as looping. At or above the limit, `redirect` does nothing and `vacation` sends no reply, and `enclose` copies at most this many `Received` headers onto the new message. |
 
 When a script fails at run time, for example by exceeding one of these limits, it stops. Actions it has already taken stay in effect. A message that the script had not yet filed, redirected or discarded is delivered to the inbox, so a failing script does not lose the message.
 
-The headers a script adds to a message are also subject to limits outside the interpreter: the size and number of header fields allowed by [`maxHeaderSize` and `maxHeaderCount`](/docs/email/settings/jmap#header-section) on the Email singleton. Once an added header would push the message over either limit, that header and every header added after it are dropped.
+The headers a script adds to a message are also subject to limits outside the interpreter: the size and number of header fields allowed by [`maxHeaderSize` and `maxHeaderCount`](/docs/email/mailboxes/limits#header-section) on the Email singleton. Once an added header would push the message over either limit, that header and every header added after it are dropped.
 
 The third group bounds storage. [`maxScripts`](/docs/ref/object/sieve-user-interpreter#maxscripts) is the number of scripts an account may store, <!-- default:SieveUserInterpreter.maxScripts -->100<!-- /default --> by default. A `maxSieveScripts` entry in the account's [`quotas`](/docs/ref/object/account#quotas) overrides it for that account.
 
@@ -92,6 +92,8 @@ The interpreter also fills in a subject when the script gives none. The reply th
 The `duplicate` extension lets a script recognise a message it has already seen, for example a copy that arrives through two mailing lists. It records the identifiers of the messages it tests. When the script does not specify an expiry, the identifiers expire after [`defaultExpiryDuplicate`](/docs/ref/object/sieve-user-interpreter#defaultexpiryduplicate), <!-- default:SieveUserInterpreter.defaultExpiryDuplicate -->7 days<!-- /default --> by default.
 
 Messages that a user script sends must pass the receivers' authentication checks like any other mail. Vacation replies and the other messages a user script sends are therefore DKIM-signed, according to [`dkimSignDomain`](/docs/ref/object/sieve-user-interpreter#dkimsigndomain).
+
+A script cannot use the text it places in these messages to add header fields of its own. Line breaks are removed from the subject and the `:from` address of vacation replies, from the subject of `enclose` and of notifications, and from the header values of notifications, and these values are truncated to the [maximum header size](/docs/email/mailboxes/limits#header-section). A `mailto:` notification whose address contains an encoded line break is invalid, and a notification header whose name contains characters other than letters, digits, `-` and `_` is refused. Notifications cannot set `From`, `Date`, `Message-ID`, `Auto-Submitted`, `Received`, `Return-Path`, `MIME-Version` or any `Content-*` or `Resent-*` header: such headers are ignored, and the server always generates `Date` and `Message-ID`.
 
 For these messages, the `sender` and `sender_domain` variables of the expression refer to the address of the account whose script sends the message. The envelope sender of the reply is empty (`<>`), as [RFC 5230](https://www.rfc-editor.org/rfc/rfc5230) recommends for vacation replies. The default expression signs with the account's domain when it is a domain hosted on the server, and does not sign otherwise. The signature therefore aligns with the domain in the `From` header of the reply, which is the condition receivers check under [DMARC](/docs/mta/authentication/dmarc).
 
