@@ -108,17 +108,18 @@ NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-SystemCallFilter=@system-service
+SystemCallFilter=@system-service adjtimex clock_adjtime
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Three settings in this unit follow from how Keep behaves:
+Four settings in this unit follow from how Keep behaves:
 
 - `TimeoutStopSec=16` gives a stopping member time to hand over its keys. A member leaves the cluster on SIGTERM, which can take up to 16 seconds, and systemd must not kill it during the handoff.
 - `RestartPreventExitStatus=2` stops the restart loop on a malformed configuration. Keep exits with status 2 on a syntax error, an unknown key or an invalid value. Every other failure exits with status 1 and is retried, as [Startup errors](/docs/cluster/keep/setup#startup-errors) describes.
 - `RuntimeDirectory=keep` creates `/run/keep` for the ready file, which [Cluster setup](/docs/cluster/keep/setup#readiness) describes, and removes it when the service stops.
+- `SystemCallFilter` adds `adjtimex` and `clock_adjtime` to the `@system-service` set. Keep calls them from startup onwards to read how much the kernel corrects the host clock, and logs a warning when the correction exceeds what Keep tolerates. systemd places both calls in its `@clock` set, which `@system-service` leaves out, and a call outside the filter kills the process with `SIGSYS`, so without them the server dumps core at every start. Reading the correction needs no privilege, while setting the clock still requires `CAP_SYS_TIME`, which the `keep` account does not have.
 
 The unit must not set `CPUQuota`, unless the shard count is sized for it, because a quota below the number of CPUs leaves the shards unpinned. It must also never pass `--start bootstrap`, because a member restarted by systemd with that flag could grant a lock that a client still holds. [First start](/docs/cluster/keep/setup#first-start) shows how to perform a first start under this unit.
 
