@@ -19,13 +19,13 @@ Users train the classifier through their mail client, without any setting of the
 | Marking a message as junk | `STORE +FLAGS ($Junk)` | `Email/set` adding `$junk` | Spam |
 | Marking a message as not junk | `STORE +FLAGS ($NotJunk)` or `-FLAGS ($Junk)` | `Email/set` adding `$notjunk` or removing `$junk` | Ham |
 | Uploading a message into the Junk folder or with one of these flags | `APPEND` | `Email/import`, `Email/set` | Spam or ham |
-| Uploading a message into the Inbox without these flags | `APPEND` | `Email/set` | Ham |
+| Creating a message in the Inbox without these flags | | `Email/set` | Ham |
 
 The "junk" and "not junk" buttons of most mail clients perform one of these actions. Deleting a message, or moving it to Trash, creates no sample, because a deleted message may be unwanted without being spam. For the same reason, an IMAP flag change on a message in Trash creates no ham sample either.
 
 The model is shared by all users of the server, with an additional component for each account ([Classification model](/docs/spamfilter/classifier/#classification-model)). A sample created by one user therefore influences, to a lesser degree, the classification of messages for every other user. Users who never mark messages still benefit from those who do.
 
-Two cases deserve attention. Uploading a mailbox into the Inbox over IMAP, as migration tools do, also creates a ham sample for each message, so a migration trains the classifier as a side effect. For accounts that use [encryption at rest](/docs/encryption/at-rest), messages delivered by SMTP become samples only when the user has allowed it in the encryption settings, because a sample keeps a copy of the message.
+Two cases deserve attention. Uploading a mailbox, as migration tools such as [Vandelay](/docs/migration/#vandelay) do, creates samples only for the messages that carry `$Junk` or `$NotJunk` or that are placed in the Junk folder. Messages uploaded to the Inbox without a flag create none, so a migration trains the classifier only as far as the source marks messages as junk or not junk. For accounts that use [encryption at rest](/docs/encryption/at-rest), messages delivered by SMTP become samples only when the user has allowed it in the encryption settings, because a sample keeps a copy of the message.
 
 ## Uploading samples
 
