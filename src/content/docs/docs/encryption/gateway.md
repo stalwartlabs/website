@@ -58,7 +58,7 @@ The gateway is configured in the [Encryption](/docs/ref/object/encryption) singl
 
 ## Outbound policy
 
-The [`gatewayOutbound`](/docs/ref/object/encryption#gatewayoutbound) field decides what happens to each recipient of each message. It is an [expression](/docs/configuration/expressions/), evaluated once per recipient with the [queue variables](/docs/configuration/variables#queue-variables), such as `rcpt`, `rcpt_domain`, `sender` and `sender_domain`, and it returns one of three modes:
+The [`gatewayOutbound`](/docs/ref/object/encryption#gatewayoutbound) field decides what happens to each recipient of each message. It is an [expression](/docs/configuration/expressions/), evaluated once per recipient with the [queue variables](/docs/configuration/expressions/variables#queue-variables), such as `rcpt`, `rcpt_domain`, `sender` and `sender_domain`, and it returns one of three modes:
 
 - `disable` leaves the recipient alone: the recipient receives the original message, and no key is looked up.
 - `opportunistic` encrypts when the recipient has a usable key, and otherwise sends the original in plain text.

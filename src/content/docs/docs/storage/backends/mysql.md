@@ -62,4 +62,4 @@ When these limitations matter, the [search store](/docs/storage/fts) can be Elas
 
 ## Authentication directory
 
-A MySQL database can also hold the accounts that Stalwart authenticates, through an SQL [directory](/docs/ref/object/directory). That use is separate from the data store, and it is described in [SQL directory](/docs/auth/backend/sql).
+A MySQL database can also hold the accounts that Stalwart authenticates, through an SQL [directory](/docs/ref/object/directory). That use is separate from the data store, and it is described in [SQL directory](/docs/auth/directories/sql).

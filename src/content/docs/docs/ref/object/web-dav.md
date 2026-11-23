@@ -11,42 +11,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enableAssistedDiscovery`
+### `enableAssistedDiscovery`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enables assisted discovery of shared calendars and address books for clients that do not support multiple home sets. When enabled, a PROPFIND on the user's own calendar or address book home also lists the collections shared with the user by other accounts, and the home set properties contain only the user's own home. When disabled, the home set properties list the home of every account that shares collections with the user.
 
 
-##### `maxLockTimeout`
+### `maxLockTimeout`
 
 > Type: <code>Duration</code> · default: `3600000`
 >
 > Specifies the maximum duration for which a lock can be held on a resource
 
 
-##### `maxLocks`
+### `maxLocks`
 
 > Type: <code>UnsignedInt</code> · default: `10`
 >
 > Specifies the maximum number of locks that a user can create on a resource
 
 
-##### `maxLivePropertySize`
+### `maxLivePropertySize`
 
 > Type: <code>Size</code> · default: `250`
 >
 > Specifies the maximum size of a WebDAV live property value that the server will accept
 
 
-##### `maxRequestSize`
+### `maxRequestSize`
 
 > Type: <code>Size</code> · default: `26214400`
 >
 > Determines the maximum XML size of a WebDAV request that the server will accept
 
 
-##### `maxResults`
+### `maxResults`
 
 > Type: <code>UnsignedInt</code> · default: `2000`
 >

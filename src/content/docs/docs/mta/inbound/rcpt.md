@@ -13,13 +13,13 @@ The stage is configured on the [MtaStageRcpt](/docs/ref/object/mta-stage-rcpt) s
 For a recipient in a domain hosted on the server, Stalwart must find out which mailbox, if any, the address belongs to. It tries the following steps in order, and the first step that matches decides:
 
 1. With [sub-addressing](#sub-addressing), the part of the local part after `+` is removed.
-2. A [masked address](/docs/email/management/masked-email) of an account, when it is enabled and not expired.
-3. For a domain whose accounts are kept in an LDAP or SQL directory, the directory is asked whether the address exists. OpenID Connect directories cannot be queried for recipients, so in such a domain only accounts that already exist on the server are accepted ([OpenID Connect directory](/docs/auth/backend/oidc)).
-4. The address of an account or group, or one of their aliases, is accepted and delivered to that mailbox. In a domain served by an LDAP or SQL directory, only the directory decides for accounts. The address of a [mailing list](/docs/email/management/mailing-lists) is replaced by the list's recipients.
+2. A [masked address](/docs/email/addresses/masked-email) of an account, when it is enabled and not expired.
+3. For a domain whose accounts are kept in an LDAP or SQL directory, the directory is asked whether the address exists. OpenID Connect directories cannot be queried for recipients, so in such a domain only accounts that already exist on the server are accepted ([OpenID Connect directory](/docs/auth/directories/oidc)).
+4. The address of an account or group, or one of their aliases, is accepted and delivered to that mailbox. In a domain served by an LDAP or SQL directory, only the directory decides for accounts. The address of a [mailing list](/docs/email/addresses/mailing-lists) is replaced by the list's recipients.
 5. The domain's [catch-all address](#catch-all-addresses), when set, receives the message.
 6. When the domain allows [relaying of unknown recipients](#split-delivery), the recipient is accepted for relaying.
 
-When no step matches, the recipient is refused with `550 5.1.1 Mailbox does not exist.` [Addresses, aliases and catch-all](/docs/domains/addresses) explains how these addresses are defined.
+When no step matches, the recipient is refused with `550 5.1.1 Mailbox does not exist.` [Addresses, aliases and catch-all](/docs/email/addresses/) explains how these addresses are defined.
 
 Recipients found in an LDAP or SQL directory are remembered in the directory recipient cache, so that the directory is not queried for every message. The size of the cache is set by [`directoryRecipients`](/docs/ref/object/cache#directoryrecipients) on the [Cache](/docs/ref/object/cache) singleton. Each entry is kept for [`directoryRecipientsTtl`](/docs/ref/object/cache#directoryrecipientsttl), <!-- default:Cache.directoryRecipientsTtl -->10 minutes<!-- /default --> by default.
 
@@ -77,7 +77,7 @@ When the recipient is accepted, it is rewritten to the address that receives the
 
 ## Catch-all addresses
 
-A catch-all address receives mail for addresses of a domain that do not exist. Without one, unknown recipients are refused. A domain that names one in [`catchAllAddress`](/docs/ref/object/domain#catchalladdress) accepts every recipient address, and delivers the mail for unknown recipients to it. This has effects on spam volume and on senders, which [Catch-all address](/docs/domains/addresses#catch-all-address) describes.
+A catch-all address receives mail for addresses of a domain that do not exist. Without one, unknown recipients are refused. A domain that names one in [`catchAllAddress`](/docs/ref/object/domain#catchalladdress) accepts every recipient address, and delivers the mail for unknown recipients to it. This has effects on spam volume and on senders, which [Catch-all address](/docs/email/addresses/#catch-all-address) describes.
 
 ## Rewriting recipients
 

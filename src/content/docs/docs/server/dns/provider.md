@@ -6,7 +6,7 @@ description: "The DNS providers Stalwart can update through their APIs or RFC 21
 
 A DNS provider is the service that hosts a domain's zone. Stalwart can write records to the zone itself, which saves the administrator from copying records into the provider's control panel and keeps them in step with the server's configuration. It writes them for two purposes:
 
-- [Automatic DNS management](/docs/domains/dns-records) publishes and maintains a domain's mail records.
+- [Automatic DNS management](/docs/server/dns/automatic) publishes and maintains a domain's mail records.
 - The [DNS-01 ACME challenge](/docs/server/tls/acme/challenges#dns-01) creates temporary validation records, to prove control of a name to a certificate authority.
 
 Stalwart reaches the zone in one of two ways. For a hosted provider, it uses the provider's API. For a self-hosted name server, it sends RFC 2136 dynamic updates.
@@ -40,7 +40,7 @@ The other three govern the wait for a new record to become visible on the provid
 - [`propagationTimeout`](/docs/ref/object/dns-server#propagationtimeout) sets how long it waits before giving up.
 - [`propagationDelay`](/docs/ref/object/dns-server#propagationdelay) is an optional delay before the first check, for providers that take a while to serve new records.
 
-The wait applies only where a record must be visible before the next step: before a DNS-01 validation, and before signing with a rotated DKIM key. [Propagation](/docs/domains/dns-records#propagation) describes it.
+The wait applies only where a record must be visible before the next step: before a DNS-01 validation, and before signing with a rotated DKIM key. [Propagation](/docs/server/dns/automatic#propagation) describes it.
 
 ## RFC 2136 (TSIG)
 

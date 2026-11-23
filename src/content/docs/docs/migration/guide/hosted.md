@@ -12,7 +12,7 @@ This page moves the accounts of a domain from a hosted mail service to Stalwart.
 
 ## Differences from a self-hosted migration
 
-A self-hosted source is placed behind the [migration proxy](/docs/migration/proxy/), and its accounts move one at a time, as described in the [migration guide](/docs/migration/guide/). A hosted service cannot be placed behind the proxy, because the operator controls neither its network nor its ports. The migration of a hosted domain is therefore a cutover of the whole domain, in four steps:
+A self-hosted source is placed behind the [migration proxy](/docs/cluster/proxy/), and its accounts move one at a time, as described in the [migration guide](/docs/migration/guide/). A hosted service cannot be placed behind the proxy, because the operator controls neither its network nor its ports. The migration of a hosted domain is therefore a cutover of the whole domain, in four steps:
 
 1. Stalwart is prepared and every account is created on it.
 2. Vandelay copies every account while users keep working on the hosted service.
@@ -25,9 +25,9 @@ There is no per-account switch and no split delivery. Until the MX change, all m
 
 Vandelay writes to existing accounts and does not create them. The domain and its accounts are therefore created on Stalwart before any data is copied, as described in [Managing accounts](/docs/auth/accounts/manage).
 
-Passwords need a decision. Hosted services do not export password hashes, so the accounts cannot keep their passwords. There are two alternatives. Each account can be created with a new password that its user receives before the cutover. Users can also sign in through an external identity provider, with [OpenID Connect](/docs/auth/backend/oidc). With an external provider, mail clients that do not support OAuth with that provider use app passwords, as the OpenID Connect page describes.
+Passwords need a decision. Hosted services do not export password hashes, so the accounts cannot keep their passwords. There are two alternatives. Each account can be created with a new password that its user receives before the cutover. Users can also sign in through an external identity provider, with [OpenID Connect](/docs/auth/directories/oidc). With an external provider, mail clients that do not support OAuth with that provider use app passwords, as the OpenID Connect page describes.
 
-Before the cutover, prepare the DNS records that Stalwart needs: DKIM keys, SPF, DMARC, MTA-STS and the autoconfig and Autodiscover names. [DNS records](/docs/domains/dns-records) and [Setting up clients](/docs/server/clients) describe them. Lower the TTL of the MX records a day in advance, so that the change reaches sending servers quickly.
+Before the cutover, prepare the DNS records that Stalwart needs: DKIM keys, SPF, DMARC, MTA-STS and the autoconfig and Autodiscover names. [DNS records](/docs/server/dns/automatic) and [Setting up clients](/docs/server/clients) describe them. Lower the TTL of the MX records a day in advance, so that the change reaches sending servers quickly.
 
 Vandelay writes many accounts in a short time, which runs into the limits that protect Stalwart from abusive clients. The [Preparing for bulk import](/docs/migration/guide/configure-new/#preparing-for-bulk-import) section of the migration guide lists the rate limits and JMAP limits to raise on Stalwart while it does so.
 

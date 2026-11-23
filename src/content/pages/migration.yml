@@ -34,7 +34,7 @@ sections:
       - "**Postfix and Dovecot.** Maildir and mdbox stores, Sieve scripts, virtual user databases (passwd, LDAP, SQL)."
       - "**Cyrus IMAP.** Mailboxes (including shared and public folders), seen/flag state, sieve scripts, ACLs."
       - "**Zimbra Collaboration.** Mail, calendars, contacts, briefcase folders, distribution lists, shared folders."
-      - "**Microsoft Exchange (on-prem) and self-hosted Microsoft 365.** Mailboxes, calendars, contacts; public folders where applicable."
+      - "**Microsoft Exchange (on-prem) and self-hosted Microsoft 365.** Mailboxes, calendars, contacts; public folders where applicable. Outlook users keep their client after the cutover, since Stalwart speaks the Exchange protocols."
       - "**MDaemon.** Mailboxes, address books, calendars, mailing lists."
       - "**hMailServer.** Mailboxes, domain settings, aliases."
       - "**Courier.** Maildir stores, calendaring where present."

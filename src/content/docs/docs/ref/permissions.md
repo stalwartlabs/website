@@ -584,6 +584,15 @@ The first section lists the baseline permissions declared in the permission sche
 - **`sysBlockedIpQuery`**: Query addresses
 
 
+### sysBlockedSender
+
+
+- **`sysBlockedSenderGet`**: Get blocked senders
+- **`sysBlockedSenderCreate`**: Create blocked senders
+- **`sysBlockedSenderDestroy`**: Destroy blocked senders
+- **`sysBlockedSenderQuery`**: Query blocked senders
+
+
 ### sysBootstrap
 
 
@@ -617,6 +626,13 @@ The first section lists the baseline permissions declared in the permission sche
 
 - **`sysCalendarSchedulingGet`**: Get CalendarScheduling settings
 - **`sysCalendarSchedulingUpdate`**: Update CalendarScheduling settings
+
+
+### sysCalendarSettings
+
+
+- **`sysCalendarSettingsGet`**: Get CalendarSettings settings
+- **`sysCalendarSettingsUpdate`**: Update CalendarSettings settings
 
 
 ### sysCertificate
@@ -783,6 +799,13 @@ The first section lists the baseline permissions declared in the permission sche
 - **`sysEventTracingLevelQuery`**: Query events
 
 
+### sysExchange
+
+
+- **`sysExchangeGet`**: Get Exchange settings
+- **`sysExchangeUpdate`**: Update Exchange settings
+
+
 ### sysExternalPublicKey
 
 
@@ -858,6 +881,16 @@ The first section lists the baseline permissions declared in the permission sche
 
 - **`sysLogGet`**: Get log entries
 - **`sysLogQuery`**: Query log entries
+
+
+### sysMailRule
+
+
+- **`sysMailRuleGet`**: Get mail rules
+- **`sysMailRuleCreate`**: Create mail rules
+- **`sysMailRuleUpdate`**: Update mail rules
+- **`sysMailRuleDestroy`**: Destroy mail rules
+- **`sysMailRuleQuery`**: Query mail rules
 
 
 ### sysMailingList
@@ -1177,6 +1210,15 @@ The first section lists the baseline permissions declared in the permission sche
 - **`sysRoleUpdate`**: Update roles
 - **`sysRoleDestroy`**: Destroy roles
 - **`sysRoleQuery`**: Query roles
+
+
+### sysSafeSender
+
+
+- **`sysSafeSenderGet`**: Get safe senders
+- **`sysSafeSenderCreate`**: Create safe senders
+- **`sysSafeSenderDestroy`**: Destroy safe senders
+- **`sysSafeSenderQuery`**: Query safe senders
 
 
 ### sysSearch

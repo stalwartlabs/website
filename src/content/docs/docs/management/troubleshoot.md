@@ -61,7 +61,7 @@ A failed sign-in produces an `auth.failed` event at the `debug` level, with the 
 - The account has [two-factor authentication](/docs/auth/authentication/2fa). Password sign-ins over IMAP, POP3, SMTP, ManageSieve and HTTP Basic then always fail, because the code can be entered only on the OAuth sign-in page, and the event is `auth.mfa-required` (at the `trace` level). The client needs OAuth or an [app password](/docs/auth/authentication/app-password).
 - The client address has been [banned](/docs/server/auto-ban) after repeated failures. The ban is recorded as `security.authentication-ban`.
 - The account is suspended, which means that its `authenticate` permission is disabled ([Suspend an account](/docs/auth/accounts/manage#suspend-an-account)).
-- The password is checked by an [LDAP or SQL directory](/docs/auth/backend/). The directory then reports its own reason in the event.
+- The password is checked by an [LDAP or SQL directory](/docs/auth/directories/). The directory then reports its own reason in the event.
 - The connection has no TLS. A password login on an IMAP, POP3 or ManageSieve connection without TLS is refused while [`allowPlainTextAuth`](/docs/ref/object/imap#allowplaintextauth) is disabled. On SMTP, the default [`saslMechanisms`](/docs/ref/object/mta-stage-auth#saslmechanisms) expression offers no mechanism at all without TLS ([Request authentication](/docs/auth/authentication/#mechanisms-per-protocol)).
 
 SCIM provisioning has its own events. When a SCIM request fails with `403` or `409`, the `scim.forbidden` and `scim.conflict` events give the reason ([Diagnosing failures](/docs/auth/scim/#diagnosing-failures)).
@@ -74,7 +74,7 @@ With OAuth, a client signs in at an authorization server and receives a token, w
 - A token without the `mail` scope used on those protocols. It is refused with `insufficient_scope`.
 - An unknown client id. The sign-in page shows `Unknown client id`, and the token endpoint answers `invalid_client` with HTTP status 401. This also happens when `oauthClientId` is set on the WebUI's Application while users sign in through Stalwart's own authorization server ([Applications](/docs/management/applications/#bundle-format)).
 - A scope that the client may not request, refused with `invalid_scope` ([Scopes](/docs/auth/oauth/scopes)).
-- For domains of an [OpenID Connect directory](/docs/auth/backend/oidc), a token that the directory does not accept. This covers a token without the interoperable scopes while `unscopedTokens` is `reject`, an audience that is not listed in `acceptedAudiences`, and an opaque token. It also covers an account whose domain is served by another directory, which fails with `The account's domain is not served by the directory that authenticated it`. The directory page lists the logged reasons and their remedies ([Troubleshooting](/docs/auth/backend/oidc#troubleshooting)).
+- For domains of an [OpenID Connect directory](/docs/auth/directories/oidc), a token that the directory does not accept. This covers a token without the interoperable scopes while `unscopedTokens` is `reject`, an audience that is not listed in `acceptedAudiences`, and an opaque token. It also covers an account whose domain is served by another directory, which fails with `The account's domain is not served by the directory that authenticated it`. The directory page lists the logged reasons and their remedies ([Troubleshooting](/docs/auth/directories/oidc#troubleshooting)).
 - A provider whose metadata does not conform to the open public clients profile. The server reports it at startup with `The identity provider does not conform to OAuth Public, PACC documents for its domains will only advertise password authentication. Missing: <items>`. Mail applications that rely on OAuth discovery then fall back to passwords.
 
 [Authorization requests](/docs/auth/oauth/authorization) lists the errors of authorization and token requests, and when each is returned.
@@ -99,7 +99,7 @@ The WebUI is a separate application that the server downloads and unpacks, so it
 | All clients behind a proxy share one address or are banned together | [Preserving the client IP](/docs/server/reverse-proxy/#preserving-the-client-ip) |
 | STARTTLS is not offered, or the TLS handshake fails | [STARTTLS not offered or TLS handshake fails](/docs/server/listener#starttls-not-offered-or-tls-handshake-fails) |
 | A certificate is not issued or renewed | [Failed orders](/docs/server/tls/acme/configuration#failed-orders) |
-| Automatic DNS updates fail | [DNS provider notes](/docs/server/dns/provider-notes) and [Failures](/docs/domains/dns-records#failures) |
+| Automatic DNS updates fail | [DNS provider notes](/docs/server/dns/provider-notes) and [Failures](/docs/server/dns/automatic#failures) |
 | Mail clients do not configure themselves | [Setup failures](/docs/server/clients#setup-failures) |
 | Good mail is marked as spam, or spam is delivered | [Investigating a verdict](/docs/spamfilter/#investigating-a-verdict) |
 | A system Sieve script does not run | [Troubleshooting system scripts](/docs/sieve/interpreter/trusted#troubleshooting-system-scripts) |
@@ -123,14 +123,14 @@ The following responses are returned to clients by specific checks. Each link le
 | `552 5.3.4 Message header too large.` | [Message limits](/docs/mta/inbound/data#message-limits) |
 | `452 4.3.1 Insufficient system storage, try again later.`, HTTP `503` with `Retry-After`, IMAP `NO [UNAVAILABLE]` | [Errors returned when the budget is full](/docs/performance/memory#errors-returned-when-the-budget-is-full) |
 | `503 5.5.3 <text>` after a Sieve `reject` | [Replies and actions](/docs/sieve/interpreter/trusted#replies-and-actions) |
-| `Cannot authenticate over plain-text.` (IMAP, POP3, ManageSieve) | [IMAP and POP3 authentication](/docs/email/settings/imap#authentication) |
+| `Cannot authenticate over plain-text.` (IMAP, POP3, ManageSieve) | [IMAP authentication](/docs/email/imap#authentication) |
 | `OAUTHBEARER and XOAUTH2 require a TLS connection.` | [TLS on the mail protocols](/docs/auth/oauth/mail-clients#tls-on-the-mail-protocols) |
 | A Base64-encoded JSON document with `invalid_token` or `insufficient_scope` after `OAUTHBEARER` or `XOAUTH2` | [Scope and failure responses](/docs/auth/oauth/mail-clients#scope-and-failure-responses) |
 | "Unknown client id" on the sign-in page | [Sign-in](/docs/management/webui/#sign-in) and [Bundle format](/docs/management/applications/#bundle-format) |
 | "You are not authorized to grant permissions: ..." | [Granting permissions to other accounts](/docs/auth/authorization/permissions#granting-permissions-to-other-accounts) |
-| "You are not allowed to change the $deleted keyword." | [Shared mailboxes](/docs/email/#shared-mailboxes) |
+| "You are not allowed to change the $deleted keyword." | [Shared mailboxes](/docs/email/mailboxes/sharing) |
 | "URL prefixes must be a single non-empty path segment ..." or "This URL prefix is reserved for a built-in server endpoint" when saving an Application | [Mount paths](/docs/management/applications/#mount-paths) |
-| "A cluster coordinator requires a Stalwart Keep or Redis in-memory store, configure one first." and related errors | [Order of configuration](/docs/cluster/configuration/coordination#order-of-configuration) |
+| "A cluster coordinator requires a Stalwart Keep or Redis in-memory store, configure one first." and related errors | [Order of configuration](/docs/cluster/coordination/configuration#order-of-configuration) |
 | "The selected data store has already been initialized." in the setup wizard | [Setup wizard reports an error](/docs/install/troubleshooting#setup-wizard-reports-an-error) |
 
 Short answers to frequent questions, each with a link to the page that covers it, are collected in the [FAQ](/docs/faq/).

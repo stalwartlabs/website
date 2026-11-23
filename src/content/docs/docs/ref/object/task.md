@@ -18,84 +18,84 @@ Task is a **multi-variant** object: each instance has an `@type` discriminator s
 Calendar alarm e-mail
 
 
-##### `alarmId`
+#### `alarmId`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Identifier of the calendar alarm associated with this task
 
 
-##### `eventId`
+#### `eventId`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Identifier of the calendar event associated with this task
 
 
-##### `eventStart`
+#### `eventStart`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Start date and time of the calendar event
 
 
-##### `eventEnd`
+#### `eventEnd`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > End date and time of the calendar event
 
 
-##### `eventStartTz`
+#### `eventStartTz`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Timezone identifier for the start date and time
 
 
-##### `eventEndTz`
+#### `eventEndTz`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Timezone identifier for the end date and time
 
 
-##### `targetAccountId`
+#### `targetAccountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;?</code> · server-set
 >
 > Account that receives the alarm when it is not the owner of the event
 
 
-##### `recurrenceId`
+#### `recurrenceId`
 
 > Type: <code>Integer?</code> · server-set
 >
 > Recurrence identifier for the alarm, if applicable
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > Identifier of the account associated with this task
 
 
-##### `documentId`
+#### `documentId`
 
 > Type: <code>Id</code> · read-only
 >
 > Identifier of the document associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -108,56 +108,56 @@ Calendar alarm e-mail
 Calendar alarm notification
 
 
-##### `alarmId`
+#### `alarmId`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Identifier of the calendar alarm associated with this task
 
 
-##### `eventId`
+#### `eventId`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Identifier of the calendar event associated with this task
 
 
-##### `recurrenceId`
+#### `recurrenceId`
 
 > Type: <code>Integer?</code> · server-set
 >
 > Recurrence identifier for the alarm, if applicable
 
 
-##### `targetAccountId`
+#### `targetAccountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;?</code> · server-set
 >
 > Account that receives the alarm when it is not the owner of the event
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > Identifier of the account associated with this task
 
 
-##### `documentId`
+#### `documentId`
 
 > Type: <code>Id</code> · read-only
 >
 > Identifier of the document associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -170,35 +170,35 @@ Calendar alarm notification
 Calendar iTIP message
 
 
-##### `messages`
+#### `messages`
 
 > Type: <code>List&lt;</code>[<code>TaskCalendarItipContents</code>](#taskcalendaritipcontents)<code>&gt;</code> · server-set
 >
 > List of iTIP messages associated with this task
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > Identifier of the account associated with this task
 
 
-##### `documentId`
+#### `documentId`
 
 > Type: <code>Id</code> · read-only
 >
 > Identifier of the document associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -211,35 +211,35 @@ Calendar iTIP message
 Merge email threads
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · server-set
 >
 > Identifier of the account associated with this task
 
 
-##### `threadName`
+#### `threadName`
 
 > Type: <code>String</code> · server-set
 >
 > Name of the thread to be merged
 
 
-##### `messageIds`
+#### `messageIds`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
 > Message-IDs of the email messages to be merged into the thread
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -252,21 +252,21 @@ Merge email threads
 Send DMARC report to remote server
 
 
-##### `reportId`
+#### `reportId`
 
 > Type: <code>Id&lt;</code>[<code>DmarcInternalReport</code>](/docs/ref/object/dmarc-internal-report)<code>&gt;</code> · server-set
 >
 > Identifier for the DMARC aggregate report associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -279,21 +279,21 @@ Send DMARC report to remote server
 Send TLS report to remote server
 
 
-##### `reportId`
+#### `reportId`
 
 > Type: <code>Id&lt;</code>[<code>TlsInternalReport</code>](/docs/ref/object/tls-internal-report)<code>&gt;</code> · server-set
 >
 > Identifier for the TLS aggregate report associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -306,49 +306,49 @@ Send TLS report to remote server
 Restore archived item
 
 
-##### `blobId`
+#### `blobId`
 
 > Type: <code>BlobId</code> · server-set
 >
 > Identifier of the archived blob to be restored
 
 
-##### `archivedItemType`
+#### `archivedItemType`
 
 > Type: [<code>ArchivedItemType</code>](#archiveditemtype) · server-set
 >
 > Type of the archived item associated with the blob
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Timestamp when the item was originally created
 
 
-##### `archivedUntil`
+#### `archivedUntil`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Timestamp until which the archived item will be deleted permanently if not restored
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · server-set
 >
 > Identifier of the account to which the archived item belongs
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -361,49 +361,49 @@ Restore archived item
 Destroy account and all associated data
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · server-set
 >
 > Identifier of the account to be destroyed
 
 
-##### `accountName`
+#### `accountName`
 
 > Type: <code>String</code> · required
 >
 > Name of the account to be destroyed
 
 
-##### `accountDomainId`
+#### `accountDomainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Domain identifier of the account to be destroyed, if applicable
 
 
-##### `accountType`
+#### `accountType`
 
 > Type: [<code>AccountType</code>](#accounttype) · server-set
 >
 > Type of the deleted account (user or group)
 
 
-##### `memberGroupIds`
+#### `memberGroupIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;&gt;</code> · server-set
 >
 > Groups the deleted account was a member of
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -416,28 +416,28 @@ Destroy account and all associated data
 Perform account maintenance operations
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > Identifier of the account to be maintained
 
 
-##### `maintenanceType`
+#### `maintenanceType`
 
 > Type: [<code>TaskAccountMaintenanceType</code>](#taskaccountmaintenancetype) · read-only
 >
 > Type of maintenance operation to perform on the account
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -450,28 +450,28 @@ Perform account maintenance operations
 Perform tenant maintenance operations
 
 
-##### `tenantId`
+#### `tenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;</code> · read-only
 >
 > Identifier of the tenant to be maintained
 
 
-##### `maintenanceType`
+#### `maintenanceType`
 
 > Type: [<code>TaskTenantMaintenanceType</code>](#tasktenantmaintenancetype) · read-only
 >
 > Type of maintenance operation to perform on the tenant
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -484,28 +484,28 @@ Perform tenant maintenance operations
 Perform store maintenance operations
 
 
-##### `maintenanceType`
+#### `maintenanceType`
 
 > Type: [<code>TaskStoreMaintenanceType</code>](#taskstoremaintenancetype) · read-only
 >
 > Type of maintenance operation to perform on the store
 
 
-##### `shardIndex`
+#### `shardIndex`
 
 > Type: <code>UnsignedInt?</code>
 >
 > Index of the shard to perform maintenance on, if applicable for the maintenance type
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -518,21 +518,21 @@ Perform store maintenance operations
 Perform spam filter maintenance operations
 
 
-##### `maintenanceType`
+#### `maintenanceType`
 
 > Type: [<code>TaskSpamFilterMaintenanceType</code>](#taskspamfiltermaintenancetype) · read-only
 >
 > Type of maintenance operation to perform on the spam filter
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -545,21 +545,21 @@ Perform spam filter maintenance operations
 Perform ACME certificate renewal for a domain
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · read-only
 >
 > Identifier of the domain associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -572,21 +572,21 @@ Perform ACME certificate renewal for a domain
 Perform DKIM key rotation for a domain
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · read-only
 >
 > Identifier of the domain associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -599,35 +599,35 @@ Perform DKIM key rotation for a domain
 Perform DNS management for a domain
 
 
-##### `updateRecords`
+#### `updateRecords`
 
 > Type: <code>Set&lt;</code>[<code>DnsRecordType</code>](#dnsrecordtype)<code>&gt;</code>
 >
 > Which DNS records should be updated for the domain as part of this task
 
 
-##### `onSuccessRenewCertificate`
+#### `onSuccessRenewCertificate`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to automatically renew the domain's TLS certificate using ACME after successfully updating DNS records
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · read-only
 >
 > Identifier of the domain associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -640,35 +640,35 @@ Perform DNS management for a domain
 Remove per-user data left behind by a revoked share
 
 
-##### `objectType`
+#### `objectType`
 
 > Type: [<code>SharedObjectType</code>](#sharedobjecttype) · server-set
 >
 > Type of the shared item
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > Identifier of the account associated with this task
 
 
-##### `documentId`
+#### `documentId`
 
 > Type: <code>Id</code> · read-only
 >
 > Identifier of the document associated with this task
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -681,21 +681,21 @@ Remove per-user data left behind by a revoked share
 Create the DMARC aggregate reports of an ended window
 
 
-##### `windowEnd`
+#### `windowEnd`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > End of the aggregation window whose reports this task creates
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -708,21 +708,21 @@ Create the DMARC aggregate reports of an ended window
 Create the TLS aggregate reports of an ended window
 
 
-##### `windowEnd`
+#### `windowEnd`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > End of the aggregation window whose reports this task creates
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -735,14 +735,14 @@ Create the TLS aggregate reports of an ended window
 Fetch external public keys and recheck S/MIME certificates
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -755,35 +755,35 @@ Fetch external public keys and recheck S/MIME certificates
 Rewrite stored blobs with new compression and encryption settings
 
 
-##### `compression`
+#### `compression`
 
 > Type: [<code>TaskBlobRecodeCompression</code>](#taskblobrecodecompression) · read-only · default: `"keep"`
 >
 > Compression to apply to each blob
 
 
-##### `encryption`
+#### `encryption`
 
 > Type: [<code>TaskBlobRecodeEncryption</code>](#taskblobrecodeencryption) · read-only · default: `{"@type":"Keep"}`
 >
 > Encryption to apply to each blob
 
 
-##### `shardIndex`
+#### `shardIndex`
 
 > Type: <code>UnsignedInt?</code>
 >
 > Index of the blob shard to recode; when empty, the task schedules one task per shard
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required
 >
 > Current status of the task
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
@@ -1034,20 +1034,20 @@ Execution status of a background task.
 
 
 
-#### TaskStatusPending
+### TaskStatusPending
 
 Pending task status details.
 
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Date and time when the task was created
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime</code> · required
 >
@@ -1057,41 +1057,41 @@ Pending task status details.
 
 
 
-#### TaskStatusRetry
+### TaskStatusRetry
 
 Task retry status details.
 
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Date and time when the task was created
 
 
-##### `due`
+#### `due`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Date and time of the next attempt
 
 
-##### `attemptNumber`
+#### `attemptNumber`
 
 > Type: <code>UnsignedInt</code> · default: `1`
 >
 > Number of failed attempts so far
 
 
-##### `firstFailedAt`
+#### `firstFailedAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Date and time of the first failed attempt
 
 
-##### `failureReason`
+#### `failureReason`
 
 > Type: <code>Text</code> · required
 >
@@ -1101,34 +1101,34 @@ Task retry status details.
 
 
 
-#### TaskStatusFailed
+### TaskStatusFailed
 
 Failed task status details.
 
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Date and time when the task was created
 
 
-##### `failedAt`
+#### `failedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Date and time when the task failed
 
 
-##### `failedAttemptNumber`
+#### `failedAttemptNumber`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of attempts made before the task failed
 
 
-##### `failureReason`
+#### `failureReason`
 
 > Type: <code>Text</code> · required
 >
@@ -1144,35 +1144,35 @@ Contents of an iTIP message to be delivered.
 
 
 
-##### `from`
+#### `from`
 
 > Type: <code>EmailAddress</code> · server-set
 >
 > Email address of the sender of the iTIP message
 
 
-##### `to`
+#### `to`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code> · server-set
 >
 > Email addresses of the recipients of the iTIP message
 
 
-##### `isFromOrganizer`
+#### `isFromOrganizer`
 
 > Type: <code>Boolean</code> · server-set · default: `false`
 >
 > Indicates whether the sender is the organizer of the calendar event
 
 
-##### `iCalendarData`
+#### `iCalendarData`
 
 > Type: <code>String</code> · server-set
 >
 > iCalendar data associated with the iTIP message
 
 
-##### `summary`
+#### `summary`
 
 > Type: <code>String</code> · server-set
 >
@@ -1194,13 +1194,13 @@ Encryption to apply to each blob.
 
 
 
-#### TaskBlobRecodeKey
+### TaskBlobRecodeKey
 
 Encrypts each blob with a symmetric key.
 
 
 
-##### `keyId`
+#### `keyId`
 
 > Type: <code>Id&lt;</code>[<code>SymmetricKey</code>](/docs/ref/object/symmetric-key)<code>&gt;</code> · required
 >
@@ -1312,6 +1312,7 @@ Encrypts each blob with a symmetric key.
 | `autoConfig` | Autoconfig records |
 | `autoConfigLegacy` | Legacy Autoconfig records |
 | `autoDiscover` | Microsoft Autodiscover records |
+| `dkim2Policy` | DKIM2 domain policy record |
 
 
 ### SharedObjectType

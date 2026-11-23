@@ -3,7 +3,7 @@ sidebar_position: 3
 title: "Calendar"
 ---
 
-A calendar is only useful when it is the same on every device its owner uses, and when colleagues can see it where they need to. Stalwart stores calendars for every account and serves them over JMAP for Calendars and CalDAV, so that events can be created, shared and synchronised across devices and applications. This page describes how clients reach the calendars and the limits and defaults an administrator configures. It also explains how the server treats private events, per-user data and recurring events on shared calendars.
+A calendar is only useful when it is the same on every device its owner uses, and when colleagues can see it where they need to. Stalwart stores calendars for every account and serves them over JMAP for Calendars and CalDAV, so that events can be created, shared and synchronised across devices and applications. This page describes how clients reach the calendars and the limits and defaults an administrator configures. It also explains how the server treats private events, per-user data and recurring events on shared calendars. Free/busy and the working hours that users publish are described in [Free/busy and availability](/docs/collaboration/availability), and bookable rooms and equipment in [Resources](/docs/collaboration/resources).
 
 ## JMAP for Calendars
 

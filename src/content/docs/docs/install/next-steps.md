@@ -10,7 +10,7 @@ This page lists the tasks that usually follow, in roughly the order a new deploy
 
 ## Add domains and accounts
 
-The administrator adds further domains in the WebUI, and each needs the same DNS records as the first one. [Domains](/docs/domains/) describes the procedure, and the domain's zone file lists the records as in Step 6 of the tutorial. With the internal directory, accounts are created in the WebUI or with the [CLI](/docs/management/cli/), as described in [Managing accounts](/docs/auth/accounts/manage). [Addresses and aliases](/docs/domains/addresses) explains how further addresses are assigned to an account.
+The administrator adds further domains in the WebUI, and each needs the same DNS records as the first one. [Domains](/docs/email/domains) describes the procedure, and the domain's zone file lists the records as in Step 6 of the tutorial. With the internal directory, accounts are created in the WebUI or with the [CLI](/docs/management/cli/), as described in [Managing accounts](/docs/auth/accounts/manage). [Addresses and aliases](/docs/email/addresses/) explains how further addresses are assigned to an account.
 
 ## Set up the users' clients
 
@@ -18,7 +18,7 @@ The administrator adds further domains in the WebUI, and each needs the same DNS
 
 ## Back up the server
 
-Back up the data store and `config.json`, which contains the location of the data store, as described in [Backup and restore](/docs/management/maintenance/backup). The backup is also the only way back if an upgrade has to be reverted.
+Back up the data store and `config.json`, which contains the location of the data store, as described in [Backup and restore](/docs/management/backup). The backup is also the only way back if an upgrade has to be reverted.
 
 ## Keep the server current
 
@@ -34,9 +34,9 @@ The tutorial uses the defaults that suit a single server. A deployment with othe
 
 - Storage: PostgreSQL, MySQL, SQLite or FoundationDB as the data store, object storage for messages and attachments, and a separate search engine, in [Choosing a database](/docs/install/store)
 - Directory: accounts from LDAP, an SQL database or an OpenID Connect identity provider, in [Choosing a directory](/docs/install/directory)
-- Automatic DNS management, when the wizard left the domain on manual management: the server publishes and updates the domain's records through the API of the DNS provider, in [Automatic DNS records](/docs/domains/dns-records)
-- Certificates: other ACME challenges and providers, or certificates installed by hand, in [TLS certificates](/docs/domains/tls-certificates)
-- Transport security for incoming mail: an MTA-STS policy and DANE, in [Publishing an MTA-STS policy](/docs/domains/mta-sts) and [DANE](/docs/mta/transport-security/dane)
+- Automatic DNS management, when the wizard left the domain on manual management: the server publishes and updates the domain's records through the API of the DNS provider, in [Automatic DNS records](/docs/server/dns/automatic)
+- Certificates: other ACME challenges and providers, or certificates installed by hand, in [Domain certificates](/docs/server/tls/domains)
+- Transport security for incoming mail: an MTA-STS policy and DANE, in [Publishing an MTA-STS policy](/docs/mta/transport-security/mta-sts#publishing-a-policy) and [DANE](/docs/mta/transport-security/dane)
 - Reverse proxy: running the server behind NGINX, Caddy, Traefik or HAProxy, in [Reverse proxy](/docs/server/reverse-proxy/)
 - Several nodes: shared storage and a coordinator for a cluster, in [Clustering](/docs/cluster/)
 - Automated installation: a deployment tool applies the configuration instead of the wizard, in [Declarative deployments](/docs/configuration/declarative-deployments)

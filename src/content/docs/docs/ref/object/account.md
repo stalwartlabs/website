@@ -18,119 +18,119 @@ Account is a **multi-variant** object: each instance has an `@type` discriminato
 User account
 
 
-##### `name`
+#### `name`
 
 > Type: <code>EmailLocalPart</code> · required
 >
 > Name of the account, typically an email address local part.
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this account belongs to. This is used to determine the email address of the account, which is formed as name@domain.
 
 
-##### `emailAddress`
+#### `emailAddress`
 
 > Type: <code>EmailAddress</code> · server-set
 >
 > Email address for the user account, formed as name@domain.
 
 
-##### `credentials`
+#### `credentials`
 
 > Type: <code>List&lt;</code>[<code>Credential</code>](#credential)<code>&gt;</code>
 >
 > List of credential objects representing authentication methods for the account
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the account
 
 
-##### `memberGroupIds`
+#### `memberGroupIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;&gt;</code>
 >
 > List of groups that this account is a member of
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this account belongs to
 
 
-##### `roles`
+#### `roles`
 
 > Type: [<code>UserRoles</code>](#userroles) · default: `{"@type":"User"}`
 >
 > Roles assigned to this user account
 
 
-##### `permissions`
+#### `permissions`
 
 > Type: [<code>Permissions</code>](#permissions) · default: `{"@type":"Inherit"}`
 >
 > Permissions assigned to this account
 
 
-##### `quotas`
+#### `quotas`
 
 > Type: <code>Map&lt;</code>[<code>StorageQuota</code>](#storagequota)<code>, UnsignedInt&gt;</code>
 >
 > Quotas for different object types within this account
 
 
-##### `usedDiskQuota`
+#### `usedDiskQuota`
 
 > Type: <code>Size</code> · server-set
 >
 > Amount of disk space currently used by this account (bytes)
 
 
-##### `aliases`
+#### `aliases`
 
 > Type: <code>List&lt;</code>[<code>EmailAlias</code>](#emailalias)<code>&gt;</code>
 >
 > List of email aliases for the account
 
 
-##### `externalId`
+#### `externalId`
 
 > Type: <code>String?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier assigned by an external provisioning client such as a SCIM identity provider
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the account
 
 
-##### `locale`
+#### `locale`
 
 > Type: [<code>Locale</code>](/docs/ref/enum/locale) · default: `"en-US"`
 >
 > Preferred locale for the account
 
 
-##### `timeZone`
+#### `timeZone`
 
 > Type: [<code>TimeZone</code>](/docs/ref/enum/time-zone)<code>?</code>
 >
 > Preferred time zone for the account
 
 
-##### `encryptionAtRest`
+#### `encryptionAtRest`
 
 > Type: [<code>EncryptionAtRest</code>](#encryptionatrest) · default: `{"@type":"Disabled"}`
 >
@@ -143,98 +143,98 @@ User account
 Group account
 
 
-##### `name`
+#### `name`
 
 > Type: <code>EmailLocalPart</code> · required
 >
 > Name of the group, typically an email address local part.
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this group belongs to. This is used to determine the email address of the group, which is formed as name@domain.
 
 
-##### `emailAddress`
+#### `emailAddress`
 
 > Type: <code>EmailAddress</code> · server-set
 >
 > Email address of the group, formed as name@domain.
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the group
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the account
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this group belongs to
 
 
-##### `roles`
+#### `roles`
 
 > Type: [<code>Roles</code>](#roles) · default: `{"@type":"Default"}`
 >
 > Roles assigned to this group
 
 
-##### `quotas`
+#### `quotas`
 
 > Type: <code>Map&lt;</code>[<code>StorageQuota</code>](#storagequota)<code>, UnsignedInt&gt;</code>
 >
 > Quotas for different object types within this group
 
 
-##### `usedDiskQuota`
+#### `usedDiskQuota`
 
 > Type: <code>Size</code> · server-set
 >
 > Amount of disk space currently used by this account (bytes)
 
 
-##### `permissions`
+#### `permissions`
 
 > Type: [<code>Permissions</code>](#permissions) · default: `{"@type":"Inherit"}`
 >
 > Permissions assigned to this group
 
 
-##### `aliases`
+#### `aliases`
 
 > Type: <code>List&lt;</code>[<code>EmailAlias</code>](#emailalias)<code>&gt;</code>
 >
 > List of email aliases for the group
 
 
-##### `locale`
+#### `locale`
 
 > Type: [<code>Locale</code>](/docs/ref/enum/locale) · default: `"en-US"`
 >
 > Preferred locale for the group
 
 
-##### `timeZone`
+#### `timeZone`
 
 > Type: [<code>TimeZone</code>](/docs/ref/enum/time-zone)<code>?</code>
 >
 > Preferred time zone for the account
 
 
-##### `externalId`
+#### `externalId`
 
 > Type: <code>String?</code> · [enterprise](/docs/server/enterprise)
 >
@@ -247,133 +247,133 @@ Group account
 Resource account
 
 
-##### `name`
+#### `name`
 
 > Type: <code>EmailLocalPart</code> · required
 >
 > Name of the resource, typically an email address local part.
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this resource belongs to. This is used to determine the email address of the resource, which is formed as name@domain.
 
 
-##### `emailAddress`
+#### `emailAddress`
 
 > Type: <code>EmailAddress</code> · server-set
 >
 > Email address of the resource, formed as name@domain.
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Display name of the resource
 
 
-##### `kind`
+#### `kind`
 
 > Type: [<code>ResourceKind</code>](#resourcekind) · default: `"room"`
 >
 > Whether the resource is a room or a piece of equipment
 
 
-##### `capacity`
+#### `capacity`
 
 > Type: <code>UnsignedInt?</code>
 >
 > Number of people the room holds
 
 
-##### `location`
+#### `location`
 
 > Type: <code>String?</code>
 >
 > Where the resource is, such as the building and floor
 
 
-##### `booking`
+#### `booking`
 
 > Type: [<code>ResourceBooking</code>](#resourcebooking) · default: `{"@type":"Automatic"}`
 >
 > How booking requests sent to the resource are answered
 
 
-##### `delegateIds`
+#### `delegateIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;&gt;</code>
 >
 > Accounts that manage the resource calendar, seeing its bookings and answering booking requests
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the account
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this resource belongs to
 
 
-##### `roles`
+#### `roles`
 
 > Type: [<code>Roles</code>](#roles) · default: `{"@type":"Default"}`
 >
 > Roles assigned to this resource
 
 
-##### `quotas`
+#### `quotas`
 
 > Type: <code>Map&lt;</code>[<code>StorageQuota</code>](#storagequota)<code>, UnsignedInt&gt;</code>
 >
 > Quotas for different object types within this resource
 
 
-##### `usedDiskQuota`
+#### `usedDiskQuota`
 
 > Type: <code>Size</code> · server-set
 >
 > Amount of disk space currently used by this account (bytes)
 
 
-##### `permissions`
+#### `permissions`
 
 > Type: [<code>Permissions</code>](#permissions) · default: `{"@type":"Inherit"}`
 >
 > Permissions assigned to this resource
 
 
-##### `aliases`
+#### `aliases`
 
 > Type: <code>List&lt;</code>[<code>EmailAlias</code>](#emailalias)<code>&gt;</code>
 >
 > List of email aliases for the resource
 
 
-##### `locale`
+#### `locale`
 
 > Type: [<code>Locale</code>](/docs/ref/enum/locale) · default: `"en-US"`
 >
 > Preferred locale for the resource
 
 
-##### `timeZone`
+#### `timeZone`
 
 > Type: [<code>TimeZone</code>](/docs/ref/enum/time-zone)<code>?</code>
 >
 > Preferred time zone for the resource
 
 
-##### `externalId`
+#### `externalId`
 
 > Type: <code>String?</code> · [enterprise](/docs/server/enterprise)
 >
@@ -639,34 +639,34 @@ Defines an authentication credential for an account.
 
 
 
-#### PasswordCredential
+### PasswordCredential
 
 Password-based authentication credential.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
 > Secret value of the account
 
 
-##### `otpUrl`
+#### `otpUrl`
 
 > Type: <code>Uri?</code> · secret
 >
 > OTP authentication URI for the account
 
 
-##### `expiresAt`
+#### `expiresAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Expiration date of the credential
 
 
-##### `allowedIps`
+#### `allowedIps`
 
 > Type: <code>Set&lt;IpMask&gt;</code>
 >
@@ -676,48 +676,48 @@ Password-based authentication credential.
 
 
 
-#### SecondaryCredential
+### SecondaryCredential
 
 App password or API key credential for programmatic access.
 
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Description of the credential
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · read-only · server-set · secret
 >
 > Secret value of the credential
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · read-only · server-set
 >
 > Creation date of the credential
 
 
-##### `expiresAt`
+#### `expiresAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Expiration date of the credential
 
 
-##### `permissions`
+#### `permissions`
 
 > Type: [<code>CredentialPermissions</code>](#credentialpermissions) · default: `{"@type":"Inherit"}`
 >
 > List of permissions assigned to this credential
 
 
-##### `allowedIps`
+#### `allowedIps`
 
 > Type: <code>Set&lt;IpMask&gt;</code>
 >
@@ -727,7 +727,7 @@ App password or API key credential for programmatic access.
 
 
 
-##### CredentialPermissions
+### CredentialPermissions
 
 Permission assignment mode for a credential.
 
@@ -739,13 +739,13 @@ Permission assignment mode for a credential.
 
 
 
-##### CredentialPermissionsList
+### CredentialPermissionsList
 
 List of permissions to assign to a credential.
 
 
 
-##### `permissions`
+#### `permissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >
@@ -755,27 +755,27 @@ List of permissions to assign to a credential.
 
 
 
-#### PasskeyCredential
+### PasskeyCredential
 
 Passkey (WebAuthn public key credential) for passwordless sign-in.
 
 
 
-##### `algorithm`
+#### `algorithm`
 
 > Type: [<code>PasskeyAlgorithm</code>](#passkeyalgorithm) · read-only · server-set
 >
 > Signature algorithm of the credential public key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required · max length: 64
 >
 > Name of the passkey
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · read-only · server-set
 >
@@ -797,13 +797,13 @@ Role assignment for user accounts.
 
 
 
-#### CustomRoles
+### CustomRoles
 
 Custom role assignment with specific role references.
 
 
 
-##### `roleIds`
+#### `roleIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Role</code>](/docs/ref/object/role)<code>&gt;&gt;</code>
 >
@@ -825,20 +825,20 @@ Permission assignment mode for accounts, groups, and tenants.
 
 
 
-#### PermissionsList
+### PermissionsList
 
 Explicit permission grants and denials.
 
 
 
-##### `enabledPermissions`
+#### `enabledPermissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >
 > List of permissions that are explicitly enabled.
 
 
-##### `disabledPermissions`
+#### `disabledPermissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >
@@ -854,28 +854,28 @@ Defines an email alias for an account or mailing list.
 
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether this email alias is enabled
 
 
-##### `name`
+#### `name`
 
 > Type: <code>EmailLocalPart</code> · required
 >
 > The local part of the email alias (the part before the @ symbol)
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain of the email alias (the part after the @ symbol).
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
@@ -896,34 +896,34 @@ Encryption-at-rest configuration for an account.
 
 
 
-#### EncryptionSettings
+### EncryptionSettings
 
 Encryption-at-rest settings for an account.
 
 
 
-##### `publicKey`
+#### `publicKey`
 
 > Type: <code>Id&lt;</code>[<code>PublicKey</code>](/docs/ref/object/public-key)<code>&gt;</code> · required
 >
 > Public key used for encrypting emails
 
 
-##### `headerProtection`
+#### `headerProtection`
 
 > Type: [<code>HeaderProtection</code>](#headerprotection) · default: `"noConfidentiality"`
 >
 > Whether message headers are also protected inside the encrypted part (Subject hiding is not available at rest)
 
 
-##### `encryptOnAppend`
+#### `encryptOnAppend`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to encrypt emails when they are appended to mailboxes
 
 
-##### `allowSpamTraining`
+#### `allowSpamTraining`
 
 > Type: <code>Boolean</code> · default: `false`
 >
@@ -955,41 +955,41 @@ How booking requests sent to a resource are answered.
 
 
 
-#### AutomaticBooking
+### AutomaticBooking
 
 Booking requests are accepted or declined by the server according to these rules.
 
 
 
-##### `allowConflicts`
+#### `allowConflicts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Accept requests that overlap an existing booking
 
 
-##### `allowRecurring`
+#### `allowRecurring`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Accept recurring requests
 
 
-##### `allowExternal`
+#### `allowExternal`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Accept requests from organizers outside this server
 
 
-##### `bookingWindow`
+#### `bookingWindow`
 
 > Type: <code>Duration?</code>
 >
 > How far into the future the resource can be booked
 
 
-##### `maxDuration`
+#### `maxDuration`
 
 > Type: <code>Duration?</code>
 >

@@ -11,63 +11,63 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enables the scheduling features for calendar events, allowing users to send and receive invitations
 
 
-##### `httpRsvpEnable`
+### `httpRsvpEnable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enables the HTTP RSVP feature for calendar invitations, allowing users to respond via a web interface.
 
 
-##### `httpRsvpLinkExpiry`
+### `httpRsvpLinkExpiry`
 
 > Type: <code>Duration</code> · default: `7776000000`
 >
 > Sets the expiration duration for HTTP RSVP links, after which they will no longer be valid.
 
 
-##### `httpRsvpUrl`
+### `httpRsvpUrl`
 
 > Type: <code>Uri?</code>
 >
 > Specifies a custom URL for the HTTP RSVP endpoint, where users can respond to calendar invitations.
 
 
-##### `autoAddInvitations`
+### `autoAddInvitations`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Automatically adds incoming invitations to the user's calendar.
 
 
-##### `maxItipSize`
+### `maxItipSize`
 
 > Type: <code>Size</code> · default: `524288` · min: 100
 >
 > Sets the maximum iCalendar object size for incoming iTIP messages.
 
 
-##### `maxRecipients`
+### `maxRecipients`
 
 > Type: <code>UnsignedInt</code> · default: `100` · min: 1
 >
 > Sets the maximum number of recipients for outbound iTIP messages.
 
 
-##### `emailTemplate`
+### `emailTemplate`
 
 > Type: <code>Html?</code> · [enterprise](/docs/server/enterprise)
 >
 > Specifies the HTML template used for rendering iMIP invitations.
 
 
-##### `httpRsvpTemplate`
+### `httpRsvpTemplate`
 
 > Type: <code>Html?</code> · [enterprise](/docs/server/enterprise)
 >

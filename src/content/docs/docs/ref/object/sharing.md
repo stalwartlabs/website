@@ -11,14 +11,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `allowDirectoryQueries`
+### `allowDirectoryQueries`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether authenticated users can query the directory via WebDAV and JMAP
 
 
-##### `maxShares`
+### `maxShares`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1
 >

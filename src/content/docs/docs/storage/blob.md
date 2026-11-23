@@ -40,7 +40,7 @@ One combination needs care. The `FileSystem` backend cannot hold cache swap snap
 
 ## Changing the blob store
 
-A change to the BlobStore object selects where new blobs are written and where existing ones are looked up. It does not copy the blobs that are already stored. As a result, after a change the messages, files and scripts written before it can no longer be read. To change the blob store of a server that already holds data, migrate the data as described in [Database migration](/docs/management/maintenance/migration). Like any store change, the new setting takes effect after a restart.
+A change to the BlobStore object selects where new blobs are written and where existing ones are looked up. It does not copy the blobs that are already stored. As a result, after a change the messages, files and scripts written before it can no longer be read. To change the blob store of a server that already holds data, migrate the data as described in [Database migration](/docs/storage/migration). Like any store change, the new setting takes effect after a restart.
 
 ## Compression
 
@@ -50,11 +50,11 @@ Blobs are compressed before they are written. Email messages, Sieve scripts, que
 - `zstd` applies [Zstandard](https://github.com/facebook/zstd) compression. It compresses text more tightly than LZ4 and, unlike LZ4, also shrinks base64-encoded attachments, at the cost of slower compression and decompression.
 - `none` stores blobs uncompressed.
 
-A blob that compression would not shrink, such as an already compressed image, is stored uncompressed whatever the setting. A change of algorithm applies only to the blobs written afterwards. Existing blobs are read in the form in which they were written, so no conversion is needed; the `BlobRecode` task described in [Blob encryption](/docs/storage/blob-encryption#re-encode-stored-blobs) converts them when that is wanted.
+A blob that compression would not shrink, such as an already compressed image, is stored uncompressed whatever the setting. A change of algorithm applies only to the blobs written afterwards. Existing blobs are read in the form in which they were written, so no conversion is needed; the `BlobRecode` task described in [Blob encryption](/docs/encryption/blob-store#re-encode-stored-blobs) converts them when that is wanted.
 
 ## Encryption
 
-The blob store can also encrypt blobs with keys held by the server, so that the storage backend only holds ciphertext. [Blob encryption](/docs/storage/blob-encryption) describes what it protects and how to set it up.
+The blob store can also encrypt blobs with keys held by the server, so that the storage backend only holds ciphertext. [Blob encryption](/docs/encryption/blob-store) describes what it protects and how to set it up.
 
 ## Maintenance
 

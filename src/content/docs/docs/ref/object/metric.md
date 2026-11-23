@@ -20,28 +20,28 @@ Metric is a **multi-variant** object: each instance has an `@type` discriminator
 Counter metric
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Count associated with the metric
 
 
-##### `metric`
+#### `metric`
 
 > Type: [<code>MetricType</code>](/docs/ref/metrics) · required
 >
 > Metric event type
 
 
-##### `timestamp`
+#### `timestamp`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp of the metric entry
 
 
-##### `nodeId`
+#### `nodeId`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
@@ -54,28 +54,28 @@ Counter metric
 Gauge metric
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Count associated with the metric
 
 
-##### `metric`
+#### `metric`
 
 > Type: [<code>MetricType</code>](/docs/ref/metrics) · required
 >
 > Metric event type
 
 
-##### `timestamp`
+#### `timestamp`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp of the metric entry
 
 
-##### `nodeId`
+#### `nodeId`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
@@ -88,35 +88,35 @@ Gauge metric
 Histogram metric
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of observations recorded since the previous data point from the same node
 
 
-##### `sum`
+#### `sum`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Sum of the observations recorded since the previous data point from the same node
 
 
-##### `metric`
+#### `metric`
 
 > Type: [<code>MetricType</code>](/docs/ref/metrics) · required
 >
 > Metric event type
 
 
-##### `timestamp`
+#### `timestamp`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp of the metric entry
 
 
-##### `nodeId`
+#### `nodeId`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >

@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `defaultFromAddress`
+### `defaultFromAddress`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'MAILER-DAEMON@' + system('domain')"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `defaultFromName`
+### `defaultFromName`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'Automated Message'"}`
 >
@@ -29,21 +29,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `messageIdHostname`
+### `messageIdHostname`
 
 > Type: <code>String?</code>
 >
 > Override the default local hostname to use when generating a Message-Id header
 
 
-##### `noCapabilityCheck`
+### `noCapabilityCheck`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > If enabled, language extensions can be used without being explicitly declared using the require statement
 
 
-##### `defaultReturnPath`
+### `defaultReturnPath`
 
 > Type: [<code>Expression</code>](#expression)
 >
@@ -52,7 +52,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `dkimSignDomain`
+### `dkimSignDomain`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('domain')"}`
 >
@@ -61,42 +61,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `maxCpuCycles`
+### `maxCpuCycles`
 
 > Type: <code>UnsignedInt</code> · default: `1048576` · min: 1
 >
 > Maximum number CPU cycles a script can use
 
 
-##### `maxNestedIncludes`
+### `maxNestedIncludes`
 
 > Type: <code>UnsignedInt</code> · default: `5` · min: 1
 >
 > Maximum number of nested includes
 
 
-##### `maxOutMessages`
+### `maxOutMessages`
 
 > Type: <code>UnsignedInt</code> · default: `5`
 >
 > Maximum number of outgoing messages
 
 
-##### `maxReceivedHeaders`
+### `maxReceivedHeaders`
 
 > Type: <code>UnsignedInt</code> · default: `50` · min: 1
 >
 > Maximum number of received headers
 
 
-##### `maxRedirects`
+### `maxRedirects`
 
 > Type: <code>UnsignedInt</code> · default: `3`
 >
 > Maximum number of redirects
 
 
-##### `maxVarSize`
+### `maxVarSize`
 
 > Type: <code>UnsignedInt</code> · default: `52428800` · min: 1
 >
@@ -209,14 +209,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -226,20 +226,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

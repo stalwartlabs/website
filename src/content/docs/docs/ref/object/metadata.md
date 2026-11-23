@@ -11,77 +11,77 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `dataTypes`
+### `dataTypes`
 
 > Type: <code>Set&lt;</code>[<code>MetadataDataType</code>](#metadatadatatype)<code>&gt;</code> · default: `{"AddressBook":true,"Calendar":true,"CalendarEvent":true,"ContactCard":true,"Email":true,"FileNode":true,"Mailbox":true,"SieveScript":true}`
 >
 > JMAP data types that support the metadata and privateMetadata properties
 
 
-##### `vendorNamespaces`
+### `vendorNamespaces`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether JMAP clients may store metadata under vendor (domain name) namespaces
 
 
-##### `privateMetadata`
+### `privateMetadata`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether users may store private metadata that only they can see
 
 
-##### `maxDepth`
+### `maxDepth`
 
 > Type: <code>UnsignedInt?</code> · default: `8` · min: 1
 >
 > Maximum nesting depth of a JMAP metadata namespace value. Leave empty for no limit
 
 
-##### `maxEntrySize`
+### `maxEntrySize`
 
 > Type: <code>Size</code> · default: `8192` · min: 1024
 >
 > Maximum size of a single entry: a JMAP namespace value, a WebDAV dead property or an IMAP annotation
 
 
-##### `maxSize`
+### `maxSize`
 
 > Type: <code>Size</code> · default: `65536` · min: 1024
 >
 > Maximum size of the shared metadata of an object
 
 
-##### `maxPrivateSize`
+### `maxPrivateSize`
 
 > Type: <code>Size</code> · default: `16384` · min: 1024
 >
 > Maximum size of the private metadata a user stores on an object
 
 
-##### `maxEntries`
+### `maxEntries`
 
 > Type: <code>UnsignedInt</code> · default: `128` · min: 10
 >
 > Maximum number of entries in the metadata of an object
 
 
-##### `maxQueryScan`
+### `maxQueryScan`
 
 > Type: <code>UnsignedInt</code> · default: `50000` · min: 1
 >
 > Maximum number of annotated objects a JMAP query scans to evaluate a metadata text condition. Queries above this limit reject text conditions
 
 
-##### `imapServerComment`
+### `imapServerComment`
 
 > Type: <code>Text?</code>
 >
 > Comment returned to IMAP clients as the /shared/comment server annotation
 
 
-##### `imapServerAdmin`
+### `imapServerAdmin`
 
 > Type: <code>Uri?</code>
 >

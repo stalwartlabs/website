@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `aggregateContactInfo`
+### `aggregateContactInfo`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `aggregateFromAddress`
+### `aggregateFromAddress`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'noreply-dmarc@' + system('report_domain')"}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `aggregateFromName`
+### `aggregateFromName`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'Report Subsystem'"}`
 >
@@ -38,7 +38,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `maxAggregateReportSize`
+### `maxAggregateReportSize`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"5242880"}`
 >
@@ -47,7 +47,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `aggregateOrgName`
+### `aggregateOrgName`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('report_domain')"}`
 >
@@ -56,7 +56,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `aggregateSendFrequency`
+### `aggregateSendFrequency`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"daily"}`
 >
@@ -67,7 +67,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaAggregateConstant`](/docs/ref/expression/constant/mta-aggregate-constant).
 
 
-##### `aggregateDkimSignDomain`
+### `aggregateDkimSignDomain`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('report_domain')"}`
 >
@@ -76,7 +76,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueSenderVariable`](/docs/ref/expression/variable/mta-queue-sender-variable).
 
 
-##### `failureFromAddress`
+### `failureFromAddress`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'noreply-dmarc@' + system('report_domain')"}`
 >
@@ -85,7 +85,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `failureFromName`
+### `failureFromName`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'Report Subsystem'"}`
 >
@@ -94,7 +94,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `failureSendFrequency`
+### `failureSendFrequency`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"[1, 1d]"}`
 >
@@ -103,7 +103,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `failureDkimSignDomain`
+### `failureDkimSignDomain`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('report_domain')"}`
 >
@@ -112,7 +112,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `failureSubject`
+### `failureSubject`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'DMARC Authentication Failure Report'"}`
 >
@@ -229,14 +229,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -246,20 +246,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

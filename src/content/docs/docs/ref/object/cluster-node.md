@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `nodeId`
+### `nodeId`
 
 > Type: <code>UnsignedInt</code> · default: `1`
 >
 > Unique identifier for the node in the cluster
 
 
-##### `hostname`
+### `hostname`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the node
 
 
-##### `lastRenewal`
+### `lastRenewal`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp of the last lease renewal from this node, used to determine if the node is still active in the cluster
 
 
-##### `status`
+### `status`
 
 > Type: [<code>ClusterNodeStatus</code>](#clusternodestatus) · required
 >

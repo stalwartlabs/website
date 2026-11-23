@@ -1,7 +1,7 @@
 title: Stalwart Mail & Collaboration Server
 description: >-
   Open-source mail and collaboration server with JMAP, IMAP4, POP3, SMTP,
-  CalDAV, CardDAV and WebDAV support. Written in Rust, designed to be secure,
+  CalDAV, CardDAV, WebDAV and Microsoft Exchange support. Written in Rust, designed to be secure,
   scalable, and easy to operate.
 slug: /
 
@@ -14,7 +14,7 @@ hero:
     One server for your email, calendars, contacts and shared files,
     with spam and phishing protection built in. Every standard
     protocol your clients already speak (JMAP, IMAP, POP3, SMTP, CalDAV,
-    CardDAV and WebDAV) supported natively.
+    CardDAV, WebDAV and Microsoft Exchange) supported natively.
   ctas:
     - label: Get started
       href: /docs/install/
@@ -40,7 +40,8 @@ sections:
         body: >-
           Compatible with every email client your users already have.
           Modern JMAP for new apps, full IMAP and POP3 for everything
-          else, and SMTP for delivery.
+          else, and SMTP for delivery. Outlook and ActiveSync devices
+          connect as they would to Microsoft Exchange.
         href: /mail-server
       - icon: users
         title: Collaboration
@@ -162,6 +163,8 @@ sections:
       backup covers all of it; one audit log records all of it.
     bullets:
       - Calendar event scheduling with attendee invitations and free/busy lookup.
+      - Working hours and free/busy shared across the organisation.
+      - Room and equipment booking.
       - Contact management with CardDAV and JMAP for Contacts.
       - File storage and secure sharing over WebDAV and JMAP for File Storage.
       - iMIP email notifications for invitations and updates.

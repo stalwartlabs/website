@@ -11,35 +11,35 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `extension`
+### `extension`
 
 > Type: <code>String</code> · read-only
 >
 > The file name extension
 
 
-##### `isArchive`
+### `isArchive`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether this file extension is considered an archive
 
 
-##### `isBad`
+### `isBad`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether this file extension is considered bad
 
 
-##### `isNz`
+### `isNz`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether this file extension is considered a NZ file
 
 
-##### `contentTypes`
+### `contentTypes`
 
 > Type: <code>Set&lt;String&gt;</code>
 >

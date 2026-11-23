@@ -6,21 +6,21 @@ description: "Write the migration proxy's configuration for the source and the n
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-To clients, the proxy makes the source and the new deployment appear as one server. It accepts every protocol on the public ports, identifies the account behind each connection, and forwards the session to the server that holds the account. This step writes the proxy's configuration but does not start the proxy, so it has no effect on clients.
+To clients, the proxy makes the source and the new deployment appear as one server. It accepts every protocol on the public ports, identifies the account behind each connection, and forwards the session to the server that holds the account. This step writes the proxy's configuration file but does not apply it: the running proxy keeps serving only its management interface until it is restarted at the cutover, so the step has no effect on clients. A reload from the management interface would apply the file and bind the public ports, so the configuration must not be reloaded before the cutover.
 
-The proxy is configured with a TOML file. This format belongs to the proxy alone; Stalwart itself is configured through objects. The proxy's [configuration](/docs/migration/proxy/configuration/) section is the general reference for every setting.
+The proxy is configured with a TOML file. This format belongs to the proxy alone; Stalwart itself is configured through objects. The proxy's [configuration](/docs/cluster/proxy/configuration/) section is the general reference for every setting.
 
 Writing the file from scratch is not necessary. The proxy repository contains a sample configuration for each kind of source, and the values to edit in it are marked `CHANGE ME`:
 
 <Tabs syncKey="source">
 <TabItem label="Previous Stalwart versions">
 
-The sample for a [Stalwart 0.15 or 0.16](/docs/migration/guide/configure-source/previous-stalwart) source ships as [`resources/config.stalwart-upgrade.toml`](https://github.com/stalwartlabs/proxy/blob/main/resources/config.stalwart-upgrade.toml). The [Migrating between Stalwart servers](/docs/migration/proxy/examples/stalwart) example explains it, and lists the differences for a Stalwart 0.16 source. Its destinations are named `old` (the source) and `new` (the new deployment).
+The sample for a [Stalwart 0.15 or 0.16](/docs/migration/guide/configure-source/previous-stalwart) source ships as [`resources/config.stalwart-upgrade.toml`](https://github.com/stalwartlabs/proxy/blob/main/resources/config.stalwart-upgrade.toml). The [Migrating between Stalwart servers](/docs/cluster/proxy/examples/stalwart) example explains it, and lists the differences for a Stalwart 0.16 source. Its destinations are named `old` (the source) and `new` (the new deployment).
 
 </TabItem>
 <TabItem label="Dovecot and Postfix">
 
-The sample for a [Dovecot and Postfix](/docs/migration/guide/configure-source/dovecot-postfix/) source ships as [`resources/config.dovecot-postfix.toml`](https://github.com/stalwartlabs/proxy/blob/main/resources/config.dovecot-postfix.toml), and the [Migrating from Dovecot](/docs/migration/proxy/examples/dovecot) example explains it. Its destinations are named `legacy` (the source) and `stalwart` (the new deployment).
+The sample for a [Dovecot and Postfix](/docs/migration/guide/configure-source/dovecot-postfix/) source ships as [`resources/config.dovecot-postfix.toml`](https://github.com/stalwartlabs/proxy/blob/main/resources/config.dovecot-postfix.toml), and the [Migrating from Dovecot](/docs/cluster/proxy/examples/dovecot) example explains it. Its destinations are named `legacy` (the source) and `stalwart` (the new deployment).
 
 </TabItem>
 </Tabs>
@@ -142,10 +142,10 @@ Do not repoint the public hostname to the proxy yet. The repoint happens at the 
 
 ## Management API
 
-The proxy's [management API](/docs/migration/proxy/management/api) changes mappings, clears the mapping cache, and disconnects or holds an account's sessions. The account migration step uses it for every account.
+The proxy's [management API](/docs/cluster/proxy/management/api) changes mappings, clears the mapping cache, and disconnects or holds an account's sessions. The account migration step uses it for every account.
 
 The API is served over TLS and bound to the address in `admin.bind`, which in the samples is `127.0.0.1:9443`. Requests are authenticated with a bearer token of at least 32 characters, read from the file named in the configuration. Keep the API on a loopback or management-only address.
 
 ## Rollback
 
-The proxy has only been configured, not started, and the public hostname still resolves to the source, so nothing serves clients through the proxy yet. Abandoning the migration at this point leaves the configuration unused. The rollback of a running proxy is described in [Starting the proxy](/docs/migration/guide/cutover/#rollback).
+The proxy's new configuration has not been applied, and the public hostname still resolves to the source, so nothing serves clients through the proxy yet. Abandoning the migration at this point leaves the configuration unused. The rollback of a running proxy is described in [Starting the proxy](/docs/migration/guide/cutover/#rollback).

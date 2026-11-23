@@ -51,7 +51,7 @@ stalwart-cli create Task/AccountMaintenance \
 | `removeLockQueueMessage`, `removeLockTask`, `removeLockDav` | Delete stale locks of the outbound queue, the task manager or WebDAV |
 | `removeGreylist` | Delete every greylisting entry |
 
-`BlobRecode` rewrites the stored blobs with a chosen compression and encryption, for example after [blob encryption](/docs/storage/blob-encryption) is enabled or a key is rotated. It takes `compression` and `encryption` instead of `maintenanceType`, and is described in [Re-encode stored blobs](/docs/storage/blob-encryption#re-encode-stored-blobs).
+`BlobRecode` rewrites the stored blobs with a chosen compression and encryption, for example after [blob encryption](/docs/encryption/blob-store) is enabled or a key is rotated. It takes `compression` and `encryption` instead of `maintenanceType`, and is described in [Re-encode stored blobs](/docs/encryption/blob-store#re-encode-stored-blobs).
 
 `SpamFilterMaintenance` operates on the spam filter and its classifier:
 
@@ -74,7 +74,7 @@ The other variants are created by the server in the course of normal operation. 
 | `MergeThreads` | Merge messages that belong to one conversation into a single thread. |
 | `DmarcReportWindow`, `TlsReportWindow` | Close an hourly window of collected DMARC or TLS results and create the aggregate reports for it ([DMARC reports](/docs/mta/reports/dmarc)). These tasks cannot be created by clients. |
 | `DmarcReport`, `TlsReport` | Send an aggregate DMARC or TLS report at the end of its reporting period. |
-| `RestoreArchivedItem` | Restore an item from the deleted-item archive (Enterprise; [Recovering deleted items](/docs/management/maintenance/deleted-items)). |
+| `RestoreArchivedItem` | Restore an item from the deleted-item archive (Enterprise; [Recovering deleted items](/docs/storage/deleted-items)). |
 | `DestroyAccount` | Delete the data of a removed account; `memberGroupIds` records the groups it belonged to ([Delete an account](/docs/auth/accounts/manage#delete-an-account)). |
 | `ShareRevokeCleanup` | Remove the per-user data left after a share has been revoked, for a mailbox, calendar, address book or file node (`objectType`). |
 | `AcmeRenewal` | Renew the ACME certificate of a domain. |

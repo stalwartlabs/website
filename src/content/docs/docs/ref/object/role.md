@@ -11,35 +11,35 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >
 > Description of the role
 
 
-##### `memberTenantId`
+### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this role belongs to
 
 
-##### `roleIds`
+### `roleIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Role</code>](/docs/ref/object/role)<code>&gt;&gt;</code>
 >
 > List of roles this role extends
 
 
-##### `enabledPermissions`
+### `enabledPermissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >
 > List of permissions that are explicitly enabled.
 
 
-##### `disabledPermissions`
+### `disabledPermissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >

@@ -44,7 +44,7 @@ sections:
       from reaching your inbox. Stalwart supports the latest standards
       in sender and message authentication, with both verification and
       reporting paths, and pairs them with the [automated DKIM
-      rotation](/docs/domains/dkim-rotation) on the mail server side
+      rotation](/docs/mta/authentication/dkim/rotation) on the mail server side
       so signing keys are generated, published and retired on schedule.
     bullets:
       - DMARC verification, alignment checking and reporting.

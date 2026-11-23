@@ -25,7 +25,7 @@ The server creates the following listeners at first start, each bound to all int
 | `imaps` | 993 | IMAP | Implicit TLS |
 | `pop3s` | 995 | POP3 | Implicit TLS |
 | `sieve` | 4190 | ManageSieve | STARTTLS |
-| `https` | 443 | HTTP: JMAP, CalDAV, CardDAV, WebDAV, WebUI, OAuth, autoconfiguration | Implicit TLS |
+| `https` | 443 | HTTP: JMAP, CalDAV, CardDAV, WebDAV, Exchange protocols when enabled, WebUI, OAuth, autoconfiguration | Implicit TLS |
 | `http` | 8080 | HTTP | None |
 
 Ports 587 (submission with STARTTLS), 143 (IMAP) and 110 (POP3) have no listener unless the administrator creates one, as described in [Listeners](/docs/server/listener). Each listener that remains is a service exposed to the internet, so remove those the deployment does not use:
@@ -54,7 +54,7 @@ The administrator created by the setup wizard holds every permission. For daily 
 
 ## Restrict HTTP endpoints
 
-The HTTP listeners serve every HTTP-based service from the same port: JMAP, CalDAV, CardDAV and WebDAV, the WebUI and the management API, OAuth, autoconfiguration, MTA-STS policy files, metrics and the form submission endpoint. [HTTP access control](/docs/http/access-control) rules are expressions evaluated for every request that can refuse paths, methods or source addresses, for example to make the management API or `/metrics` reachable only from an internal network, or to disable WebDAV file storage. The [list of HTTP endpoints](/docs/http/) shows what each path serves.
+The HTTP listeners serve every HTTP-based service from the same port: JMAP, CalDAV, CardDAV and WebDAV, the Exchange protocols when they are enabled, the WebUI and the management API, OAuth, autoconfiguration, MTA-STS policy files, metrics and the form submission endpoint. [HTTP access control](/docs/server/http/access-control) rules are expressions evaluated for every request that can refuse paths, methods or source addresses, for example to make the management API or `/metrics` reachable only from an internal network, or to disable WebDAV file storage. The [list of HTTP endpoints](/docs/server/http/) shows what each path serves.
 
 ## Before going live
 
@@ -62,10 +62,10 @@ The steps above close the exposures that every deployment has. The following set
 
 - The password policy of the internal directory, set by [`minPasswordLength`](/docs/ref/object/authentication#minpasswordlength), [`maxPasswordLength`](/docs/ref/object/authentication#maxpasswordlength) and [`minPasswordStrength`](/docs/ref/object/authentication#minpasswordstrength) on the [Authentication](/docs/ref/object/authentication) object, as described in [Passwords](/docs/auth/authentication/password).
 - [Two-factor authentication](/docs/auth/authentication/2fa), [passkeys](/docs/auth/authentication/passkeys) and [app passwords](/docs/auth/authentication/app-password) for accounts in the internal directory.
-- [Blob encryption](/docs/storage/blob-encryption) when the blob store is kept on third-party object storage, such as an S3 bucket or an Azure container.
+- [Blob encryption](/docs/encryption/blob-store) when the blob store is kept on third-party object storage, such as an S3 bucket or an Azure container.
 - The protocol versions and cipher suites the listeners accept, described in [TLS](/docs/server/tls/).
 - The auto-ban thresholds and exemptions. Addresses that must never be banned, such as monitoring systems and the administrator's network, belong in the allowed IP list, as described in [Auto-ban](/docs/server/auto-ban).
-- The rate limits for inbound SMTP and for HTTP, described in [Inbound rate limits](/docs/mta/inbound/rate-limit) and [HTTP settings](/docs/http/settings#rate-limiting).
+- The rate limits for inbound SMTP and for HTTP, described in [Inbound rate limits](/docs/mta/inbound/rate-limit) and [HTTP server](/docs/server/http/settings#rate-limiting).
 - The trust placed in a reverse proxy. When a proxy sits in front of the server, configure how the client address is obtained, so that bans and rate limits apply to clients and not to the proxy, as described in [Reverse proxy](/docs/server/reverse-proxy/).
 - Port 8080, which must be closed to the internet as described above.
 - The service account. The installation script and the container image run the server as an unprivileged user, and a server started as root by other means should set `RUN_AS_USER` and `RUN_AS_GROUP`, which make it drop privileges after binding its ports, as described in [Environment variables](/docs/configuration/environment-variables).

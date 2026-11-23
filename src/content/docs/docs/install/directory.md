@@ -10,7 +10,7 @@ Stalwart can keep this information itself, in its internal directory, or ask an 
 
 ## Internal and external directories
 
-With the [internal directory](/docs/auth/backend/internal), accounts, groups, passwords and addresses are stored in Stalwart and managed through the WebUI, the [CLI](/docs/management/cli/) or the JMAP management API. With an [external directory](/docs/auth/backend/), Stalwart asks an [LDAP](/docs/auth/backend/ldap) server, an [SQL](/docs/auth/backend/sql) database or an [OpenID Connect](/docs/auth/backend/oidc) identity provider to verify credentials and resolve addresses. In both cases Stalwart keeps a local [Account](/docs/ref/object/account) record with the mailbox data, quota, roles and other per-account settings. For an external directory, Stalwart creates the record the first time the account is used, and the directory's own tools create, change and remove the accounts.
+With the [internal directory](/docs/auth/directories/internal), accounts, groups, passwords and addresses are stored in Stalwart and managed through the WebUI, the [CLI](/docs/management/cli/) or the JMAP management API. With an [external directory](/docs/auth/directories/), Stalwart asks an [LDAP](/docs/auth/directories/ldap) server, an [SQL](/docs/auth/directories/sql) database or an [OpenID Connect](/docs/auth/directories/oidc) identity provider to verify credentials and resolve addresses. In both cases Stalwart keeps a local [Account](/docs/ref/object/account) record with the mailbox data, quota, roles and other per-account settings. For an external directory, Stalwart creates the record the first time the account is used, and the directory's own tools create, change and remove the accounts.
 
 ## Comparison
 

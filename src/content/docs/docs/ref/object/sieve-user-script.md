@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · required
 >
 > Name of the script
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the script
 
 
-##### `isActive`
+### `isActive`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether the script is active
 
 
-##### `contents`
+### `contents`
 
 > Type: <code>Sieve</code> · required
 >

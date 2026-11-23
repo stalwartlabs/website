@@ -11,14 +11,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `strategy`
+### `strategy`
 
 > Type: [<code>TaskRetryStrategy</code>](#taskretrystrategy) · required
 >
 > Strategy used to compute the delay before a task that failed with a transient error is retried
 
 
-##### `alertAfter`
+### `alertAfter`
 
 > Type: <code>UnsignedInt</code> · default: `5` · min: 1
 >
@@ -138,34 +138,34 @@ Retry strategy for failed tasks.
 
 
 
-#### TaskRetryStrategyBackoff
+### TaskRetryStrategyBackoff
 
 Exponential backoff retry strategy settings.
 
 
 
-##### `factor`
+#### `factor`
 
 > Type: <code>Float</code> · default: `2.0` · min: 1
 >
 > Backoff factor for calculating retry delays
 
 
-##### `initialDelay`
+#### `initialDelay`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Initial delay before retrying a failed task
 
 
-##### `maxDelay`
+#### `maxDelay`
 
 > Type: <code>Duration</code> · default: `21600000`
 >
 > Maximum delay between retry attempts
 
 
-##### `jitter`
+#### `jitter`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -175,13 +175,13 @@ Exponential backoff retry strategy settings.
 
 
 
-#### TaskRetryStrategyFixed
+### TaskRetryStrategyFixed
 
 Fixed delay retry strategy settings.
 
 
 
-##### `delay`
+#### `delay`
 
 > Type: <code>Duration</code> · default: `300000`
 >

@@ -62,7 +62,7 @@ stalwart-cli update Domain <domain-id> --field allowRelaying=true
 
 The identifier printed by the query replaces `<domain-id>`. In the WebUI, the field is a toggle on the domain.
 
-A catch-all address on the domain gets in the way, because it takes precedence over relaying. A message for an unknown recipient is delivered to the catch-all mailbox and is not relayed to the source, so split delivery does not work for a domain with a catch-all address. There are two ways to deal with this: create the catch-all address only after the last account has moved, or accept that mail for accounts still on the source arrives in the catch-all mailbox. [Addresses, aliases and catch-all](/docs/domains/addresses) describes catch-all addresses.
+A catch-all address on the domain gets in the way, because it takes precedence over relaying. A message for an unknown recipient is delivered to the catch-all mailbox and is not relayed to the source, so split delivery does not work for a domain with a catch-all address. There are two ways to deal with this: create the catch-all address only after the last account has moved, or accept that mail for accounts still on the source arrives in the catch-all mailbox. [Addresses, aliases and catch-all](/docs/email/addresses/) describes catch-all addresses.
 
 ## Configuring split delivery
 

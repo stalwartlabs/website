@@ -10,7 +10,7 @@ An application that includes the `openid` scope in its authorization request rec
 
 The built-in OAuth server is also an OpenID Connect provider. It needs no configuration for this role beyond the signing key generated at installation.
 
-This page describes Stalwart as a provider, the side that issues ID tokens. To let Stalwart accept sign-ins from an external provider instead, configure an [OpenID Connect directory](/docs/auth/backend/oidc).
+This page describes Stalwart as a provider, the side that issues ID tokens. To let Stalwart accept sign-ins from an external provider instead, configure an [OpenID Connect directory](/docs/auth/directories/oidc).
 
 ## Signing
 

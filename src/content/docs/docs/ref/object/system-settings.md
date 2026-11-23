@@ -11,70 +11,70 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `defaultHostname`
+### `defaultHostname`
 
 > Type: <code>HostName</code> · required
 >
 > The default hostname to use in SMTP greetings, MTA reports and other places where a hostname is needed but not specified.
 
 
-##### `defaultDomainId`
+### `defaultDomainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Default domain to use for authentication and reports.
 
 
-##### `defaultCertificateId`
+### `defaultCertificateId`
 
 > Type: <code>Id&lt;</code>[<code>Certificate</code>](/docs/ref/object/certificate)<code>&gt;?</code>
 >
 > Default TLS certificate to use when no SNI is provided by the client
 
 
-##### `maxConnections`
+### `maxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `8192` · min: 1
 >
 > The default maximum number of concurrent connections per listener, used by listeners that do not set their own limit
 
 
-##### `maxBufferedMemory`
+### `maxBufferedMemory`
 
 > Type: <code>Size?</code> · min: 16777216
 >
 > The maximum amount of memory used for buffering messages and blobs in transit. When unset, one quarter of the memory available to the server (the container memory limit if one is set, otherwise physical memory)
 
 
-##### `proxyTrustedNetworks`
+### `proxyTrustedNetworks`
 
 > Type: <code>Set&lt;IpMask&gt;</code>
 >
 > Enable proxy protocol for connections from these networks
 
 
-##### `mailExchangers`
+### `mailExchangers`
 
 > Type: <code>List&lt;</code>[<code>MailExchanger</code>](#mailexchanger)<code>&gt;</code> · default: `{"0":{"priority":10}}`
 >
 > List of mail exchangers to publish in DNS MX records.
 
 
-##### `services`
+### `services`
 
 > Type: <code>Map&lt;</code>[<code>ServiceProtocol</code>](#serviceprotocol)<code>, </code>[<code>Service</code>](#service)<code>&gt;</code> · default: `{"caldav":{"cleartext":false},"carddav":{"cleartext":false},"imap":{"cleartext":false},"jmap":{"cleartext":false},"managesieve":{"cleartext":false},"pop3":{"cleartext":false},"smtp":{"cleartext":false},"webdav":{"cleartext":false}}`
 >
 > List of services to advertise in DNS and auto configuration services
 
 
-##### `providerInfo`
+### `providerInfo`
 
 > Type: <code>Map&lt;</code>[<code>ProviderInfo</code>](#providerinfo)<code>, String&gt;</code>
 >
 > Information about the provider to advertise in auto configuration services.
 
 
-##### `includeSecrets`
+### `includeSecrets`
 
 > Type: <code>Boolean</code> · default: `false`
 >
@@ -187,14 +187,14 @@ Defines a mail exchanger for DNS MX records.
 
 
 
-##### `hostname`
+#### `hostname`
 
 > Type: <code>HostName?</code>
 >
 > The hostname of the mail exchanger, or null to use the default hostname
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1 · max: 65535
 >
@@ -210,14 +210,14 @@ Defines a service endpoint advertised in auto-configuration.
 
 
 
-##### `hostname`
+#### `hostname`
 
 > Type: <code>HostName?</code>
 >
 > The hostname of the service, or null to use the server's default hostname
 
 
-##### `cleartext`
+#### `cleartext`
 
 > Type: <code>Boolean</code> · default: `false`
 >

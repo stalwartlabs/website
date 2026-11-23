@@ -11,21 +11,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `secret`
+### `secret`
 
 > Type: <code>String?</code> · secret
 >
 > Secret value of the account
 
 
-##### `currentSecret`
+### `currentSecret`
 
 > Type: <code>String?</code> · secret
 >
 > The current secret value of the account, used for password verification.
 
 
-##### `otpAuth`
+### `otpAuth`
 
 > Type: [<code>OtpAuth</code>](#otpauth) · required
 >
@@ -138,14 +138,14 @@ OTP-based authentication credential.
 
 
 
-##### `otpCode`
+#### `otpCode`
 
 > Type: <code>String?</code> · secret
 >
 > OTP code for the account, required for credential changes.
 
 
-##### `otpUrl`
+#### `otpUrl`
 
 > Type: <code>Uri?</code> · secret
 >

@@ -1,14 +1,14 @@
 ---
 sidebar_position: 1
 title: "Overview"
-description: "How Stalwart encrypts email with OpenPGP and S/MIME public keys: the idea behind public-key encryption, what encryption at rest and the encryption gateway each protect, and how the two standards differ."
+description: "How Stalwart encrypts email with OpenPGP and S/MIME public keys: the idea behind public-key encryption, what encryption at rest and the encryption gateway each protect, how the two standards differ, and how blob store encryption relates to them."
 ---
 
 Email is well protected while it travels between servers: TLS encrypts each connection, so nobody on the network can read a message in transit. The protection ends when the message arrives. Every server that handles a message, from the sender's server to the recipient's, stores it in a form that anyone with access to that server can read. That includes the administrators, anyone who obtains a disk or a backup, and an attacker who breaks into the server.
 
 Message encryption closes this gap. Instead of protecting the connection, it protects the message itself, so that the message stays unreadable wherever it is stored and only its intended reader can open it. Stalwart offers two features built on message encryption: **encryption at rest**, which protects the mail stored on this server for its own users, and the **encryption gateway**, which protects mail that this server sends to remote recipients.
 
-Both are separate from [blob encryption](/docs/storage/blob-encryption), which encrypts the contents of the blob store with symmetric keys held by the server. Blob encryption protects stored messages and files from whoever can read the storage backend, such as a cloud storage provider, while the server itself can still read them; it needs no keys from users and works with every client.
+Both are separate from [blob encryption](/docs/encryption/blob-store), which encrypts the contents of the blob store with symmetric keys held by the server. Blob encryption protects stored messages and files from whoever can read the storage backend, such as a cloud storage provider, while the server itself can still read them; it needs no keys from users and works with every client.
 
 ## Public-key encryption
 
@@ -67,4 +67,5 @@ The pages that follow go from the features themselves to the cryptographic detai
 - [Key harvesting](/docs/encryption/harvesting): learning recipient keys from the signed messages they send
 - [S/MIME certificate trust](/docs/encryption/smime-trust): how the server decides whether a recipient's certificate is genuine
 - [OpenPGP](/docs/encryption/pgp) and [S/MIME](/docs/encryption/smime): supported keys and algorithms, the message formats Stalwart produces, and key validation errors
+- [Blob encryption](/docs/encryption/blob-store): encrypting the whole blob store with server-held keys, rotating keys and re-encoding stored blobs
 - [Troubleshooting](/docs/encryption/troubleshooting): diagnosing messages that are not encrypted, cannot be decrypted or bounce

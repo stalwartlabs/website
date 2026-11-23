@@ -11,91 +11,91 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `directoryId`
+### `directoryId`
 
 > Type: <code>Id&lt;</code>[<code>Directory</code>](/docs/ref/object/directory)<code>&gt;?</code>
 >
 > External directory used for authentication, or null to use the internal directory
 
 
-##### `defaultUserRoleIds`
+### `defaultUserRoleIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Role</code>](/docs/ref/object/role)<code>&gt;&gt;</code>
 >
 > Default roles to assign for accounts.
 
 
-##### `defaultGroupRoleIds`
+### `defaultGroupRoleIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Role</code>](/docs/ref/object/role)<code>&gt;&gt;</code>
 >
 > Default roles to assign for groups.
 
 
-##### `defaultTenantRoleIds`
+### `defaultTenantRoleIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Role</code>](/docs/ref/object/role)<code>&gt;&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > Default roles to assign for tenants in multi-tenant environments.
 
 
-##### `defaultAdminRoleIds`
+### `defaultAdminRoleIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Role</code>](/docs/ref/object/role)<code>&gt;&gt;</code>
 >
 > Default roles to assign for administrators.
 
 
-##### `passwordHashAlgorithm`
+### `passwordHashAlgorithm`
 
 > Type: [<code>PasswordHashAlgorithm</code>](#passwordhashalgorithm) · default: `"argon2id"`
 >
 > Password hashing algorithm to use for storing user passwords in the internal directory.
 
 
-##### `minPasswordLength`
+### `minPasswordLength`
 
 > Type: <code>UnsignedInt</code> · default: `8` · min: 1 · max: 100
 >
 > Minimum length for user passwords in the internal directory.
 
 
-##### `maxPasswordLength`
+### `maxPasswordLength`
 
 > Type: <code>UnsignedInt</code> · default: `128` · min: 1 · max: 1000
 >
 > Maximum length for user passwords in the internal directory.
 
 
-##### `minPasswordStrength`
+### `minPasswordStrength`
 
 > Type: [<code>PasswordStrength</code>](#passwordstrength) · default: `"three"`
 >
 > Minimum strength for user passwords in the internal directory, calculated using the zxcvbn algorithm.
 
 
-##### `passwordDefaultExpiry`
+### `passwordDefaultExpiry`
 
 > Type: <code>Duration?</code>
 >
 > Default expiration time for user passwords in the internal directory, after which the user will be required to change their password.
 
 
-##### `maxAppPasswords`
+### `maxAppPasswords`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · min: 1
 >
 > The default maximum number of app passwords a user can create
 
 
-##### `maxApiKeys`
+### `maxApiKeys`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · min: 1
 >
 > The default maximum number of API keys a user can create
 
 
-##### `maxPasskeys`
+### `maxPasskeys`
 
 > Type: <code>UnsignedInt?</code> · default: `10` · min: 1
 >

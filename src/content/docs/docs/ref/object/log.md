@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `timestamp`
+### `timestamp`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp of the log entry
 
 
-##### `level`
+### `level`
 
 > Type: [<code>TracingLevel</code>](#tracinglevel) · required
 >
 > Severity level of the log entry
 
 
-##### `event`
+### `event`
 
 > Type: [<code>EventType</code>](/docs/ref/events) · required
 >
 > Event type of the log entry
 
 
-##### `details`
+### `details`
 
 > Type: <code>Text</code> · required
 >

@@ -48,7 +48,7 @@ A lock must remain correct while servers crash and networks fail, and losing a l
 
 Keep also carries the notifications that Stalwart nodes exchange through their coordinator: cache invalidations, configuration changes and new mail signals. A node publishes an event on a topic, and every subscriber of that topic receives it.
 
-Events are not stored. A subscriber sees only what is published while it is connected, but it does learn when events may have been missed, because each subscription numbers its events. Stalwart responds to such a report by discarding its caches and checking its queues, as described in [Coordinator outages](/docs/cluster/coordination/#coordinator-outages).
+Events are not stored. A subscriber sees only what is published while it is connected, but it does learn when events may have been missed, because each subscription numbers its events. Stalwart responds to such a report by discarding its caches, checking its queues and reloading its settings, as described in [Coordinator outages](/docs/cluster/coordination/#coordinator-outages).
 
 ## Role in a Stalwart cluster
 

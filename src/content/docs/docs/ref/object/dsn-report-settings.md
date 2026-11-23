@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `fromAddress`
+### `fromAddress`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'MAILER-DAEMON@' + system('report_domain')"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueSenderVariable`](/docs/ref/expression/variable/mta-queue-sender-variable).
 
 
-##### `fromName`
+### `fromName`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'Mail Delivery Subsystem'"}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueSenderVariable`](/docs/ref/expression/variable/mta-queue-sender-variable).
 
 
-##### `dkimSignDomain`
+### `dkimSignDomain`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('report_domain')"}`
 >
@@ -146,14 +146,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -163,20 +163,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

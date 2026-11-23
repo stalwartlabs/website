@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this throttle
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description for the throttle
 
 
-##### `key`
+### `key`
 
 > Type: <code>Set&lt;</code>[<code>MtaOutboundThrottleKey</code>](#mtaoutboundthrottlekey)<code>&gt;</code>
 >
 > Optional list of context variables that determine where this throttle should be applied
 
 
-##### `match`
+### `match`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"true"}`
 >
@@ -41,7 +41,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueHostVariable`](/docs/ref/expression/variable/mta-queue-host-variable).
 
 
-##### `rate`
+### `rate`
 
 > Type: [<code>Rate</code>](#rate) · required
 >
@@ -270,14 +270,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -287,20 +287,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >
@@ -316,14 +316,14 @@ Defines a rate limit as a count over a time period.
 
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0` · min: 1 · max: 1000000
 >
 > Count
 
 
-##### `period`
+#### `period`
 
 > Type: <code>Duration</code> · default: `0` · min: 1
 >

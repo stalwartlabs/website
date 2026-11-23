@@ -11,70 +11,70 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short identifier for the strategy
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Short description of the connection strategy
 
 
-##### `ehloHostname`
+### `ehloHostname`
 
 > Type: <code>HostName?</code>
 >
 > Overrides the EHLO hostname that will be used when connecting using this strategy
 
 
-##### `localIps`
+### `localIps`
 
 > Type: <code>List&lt;</code>[<code>MtaConnectionIpHost</code>](#mtaconnectioniphost)<code>&gt;</code>
 >
 > List of local IPv4 and IPv6 addresses to use when delivering emails to remote SMTP servers
 
 
-##### `connectTimeout`
+### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > Maximum time to wait for the connection to be established
 
 
-##### `dataTimeout`
+### `dataTimeout`
 
 > Type: <code>Duration</code> · default: `600000`
 >
 > Maximum time to wait for the DATA command response
 
 
-##### `ehloTimeout`
+### `ehloTimeout`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > Maximum time to wait for the EHLO command response
 
 
-##### `greetingTimeout`
+### `greetingTimeout`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > Maximum time to wait for the SMTP greeting message
 
 
-##### `mailFromTimeout`
+### `mailFromTimeout`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > Maximum time to wait for the MAIL-FROM command response
 
 
-##### `rcptToTimeout`
+### `rcptToTimeout`
 
 > Type: <code>Duration</code> · default: `300000`
 >
@@ -308,14 +308,14 @@ Defines a local IP address and optional EHLO hostname override for outbound conn
 
 
 
-##### `ehloHostname`
+#### `ehloHostname`
 
 > Type: <code>HostName?</code>
 >
 > Overrides the EHLO hostname that will be used when connecting from this IP address
 
 
-##### `localIp`
+#### `localIp`
 
 > Type: <code>IpAddr</code> · required
 >

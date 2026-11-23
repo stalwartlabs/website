@@ -11,14 +11,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `event`
+### `event`
 
 > Type: [<code>EventType</code>](/docs/ref/events) · read-only
 >
 > Unique identifier of the event
 
 
-##### `level`
+### `level`
 
 > Type: [<code>TracingLevelOpt</code>](#tracinglevelopt) · default: `"info"`
 >

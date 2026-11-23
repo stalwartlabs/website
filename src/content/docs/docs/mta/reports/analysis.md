@@ -47,6 +47,6 @@ A [webhook](/docs/telemetry/webhooks) or a tracer that collects the warning even
 
 ## Storage
 
-Analysed reports are stored as DmarcExternalReport, TlsExternalReport and ArfExternalReport objects. They can be viewed and deleted as described in [Queue and report management](/docs/mta/management#received-reports).
+Analysed reports are stored as DmarcExternalReport, TlsExternalReport and ArfExternalReport objects. They can be viewed and deleted as described in [Queue and report management](/docs/mta/reports/management#received-reports).
 
 The reports are kept for the period set by [`holdMtaReportsFor`](/docs/ref/object/data-retention#holdmtareportsfor) on the [DataRetention](/docs/ref/object/data-retention) singleton, <!-- default:DataRetention.holdMtaReportsFor -->30 days<!-- /default --> by default. With the field set to `null`, reports are still analysed and logged, but they are not stored.

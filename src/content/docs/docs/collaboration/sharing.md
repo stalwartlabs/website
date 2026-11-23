@@ -41,7 +41,7 @@ Not every user loses this data. Users who keep access in another way, for exampl
 
 Leaving a group works differently, because it does not start this task. A user who leaves a group keeps their data on the group's shared resources until the next time a share is removed from that resource. When a user account is deleted, its data and the shares granted to it are removed.
 
-Deleted accounts can also be retained. When an account is deleted with retention of deleted accounts enabled, the resources it shared become invisible to other users, and restoring the account restores their access. Retention of deleted accounts is an Enterprise feature, described in [Recovering deleted items](/docs/management/maintenance/deleted-items).
+Deleted accounts can also be retained. When an account is deleted with retention of deleted accounts enabled, the resources it shared become invisible to other users, and restoring the account restores their access. Retention of deleted accounts is an Enterprise feature, described in [Recovering deleted items](/docs/storage/deleted-items).
 
 ## Copying and moving onto existing items
 
@@ -53,4 +53,4 @@ JMAP Sharing records each sharing operation as a `ShareNotification`. The record
 
 ## Discovering shared calendars and address books
 
-CalDAV and CardDAV clients that read only one calendar or address book home do not find the collections shared with the user on their own. Stalwart's assisted discovery, <!-- default:WebDav.enableAssistedDiscovery as=enabled -->enabled<!-- /default --> by default, lists those collections under the user's own home, as described in [WebDAV assisted discovery](/docs/collaboration/webdav#webdav-assisted-discovery).
+CalDAV and CardDAV clients that read only one calendar or address book home do not find the collections shared with the user on their own. Stalwart's assisted discovery, <!-- default:WebDav.enableAssistedDiscovery as=enabled -->enabled<!-- /default --> by default, lists those collections under the user's own home, as described in [WebDAV assisted discovery](/docs/collaboration/webdav/settings#assisted-discovery).

@@ -8,18 +8,18 @@ Two features write to a domain's DNS zone: automatic DNS management, which publi
 
 ## Changes Stalwart makes in the zone
 
-Stalwart creates, replaces and deletes records in the zone. Some names, such as the domain apex, may also hold records of other services. At such names, Stalwart first reads the existing TXT and CAA records, so that unrelated values are kept. [Existing records](/docs/domains/dns-records#existing-records) describes how each record type is treated.
+Stalwart creates, replaces and deletes records in the zone. Some names, such as the domain apex, may also hold records of other services. At such names, Stalwart first reads the existing TXT and CAA records, so that unrelated values are kept. [Existing records](/docs/server/dns/automatic#existing-records) describes how each record type is treated.
 
 The two features write different records:
 
-- [Automatic DNS management](/docs/domains/dns-records#records-published) writes MX, SRV, CNAME and CAA records, TXT records, and, when enabled, TLSA records. The TXT records cover SPF, DKIM, DMARC, TLS reporting, MTA-STS, autoconfiguration and the `_validation-persist` record.
+- [Automatic DNS management](/docs/server/dns/automatic#records-published) writes MX, SRV, CNAME and CAA records, TXT records, and, when enabled, TLSA records. The TXT records cover SPF, DKIM, DMARC, TLS reporting, MTA-STS, autoconfiguration, the `_validation-persist` record and, when selected, the DKIM2 Domain Policy Record.
 - The DNS-01 challenge writes only TXT records at `_acme-challenge.<name>`, and deletes them after the validation.
 
 ### Credential scope
 
 Because automatic DNS management touches so many record types, the credential needs read, create, update and delete permission on all records of every zone that Stalwart manages. Some ACME clients show least-privilege examples that restrict a credential to `_acme-challenge` TXT records. Such a credential works for DNS-01 but makes automatic DNS management fail. For the same reason, dynamic DNS services that can only set TXT records (DuckDNS, DDNSS, FreeMyIP, Hurricane Electric, IPv64) can serve the DNS-01 challenge but not automatic DNS management.
 
-Records are written for the domain's primary name only. [Domain aliases](/docs/domains/addresses#domain-aliases) receive no records.
+Records are written for the domain's primary name only. [Domain aliases](/docs/email/addresses/#domain-aliases) receive no records.
 
 ## Minimum permissions
 
@@ -47,7 +47,7 @@ A domain does not always have a zone of its own. When the domain is a subdomain 
 
 ## Timing
 
-A new record does not appear on all of the provider's name servers at once, and the time it takes to propagate varies between providers. A DNS management task does not wait for this: it finishes as soon as the provider has accepted its records. Stalwart waits for propagation only before a DNS-01 validation and before using a rotated DKIM key, as described in [Propagation](/docs/domains/dns-records#propagation).
+A new record does not appear on all of the provider's name servers at once, and the time it takes to propagate varies between providers. A DNS management task does not wait for this: it finishes as soon as the provider has accepted its records. Stalwart waits for propagation only before a DNS-01 validation and before using a rotated DKIM key, as described in [Propagation](/docs/server/dns/automatic#propagation).
 
 The two waits end differently when the record does not appear in time:
 
@@ -58,7 +58,7 @@ Providers that take several minutes to serve new records from all their name ser
 
 ## Reading the failures
 
-A failed DNS management run is reported in the task, with the provider's answer in its `failureReason`, for example `Failed to set DNS RRSet for <name>/<type>: <error>`. What happens next depends on the kind of failure. A failure that may be temporary is retried and logged as a `task-manager.task-retry` event. A failure that no retry can fix moves the task to the failed tasks and is logged as a `task-manager.task-failed` event. [Failures](/docs/domains/dns-records#failures) lists the messages.
+A failed DNS management run is reported in the task, with the provider's answer in its `failureReason`, for example `Failed to set DNS RRSet for <name>/<type>: <error>`. What happens next depends on the kind of failure. A failure that may be temporary is retried and logged as a `task-manager.task-retry` event. A failure that no retry can fix moves the task to the failed tasks and is logged as a `task-manager.task-failed` event. [Failures](/docs/server/dns/automatic#failures) lists the messages.
 
 Credentials or settings that cannot be used are caught earlier. They are refused when the DnsServer is saved, with `Failed to build DNS server: <error>`, or reported in the task as `Failed to build DNS updater: <error>`.
 
@@ -80,7 +80,7 @@ Because `dns.record-deletion-failed` is logged at `debug`, a failed cleanup is n
 
 Some records stay in the zone and must be removed at the provider by hand:
 
-- The records of a domain that is deleted or switched back to manual DNS management, and the records of a type removed from `publishRecords`, as described in [Existing records](/docs/domains/dns-records#existing-records).
+- The records of a domain that is deleted or switched back to manual DNS management, and the records of a type removed from `publishRecords`, as described in [Existing records](/docs/server/dns/automatic#existing-records).
 - An `_acme-challenge` TXT record whose deletion failed. It does not affect later validations, because the next order for the name replaces it, but it remains for good once the domain is no longer renewed.
 - A DKIM record whose deletion failed when the retired key was finally deleted. The key is deleted anyway, so the record can remain.
 
@@ -89,6 +89,7 @@ Some records stay in the zone and must be removed at the provider by hand:
 Some failures are caused by the provider's own rules, or by other tools that write to the same zone:
 
 - **A CNAME conflicts with another record.** DNS does not allow a name that holds a CNAME to hold any other record. The provider therefore rejects the update when there is a CNAME at `_acme-challenge` or at the domain apex, or an existing record at `autoconfig`, `autodiscover`, `mta-sts` or `ua-auto-config`.
+- **`_domainkey` is delegated.** A zone that delegates `_domainkey` to another provider with NS records, for a service that hosts the DKIM keys for example, cannot hold the DKIM2 Domain Policy Record that the `dkim2Policy` type writes at `_domainkey.<domain>`. Remove `dkim2Policy` from `publishRecords` and publish the record in the delegated zone, as described in [Failures](/docs/server/dns/automatic#failures).
 - **Rate limits.** Providers limit API requests per minute or per day. A domain with many records, or several domains updated at once, can exceed the limit, and the provider's error comes back in the task's failure reason.
 - **TXT quoting.** Some control panels and APIs add quotes around TXT values, or require them. When a record looks correct in the panel but fails validation, compare the value returned by `dig` with the one in the domain's zone file.
 - **The provider does not support CAA.** DreamHost, IBM Cloud, AWS Lightsail and Nifcloud reject CAA and TLSA records, with `CAA records are not supported by <provider>`. Because `caa` is in the default `publishRecords`, the rejection fails the whole run. For these providers, remove `caa` and `tlsa` from the domain's `publishRecords`.

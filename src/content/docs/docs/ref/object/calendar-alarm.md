@@ -11,42 +11,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `allowExternalRcpts`
+### `allowExternalRcpts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allows calendar alarms to be sent to external recipients, enabling notifications to users outside the server
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enables the calendar alarms feature, allowing users to set alarms for events and receive notifications via e-mail
 
 
-##### `fromAddress`
+### `fromAddress`
 
 > Type: <code>EmailAddress?</code>
 >
 > Specifies the e-mail address that will appear in the 'From' field of calendar alarm e-mails, ensuring that users can reply to or contact the sender
 
 
-##### `fromName`
+### `fromName`
 
 > Type: <code>String</code> · default: `"Stalwart Calendar"`
 >
 > Specifies the name that will appear in the 'From' field of calendar alarm e-mails, providing a recognizable sender name for users
 
 
-##### `minTriggerInterval`
+### `minTriggerInterval`
 
 > Type: <code>Duration</code> · default: `3600000`
 >
 > Specifies the minimum interval for calendar alarms, ensuring that alarms are not triggered too frequently
 
 
-##### `template`
+### `template`
 
 > Type: <code>Html?</code> · [enterprise](/docs/server/enterprise)
 >

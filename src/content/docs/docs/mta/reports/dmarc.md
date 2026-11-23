@@ -46,7 +46,7 @@ The frequency values are constants, so they are written without quotes: `daily`,
 
 Within a report, each message has a disposition, which records what the receiver did with it: `none`, `pass`, `quarantine` or `reject`.
 
-Until they are sent, pending aggregate reports are DmarcInternalReport objects ([Queue and report management](/docs/mta/management#outgoing-reports)).
+Until they are sent, pending aggregate reports are DmarcInternalReport objects ([Queue and report management](/docs/mta/reports/management#outgoing-reports)).
 
 ## Failure reports
 

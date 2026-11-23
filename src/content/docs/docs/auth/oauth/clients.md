@@ -8,7 +8,7 @@ An OAuth client is an application that requests tokens from the authorization se
 
 - A client that an administrator registered is shown to the user as verified.
 - A client that registered itself is shown as unverified.
-- Only an installed application, or a client that a superuser has allowed the `full` scope and that the user has granted it, receives tokens with the account's full permissions.
+- Only an installed application, a client that a superuser has allowed the `full` scope, or a dynamically registered client that asked for it in its registration, receives tokens with the account's full permissions, and the last two only when the user has granted them.
 
 The client id presented in the authorization request determines which of these rules applies. A client id that matches none of the kinds described below is refused with `invalid_client`.
 
@@ -40,7 +40,7 @@ The redirect URI is where the browser delivers the authorization response. For a
 
 ### Registered clients
 
-Some clients need more than dynamic registration allows: https redirect URIs, a client secret, the device authorization grant, or a name that the user can trust. For these, an administrator creates an [OAuthClient](/docs/ref/object/o-auth-client). Registered clients are the right choice for web applications and services that integrate with the server. They are also the only kind that can use the device authorization grant.
+Some clients need more than dynamic registration allows: https redirect URIs, a client secret, or a name that the user can trust. For these, an administrator creates an [OAuthClient](/docs/ref/object/o-auth-client). Registered clients are the right choice for web applications and services that integrate with the server. Registered clients whose `grantTypes` include `deviceCode` can use the device authorization grant, and so can dynamically registered clients.
 
 ### First-party clients
 

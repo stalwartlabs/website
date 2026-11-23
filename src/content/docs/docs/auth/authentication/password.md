@@ -8,7 +8,7 @@ The password is the primary credential of a user account, and the one most clien
 
 For accounts of the internal directory, the server keeps the password itself. It stores the password as a hash in the account's Password credential, and it enforces a password policy whenever a password is set. A hash is the output of a one-way function: the server can check a password against it, but cannot recover the password from it.
 
-For accounts of an [LDAP or SQL directory](/docs/auth/backend/), the directory holds the password. The server verifies it against the directory in one of two ways: by binding to the directory as the user, or by comparing it with the hash the directory returns.
+For accounts of an [LDAP or SQL directory](/docs/auth/directories/), the directory holds the password. The server verifies it against the directory in one of two ways: by binding to the directory as the user, or by comparing it with the hash the directory returns.
 
 In every case except an LDAP bind, the server compares the password with a stored hash itself. It must therefore understand the format of that hash. This matters most when passwords are imported from another system, because those hashes were produced by other software.
 
@@ -82,4 +82,4 @@ App passwords and API keys have their own expiry dates, so an expired account pa
 
 The fourth is how many secondary credentials an account may hold. [`maxAppPasswords`](/docs/ref/object/authentication#maxapppasswords) and [`maxApiKeys`](/docs/ref/object/authentication#maxapikeys) set how many [app passwords](/docs/auth/authentication/app-password) and [API keys](/docs/auth/authentication/api-key) an account may have. A new installation allows <!-- default:Authentication.maxAppPasswords -->5<!-- /default --> app passwords and <!-- default:Authentication.maxApiKeys -->5<!-- /default --> API keys per account. An account's own `maxAppPasswords` and `maxApiKeys` quotas take precedence over these values ([Quotas](/docs/auth/authorization/quotas)).
 
-Some common policy rules are not available. The internal directory offers no password history, no reuse prevention and no character-class rules. Deployments that need them delegate authentication to an identity provider, through an [OpenID Connect](/docs/auth/backend/oidc) or [LDAP](/docs/auth/backend/ldap) directory, and enforce the policy there.
+Some common policy rules are not available. The internal directory offers no password history, no reuse prevention and no character-class rules. Deployments that need them delegate authentication to an identity provider, through an [OpenID Connect](/docs/auth/directories/oidc) or [LDAP](/docs/auth/directories/ldap) directory, and enforce the policy there.

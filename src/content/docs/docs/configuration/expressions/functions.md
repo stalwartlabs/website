@@ -12,7 +12,7 @@ A function is called by its name, followed by its arguments in parentheses:
 function_name(argument1, argument2, ...)
 ```
 
-An argument can be a literal value, a [context variable](/docs/configuration/variables), a capture group of a regular expression, or the result of another function call.
+An argument can be a literal value, a [context variable](/docs/configuration/expressions/variables), a capture group of a regular expression, or the result of another function call.
 
 Most functions operate only on their arguments. Some reach out to a directory, an in-memory store, a SQL database or the DNS resolver instead. Both kinds share the same call syntax, but the second kind can fail at runtime, as described in [Validation and evaluation](/docs/configuration/expressions/#validation-and-evaluation).
 

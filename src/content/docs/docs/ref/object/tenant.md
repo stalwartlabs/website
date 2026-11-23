@@ -15,49 +15,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · required
 >
 > Name of the tenant
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the tenant
 
 
-##### `logo`
+### `logo`
 
 > Type: <code>String?</code>
 >
 > URL or base64-encoded image representing the tenant
 
 
-##### `roles`
+### `roles`
 
 > Type: [<code>Roles</code>](#roles) · default: `{"@type":"Default"}`
 >
 > Roles assigned to this tenant
 
 
-##### `permissions`
+### `permissions`
 
 > Type: [<code>Permissions</code>](#permissions) · default: `{"@type":"Inherit"}`
 >
 > Permissions assigned to this tenant
 
 
-##### `quotas`
+### `quotas`
 
 > Type: <code>Map&lt;</code>[<code>TenantStorageQuota</code>](#tenantstoragequota)<code>, UnsignedInt&gt;</code>
 >
 > Quotas for different object types within this tenant
 
 
-##### `usedDiskQuota`
+### `usedDiskQuota`
 
 > Type: <code>Size</code> · server-set
 >
@@ -306,13 +306,13 @@ Role assignment for groups and tenants.
 
 
 
-#### CustomRoles
+### CustomRoles
 
 Custom role assignment with specific role references.
 
 
 
-##### `roleIds`
+#### `roleIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>Role</code>](/docs/ref/object/role)<code>&gt;&gt;</code>
 >
@@ -334,20 +334,20 @@ Permission assignment mode for accounts, groups, and tenants.
 
 
 
-#### PermissionsList
+### PermissionsList
 
 Explicit permission grants and denials.
 
 
 
-##### `enabledPermissions`
+#### `enabledPermissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >
 > List of permissions that are explicitly enabled.
 
 
-##### `disabledPermissions`
+#### `disabledPermissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >

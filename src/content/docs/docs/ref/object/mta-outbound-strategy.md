@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `connection`
+### `connection`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'default'"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueHostVariable`](/docs/ref/expression/variable/mta-queue-host-variable).
 
 
-##### `route`
+### `route`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'mx'","match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"}}}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueRcptVariable`](/docs/ref/expression/variable/mta-queue-rcpt-variable).
 
 
-##### `schedule`
+### `schedule`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'remote'","match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"'local'"},"1":{"if":"source == 'dsn'","then":"'dsn'"},"2":{"if":"source == 'report'","then":"'report'"}}}`
 >
@@ -38,7 +38,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueRcptVariable`](/docs/ref/expression/variable/mta-queue-rcpt-variable).
 
 
-##### `tls`
+### `tls`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'default'","match":{"0":{"if":"retry_num > 0 && last_error == 'tls'","then":"'invalid-tls'"}}}`
 >
@@ -155,14 +155,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -172,20 +172,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

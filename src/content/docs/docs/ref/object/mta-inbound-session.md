@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `maxDuration`
+### `maxDuration`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"10m"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaConnectionVariable`](/docs/ref/expression/variable/mta-connection-variable).
 
 
-##### `idleTimeout`
+### `idleTimeout`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"5m"}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaConnectionVariable`](/docs/ref/expression/variable/mta-connection-variable).
 
 
-##### `transferLimit`
+### `transferLimit`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"262144000"}`
 >
@@ -146,14 +146,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -163,20 +163,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

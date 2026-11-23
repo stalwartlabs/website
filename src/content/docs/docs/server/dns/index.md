@@ -12,8 +12,8 @@ Writing is optional. Stalwart can publish records to the zones of the domains it
 
 The two directions are configured separately, and the following pages describe each part:
 
+- [DNS records](/docs/server/dns/records) lists every record a mail domain needs, what each one does and the form Stalwart generates, whichever way the records are published.
 - [DNS resolver](/docs/server/dns/resolver) describes the resolver Stalwart uses for its own lookups, and how that choice affects DNSBL queries and DANE.
 - [DNS providers](/docs/server/dns/provider) describes the DnsServer objects, which hold the credentials for writing to a zone through a provider's API or through RFC 2136 dynamic updates, and lists the supported providers.
 - [DNS provider notes](/docs/server/dns/provider-notes) gives, for each provider, the permissions its credential needs, its timing, and the failures seen in practice.
-- [Automatic DNS records](/docs/domains/dns-records) describes how to enable automatic DNS management for a domain, which records it publishes and how it treats records that already exist.
-- [Setting up DNS](/docs/install/dns) explains what each record is for, for domains whose records are published by hand.
+- [Automatic DNS records](/docs/server/dns/automatic) describes how to enable automatic DNS management for a domain, which records it publishes and how it treats records that already exist.

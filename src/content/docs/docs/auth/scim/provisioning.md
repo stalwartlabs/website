@@ -8,7 +8,7 @@ When an external system owns the accounts of a domain, the server still needs a 
 
 Stalwart offers two provisioning models, and they differ in who initiates the transfer. With just-in-time provisioning, the server takes the initiative: it creates an account when it first needs one, from what the external directory returns. With SCIM provisioning, the identity provider takes the initiative: it sends each account to the server when the account is created upstream, and it sends every later change until the account is deleted.
 
-This page describes both models, explains why they cannot both be authoritative for one domain, and helps choose between them. It applies to every external directory: [OpenID Connect](/docs/auth/backend/oidc), [LDAP](/docs/auth/backend/ldap) and [SQL](/docs/auth/backend/sql).
+This page describes both models, explains why they cannot both be authoritative for one domain, and helps choose between them. It applies to every external directory: [OpenID Connect](/docs/auth/directories/oidc), [LDAP](/docs/auth/directories/ldap) and [SQL](/docs/auth/directories/sql).
 
 ## Just-in-time provisioning
 

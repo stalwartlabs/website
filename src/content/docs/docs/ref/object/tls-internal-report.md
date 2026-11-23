@@ -11,49 +11,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `policyIdentifiers`
+### `policyIdentifiers`
 
 > Type: <code>Set&lt;UnsignedInt&gt;</code>
 >
 > Identifiers for the TLS policies that generated this report
 
 
-##### `mailRua`
+### `mailRua`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code>
 >
 > Reporting email addresses from the TLS policy
 
 
-##### `httpRua`
+### `httpRua`
 
 > Type: <code>Set&lt;Uri&gt;</code>
 >
 > Reporting URIs from the TLS policy
 
 
-##### `report`
+### `report`
 
 > Type: [<code>TlsReport</code>](#tlsreport) · required
 >
 > TLS report content
 
 
-##### `domain`
+### `domain`
 
 > Type: <code>DomainName</code> · required
 >
 > Domain this report is associated with
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > When the report was created
 
 
-##### `deliverAt`
+### `deliverAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
@@ -240,42 +240,42 @@ Content of a TLS aggregate report.
 
 
 
-##### `organizationName`
+#### `organizationName`
 
 > Type: <code>String?</code>
 >
 > Name of the organization that generated the report
 
 
-##### `contactInfo`
+#### `contactInfo`
 
 > Type: <code>String?</code>
 >
 > Contact information for the reporting organization
 
 
-##### `reportId`
+#### `reportId`
 
 > Type: <code>String</code> · required
 >
 > Unique identifier for this report
 
 
-##### `dateRangeStart`
+#### `dateRangeStart`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Start of the reporting period
 
 
-##### `dateRangeEnd`
+#### `dateRangeEnd`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > End of the reporting period
 
 
-##### `policies`
+#### `policies`
 
 > Type: <code>List&lt;</code>[<code>TlsReportPolicy</code>](#tlsreportpolicy)<code>&gt;</code>
 >
@@ -285,55 +285,55 @@ Content of a TLS aggregate report.
 
 
 
-#### TlsReportPolicy
+### TlsReportPolicy
 
 TLS policy evaluation result for a specific domain.
 
 
 
-##### `policyType`
+#### `policyType`
 
 > Type: [<code>TlsPolicyType</code>](#tlspolicytype) · required
 >
 > Type of TLS policy that was evaluated
 
 
-##### `policyStrings`
+#### `policyStrings`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
 > Raw policy strings as retrieved
 
 
-##### `policyDomain`
+#### `policyDomain`
 
 > Type: <code>DomainName</code> · required
 >
 > Domain the policy applies to
 
 
-##### `mxHosts`
+#### `mxHosts`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
 > MX hostnames covered by the policy
 
 
-##### `totalSuccessfulSessions`
+#### `totalSuccessfulSessions`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of sessions that successfully established TLS
 
 
-##### `totalFailedSessions`
+#### `totalFailedSessions`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of sessions that failed TLS establishment
 
 
-##### `failureDetails`
+#### `failureDetails`
 
 > Type: <code>List&lt;</code>[<code>TlsFailureDetails</code>](#tlsfailuredetails)<code>&gt;</code>
 >
@@ -343,62 +343,62 @@ TLS policy evaluation result for a specific domain.
 
 
 
-##### TlsFailureDetails
+### TlsFailureDetails
 
 Details of a TLS failure encountered during delivery.
 
 
 
-##### `resultType`
+#### `resultType`
 
 > Type: [<code>TlsResultType</code>](#tlsresulttype) · required
 >
 > Type of failure encountered
 
 
-##### `sendingMtaIp`
+#### `sendingMtaIp`
 
 > Type: <code>IpAddr?</code>
 >
 > IP address of the sending mail server
 
 
-##### `receivingMxHostname`
+#### `receivingMxHostname`
 
 > Type: <code>String?</code>
 >
 > Hostname of the receiving mail server
 
 
-##### `receivingMxHelo`
+#### `receivingMxHelo`
 
 > Type: <code>String?</code>
 >
 > HELO/EHLO string of the receiving mail server
 
 
-##### `receivingIp`
+#### `receivingIp`
 
 > Type: <code>IpAddr?</code>
 >
 > IP address of the receiving mail server
 
 
-##### `failedSessionCount`
+#### `failedSessionCount`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of sessions that failed with this error
 
 
-##### `additionalInformation`
+#### `additionalInformation`
 
 > Type: <code>String?</code>
 >
 > Additional context about the failure
 
 
-##### `failureReasonCode`
+#### `failureReasonCode`
 
 > Type: <code>String?</code>
 >

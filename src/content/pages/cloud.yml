@@ -16,7 +16,8 @@ hero:
   titleHighlight: operated by us
   lead: >-
     We host, cluster and operate the same mail and collaboration server we
-    ship as Stalwart On-Premise (JMAP, IMAP, POP3, SMTP, CalDAV, CardDAV, WebDAV)
+    ship as Stalwart On-Premise (JMAP, IMAP, POP3, SMTP, CalDAV, CardDAV, WebDAV,
+    Microsoft Exchange)
     on infrastructure we maintain, with included migration help and
     Premium Support, plus optional SLA plans.
   ctas:
@@ -55,6 +56,7 @@ sections:
     bullets:
       - JMAP, IMAP4rev2, POP3 and SMTP submission for clients.
       - CalDAV, CardDAV and WebDAV (plus the JMAP equivalents).
+      - Microsoft Exchange protocols for Outlook and ActiveSync devices.
       - ManageSieve and Sieve scripting.
       - The full anti-spam pipeline, including the statistical classifier, DNSBLs, Pyzor and phishing protection.
       - Autoconfig and Autodiscover so end-user clients set themselves up.

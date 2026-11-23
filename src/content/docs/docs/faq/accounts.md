@@ -8,19 +8,19 @@ sidebar_position: 3
 
 ### Why is my internal domain name rejected?
 
-Stalwart accepts a domain name only when it ends in a recognised suffix. That is either a suffix on the Public Suffix List, the public registry of top-level and other registrable suffixes, or one of the reserved names `test`, `localhost`, `local`, `internal`, `lan`, `home`, `corp`, `intranet`, `private` and `localdomain`. Any other name is refused with `Invalid domain name`. No setting overrides the rule. See [Accepted domain names](/docs/domains/#accepted-domain-names).
+Stalwart accepts a domain name only when it ends in a recognised suffix. That is either a suffix on the Public Suffix List, the public registry of top-level and other registrable suffixes, or one of the reserved names `test`, `localhost`, `local`, `internal`, `lan`, `home`, `corp`, `intranet`, `private` and `localdomain`. Any other name is refused with `Invalid domain name`. No setting overrides the rule. See [Accepted domain names](/docs/email/domains#accepted-domain-names).
 
 ### What happens automatically when I add a domain?
 
 That depends on three settings of the [Domain](/docs/ref/object/domain) object, each chosen when the domain is created. `dkimManagement`, `certificateManagement` and `dnsManagement` decide whether the server looks after the domain's DKIM keys, its TLS certificate and its DNS records. Each is either `Automatic` or `Manual`.
 
-With automatic DKIM management, the server creates the signing keys and starts signing at once. Automatic certificate and DNS management depend on other configuration: they need an existing ACME provider and DNS provider, and once those are in place, the server obtains the certificate and publishes the DNS records itself. With manual management, the administrator provides the keys, the certificate or the records instead. See [Domain settings](/docs/domains/#domain-settings).
+With automatic DKIM management, the server creates the signing keys and starts signing at once. Automatic certificate and DNS management depend on other configuration: they need an existing ACME provider and DNS provider, and once those are in place, the server obtains the certificate and publishes the DNS records itself. With manual management, the administrator provides the keys, the certificate or the records instead. See [Domain settings](/docs/email/domains#domain-settings).
 
 ### Why can't I delete a domain ("objectIsLinked")?
 
 A domain cannot be deleted while other objects still refer to it. These are its DKIM signatures, the accounts, groups and mailing lists in the domain, aliases in the domain held by other accounts, and the server's default domain (`defaultDomainId` in [SystemSettings](/docs/ref/object/system-settings)).
 
-The deletion then fails with `objectIsLinked`. The error lists the objects that still refer to the domain, so the administrator knows which ones to delete or change first. Note that deleting a domain does not remove its records at the DNS provider. See [Deleting a domain](/docs/domains/#deleting-a-domain).
+The deletion then fails with `objectIsLinked`. The error lists the objects that still refer to the domain, so the administrator knows which ones to delete or change first. Note that deleting a domain does not remove its records at the DNS provider. See [Deleting a domain](/docs/email/domains#deleting-a-domain).
 
 ## Addresses and aliases
 
@@ -32,17 +32,17 @@ Each of the three is configured in a different place, because each works at a di
 - A catch-all address is set per domain, in `catchAllAddress`. It receives the mail for addresses of the domain that match no account, group or mailing list.
 - Plus addressing lets a user receive mail at variants such as `jane+news@example.com`. It is enabled by default and configured per domain in [`subAddressing`](/docs/ref/object/domain#subaddressing). In its `Enabled` mode, the server removes everything from the first `+` in the local part before it looks up the recipient. A `Custom` rule replaces this behaviour with an expression.
 
-See [Addresses, aliases and catch-all](/docs/domains/addresses).
+See [Addresses, aliases and catch-all](/docs/email/addresses/).
 
 ### Can two accounts share one address?
 
-No. Every address, whether primary or alias, belongs to exactly one account, group or mailing list. To deliver one address to several users, assign it to a group, whose members share its mailbox, or to a [mailing list](/docs/email/management/mailing-lists). See [Aliases](/docs/domains/addresses#aliases).
+No. Every address, whether primary or alias, belongs to exactly one account, group or mailing list. To deliver one address to several users, assign it to a group, whose members share its mailbox, or to a [mailing list](/docs/email/addresses/mailing-lists). See [Aliases](/docs/email/addresses/#aliases).
 
 ### Can users send from a domain alias?
 
 Yes, but with a limitation in authentication. A message sent from an alias domain is DKIM-signed with the keys of the primary domain, so its signature has `d=` set to the primary domain's name. That signature does not align with the alias domain in the `From` header, which means DMARC can pass for that mail only through SPF.
 
-Automatic DNS management, likewise, publishes records for the primary domain only. A domain that has to send under its own name, with its own DKIM keys, therefore needs its own Domain object rather than an alias. See [Domain aliases](/docs/domains/addresses#domain-aliases).
+Automatic DNS management, likewise, publishes records for the primary domain only. A domain that has to send under its own name, with its own DKIM keys, therefore needs its own Domain object rather than an alias. See [Domain aliases](/docs/email/addresses/#domain-aliases).
 
 ### How do I let a user send as a group or shared address?
 

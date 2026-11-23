@@ -55,7 +55,7 @@ For the domains it hosts, Stalwart can generate TLSA records from the certificat
 
 The records are generated for the MX host names in the domain, on port 25. They are also generated for the host names of the other services, on their own ports, such as 993 for IMAP and 465 for submission.
 
-Whether the records reach DNS depends on how the domain's DNS is managed. Stalwart publishes them only when the domain uses [automatic DNS management](/docs/domains/dns-records) and `tlsa` is included in its [`publishRecords`](/docs/ref/object/domain#publishrecords). The default set of `publishRecords` does not include it. With automatic DNS management, Stalwart also updates the records when a certificate is renewed.
+Whether the records reach DNS depends on how the domain's DNS is managed. Stalwart publishes them only when the domain uses [automatic DNS management](/docs/server/dns/automatic) and `tlsa` is included in its [`publishRecords`](/docs/ref/object/domain#publishrecords). The default set of `publishRecords` does not include it. With automatic DNS management, Stalwart also updates the records when a certificate is renewed.
 
 Without automatic DNS management, the generated records are listed in the domain's [`dnsZoneFile`](/docs/ref/object/domain#dnszonefile), and they must be published by hand. They must also be replaced each time a certificate's key changes, because a stale DANE-EE record makes every DANE-aware sender refuse to deliver.
 

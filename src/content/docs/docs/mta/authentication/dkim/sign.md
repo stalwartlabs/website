@@ -52,7 +52,7 @@ Each of these has a `dkimSignDomain` expression of its own. These messages carry
 
 ### Alias domains
 
-A message from an address in an alias domain is signed with the keys of the domain it is an alias of, and that domain appears in the `d=` tag. The signature therefore does not align with the `From` domain for [DMARC](/docs/mta/authentication/dmarc). When the mail of a domain must pass DMARC with DKIM alignment, that domain has to be a separate Domain object with its own keys ([Domain aliases](/docs/domains/addresses#domain-aliases)).
+A message from an address in an alias domain is signed with the keys of the domain it is an alias of, and that domain appears in the `d=` tag. The signature therefore does not align with the `From` domain for [DMARC](/docs/mta/authentication/dmarc). When the mail of a domain must pass DMARC with DKIM alignment, that domain has to be a separate Domain object with its own keys ([Domain aliases](/docs/email/addresses/#domain-aliases)).
 
 ## Signing keys
 
@@ -70,7 +70,7 @@ RSA-SHA1 is not available for signing, because [RFC 8301](https://www.rfc-editor
 
 ### Automatic key management
 
-Most domains do not need keys defined by hand. With [`dkimManagement`](/docs/ref/object/domain#dkimmanagement) set to `Automatic` on the Domain, Stalwart creates the keys. When the domain also uses [automatic DNS management](/docs/domains/dns-records), Stalwart publishes and rotates them as well. [DKIM key rotation](/docs/domains/dkim-rotation) describes the settings and the stages of a key. Without automatic DNS management, the keys sign mail at once but are not published or rotated. Receivers then cannot verify the signatures until the TXT records listed in the domain's [`dnsZoneFile`](/docs/ref/object/domain#dnszonefile) are added to the zone by hand.
+Most domains do not need keys defined by hand. With [`dkimManagement`](/docs/ref/object/domain#dkimmanagement) set to `Automatic` on the Domain, Stalwart creates the keys. When the domain also uses [automatic DNS management](/docs/server/dns/automatic), Stalwart publishes and rotates them as well. [DKIM key rotation](/docs/mta/authentication/dkim/rotation) describes the settings and the stages of a key. Without automatic DNS management, the keys sign mail at once but are not published or rotated. Receivers then cannot verify the signatures until the TXT records listed in the domain's [`dnsZoneFile`](/docs/ref/object/domain#dnszonefile) are added to the zone by hand.
 
 ### Defining a key manually
 

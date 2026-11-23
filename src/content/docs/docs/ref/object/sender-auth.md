@@ -11,14 +11,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `dkimStrict`
+### `dkimStrict`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to ignore insecure DKIM signatures such as those containing a length parameter
 
 
-##### `dkimVerify`
+### `dkimVerify`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"relaxed","match":{}}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaVerifyConstant`](/docs/ref/expression/constant/mta-verify-constant).
 
 
-##### `spfEhloVerify`
+### `spfEhloVerify`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"disable","match":{"0":{"if":"local_port == 25","then":"relaxed"}}}`
 >
@@ -40,7 +40,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaVerifyConstant`](/docs/ref/expression/constant/mta-verify-constant).
 
 
-##### `spfFromVerify`
+### `spfFromVerify`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"disable","match":{"0":{"if":"local_port == 25","then":"relaxed"}}}`
 >
@@ -51,7 +51,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaVerifyConstant`](/docs/ref/expression/constant/mta-verify-constant).
 
 
-##### `arcVerify`
+### `arcVerify`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"disable","match":{}}`
 >
@@ -62,7 +62,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaVerifyConstant`](/docs/ref/expression/constant/mta-verify-constant).
 
 
-##### `dmarcVerify`
+### `dmarcVerify`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"disable","match":{"0":{"if":"local_port == 25","then":"relaxed"}}}`
 >
@@ -73,7 +73,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaVerifyConstant`](/docs/ref/expression/constant/mta-verify-constant).
 
 
-##### `reverseIpVerify`
+### `reverseIpVerify`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"disable","match":{"0":{"if":"local_port == 25","then":"relaxed"}}}`
 >
@@ -190,14 +190,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -207,20 +207,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

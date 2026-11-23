@@ -14,9 +14,9 @@ The Enterprise edition adds the following features to the Community edition:
 
 - Multi-tenancy: [tenants](/docs/auth/authorization/tenants) with their own administrators, domains and quotas
 - [SCIM provisioning](/docs/auth/scim/) of accounts from an identity provider
-- [Per-domain directories](/docs/auth/backend/#per-domain-directories) and failover servers for LDAP directories
+- [Per-domain directories](/docs/auth/directories/#per-domain-directories) and failover servers for LDAP directories
 - [AI models](/docs/server/ai-models) for [AI spam classification](/docs/spamfilter/ai/) and the Sieve function `llm_prompt`, which sends a prompt to a model
-- Restoration of [deleted items](/docs/management/maintenance/deleted-items) and of [deleted accounts](/docs/auth/accounts/manage)
+- Restoration of [deleted items](/docs/storage/deleted-items) and of [deleted accounts](/docs/auth/accounts/manage)
 - [Stored metrics and traces](/docs/telemetry/history), the metrics dashboard, [live telemetry](/docs/telemetry/live) and [alerts](/docs/telemetry/alerts)
 - [Sharded blob and in-memory stores](/docs/storage/backends/composite), the sharded lookup store, and read replicas for PostgreSQL and MySQL data stores
 - [Logos](/docs/management/webui/branding) for the WebUI, per tenant and per domain, and custom templates for calendar alarm, scheduling and RSVP messages

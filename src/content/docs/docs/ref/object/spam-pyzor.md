@@ -11,49 +11,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `blockCount`
+### `blockCount`
 
 > Type: <code>UnsignedInt</code> · default: `5` · max: 1000 · min: 1
 >
 > The number of times the hash appears in the Pyzor blocklist
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to enable the Pyzor classifier. Pyzor is a collaborative, networked system to detect and report spam. Disabled by default.
 
 
-##### `host`
+### `host`
 
 > Type: <code>String</code> · default: `"public.pyzor.org"`
 >
 > The hostname of the Pyzor server
 
 
-##### `port`
+### `port`
 
 > Type: <code>UnsignedInt</code> · default: `24441` · max: 65535 · min: 100
 >
 > The port to connect to the Pyzor server
 
 
-##### `ratio`
+### `ratio`
 
 > Type: <code>Float</code> · default: `0.2` · max: 1 · min: 0
 >
 > The ratio of the number of times the hash appears in the Pyzor allowlist to the blocklist
 
 
-##### `timeout`
+### `timeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > The timeout for the Pyzor server. If the server does not respond within this time, the check is considered failed.
 
 
-##### `allowCount`
+### `allowCount`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 1000 · min: 1
 >

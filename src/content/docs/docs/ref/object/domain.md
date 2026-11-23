@@ -11,119 +11,119 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>DomainName</code> · required
 >
 > Domain name
 
 
-##### `aliases`
+### `aliases`
 
 > Type: <code>Set&lt;DomainName&gt;</code>
 >
 > List of additional domain names that are aliases of this domain
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether this domain is enabled
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · read-only · server-set
 >
 > Creation date of the domain
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the domain
 
 
-##### `logo`
+### `logo`
 
 > Type: <code>String?</code> · [enterprise](/docs/server/enterprise)
 >
 > URL or base64-encoded image representing the domain
 
 
-##### `certificateManagement`
+### `certificateManagement`
 
 > Type: [<code>CertificateManagement</code>](#certificatemanagement) · default: `{"@type":"Manual"}`
 >
 > Whether TLS certificates for this domain are managed manually or automatically by an ACME provider
 
 
-##### `dkimManagement`
+### `dkimManagement`
 
 > Type: [<code>DkimManagement</code>](#dkimmanagement) · default: `{"@type":"Automatic"}`
 >
 > Whether DKIM keys for this domain are managed manually or automatically by the server
 
 
-##### `dnsManagement`
+### `dnsManagement`
 
 > Type: [<code>DnsManagement</code>](#dnsmanagement) · default: `{"@type":"Manual"}`
 >
 > Whether DNS records for this domain are managed manually or automatically by a DNS provider
 
 
-##### `dnsZoneFile`
+### `dnsZoneFile`
 
 > Type: <code>Text</code> · server-set
 >
 > Current DNS zone data for the domain
 
 
-##### `memberTenantId`
+### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this domain belongs to
 
 
-##### `directoryId`
+### `directoryId`
 
 > Type: <code>Id&lt;</code>[<code>Directory</code>](/docs/ref/object/directory)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the directory where accounts for this domain are stored, or null to use the internal directory
 
 
-##### `catchAllAddress`
+### `catchAllAddress`
 
 > Type: <code>EmailAddress?</code>
 >
 > Catch-all email address that receives messages addressed to unknown local recipients
 
 
-##### `subAddressing`
+### `subAddressing`
 
 > Type: [<code>SubAddressing</code>](#subaddressing) · default: `{"@type":"Enabled"}`
 >
 > Whether sub-addressing (plus addressing) is enabled for the domain
 
 
-##### `allowRelaying`
+### `allowRelaying`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow relaying for non-local recipients, useful in split delivery scenarios
 
 
-##### `reportAddressUri`
+### `reportAddressUri`
 
 > Type: <code>String?</code> · default: `"mailto:postmaster"`
 >
 > Email address to receive DMARC, TLS-RPT and CAA reports for this domain, or null to not receive reports
 
 
-##### `allowScimProvisioning`
+### `allowScimProvisioning`
 
 > Type: <code>Boolean</code> · [enterprise](/docs/server/enterprise) · default: `false`
 >
@@ -378,20 +378,20 @@ Defines how TLS certificates for the domain are managed.
 
 
 
-#### CertificateManagementProperties
+### CertificateManagementProperties
 
 Automatic TLS certificate management settings using an ACME provider.
 
 
 
-##### `acmeProviderId`
+#### `acmeProviderId`
 
 > Type: <code>Id&lt;</code>[<code>AcmeProvider</code>](/docs/ref/object/acme-provider)<code>&gt;</code> · required
 >
 > Identifier for the ACME provider managing certificates for this domain
 
 
-##### `subjectAlternativeNames`
+#### `subjectAlternativeNames`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
@@ -416,20 +416,20 @@ Defines how DKIM keys for the domain are managed.
 
 
 
-#### DkimManagementProperties
+### DkimManagementProperties
 
 Automatic DKIM key generation and rotation settings.
 
 
 
-##### `algorithms`
+#### `algorithms`
 
 > Type: <code>Set&lt;</code>[<code>DkimSignatureType</code>](#dkimsignaturetype)<code>&gt;</code> · default: `{"Dkim1Ed25519Sha256":true,"Dkim1RsaSha256":true}`
 >
 > List of signing algorithms to use when generating new DKIM keys
 
 
-##### `selectorTemplate`
+#### `selectorTemplate`
 
 > Type: <code>String</code> · default: `"v{version}-{algorithm}-{date-%Y%m%d}"`
 >
@@ -442,21 +442,21 @@ Automatic DKIM key generation and rotation settings.
 > - `{random}`: random 8-character alphanumeric string
 
 
-##### `rotateAfter`
+#### `rotateAfter`
 
 > Type: <code>Duration</code> · default: `7776000000`
 >
 > How often to rotate DKIM keys. Requires automatic DNS management to be enabled for the domain.
 
 
-##### `retireAfter`
+#### `retireAfter`
 
 > Type: <code>Duration</code> · default: `604800000`
 >
 > How long to keep the old key's DNS record published after rotation before removing it. Requires automatic DNS management.
 
 
-##### `deleteAfter`
+#### `deleteAfter`
 
 > Type: <code>Duration</code> · default: `2592000000`
 >
@@ -477,31 +477,38 @@ Defines how DNS records for the domain are managed.
 
 
 
-#### DnsManagementProperties
+### DnsManagementProperties
 
 Automatic DNS record management settings using a DNS provider.
 
 
 
-##### `dnsServerId`
+#### `dnsServerId`
 
 > Type: <code>Id&lt;</code>[<code>DnsServer</code>](/docs/ref/object/dns-server)<code>&gt;</code> · required
 >
 > Identifier for the DNS server provider managing DNS records for this domain
 
 
-##### `origin`
+#### `origin`
 
 > Type: <code>String?</code>
 >
 > Origin domain used to determine the correct DNS zone for managing records. For example, if the domain is "sub.example.com" and DNS records should be managed in the "example.com" zone, set the origin to "example.com". Leave empty to use the domain name itself as the zone origin.
 
 
-##### `publishRecords`
+#### `publishRecords`
 
 > Type: <code>Set&lt;</code>[<code>DnsRecordType</code>](#dnsrecordtype)<code>&gt;</code> · default: `{"autoConfig":true,"autoConfigLegacy":true,"autoDiscover":true,"caa":true,"dkim":true,"dmarc":true,"mtaSts":true,"mx":true,"spf":true,"srv":true,"tlsRpt":true}` · min items: 1
 >
 > Which DNS record types should be automatically published and kept in sync
+
+
+#### `allowSubdomainSigning`
+
+> Type: <code>Boolean</code> · default: `true`
+>
+> Whether DKIM2 signatures made by a subdomain of this domain may make From addresses at this domain authentic. When disabled, this server does not DKIM2-sign messages from this domain with a subdomain, and the DKIM2 domain policy record is published with the strict flag when the dkim2Policy record type is selected. With manual DNS management, the policy record found in DNS decides instead
 
 
 
@@ -519,13 +526,13 @@ Defines sub-addressing (plus addressing) settings for the domain.
 
 
 
-#### SubAddressingCustom
+### SubAddressingCustom
 
 Custom sub-addressing rules for the domain.
 
 
 
-##### `customRule`
+#### `customRule`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -537,20 +544,20 @@ Custom sub-addressing rules for the domain.
 
 
 
-##### Expression
+### Expression
 
 A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -560,20 +567,20 @@ A conditional expression with match rules and a default value.
 
 
 
-##### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >
@@ -617,6 +624,7 @@ A single condition-result pair in an expression.
 | `autoConfig` | Autoconfig records |
 | `autoConfigLegacy` | Legacy Autoconfig records |
 | `autoDiscover` | Microsoft Autodiscover records |
+| `dkim2Policy` | DKIM2 domain policy record |
 
 
 ## Expression references

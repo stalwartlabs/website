@@ -50,7 +50,7 @@ Whether a connection counts as TLS affects the following:
 
 The effect on OAuth is easy to miss. `OAUTHBEARER` and `XOAUTH2` are neither offered nor accepted on a plain-text connection. Behind a proxy that terminates TLS without sending the SSL extension, mail clients therefore cannot sign in with OAuth.
 
-For HTTP, the flag sets the `is_tls` and `protocol` variables of the HTTP expressions, such as the [access control](/docs/http/access-control) rules. It also determines how the server derives the origin of the request for the OAuth pages and for the WebUI's discovery request.
+For HTTP, the flag sets the `is_tls` and `protocol` variables of the HTTP expressions, such as the [access control](/docs/server/http/access-control) rules. It also determines how the server derives the origin of the request for the OAuth pages and for the WebUI's discovery request.
 
 ## Proxy options
 

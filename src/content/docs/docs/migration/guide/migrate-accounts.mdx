@@ -24,17 +24,17 @@ The steps of an account move are ordered so that no mail and no change is lost:
 
 The commands below run on the Vandelay host. They need two things: the proxy's management API, and the passwords of two administrators. The passwords are kept in environment variables, so that they do not appear on command lines.
 
-The samples bind the management API to `127.0.0.1:9443` on the proxy host, so the Vandelay host reaches it through an SSH tunnel to the proxy host, here at `203.0.113.10`. The token file, `/etc/proxy/admin.token`, belongs to root and the `stalwart-proxy` group and is not readable by other users, so the SSH account on the proxy host has to be a member of that group (`sudo usermod -aG stalwart-proxy <user>` on the proxy host):
+The samples bind the management API to `127.0.0.1:9443` on the proxy host, so the Vandelay host reaches it through an SSH tunnel to the proxy host, here at `203.0.113.10`. The token file, `/etc/proxy/admin-token`, is readable only by the `stalwart-proxy` account, so the SSH account on the proxy host reads it with `sudo`, which must not ask for a password in a non-interactive SSH command:
 
 ```bash
 ssh -f -N -L 9443:127.0.0.1:9443 203.0.113.10
-TOKEN=$(ssh 203.0.113.10 cat /etc/proxy/admin.token)
-PROXY=https://127.0.0.1:9443
+TOKEN=$(ssh 203.0.113.10 sudo cat /etc/proxy/admin-token)
+PROXY=https://127.0.0.1:9443/api/v1
 export SOURCE_ADMIN_PASSWORD='<source administrator password>'
 export NEW_ADMIN_PASSWORD='<new deployment administrator password>'
 ```
 
-On the proxy host itself, the tunnel is not needed, and the token is read with `sudo cat /etc/proxy/admin.token`.
+On the proxy host itself, the tunnel is not needed, and the token is read with `sudo cat /etc/proxy/admin-token`.
 
 <Tabs syncKey="source">
 <TabItem label="Previous Stalwart versions">
@@ -44,7 +44,7 @@ Both servers advertise the public hostname as their URL. Vandelay's JMAP request
 ```bash
 admin_route() {
   curl -sk -X PUT -H "Authorization: Bearer $TOKEN" \
-    "$PROXY/mappings?identifier=admin&destination=$1"
+    -d "{\"destination\":\"$1\"}" "$PROXY/mappings/admin"
 }
 ```
 
@@ -59,7 +59,7 @@ The proxy may route HTTP by account instead, with the existing web server as the
 
 ```bash
 curl -sk -X PUT -H "Authorization: Bearer $TOKEN" \
-  "$PROXY/mappings?identifier=admin&destination=stalwart"
+  -d '{"destination":"stalwart"}' "$PROXY/mappings/admin"
 ```
 
 </TabItem>
@@ -297,15 +297,15 @@ The account now holds on the new deployment what the source held at the initial 
 ```bash
 for id in alice@example.org alice; do
   curl -sk -X PUT -H "Authorization: Bearer $TOKEN" \
-    "$PROXY/mappings?identifier=$id&destination=new"
+    -d '{"destination":"new"}' "$PROXY/mappings/$id"
   curl -sk -X POST -H "Authorization: Bearer $TOKEN" \
-    "$PROXY/connections/kick?identifier=$id"
+    -d "{\"identifier\":\"$id\"}" "$PROXY/connections/kick"
 done
 ```
 
 For a Dovecot and Postfix source, the destination is `stalwart`.
 
-A mapping change made through the management API takes effect for the account's next connection. `connections/kick` ends only the sessions of the exact identifier given, which is why both login forms are kicked.
+A mapping change made through the management API takes effect for the account's next connection. A kick ends only the sessions of the exact identifier given, which is why both login forms are kicked.
 
 From now on, the account is served by the new deployment for every protocol. Its inbound mail, which the new deployment has delivered locally since the account was created, becomes visible to the user.
 
@@ -392,7 +392,7 @@ curl -sk -X POST -H "Authorization: Bearer $TOKEN" "$PROXY/mappings/reload"
 curl -sk -X POST -H "Authorization: Bearer $TOKEN" "$PROXY/cache/invalidate"
 ```
 
-The second call clears the proxy's mapping cache, so that the new entries take effect at once. Then end each switched account's sessions with `connections/kick`.
+The second call clears the proxy's mapping cache, so that the new entries take effect at once. Then end each switched account's sessions with a kick, as in the switch above.
 
 Mail between the two groups of accounts needs attention while the migration runs. Mail that users still on the source send to accounts that have already moved is delivered on the source, where the moved accounts still exist, and it does not reach the new deployment. The catch-up import and export are therefore repeated for the moved accounts at intervals, for example after each batch, and once more for every account after the last one has moved. Each repeated run copies only what arrived on the source since the previous one.
 
@@ -405,9 +405,9 @@ An account can be returned to the source at any time before the source is decomm
 ```bash
 for id in alice@example.org alice; do
   curl -sk -X PUT -H "Authorization: Bearer $TOKEN" \
-    "$PROXY/mappings?identifier=$id&destination=old"
+    -d '{"destination":"old"}' "$PROXY/mappings/$id"
   curl -sk -X POST -H "Authorization: Bearer $TOKEN" \
-    "$PROXY/connections/kick?identifier=$id"
+    -d "{\"identifier\":\"$id\"}" "$PROXY/connections/kick"
 done
 ```
 

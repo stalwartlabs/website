@@ -24,56 +24,56 @@ Disabled
 URL Resource
 
 
-##### `refreshInterval`
+#### `refreshInterval`
 
 > Type: <code>Duration</code> · default: `86400000`
 >
 > How often to refresh the ASN/Geo data.
 
 
-##### `maxSize`
+#### `maxSize`
 
 > Type: <code>Size</code> · default: `104857600`
 >
 > Maximum size of the ASN/Geo data file.
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > Time after which the ASN/Geo resource fetch is considered failed.
 
 
-##### `asnUrls`
+#### `asnUrls`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
 > URLs to fetch CSV file containing the IP to ASN mappings.
 
 
-##### `geoUrls`
+#### `geoUrls`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
 > URLs to fetch CSV file containing the IP to country code mappings.
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid SSL certificates
 
 
-##### `httpAuth`
+#### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
@@ -86,42 +86,42 @@ URL Resource
 DNS Lookup
 
 
-##### `indexAsn`
+#### `indexAsn`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > The position of the ASN in the DNS TXT record.
 
 
-##### `indexAsnName`
+#### `indexAsnName`
 
 > Type: <code>UnsignedInt?</code>
 >
 > The position of the ASN Name in the DNS TXT record.
 
 
-##### `indexCountry`
+#### `indexCountry`
 
 > Type: <code>UnsignedInt?</code>
 >
 > The position of the country code in the DNS TXT record.
 
 
-##### `separator`
+#### `separator`
 
 > Type: <code>String</code> · default: `"|"`
 >
 > The separator character used in the DNS TXT record.
 
 
-##### `zoneIpV4`
+#### `zoneIpV4`
 
 > Type: <code>String</code> · required
 >
 > The DNS zone to query for IPv4 ASN and geolocation data.
 
 
-##### `zoneIpV6`
+#### `zoneIpV6`
 
 > Type: <code>String</code> · required
 >
@@ -241,20 +241,20 @@ Defines the HTTP authentication method to use for HTTP requests.
 
 
 
-#### HttpAuthBasic
+### HttpAuthBasic
 
 HTTP Basic authentication credentials.
 
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Username for HTTP Basic Authentication
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -264,7 +264,7 @@ HTTP Basic authentication credentials.
 
 
 
-##### SecretKey
+### SecretKey
 
 A secret value provided directly, from an environment variable, or from a file.
 
@@ -276,13 +276,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -292,13 +292,13 @@ A secret value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -308,13 +308,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -324,13 +324,13 @@ A secret value read from a file.
 
 
 
-#### HttpAuthBearer
+### HttpAuthBearer
 
 HTTP Bearer token authentication.
 
 
 
-##### `bearerToken`
+#### `bearerToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >

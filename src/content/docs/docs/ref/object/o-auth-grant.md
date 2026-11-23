@@ -11,56 +11,56 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `accountId`
+### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > Identifier for the account that granted the authorization
 
 
-##### `clientId`
+### `clientId`
 
 > Type: <code>String</code> · server-set
 >
 > Identifier of the OAuth client that received the authorization
 
 
-##### `clientName`
+### `clientName`
 
 > Type: <code>String?</code> · server-set
 >
 > Name of the application, as provided by the client or its administrator
 
 
-##### `clientKind`
+### `clientKind`
 
 > Type: [<code>OAuthClientKind</code>](#oauthclientkind) · server-set
 >
 > How the application was registered. Dynamically registered applications and Client ID Metadata Documents are not verified by an administrator.
 
 
-##### `scopes`
+### `scopes`
 
 > Type: <code>Set&lt;</code>[<code>OAuthScope</code>](#oauthscope)<code>&gt;</code> · server-set
 >
 > Services the application was given access to. First-party applications have full access to the account.
 
 
-##### `remoteIp`
+### `remoteIp`
 
 > Type: <code>IpAddr?</code> · server-set
 >
 > IP address from which the authorization was granted
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Date the authorization was granted
 
 
-##### `lastUsedAt`
+### `lastUsedAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >

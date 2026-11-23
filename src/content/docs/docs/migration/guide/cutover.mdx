@@ -21,7 +21,7 @@ A source prepared as described in [Previous Stalwart versions](/docs/migration/g
 
 1. On a Stalwart 0.16 source, run the commands that disable the inbound authentication checks and the EHLO requirement. When outbound mail is routed through the new deployment, also run the command that changes the routing rule, as described in [Previous Stalwart versions](/docs/migration/guide/configure-source/previous-stalwart#trusting-mail-relayed-from-the-new-deployment). Add `STALWART_INCLUDE_SECRETS=1` to the environment of the service as well, together with `STALWART_PUBLIC_URL` when the source needs it to advertise the public hostname. A Stalwart 0.15 source already holds these settings.
 2. Restart the source, so that the listener settings take effect together with the other settings. A reload is not sufficient for the listener settings.
-3. Start the proxy. It binds the public ports and resolves every account to the source, because the mapping file holds no account entries yet.
+3. Restart the proxy, for example with `systemctl restart proxy`, so that it reads the new configuration. It binds the public ports and resolves every account to the source, because the mapping file holds no account entries yet.
 4. Repoint the public hostname to the proxy, either by changing its DNS records or by moving the public address to the proxy host. Clients that still resolve the old address keep reaching the source directly. The source serves them, but they bypass the proxy's routing.
 
 </TabItem>
@@ -30,7 +30,7 @@ A source prepared as described in [Previous Stalwart versions](/docs/migration/g
 A [Dovecot and Postfix](/docs/migration/guide/configure-source/dovecot-postfix/) source keeps accepting direct connections throughout, so the order of the actions is not time-critical:
 
 1. Apply the staged settings with `doveadm reload` and `postfix reload` (on mailcow, by restarting the `dovecot-mailcow` container). The source keeps serving its clients.
-2. Start the proxy. It binds the public ports and resolves every account to the source, because the mapping file holds no account entries yet.
+2. Restart the proxy, for example with `systemctl restart proxy`, so that it reads the new configuration. It binds the public ports and resolves every account to the source, because the mapping file holds no account entries yet.
 3. Repoint the public hostname to the proxy, either by changing its DNS records or by moving the public address to the proxy host. The source still accepts direct connections, so clients that have not picked up the new address yet continue to be served.
 
 </TabItem>
@@ -40,16 +40,16 @@ From now on, inbound mail on port 25 reaches the new deployment through the prox
 
 ## Confirming that the proxy is healthy
 
-The first check is that the proxy itself is running and can reach both servers. The proxy's [management API](/docs/migration/proxy/management/api) confirms that the proxy started, and reports the state of both destinations.
+The first check is that the proxy itself is running and can reach both servers. The proxy's [management API](/docs/cluster/proxy/management/api) confirms that the proxy started, and reports the state of both destinations.
 
-Run the following commands on the proxy host. The API listens there, and the token file is readable only by root and the `stalwart-proxy` group:
+Run the following commands on the proxy host. The API listens there, and the token file is readable only by the `stalwart-proxy` account:
 
 ```bash
-TOKEN=$(sudo cat /etc/proxy/admin.token)
-curl -sk -H "Authorization: Bearer $TOKEN" https://127.0.0.1:9443/destinations
+TOKEN=$(sudo cat /etc/proxy/admin-token)
+curl -sk -H "Authorization: Bearer $TOKEN" https://127.0.0.1:9443/api/v1/destinations
 ```
 
-A destination that reports failures or `"down": true` cannot be reached from the proxy. The [proxy troubleshooting](/docs/migration/proxy/management/troubleshooting) page lists the causes. The proxy log also helps, since it records each backend connection and the routing decision behind it.
+A destination whose `health.state` is `degraded` or `down` cannot be reached from the proxy. The [proxy troubleshooting](/docs/cluster/proxy/management/troubleshooting) page lists the causes. The proxy log also helps, since it records each backend connection and the routing decision behind it.
 
 ## Testing each protocol
 

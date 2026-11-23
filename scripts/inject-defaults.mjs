@@ -54,7 +54,7 @@ const MARKER_HTML =
 const MARKER_MDX =
   /\{\/\*\s*default:([\w.]+)((?:\s+\w+=\w+)*)\s*\*\/\}([\s\S]*?)\{\/\*\s*\/default\s*\*\/\}/g;
 
-const FIELD_RE = /^#####\s+`([^`]+)`\s*$/;
+const FIELD_RE = /^#{3,6}\s+`([^`:\s]+)`\s*$/;
 const SECTION_RE = /^(#{2,4})\s+(.+?)\s*$/;
 const TYPE_LINE_RE = /^>\s*Type:\s*(.*?)\s*·\s*default:\s*`([^`]*)`/;
 

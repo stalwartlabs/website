@@ -11,49 +11,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `openTelemetry`
+### `openTelemetry`
 
 > Type: [<code>MetricsOtel</code>](#metricsotel) · default: `{"@type":"Disabled"}`
 >
 > OpenTelemetry metrics configuration
 
 
-##### `prometheus`
+### `prometheus`
 
 > Type: [<code>MetricsPrometheus</code>](#metricsprometheus) · default: `{"@type":"Disabled"}`
 >
 > Prometheus metrics endpoint configuration
 
 
-##### `metrics`
+### `metrics`
 
 > Type: <code>Set&lt;</code>[<code>MetricType</code>](/docs/ref/metrics)<code>&gt;</code>
 >
 > List of metrics to include or exclude based on filter mode
 
 
-##### `metricsPolicy`
+### `metricsPolicy`
 
 > Type: [<code>EventPolicy</code>](#eventpolicy) · default: `"exclude"`
 >
 > How to interpret the metrics list
 
 
-##### `serviceName`
+### `serviceName`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Service name reported to OpenTelemetry collectors by the metrics exporter and the OpenTelemetry tracers
 
 
-##### `serviceNamespace`
+### `serviceNamespace`
 
 > Type: <code>String?</code>
 >
 > Optional service namespace reported to OpenTelemetry collectors by the metrics exporter and the OpenTelemetry tracers
 
 
-##### `resourceAttributes`
+### `resourceAttributes`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
@@ -172,48 +172,48 @@ OpenTelemetry metrics configuration.
 
 
 
-#### MetricsOtelHttp
+### MetricsOtelHttp
 
 OpenTelemetry HTTP metrics exporter.
 
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · required
 >
 > Base URL of the OpenTelemetry collector; /v1/metrics is appended
 
 
-##### `interval`
+#### `interval`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How often metrics are exported to the OpenTelemetry collector
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry collector
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid SSL certificates
 
 
-##### `httpAuth`
+#### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
@@ -223,7 +223,7 @@ OpenTelemetry HTTP metrics exporter.
 
 
 
-##### HttpAuth
+### HttpAuth
 
 Defines the HTTP authentication method to use for HTTP requests.
 
@@ -235,20 +235,20 @@ Defines the HTTP authentication method to use for HTTP requests.
 
 
 
-##### HttpAuthBasic
+### HttpAuthBasic
 
 HTTP Basic authentication credentials.
 
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Username for HTTP Basic Authentication
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -258,7 +258,7 @@ HTTP Basic authentication credentials.
 
 
 
-##### SecretKey
+### SecretKey
 
 A secret value provided directly, from an environment variable, or from a file.
 
@@ -270,13 +270,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -286,13 +286,13 @@ A secret value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -302,13 +302,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -318,13 +318,13 @@ A secret value read from a file.
 
 
 
-##### HttpAuthBearer
+### HttpAuthBearer
 
 HTTP Bearer token authentication.
 
 
 
-##### `bearerToken`
+#### `bearerToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -334,48 +334,48 @@ HTTP Bearer token authentication.
 
 
 
-#### MetricsOtelGrpc
+### MetricsOtelGrpc
 
 OpenTelemetry gRPC metrics exporter.
 
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > URL of the OpenTelemetry collector; when unset, the collector on localhost port 4317 is used
 
 
-##### `interval`
+#### `interval`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How often metrics are exported to the OpenTelemetry collector
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry collector
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid SSL certificates
 
 
-##### `httpAuth`
+#### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
@@ -396,20 +396,20 @@ Prometheus metrics endpoint configuration.
 
 
 
-#### MetricsPrometheusProperties
+### MetricsPrometheusProperties
 
 Prometheus metrics endpoint authentication.
 
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > The Prometheus endpoint's secret for Basic authentication
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code>
 >
@@ -419,7 +419,7 @@ Prometheus metrics endpoint authentication.
 
 
 
-##### SecretKeyOptional
+### SecretKeyOptional
 
 An optional secret value, or none.
 

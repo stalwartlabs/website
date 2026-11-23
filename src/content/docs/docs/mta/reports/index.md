@@ -19,7 +19,7 @@ Stalwart takes part in this exchange in both directions. It sends reports about 
 
 Delivery status notifications go to the sender of each affected message. The other reports are different: DMARC, TLS, DKIM and SPF reports are sent only to domains that ask for them in their DNS records. DMARC reports are also never sent about mail whose DMARC domain is hosted on this server.
 
-Reports also arrive in the other direction. Other servers send DMARC and TLS aggregate reports, and feedback reports in the Abuse Reporting Format, to the domains hosted here. Stalwart recognises, analyses and stores these reports as described in [Analysis](/docs/mta/reports/analysis), and they can be viewed in the WebUI ([Queue and report management](/docs/mta/management)).
+Reports also arrive in the other direction. Other servers send DMARC and TLS aggregate reports, and feedback reports in the Abuse Reporting Format, to the domains hosted here. Stalwart recognises, analyses and stores these reports as described in [Analysis](/docs/mta/reports/analysis), and they can be viewed in the WebUI ([Management](/docs/mta/reports/management)).
 
 ## Shared settings
 

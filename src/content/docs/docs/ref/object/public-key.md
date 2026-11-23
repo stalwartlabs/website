@@ -11,91 +11,91 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `accountId`
+### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > Identifier for the account this public key belongs to
 
 
-##### `key`
+### `key`
 
 > Type: <code>Text</code> · required
 >
 > OpenPGP key or S/MIME certificate, armored, PEM, or binary encoded as base64
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >
 > Description of the public key
 
 
-##### `strictKeyWrapEncoding`
+### `strictKeyWrapEncoding`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use the RFC 5753 key wrap encoding for elliptic-curve S/MIME certificates; required by gpgsm and KMail, may not be readable by Microsoft Outlook
 
 
-##### `authenticatedEncryption`
+### `authenticatedEncryption`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > All mail clients holding the private key can read AES-GCM with RSA-OAEP. Applies to S/MIME RSA and elliptic-curve keys. Apple Mail and Thunderbird ESR cannot read it.
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the public key
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
 > Expiration date of the key, taken from the key itself
 
 
-##### `emailAddresses`
+### `emailAddresses`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code> · server-set
 >
 > Email addresses bound to the key, taken from the key itself
 
 
-##### `kind`
+### `kind`
 
 > Type: [<code>PublicKeyKind</code>](#publickeykind)<code>?</code> · server-set
 >
 > Type of key, taken from the key itself
 
 
-##### `keyType`
+### `keyType`
 
 > Type: <code>String?</code> · server-set
 >
 > Type of key and its encryption algorithms, taken from the key itself
 
 
-##### `fingerprints`
+### `fingerprints`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
 > Fingerprints of the keys or certificates used for encryption
 
 
-##### `capabilities`
+### `capabilities`
 
 > Type: <code>Set&lt;</code>[<code>PublicKeyCapability</code>](#publickeycapability)<code>&gt;</code> · server-set
 >
 > Encryption features supported by the key
 
 
-##### `warnings`
+### `warnings`
 
 > Type: <code>Set&lt;</code>[<code>PublicKeyWarning</code>](#publickeywarning)<code>&gt;</code> · server-set
 >

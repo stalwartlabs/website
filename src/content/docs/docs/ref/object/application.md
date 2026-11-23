@@ -11,56 +11,56 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether the application is enabled and should be served by the server
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >
 > A short description of the web application
 
 
-##### `resourceUrl`
+### `resourceUrl`
 
 > Type: <code>String</code> · required
 >
 > Override the URL to download application updates from.
 
 
-##### `urlPrefix`
+### `urlPrefix`
 
 > Type: <code>Set&lt;String&gt;</code> · min items: 1
 >
 > The URL prefixes to serve the application on. For example, if set to "/admin", the application will be accessible at http://server/admin.
 
 
-##### `autoUpdateInterval`
+### `autoUpdateInterval`
 
 > Type: <code>Duration</code> · default: `7776000000`
 >
 > How long a downloaded application bundle is kept in the blob store. Once it expires, the bundle is downloaded again the next time the application is loaded
 
 
-##### `unpackDirectory`
+### `unpackDirectory`
 
 > Type: <code>String?</code>
 >
 > The local path to unpack the application bundle to. If left empty, the application will be unpacked to /tmp.
 
 
-##### `oauthClientId`
+### `oauthClientId`
 
 > Type: <code>String?</code>
 >
 > Client identifier used when the domain is served by an external identity provider that does not support OAuth Client ID Metadata Documents. It must match a client registered with that provider. When the provider supports them, the application's metadata document URL is used instead.
 
 
-##### `oauthScopes`
+### `oauthScopes`
 
 > Type: <code>Set&lt;String&gt;</code> · max length: 128 · max items: 16
 >

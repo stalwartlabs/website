@@ -18,91 +18,91 @@ DnsServer is a **multi-variant** object: each instance has an `@type` discrimina
 RFC2136 (TSIG)
 
 
-##### `host`
+#### `host`
 
 > Type: <code>IpAddr</code> · required
 >
 > The IP address of the DNS server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `53` · max: 65535 · min: 1
 >
 > The port used to communicate with the DNS server
 
 
-##### `keyName`
+#### `keyName`
 
 > Type: <code>String</code> · required
 >
 > The key used to authenticate with the DNS server
 
 
-##### `key`
+#### `key`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `protocol`
+#### `protocol`
 
 > Type: [<code>IpProtocol</code>](#ipprotocol) · default: `"udp"`
 >
 > The protocol used to communicate with the DNS server
 
 
-##### `tsigAlgorithm`
+#### `tsigAlgorithm`
 
 > Type: [<code>TsigAlgorithm</code>](#tsigalgorithm) · default: `"hmac-sha512"`
 >
 > The TSIG algorithm used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -115,56 +115,56 @@ RFC2136 (TSIG)
 Cloudflare
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -177,56 +177,56 @@ Cloudflare
 DigitalOcean
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -239,56 +239,56 @@ DigitalOcean
 DeSEC
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -301,77 +301,77 @@ DeSEC
 OVH
 
 
-##### `applicationKey`
+#### `applicationKey`
 
 > Type: <code>String</code> · required
 >
 > The application key used to authenticate with the OVH DNS server
 
 
-##### `applicationSecret`
+#### `applicationSecret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The application secret used to authenticate with the OVH DNS server
 
 
-##### `consumerKey`
+#### `consumerKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The consumer key used to authenticate with the OVH DNS server
 
 
-##### `ovhEndpoint`
+#### `ovhEndpoint`
 
 > Type: [<code>OvhEndpoint</code>](#ovhendpoint) · default: `"ovh-eu"`
 >
 > Which OVH endpoint to use
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -384,56 +384,56 @@ OVH
 BunnyDNS
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -446,63 +446,63 @@ BunnyDNS
 Porkbun
 
 
-##### `apiKeyId`
+#### `apiKeyId`
 
 > Type: <code>String</code> · required
 >
 > The public API key identifier used to authenticate with Porkbun
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret API key used to authenticate with Porkbun
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -515,63 +515,63 @@ Porkbun
 DNSimple
 
 
-##### `token`
+#### `token`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The API token used to authenticate with DNSimple
 
 
-##### `accountIdentifier`
+#### `accountIdentifier`
 
 > Type: <code>String</code> · required
 >
 > The account ID used to authenticate with DNSimple
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -584,63 +584,63 @@ DNSimple
 Spaceship
 
 
-##### `apiKeyId`
+#### `apiKeyId`
 
 > Type: <code>String</code> · required
 >
 > The API key identifier used to authenticate with Spaceship
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -653,91 +653,91 @@ Spaceship
 AWS Route53
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > The AWS access key ID
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The AWS secret access key
 
 
-##### `sessionToken`
+#### `sessionToken`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Optional session token for temporary AWS credentials
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String</code> · default: `"us-east-1"`
 >
 > The AWS region
 
 
-##### `hostedZoneId`
+#### `hostedZoneId`
 
 > Type: <code>String?</code>
 >
 > Hosted zone ID to use (resolved automatically by name if not set)
 
 
-##### `privateZoneOnly`
+#### `privateZoneOnly`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to restrict zone resolution to private zones only
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -750,84 +750,84 @@ AWS Route53
 Google Cloud DNS
 
 
-##### `serviceAccountJson`
+#### `serviceAccountJson`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > Service account JSON credentials used to authenticate with Google Cloud
 
 
-##### `projectId`
+#### `projectId`
 
 > Type: <code>String</code> · required
 >
 > The Google Cloud project ID that owns the managed zone
 
 
-##### `managedZone`
+#### `managedZone`
 
 > Type: <code>String?</code>
 >
 > Managed zone name (resolved automatically by longest suffix match if not set)
 
 
-##### `privateZone`
+#### `privateZone`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to restrict zone resolution to private zones only
 
 
-##### `impersonateServiceAccount`
+#### `impersonateServiceAccount`
 
 > Type: <code>String?</code>
 >
 > Optional service account email to impersonate
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -840,84 +840,84 @@ Google Cloud DNS
 Alibaba Cloud DNS
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > The Alibaba Cloud access key ID
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The Alibaba Cloud access key secret
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String?</code>
 >
 > Optional regional endpoint (defaults to the global endpoint)
 
 
-##### `sessionToken`
+#### `sessionToken`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Optional STS security token for temporary credentials
 
 
-##### `line`
+#### `line`
 
 > Type: <code>String?</code>
 >
 > Optional ISP line identifier (used for split-resolution accounts)
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -930,56 +930,56 @@ Alibaba Cloud DNS
 ArvanCloud
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -992,70 +992,70 @@ ArvanCloud
 InterNetX AutoDNS
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > AutoDNS account username
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > AutoDNS account password
 
 
-##### `context`
+#### `context`
 
 > Type: <code>UnsignedInt?</code>
 >
 > Optional account context identifier
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1068,91 +1068,91 @@ InterNetX AutoDNS
 Microsoft Azure DNS
 
 
-##### `tenantId`
+#### `tenantId`
 
 > Type: <code>String</code> · required
 >
 > Azure Active Directory tenant ID
 
 
-##### `clientId`
+#### `clientId`
 
 > Type: <code>String</code> · required
 >
 > Application (client) ID
 
 
-##### `clientSecret`
+#### `clientSecret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Application client secret
 
 
-##### `subscriptionId`
+#### `subscriptionId`
 
 > Type: <code>String</code> · required
 >
 > Azure subscription ID that owns the DNS zone
 
 
-##### `resourceGroup`
+#### `resourceGroup`
 
 > Type: <code>String</code> · required
 >
 > Resource group that contains the DNS zone
 
 
-##### `environment`
+#### `environment`
 
 > Type: [<code>AzureEnvironment</code>](#azureenvironment) · default: `"public"`
 >
 > Azure cloud environment
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1165,63 +1165,63 @@ Microsoft Azure DNS
 Baidu Cloud DNS
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > Baidu Cloud access key ID
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Baidu Cloud secret key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1234,91 +1234,91 @@ Baidu Cloud DNS
 BlueCat Address Manager
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · required
 >
 > Base URL of the BlueCat Address Manager
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > BlueCat account username
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > BlueCat account password
 
 
-##### `configName`
+#### `configName`
 
 > Type: <code>String</code> · required
 >
 > BlueCat configuration name
 
 
-##### `viewName`
+#### `viewName`
 
 > Type: <code>String</code> · required
 >
 > BlueCat DNS view name
 
 
-##### `skipDeploy`
+#### `skipDeploy`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Skip deploying changes after applying them
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1331,70 +1331,70 @@ BlueCat Address Manager
 ClouDNS
 
 
-##### `authId`
+#### `authId`
 
 > Type: <code>String?</code>
 >
 > ClouDNS auth ID (use either auth-id or sub-auth-id)
 
 
-##### `subAuthId`
+#### `subAuthId`
 
 > Type: <code>String?</code>
 >
 > ClouDNS sub-auth ID
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > ClouDNS auth password
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1407,63 +1407,63 @@ ClouDNS
 Constellix
 
 
-##### `apiKeyId`
+#### `apiKeyId`
 
 > Type: <code>String</code> · required
 >
 > Constellix API key identifier
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Constellix secret key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1476,70 +1476,70 @@ Constellix
 cPanel
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · required
 >
 > Base URL of the cPanel server (e.g. https://host:2083)
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > cPanel account username
 
 
-##### `token`
+#### `token`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > cPanel API token
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1552,56 +1552,56 @@ cPanel
 DDNSS.de
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1614,63 +1614,63 @@ DDNSS.de
 DNS Made Easy
 
 
-##### `apiKeyId`
+#### `apiKeyId`
 
 > Type: <code>String</code> · required
 >
 > DNS Made Easy API key identifier
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > DNS Made Easy API secret
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1683,63 +1683,63 @@ DNS Made Easy
 Domeneshop
 
 
-##### `token`
+#### `token`
 
 > Type: <code>String</code> · required
 >
 > Domeneshop API token (the public half of the credential, paired with the API secret)
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Domeneshop API secret
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1752,56 +1752,56 @@ Domeneshop
 Dreamhost
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1814,56 +1814,56 @@ Dreamhost
 DuckDNS
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1876,56 +1876,56 @@ DuckDNS
 Dynu
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -1938,63 +1938,63 @@ Dynu
 EasyDNS
 
 
-##### `token`
+#### `token`
 
 > Type: <code>String</code> · required
 >
 > EasyDNS API token (the public half of the credential, paired with the key)
 
 
-##### `key`
+#### `key`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > EasyDNS key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2007,84 +2007,84 @@ EasyDNS
 Akamai EdgeDNS
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Akamai API host
 
 
-##### `clientToken`
+#### `clientToken`
 
 > Type: <code>String</code> · required
 >
 > Akamai client token
 
 
-##### `clientSecret`
+#### `clientSecret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Akamai client secret
 
 
-##### `accessToken`
+#### `accessToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Akamai access token
 
 
-##### `accountSwitchKey`
+#### `accountSwitchKey`
 
 > Type: <code>String?</code>
 >
 > Optional account switch key for managing multiple accounts
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2097,63 +2097,63 @@ Akamai EdgeDNS
 Exoscale
 
 
-##### `apiKeyId`
+#### `apiKeyId`
 
 > Type: <code>String</code> · required
 >
 > Exoscale API key identifier
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Exoscale API secret
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2166,56 +2166,56 @@ Exoscale
 freemyip.com
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2228,56 +2228,56 @@ freemyip.com
 Gandi LiveDNS v5
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2290,56 +2290,56 @@ Gandi LiveDNS v5
 Gcore
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2352,63 +2352,63 @@ Gcore
 GleSYS
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > GleSYS API username (the account or project name)
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > GleSYS API key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2421,63 +2421,63 @@ GleSYS
 GoDaddy
 
 
-##### `apiKeyId`
+#### `apiKeyId`
 
 > Type: <code>String</code> · required
 >
 > GoDaddy API key identifier
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > GoDaddy API secret
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2490,56 +2490,56 @@ GoDaddy
 Hetzner
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2552,56 +2552,56 @@ Hetzner
 hosting.de
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2614,56 +2614,56 @@ hosting.de
 Hostinger
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2676,70 +2676,70 @@ Hostinger
 Huawei Cloud DNS
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > Huawei Cloud access key ID
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Huawei Cloud secret key
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String</code> · default: `"ap-southeast-1"`
 >
 > Huawei Cloud region
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2752,56 +2752,56 @@ Huawei Cloud DNS
 Hurricane Electric
 
 
-##### `credentials`
+#### `credentials`
 
 > Type: <code>List&lt;</code>[<code>HurricaneCredential</code>](#hurricanecredential)<code>&gt;</code> · min items: 1
 >
 > Per-zone Hurricane Electric DDNS keys
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2814,63 +2814,63 @@ Hurricane Electric
 IBM Cloud
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > IBM Cloud account username
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > IBM Cloud API key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2883,91 +2883,91 @@ IBM Cloud
 Infoblox NIOS WAPI
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Infoblox grid master host
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt?</code> · max: 65535 · min: 1
 >
 > Optional port (defaults to 443)
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Infoblox account username
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Infoblox account password
 
 
-##### `wapiVersion`
+#### `wapiVersion`
 
 > Type: <code>String?</code>
 >
 > WAPI version to use (defaults to 2.11)
 
 
-##### `dnsView`
+#### `dnsView`
 
 > Type: <code>String?</code>
 >
 > DNS view name (defaults to External)
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -2980,56 +2980,56 @@ Infoblox NIOS WAPI
 Infomaniak
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3042,77 +3042,77 @@ Infomaniak
 INWX
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > INWX account username
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > INWX account password
 
 
-##### `sharedSecret`
+#### `sharedSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Optional shared secret for TOTP-based two-factor authentication
 
 
-##### `sandbox`
+#### `sandbox`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use the INWX sandbox API instead of production
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3125,56 +3125,56 @@ INWX
 IONOS
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3187,56 +3187,56 @@ IONOS
 IPv64
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3249,56 +3249,56 @@ IPv64
 Joker
 
 
-##### `auth`
+#### `auth`
 
 > Type: [<code>JokerAuth</code>](#jokerauth) · required
 >
 > Joker authentication method
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3311,84 +3311,84 @@ Joker
 AWS Lightsail
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > AWS access key ID
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > AWS secret access key
 
 
-##### `sessionToken`
+#### `sessionToken`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Optional session token for temporary AWS credentials
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String?</code>
 >
 > AWS region (defaults to us-east-1)
 
 
-##### `domain`
+#### `domain`
 
 > Type: <code>String?</code>
 >
 > Optional Lightsail domain name to scope record operations to
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3401,56 +3401,56 @@ AWS Lightsail
 Linode
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3463,63 +3463,63 @@ Linode
 LuaDNS
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > LuaDNS account email or username
 
 
-##### `token`
+#### `token`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > LuaDNS API token
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3532,63 +3532,63 @@ LuaDNS
 Mythic Beasts
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Mythic Beasts API key ID
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Mythic Beasts API key secret
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3601,77 +3601,77 @@ Mythic Beasts
 Namecheap
 
 
-##### `apiUser`
+#### `apiUser`
 
 > Type: <code>String</code> · required
 >
 > Namecheap API user
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Namecheap API key
 
 
-##### `clientIp`
+#### `clientIp`
 
 > Type: <code>String</code> · required
 >
 > Whitelisted client IP address registered with Namecheap
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String?</code>
 >
 > Optional account username (defaults to the API user)
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3684,63 +3684,63 @@ Namecheap
 Name.com
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Name.com account username
 
 
-##### `token`
+#### `token`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Name.com API token
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3753,56 +3753,56 @@ Name.com
 NameSilo
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3815,56 +3815,56 @@ NameSilo
 Netcup
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Netcup API key used to authenticate with the netcup REST API
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3877,56 +3877,56 @@ Netcup
 Netlify
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -3939,63 +3939,63 @@ Netlify
 Nifcloud
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > Nifcloud access key ID
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Nifcloud secret key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4008,56 +4008,56 @@ Nifcloud
 NS1
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4070,98 +4070,98 @@ NS1
 Oracle Cloud
 
 
-##### `tenancyOcid`
+#### `tenancyOcid`
 
 > Type: <code>String</code> · required
 >
 > Tenancy OCID
 
 
-##### `userOcid`
+#### `userOcid`
 
 > Type: <code>String</code> · required
 >
 > User OCID
 
 
-##### `fingerprint`
+#### `fingerprint`
 
 > Type: <code>String</code> · required
 >
 > API signing key fingerprint
 
 
-##### `privateKeyPem`
+#### `privateKeyPem`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > API signing private key in PEM format
 
 
-##### `privateKeyPassword`
+#### `privateKeyPassword`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Optional passphrase for the private key
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String</code> · required
 >
 > OCI region (e.g. us-ashburn-1)
 
 
-##### `compartmentOcid`
+#### `compartmentOcid`
 
 > Type: <code>String</code> · required
 >
 > Compartment OCID that owns the DNS zone
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4174,63 +4174,63 @@ Oracle Cloud
 Plesk
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · required
 >
 > Base URL of the Plesk server (e.g. https://host:8443)
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Plesk API key
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4243,56 +4243,56 @@ Plesk
 ANS SafeDNS
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4305,56 +4305,56 @@ ANS SafeDNS
 Scaleway
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4367,77 +4367,77 @@ Scaleway
 Tencent Cloud DNSPod
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > Tencent Cloud SecretId that identifies the API key
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Tencent Cloud secret key
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String?</code>
 >
 > Optional regional endpoint
 
 
-##### `sessionToken`
+#### `sessionToken`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Optional STS session token for temporary credentials
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4450,63 +4450,63 @@ Tencent Cloud DNSPod
 TransIP
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > TransIP account login
 
 
-##### `privateKeyPem`
+#### `privateKeyPem`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > TransIP private key in PEM format
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4519,70 +4519,70 @@ TransIP
 UltraDNS
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > UltraDNS account username
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > UltraDNS account password
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Optional REST API base URL override
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4595,63 +4595,63 @@ UltraDNS
 Vercel
 
 
-##### `token`
+#### `token`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Vercel auth token
 
 
-##### `teamId`
+#### `teamId`
 
 > Type: <code>String?</code>
 >
 > Optional team ID to scope API requests to
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4664,84 +4664,84 @@ Vercel
 Volcano Engine
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: <code>String</code> · required
 >
 > Volcengine access key ID
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Volcengine secret key
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String?</code>
 >
 > Optional regional endpoint
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String?</code>
 >
 > Optional API host override
 
 
-##### `scheme`
+#### `scheme`
 
 > Type: <code>String?</code>
 >
 > Optional URL scheme (http or https)
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4754,56 +4754,56 @@ Volcano Engine
 Vultr
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > The secret or token used to authenticate with the DNS server
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4816,63 +4816,63 @@ Vultr
 WebSupport
 
 
-##### `apiKeyId`
+#### `apiKeyId`
 
 > Type: <code>String</code> · required
 >
 > WebSupport API key identifier
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > WebSupport API secret
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4885,63 +4885,63 @@ WebSupport
 Yandex Cloud
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > Base64-encoded IAM service account key JSON
 
 
-##### `folderId`
+#### `folderId`
 
 > Type: <code>String</code> · required
 >
 > Yandex Cloud folder ID that owns the DNS zone
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -4954,70 +4954,70 @@ Yandex Cloud
 PowerDNS Authoritative
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > PowerDNS API key
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Base URL of the PowerDNS HTTP API (defaults to http://localhost:8081)
 
 
-##### `serverId`
+#### `serverId`
 
 > Type: <code>String?</code>
 >
 > PowerDNS server ID used in API paths (defaults to localhost)
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this DNS server
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DNS server belongs to
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for the DNS server
 
 
-##### `ttl`
+#### `ttl`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The TTL for new DNS record
 
 
-##### `pollInterval`
+#### `pollInterval`
 
 > Type: <code>Duration</code> · default: `15000`
 >
 > How often to check for DNS records to propagate
 
 
-##### `propagationTimeout`
+#### `propagationTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > How long to wait for DNS records to propagate
 
 
-##### `propagationDelay`
+#### `propagationDelay`
 
 > Type: <code>Duration?</code>
 >
@@ -5268,13 +5268,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -5284,13 +5284,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -5300,13 +5300,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -5341,13 +5341,13 @@ A secret text value provided directly, from an environment variable, or from a f
 
 
 
-#### SecretTextValue
+### SecretTextValue
 
 A secret text value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>Text</code> · required · secret
 >
@@ -5363,14 +5363,14 @@ Hurricane Electric per-zone DDNS credential.
 
 
 
-##### `zone`
+#### `zone`
 
 > Type: <code>DomainName</code> · required
 >
 > DNS zone (origin) the credential applies to
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -5391,13 +5391,13 @@ Joker DMAPI authentication credentials.
 
 
 
-#### JokerAuthApiKey
+### JokerAuthApiKey
 
 Joker API key authentication.
 
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -5407,20 +5407,20 @@ Joker API key authentication.
 
 
 
-#### JokerAuthUsernamePassword
+### JokerAuthUsernamePassword
 
 Joker username/password authentication.
 
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Joker DMAPI account username
 
 
-##### `password`
+#### `password`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >

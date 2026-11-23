@@ -11,42 +11,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `rua`
+### `rua`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code>
 >
 > Reporting email addresses from the DMARC policy
 
 
-##### `policyIdentifier`
+### `policyIdentifier`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Identifier for the DMARC policy that generated this report
 
 
-##### `report`
+### `report`
 
 > Type: [<code>DmarcReport</code>](#dmarcreport) · required
 >
 > DMARC report content
 
 
-##### `domain`
+### `domain`
 
 > Type: <code>DomainName</code> · required
 >
 > Domain this report is associated with
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > When the report was created
 
 
-##### `deliverAt`
+### `deliverAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
@@ -242,147 +242,147 @@ Content of a DMARC aggregate report.
 
 
 
-##### `version`
+#### `version`
 
 > Type: <code>Float</code> · default: `1.0`
 >
 > DMARC report format version
 
 
-##### `orgName`
+#### `orgName`
 
 > Type: <code>String</code> · required
 >
 > Name of the organization that generated the report
 
 
-##### `email`
+#### `email`
 
 > Type: <code>EmailAddress</code> · required
 >
 > Contact email address of the reporting organization
 
 
-##### `extraContactInfo`
+#### `extraContactInfo`
 
 > Type: <code>String?</code>
 >
 > Additional contact information for the reporting organization
 
 
-##### `reportId`
+#### `reportId`
 
 > Type: <code>String</code> · required
 >
 > Unique identifier for this report
 
 
-##### `dateRangeStart`
+#### `dateRangeStart`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Start of the reporting period
 
 
-##### `dateRangeEnd`
+#### `dateRangeEnd`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > End of the reporting period
 
 
-##### `errors`
+#### `errors`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
 > Errors encountered during report generation
 
 
-##### `policyDomain`
+#### `policyDomain`
 
 > Type: <code>String</code> · required
 >
 > Domain for which the DMARC policy is published
 
 
-##### `policyVersion`
+#### `policyVersion`
 
 > Type: <code>String?</code>
 >
 > Version of the published DMARC policy
 
 
-##### `policyAdkim`
+#### `policyAdkim`
 
 > Type: [<code>DmarcAlignment</code>](#dmarcalignment) · required
 >
 > DKIM alignment mode specified in the policy
 
 
-##### `policyAspf`
+#### `policyAspf`
 
 > Type: [<code>DmarcAlignment</code>](#dmarcalignment) · required
 >
 > SPF alignment mode specified in the policy
 
 
-##### `policyDisposition`
+#### `policyDisposition`
 
 > Type: [<code>DmarcDisposition</code>](#dmarcdisposition) · required
 >
 > Requested handling policy for failing messages
 
 
-##### `policySubdomainDisposition`
+#### `policySubdomainDisposition`
 
 > Type: [<code>DmarcDisposition</code>](#dmarcdisposition) · required
 >
 > Requested handling policy for failing messages from subdomains
 
 
-##### `policyTestingMode`
+#### `policyTestingMode`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether the policy is in testing mode
 
 
-##### `policyFailureReportingOptions`
+#### `policyFailureReportingOptions`
 
 > Type: <code>Set&lt;</code>[<code>FailureReportingOption</code>](#failurereportingoption)<code>&gt;</code>
 >
 > Conditions under which failure reports should be generated
 
 
-##### `records`
+#### `records`
 
 > Type: <code>List&lt;</code>[<code>DmarcReportRecord</code>](#dmarcreportrecord)<code>&gt;</code>
 >
 > Aggregated authentication results grouped by source
 
 
-##### `extensions`
+#### `extensions`
 
 > Type: <code>List&lt;</code>[<code>DmarcExtension</code>](#dmarcextension)<code>&gt;</code>
 >
 > Custom vendor-specific extensions to the report
 
 
-##### `generator`
+#### `generator`
 
 > Type: <code>String?</code>
 >
 > Name and version of the software that generated the report
 
 
-##### `policyNp`
+#### `policyNp`
 
 > Type: [<code>DmarcDisposition</code>](#dmarcdisposition) · default: `"unspecified"`
 >
 > Requested handling policy for failing messages from non-existent subdomains
 
 
-##### `policyDiscoveryMethod`
+#### `policyDiscoveryMethod`
 
 > Type: [<code>DmarcDiscovery</code>](#dmarcdiscovery) · default: `"unspecified"`
 >
@@ -392,90 +392,90 @@ Content of a DMARC aggregate report.
 
 
 
-#### DmarcReportRecord
+### DmarcReportRecord
 
 An aggregated authentication result record from a single source.
 
 
 
-##### `sourceIp`
+#### `sourceIp`
 
 > Type: <code>IpAddr?</code>
 >
 > IP address of the sending mail server
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of messages from this source matching this result
 
 
-##### `evaluatedDisposition`
+#### `evaluatedDisposition`
 
 > Type: [<code>DmarcActionDisposition</code>](#dmarcactiondisposition) · required
 >
 > Action taken on the messages
 
 
-##### `evaluatedDkim`
+#### `evaluatedDkim`
 
 > Type: [<code>DmarcResult</code>](#dmarcresult) · required
 >
 > DMARC result based on DKIM authentication
 
 
-##### `evaluatedSpf`
+#### `evaluatedSpf`
 
 > Type: [<code>DmarcResult</code>](#dmarcresult) · required
 >
 > DMARC result based on SPF authentication
 
 
-##### `policyOverrideReasons`
+#### `policyOverrideReasons`
 
 > Type: <code>List&lt;</code>[<code>DmarcPolicyOverrideReason</code>](#dmarcpolicyoverridereason)<code>&gt;</code>
 >
 > Reasons why the evaluated disposition differs from the published policy
 
 
-##### `envelopeTo`
+#### `envelopeTo`
 
 > Type: <code>String?</code>
 >
 > Envelope recipient domain
 
 
-##### `envelopeFrom`
+#### `envelopeFrom`
 
 > Type: <code>String</code> · required
 >
 > Envelope sender domain (MAIL FROM)
 
 
-##### `headerFrom`
+#### `headerFrom`
 
 > Type: <code>String</code> · required
 >
 > Domain from the message From header
 
 
-##### `dkimResults`
+#### `dkimResults`
 
 > Type: <code>List&lt;</code>[<code>DmarcDkimResult</code>](#dmarcdkimresult)<code>&gt;</code>
 >
 > DKIM authentication results for the messages
 
 
-##### `spfResults`
+#### `spfResults`
 
 > Type: <code>List&lt;</code>[<code>DmarcSpfResult</code>](#dmarcspfresult)<code>&gt;</code>
 >
 > SPF authentication results for the messages
 
 
-##### `extensions`
+#### `extensions`
 
 > Type: <code>List&lt;</code>[<code>DmarcExtension</code>](#dmarcextension)<code>&gt;</code>
 >
@@ -485,20 +485,20 @@ An aggregated authentication result record from a single source.
 
 
 
-##### DmarcPolicyOverrideReason
+### DmarcPolicyOverrideReason
 
 Reason for a DMARC policy override.
 
 
 
-##### `overrideType`
+#### `overrideType`
 
 > Type: [<code>DmarcPolicyOverride</code>](#dmarcpolicyoverride) · required
 >
 > Type of policy override applied
 
 
-##### `comment`
+#### `comment`
 
 > Type: <code>String?</code>
 >
@@ -508,34 +508,34 @@ Reason for a DMARC policy override.
 
 
 
-##### DmarcDkimResult
+### DmarcDkimResult
 
 DKIM authentication result within a DMARC report record.
 
 
 
-##### `domain`
+#### `domain`
 
 > Type: <code>DomainName</code> · required
 >
 > Domain that signed the message
 
 
-##### `selector`
+#### `selector`
 
 > Type: <code>String</code> · required
 >
 > DKIM selector used for signing
 
 
-##### `result`
+#### `result`
 
 > Type: [<code>DkimAuthResult</code>](#dkimauthresult) · required
 >
 > DKIM verification result
 
 
-##### `humanResult`
+#### `humanResult`
 
 > Type: <code>String?</code>
 >
@@ -545,34 +545,34 @@ DKIM authentication result within a DMARC report record.
 
 
 
-##### DmarcSpfResult
+### DmarcSpfResult
 
 SPF authentication result within a DMARC report record.
 
 
 
-##### `domain`
+#### `domain`
 
 > Type: <code>DomainName</code> · required
 >
 > Domain checked for SPF
 
 
-##### `scope`
+#### `scope`
 
 > Type: [<code>SpfDomainScope</code>](#spfdomainscope) · required
 >
 > Which identity was checked
 
 
-##### `result`
+#### `result`
 
 > Type: [<code>SpfAuthResult</code>](#spfauthresult) · required
 >
 > SPF verification result
 
 
-##### `humanResult`
+#### `humanResult`
 
 > Type: <code>String?</code>
 >
@@ -582,20 +582,20 @@ SPF authentication result within a DMARC report record.
 
 
 
-##### DmarcExtension
+### DmarcExtension
 
 A vendor-specific extension in a DMARC report.
 
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Extension identifier
 
 
-##### `definition`
+#### `definition`
 
 > Type: <code>String</code> · required
 >

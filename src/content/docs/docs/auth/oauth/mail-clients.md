@@ -79,7 +79,7 @@ For `OAUTHBEARER`, the error document has this form:
 The `openid-configuration` member tells the client where to obtain a new token. It is optional in RFC 7628 but required by the open public clients profile. Its value depends on who serves the account:
 
 - For accounts of the built-in server, it is `<public URL>/.well-known/openid-configuration`. It is omitted when no public https URL is set, as in recovery mode.
-- For a domain served by an [OpenID Connect directory](/docs/auth/backend/oidc), it is the URL from which Stalwart read the identity provider's metadata. That is either the provider's RFC 8414 authorization server metadata or its OpenID Connect discovery document.
+- For a domain served by an [OpenID Connect directory](/docs/auth/directories/oidc), it is the URL from which Stalwart read the identity provider's metadata. That is either the provider's RFC 8414 authorization server metadata or its OpenID Connect discovery document.
 
 `XOAUTH2` failures use a different format, `{"status":"401","schemes":"Bearer","scope":"urn:ietf:params:oauth:scope:mail"}`. The status is `403` for a token without the `mail` scope.
 
@@ -95,8 +95,8 @@ An application that supports neither `OAUTHBEARER` nor `XOAUTH2` signs in with a
 
 ## Domains served by an external identity provider
 
-For a domain whose accounts are in an [OpenID Connect directory](/docs/auth/backend/oidc), the external identity provider is the authorization server. Stalwart does not broker the sign-in. The application discovers the provider, registers with it and obtains its tokens there, and Stalwart only validates them.
+For a domain whose accounts are in an [OpenID Connect directory](/docs/auth/directories/oidc), the external identity provider is the authorization server. Stalwart does not broker the sign-in. The application discovers the provider, registers with it and obtains its tokens there, and Stalwart only validates them.
 
 Whether mail applications are told about OAuth depends on the provider. When the provider's metadata conforms to the open public clients profile, the PACC document of these domains advertises OAuth with the provider's issuer. Otherwise, the PACC document advertises password authentication only, and the server logs a warning at startup.
 
-Most external providers do not yet implement the profile in full. With such a provider, OAuth applications that rely on the profile, Apple Mail among them, do not work with these domains. The compatibility settings of the OpenID Connect directory let web clients such as the WebUI sign in, but they cannot help an application whose registration or discovery the provider does not support. The [caution on the directory page](/docs/auth/backend/oidc) describes the consequences.
+Most external providers do not yet implement the profile in full. With such a provider, OAuth applications that rely on the profile, Apple Mail among them, do not work with these domains. The compatibility settings of the OpenID Connect directory let web clients such as the WebUI sign in, but they cannot help an application whose registration or discovery the provider does not support. The [caution on the directory page](/docs/auth/directories/oidc) describes the consequences.

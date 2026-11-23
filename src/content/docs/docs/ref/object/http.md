@@ -11,21 +11,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `rateLimitAuthenticated`
+### `rateLimitAuthenticated`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":1000,"period":60000}`
 >
 > Specifies the request rate limit for authenticated users
 
 
-##### `rateLimitAnonymous`
+### `rateLimitAnonymous`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":100,"period":60000}`
 >
 > Specifies the request rate limit for unauthenticated users
 
 
-##### `allowedEndpoints`
+### `allowedEndpoints`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"200"}`
 >
@@ -34,42 +34,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`HttpVariable`](/docs/ref/expression/variable/http-variable).
 
 
-##### `enableHsts`
+### `enableHsts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Specifies whether to enable HTTP Strict Transport Security for the HTTP server.
 
 
-##### `usePermissiveCors`
+### `usePermissiveCors`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Specifies whether to allow all origins in the CORS policy for the HTTP server
 
 
-##### `responseHeaders`
+### `responseHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in HTTP responses
 
 
-##### `clientIpSource`
+### `clientIpSource`
 
 > Type: [<code>ClientIpSource</code>](#clientipsource) · default: `"peer"`
 >
 > Specifies where the client's IP address is obtained from. When a forwarding header is selected, the listener must only be reachable through the trusted proxies, since any client that connects directly can claim an arbitrary address.
 
 
-##### `forwardedHops`
+### `forwardedHops`
 
 > Type: <code>UnsignedInt</code> · default: `1` · min: 1 · max: 16
 >
 > Number of trusted proxy entries appended to the forwarding header; the client address is taken this many entries from the right.
 
 
-##### `redirectRoot`
+### `redirectRoot`
 
 > Type: <code>String?</code> · default: `"/account"`
 >
@@ -182,14 +182,14 @@ Defines a rate limit as a count over a time period.
 
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0` · min: 1 · max: 1000000
 >
 > Count
 
 
-##### `period`
+#### `period`
 
 > Type: <code>Duration</code> · default: `0` · min: 1
 >
@@ -205,14 +205,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -222,20 +222,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

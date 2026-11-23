@@ -4,7 +4,7 @@ title: "Values"
 description: "Literal values, variables, capture groups and string composition in expressions."
 ---
 
-Every expression ends in a value: the route a message takes, the tag a rule adds, the address a recipient is rewritten to. These values are assembled from three sources. Literal strings and numbers are written into the expression itself. [Context variables](/docs/configuration/variables) supply the data of the current operation. The capture groups of a preceding regular expression match supply parts of a string that the expression has examined. This page describes each source, and how they are combined.
+Every expression ends in a value: the route a message takes, the tag a rule adds, the address a recipient is rewritten to. These values are assembled from three sources. Literal strings and numbers are written into the expression itself. [Context variables](/docs/configuration/expressions/variables) supply the data of the current operation. The capture groups of a preceding regular expression match supply parts of a string that the expression has examined. This page describes each source, and how they are combined.
 
 ## Literals
 
@@ -16,7 +16,7 @@ Array literals use square brackets, with the elements separated by commas: `[pla
 
 ## Context variables
 
-Context variables are referenced by name, without any prefix. Which variables are available depends on the setting that evaluates the expression, and [Variables](/docs/configuration/variables) lists them per context. A variable reference may appear anywhere a value is expected, including inside function arguments and concatenations. The following expression builds a store name from a variable:
+Context variables are referenced by name, without any prefix. Which variables are available depends on the setting that evaluates the expression, and [Variables](/docs/configuration/expressions/variables) lists them per context. A variable reference may appear anywhere a value is expected, including inside function arguments and concatenations. The following expression builds a store name from a variable:
 
 ```json
 {"else": "'sql_' + listener"}

@@ -25,7 +25,7 @@ sections:
     body: >-
       Stalwart is a single product that covers the mail and
       collaboration protocols end to end (JMAP, IMAP, POP3, SMTP,
-      CalDAV, CardDAV and WebDAV), with a built-in spam and phishing
+      CalDAV, CardDAV, WebDAV and Microsoft Exchange), with a built-in spam and phishing
       filter and a configuration model that an administrator can read
       in one sitting. It is dual-licensed: a free [Community edition](/open-source)
       under AGPL-3.0 and a commercial [Enterprise edition](/enterprise)

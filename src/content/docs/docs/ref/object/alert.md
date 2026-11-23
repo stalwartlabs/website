@@ -15,28 +15,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `condition`
+### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
 > The condition that triggers the alert.
 
 
-##### `emailAlert`
+### `emailAlert`
 
 > Type: [<code>AlertEmail</code>](#alertemail) · default: `{"@type":"Disabled"}`
 >
 > Email notification settings
 
 
-##### `eventAlert`
+### `eventAlert`
 
 > Type: [<code>AlertEvent</code>](#alertevent) · default: `{"@type":"Disabled"}`
 >
 > Event notification settings
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -275,14 +275,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -292,20 +292,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >
@@ -326,41 +326,41 @@ Defines email notification settings for alerts.
 
 
 
-#### AlertEmailProperties
+### AlertEmailProperties
 
 Alert email notification settings.
 
 
 
-##### `body`
+#### `body`
 
 > Type: <code>Text</code> · required
 >
 > The body of the email
 
 
-##### `fromAddress`
+#### `fromAddress`
 
 > Type: <code>EmailAddress</code> · required
 >
 > The email address of the sender
 
 
-##### `fromName`
+#### `fromName`
 
 > Type: <code>String?</code>
 >
 > The name of the sender
 
 
-##### `subject`
+#### `subject`
 
 > Type: <code>String</code> · required
 >
 > The subject of the email
 
 
-##### `to`
+#### `to`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code> · min items: 1
 >
@@ -381,13 +381,13 @@ Defines event notification settings for alerts.
 
 
 
-#### AlertEventProperties
+### AlertEventProperties
 
 Alert event notification settings.
 
 
 
-##### `eventMessage`
+#### `eventMessage`
 
 > Type: <code>Text?</code>
 >

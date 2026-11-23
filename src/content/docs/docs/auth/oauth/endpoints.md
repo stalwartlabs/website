@@ -37,7 +37,7 @@ The authorization server endpoints are the ones that take part in obtaining, che
 
 ### `/device`
 
-This page is where a user enters the code shown by a device in the device authorization flow. The link in `verification_uri_complete`, `<public URL>/device/?code=<user code>`, opens it with the code already filled in. The link is built from the server's public https URL, whatever host the request was sent to. The page cannot be embedded in a frame.
+This page is where a user enters the code shown by a device in the device authorization flow. The link in `verification_uri_complete`, `<public URL>/device/?code=<user code>`, opens it with the code already filled in. The link is built from the server's public https URL, whatever host the request was sent to. In [bootstrap](/docs/configuration/bootstrap-mode) and [recovery](/docs/configuration/recovery-mode) mode it uses the address the request reached instead, so that the page is reachable on the setup port. The page cannot be embedded in a frame.
 
 ### `/auth/token`
 
@@ -45,7 +45,7 @@ The token endpoint serves three grants: `authorization_code`, `refresh_token` an
 
 ### `/auth/device`
 
-This endpoint starts the device authorization flow for a registered client whose `grantTypes` include `deviceCode`. The response contains `device_code`, `user_code`, `verification_uri` (`<public URL>/device`), `verification_uri_complete` and an `interval` of 5 seconds.
+This endpoint starts the device authorization flow for a registered client whose `grantTypes` include `deviceCode`, or for a dynamically registered client. The response contains `device_code`, `user_code`, `verification_uri` (`<public URL>/device`), `verification_uri_complete` and an `interval` of 5 seconds.
 
 ### `/auth/revoke`
 
@@ -117,7 +117,7 @@ It adds the members that OpenID Connect defines: `userinfo_endpoint`, `jwks_uri`
 
 This document is the protected resource metadata of [RFC 9728](https://www.rfc-editor.org/rfc/rfc9728). A resource server publishes it to tell clients which authorization server issues tokens for it. The response contains `resource`, `authorization_servers`, `scopes_supported` and `bearer_methods_supported: ["header"]`.
 
-The path-inserted form `/.well-known/oauth-protected-resource/<path>` describes the resource `https://<host>/<path>`. The document is served only on the server's trusted hosts, and other hosts receive `404`. For a host whose domain is served by an [OpenID Connect directory](/docs/auth/backend/oidc), `authorization_servers` names the issuer of the external provider, because that provider issues the tokens.
+The path-inserted form `/.well-known/oauth-protected-resource/<path>` describes the resource `https://<host>/<path>`. The document is served only on the server's trusted hosts, and other hosts receive `404`. For a host whose domain is served by an [OpenID Connect directory](/docs/auth/directories/oidc), `authorization_servers` names the issuer of the external provider, because that provider issues the tokens.
 
 ### `/<prefix>/oauth-client.json`
 

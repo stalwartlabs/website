@@ -22,63 +22,63 @@ ArchivedItem is a **multi-variant** object: each instance has an `@type` discrim
 Archived Email message
 
 
-##### `from`
+#### `from`
 
 > Type: <code>String</code> · required
 >
 > Sender of the archived email message
 
 
-##### `subject`
+#### `subject`
 
 > Type: <code>String</code> · required
 >
 > Subject of the archived email message
 
 
-##### `receivedAt`
+#### `receivedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Received date of the archived email message
 
 
-##### `size`
+#### `size`
 
 > Type: <code>Size</code> · read-only · default: `0`
 >
 > Size of the archived email message
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
 >
 > The account to which the archived item belongs
 
 
-##### `archivedAt`
+#### `archivedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp when the item was archived
 
 
-##### `archivedUntil`
+#### `archivedUntil`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp until which the archived item will be deleted permanently if not restored
 
 
-##### `blobId`
+#### `blobId`
 
 > Type: <code>BlobId</code> · required
 >
 > Identifier of the archived blob
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>ArchivedItemStatus</code>](#archiveditemstatus) · required
 >
@@ -91,49 +91,49 @@ Archived Email message
 Archived File
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Name of the archived file
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the archived file
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
 >
 > The account to which the archived item belongs
 
 
-##### `archivedAt`
+#### `archivedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp when the item was archived
 
 
-##### `archivedUntil`
+#### `archivedUntil`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp until which the archived item will be deleted permanently if not restored
 
 
-##### `blobId`
+#### `blobId`
 
 > Type: <code>BlobId</code> · required
 >
 > Identifier of the archived blob
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>ArchivedItemStatus</code>](#archiveditemstatus) · required
 >
@@ -146,56 +146,56 @@ Archived File
 Archived Calendar Event
 
 
-##### `title`
+#### `title`
 
 > Type: <code>String</code> · required
 >
 > Title of the archived calendar event
 
 
-##### `startTime`
+#### `startTime`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Start time of the archived calendar event
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the archived calendar event
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
 >
 > The account to which the archived item belongs
 
 
-##### `archivedAt`
+#### `archivedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp when the item was archived
 
 
-##### `archivedUntil`
+#### `archivedUntil`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp until which the archived item will be deleted permanently if not restored
 
 
-##### `blobId`
+#### `blobId`
 
 > Type: <code>BlobId</code> · required
 >
 > Identifier of the archived blob
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>ArchivedItemStatus</code>](#archiveditemstatus) · required
 >
@@ -208,49 +208,49 @@ Archived Calendar Event
 Archived Contact Card
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String?</code>
 >
 > Full name of the archived contact card
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the archived contact card
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
 >
 > The account to which the archived item belongs
 
 
-##### `archivedAt`
+#### `archivedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp when the item was archived
 
 
-##### `archivedUntil`
+#### `archivedUntil`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp until which the archived item will be deleted permanently if not restored
 
 
-##### `blobId`
+#### `blobId`
 
 > Type: <code>BlobId</code> · required
 >
 > Identifier of the archived blob
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>ArchivedItemStatus</code>](#archiveditemstatus) · required
 >
@@ -263,56 +263,56 @@ Archived Contact Card
 Archived Sieve Script
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Name of the archived sieve script
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the archived sieve script
 
 
-##### `contents`
+#### `contents`
 
 > Type: <code>String</code> · required
 >
 > Content of the archived sieve script
 
 
-##### `accountId`
+#### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
 >
 > The account to which the archived item belongs
 
 
-##### `archivedAt`
+#### `archivedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp when the item was archived
 
 
-##### `archivedUntil`
+#### `archivedUntil`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp until which the archived item will be deleted permanently if not restored
 
 
-##### `blobId`
+#### `blobId`
 
 > Type: <code>BlobId</code> · required
 >
 > Identifier of the archived blob
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>ArchivedItemStatus</code>](#archiveditemstatus) · required
 >

@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the account
 
 
-##### `locale`
+### `locale`
 
 > Type: [<code>Locale</code>](/docs/ref/enum/locale) · default: `"en-US"`
 >
 > Preferred locale for the account
 
 
-##### `timeZone`
+### `timeZone`
 
 > Type: [<code>TimeZone</code>](/docs/ref/enum/time-zone)<code>?</code>
 >
 > Preferred time zone for the account
 
 
-##### `encryptionAtRest`
+### `encryptionAtRest`
 
 > Type: [<code>EncryptionAtRest</code>](#encryptionatrest) · default: `{"@type":"Disabled"}`
 >
@@ -150,34 +150,34 @@ Encryption-at-rest configuration for an account.
 
 
 
-#### EncryptionSettings
+### EncryptionSettings
 
 Encryption-at-rest settings for an account.
 
 
 
-##### `publicKey`
+#### `publicKey`
 
 > Type: <code>Id&lt;</code>[<code>PublicKey</code>](/docs/ref/object/public-key)<code>&gt;</code> · required
 >
 > Public key used for encrypting emails
 
 
-##### `headerProtection`
+#### `headerProtection`
 
 > Type: [<code>HeaderProtection</code>](#headerprotection) · default: `"noConfidentiality"`
 >
 > Whether message headers are also protected inside the encrypted part (Subject hiding is not available at rest)
 
 
-##### `encryptOnAppend`
+#### `encryptOnAppend`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to encrypt emails when they are appended to mailboxes
 
 
-##### `allowSpamTraining`
+#### `allowSpamTraining`
 
 > Type: <code>Boolean</code> · default: `false`
 >

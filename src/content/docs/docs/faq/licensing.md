@@ -40,7 +40,7 @@ In containers, choose the image tag with care. The `v1` tag follows the 1.x rele
 
 The [migration section](/docs/migration/) describes a procedure for each kind of source: Dovecot and Postfix, other IMAP servers, an [earlier Stalwart version](/docs/migration/guide/configure-source/previous-stalwart), and exports such as Google Takeout or Maildir. Hosted services such as Gmail and Microsoft 365 are covered in [Migrating from hosted services](/docs/migration/guide/hosted).
 
-Moving an existing Stalwart server to another database backend is a different task with its own procedure, [Database migration](/docs/management/maintenance/migration). See [Choosing a procedure](/docs/migration/#choosing-a-procedure).
+Moving an existing Stalwart server to another database backend is a different task with its own procedure, [Database migration](/docs/storage/migration). See [Choosing a procedure](/docs/migration/#choosing-a-procedure).
 
 ### Can I migrate without changing users' passwords?
 
@@ -54,7 +54,7 @@ Only during an SMTP session. Milters and MTA hooks are external filters, and the
 
 ### Can I change the IMAP greeting?
 
-No. The IMAP greeting, `Stalwart IMAP4rev2 at your service.`, is fixed. See [IMAP and POP3](/docs/email/settings/imap).
+No. The IMAP greeting, `Stalwart IMAP4rev2 at your service.`, is fixed. See [IMAP](/docs/email/imap#protocol-versions).
 
 ### Can I warm up a new IP address?
 

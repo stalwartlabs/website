@@ -18,7 +18,7 @@ SpamRule is a **multi-variant** object: each instance has an `@type` discriminat
 Any
 
 
-##### `condition`
+#### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -27,28 +27,28 @@ Any
 > Available variables: [`SpamGenericVariable`](/docs/ref/expression/variable/spam-generic-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short name for the rule
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the rule
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this rule
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>Integer</code> · default: `500` · max: 99999 · min: -99999
 >
@@ -61,7 +61,7 @@ Any
 URL
 
 
-##### `condition`
+#### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -70,28 +70,28 @@ URL
 > Available variables: [`SpamUrlVariable`](/docs/ref/expression/variable/spam-url-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short name for the rule
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the rule
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this rule
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>Integer</code> · default: `500` · max: 99999 · min: -99999
 >
@@ -104,7 +104,7 @@ URL
 Domain
 
 
-##### `condition`
+#### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -113,28 +113,28 @@ Domain
 > Available variables: [`SpamGenericVariable`](/docs/ref/expression/variable/spam-generic-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short name for the rule
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the rule
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this rule
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>Integer</code> · default: `500` · max: 99999 · min: -99999
 >
@@ -147,7 +147,7 @@ Domain
 E-mail
 
 
-##### `condition`
+#### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -156,28 +156,28 @@ E-mail
 > Available variables: [`SpamEmailVariable`](/docs/ref/expression/variable/spam-email-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short name for the rule
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the rule
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this rule
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>Integer</code> · default: `500` · max: 99999 · min: -99999
 >
@@ -190,7 +190,7 @@ E-mail
 IP
 
 
-##### `condition`
+#### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -199,28 +199,28 @@ IP
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short name for the rule
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the rule
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this rule
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>Integer</code> · default: `500` · max: 99999 · min: -99999
 >
@@ -233,7 +233,7 @@ IP
 Header
 
 
-##### `condition`
+#### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -242,28 +242,28 @@ Header
 > Available variables: [`SpamHeaderVariable`](/docs/ref/expression/variable/spam-header-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short name for the rule
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the rule
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this rule
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>Integer</code> · default: `500` · max: 99999 · min: -99999
 >
@@ -276,7 +276,7 @@ Header
 Body
 
 
-##### `condition`
+#### `condition`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -285,28 +285,28 @@ Body
 > Available variables: [`SpamGenericVariable`](/docs/ref/expression/variable/spam-generic-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short name for the rule
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the rule
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this rule
 
 
-##### `priority`
+#### `priority`
 
 > Type: <code>Integer</code> · default: `500` · max: 99999 · min: -99999
 >
@@ -545,14 +545,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -562,20 +562,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

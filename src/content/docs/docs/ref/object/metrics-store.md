@@ -34,56 +34,56 @@ Use data store
 FoundationDB
 
 
-##### `cluster`
+#### `cluster`
 
 > Type: [<code>FoundationDbCluster</code>](#foundationdbcluster) · default: `{"@type":"File"}`
 >
 > How the FoundationDB cluster is located: from a cluster file or from coordinators entered manually
 
 
-##### `tls`
+#### `tls`
 
 > Type: [<code>FoundationDbTls</code>](#foundationdbtls) · default: `{"@type":"Default"}`
 >
 > TLS certificates and policy used for coordinators and servers with a ':tls' address
 
 
-##### `protocol`
+#### `protocol`
 
 > Type: [<code>FoundationDbProtocol</code>](#foundationdbprotocol) · default: `"negotiate"`
 >
 > FoundationDB protocol version to speak. Negotiate accepts every supported version; a fixed version refuses clusters running any other
 
 
-##### `datacenterId`
+#### `datacenterId`
 
 > Type: <code>String?</code>
 >
 > Data center ID (optional)
 
 
-##### `machineId`
+#### `machineId`
 
 > Type: <code>String?</code>
 >
 > Machine ID in the FoundationDB cluster (optional)
 
 
-##### `transactionRetryDelay`
+#### `transactionRetryDelay`
 
 > Type: <code>Duration?</code>
 >
 > Transaction maximum retry delay
 
 
-##### `transactionRetryLimit`
+#### `transactionRetryLimit`
 
 > Type: <code>UnsignedInt?</code> · max: 1000 · min: 1
 >
 > Transaction retry limit
 
 
-##### `transactionTimeout`
+#### `transactionTimeout`
 
 > Type: <code>Duration?</code>
 >
@@ -96,91 +96,91 @@ FoundationDB
 PostgreSQL
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Maximum time to wait for a connection to the database server to be established
 
 
-##### `responseTimeout`
+#### `responseTimeout`
 
 > Type: <code>Duration?</code> · default: `120000`
 >
 > Maximum time to wait for the database server to start answering a request before the connection is closed and the request fails. When unset, requests wait indefinitely.
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolRecyclingMethod`
+#### `poolRecyclingMethod`
 
 > Type: [<code>PostgreSqlRecyclingMethod</code>](#postgresqlrecyclingmethod) · default: `"fast"`
 >
 > Method to use when recycling connections in the pool
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>PostgreSqlSettings</code>](#postgresqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -193,84 +193,84 @@ PostgreSQL
 mySQL
 
 
-##### `idleTimeout`
+#### `idleTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Time an idle connection may stay open before the server closes it (sets the MySQL wait_timeout session variable)
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `maxAllowedPacket`
+#### `maxAllowedPacket`
 
 > Type: <code>UnsignedInt?</code> · max: 1073741824 · min: 1024
 >
 > Maximum size of a packet in bytes
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolMinConnections`
+#### `poolMinConnections`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · max: 8192 · min: 1
 >
 > Minimum number of connections to the store
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>MySqlSettings</code>](#mysqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
@@ -389,13 +389,13 @@ How the FoundationDB cluster is located.
 
 
 
-#### FoundationDbClusterFile
+### FoundationDbClusterFile
 
 Locates the cluster from a FoundationDB cluster file. FoundationDB environment variables such as FDB_CLUSTER_FILE are not read.
 
 
 
-##### `path`
+#### `path`
 
 > Type: <code>String?</code>
 >
@@ -405,27 +405,27 @@ Locates the cluster from a FoundationDB cluster file. FoundationDB environment v
 
 
 
-#### FoundationDbClusterManual
+### FoundationDbClusterManual
 
 Locates the cluster from coordinators entered manually, without a cluster file. Coordinator changes made in the cluster are followed until restart only, so update these settings after changing coordinators.
 
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Cluster description, the part of the connection string before ':' (letters, digits and underscores)
 
 
-##### `id`
+#### `id`
 
 > Type: <code>String</code> · required
 >
 > Cluster ID, the part of the connection string between ':' and '@' (letters and digits)
 
 
-##### `coordinators`
+#### `coordinators`
 
 > Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 64
 >
@@ -446,48 +446,48 @@ TLS settings for connections to FoundationDB.
 
 
 
-#### FoundationDbTlsManual
+### FoundationDbTlsManual
 
 TLS settings entered manually. Only the values given here are used: no default files and no FoundationDB environment variables (FDB_TLS_*) are read.
 
 
 
-##### `certificate`
+#### `certificate`
 
 > Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
 >
 > Client certificate chain in PEM format, leaf certificate first. Certificates read from a file are reloaded when the file changes
 
 
-##### `privateKey`
+#### `privateKey`
 
 > Type: [<code>SecretTextOptional</code>](#secrettextoptional) · default: `{"@type":"None"}`
 >
 > Client private key in PEM format (PKCS#8, optionally encrypted). Keys read from a file are reloaded when the file changes
 
 
-##### `privateKeyPassword`
+#### `privateKeyPassword`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Passphrase of an encrypted private key
 
 
-##### `caCertificate`
+#### `caCertificate`
 
 > Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
 >
 > Trusted CA certificates in PEM format. When empty, the last certificate of the client chain is the trusted certificate
 
 
-##### `verifyPeers`
+#### `verifyPeers`
 
 > Type: <code>Set&lt;String&gt;</code> · max items: 16
 >
 > Peer verification rules in FoundationDB tls_verify_peers syntax; a peer is accepted when any rule matches. When empty, Check.Valid=1
 
 
-##### `disablePlaintextConnection`
+#### `disablePlaintextConnection`
 
 > Type: <code>Boolean</code> · default: `false`
 >
@@ -497,7 +497,7 @@ TLS settings entered manually. Only the values given here are used: no default f
 
 
 
-##### PublicTextOptional
+### PublicTextOptional
 
 An optional text value provided directly, from an environment variable, or from a file, or none.
 
@@ -510,13 +510,13 @@ An optional text value provided directly, from an environment variable, or from 
 
 
 
-##### PublicTextValue
+### PublicTextValue
 
 A text value provided directly.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>Text</code> · required
 >
@@ -526,13 +526,13 @@ A text value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -542,13 +542,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -558,7 +558,7 @@ A secret value read from a file.
 
 
 
-##### SecretTextOptional
+### SecretTextOptional
 
 An optional secret text value, or none.
 
@@ -571,13 +571,13 @@ An optional secret text value, or none.
 
 
 
-##### SecretTextValue
+### SecretTextValue
 
 A secret text value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>Text</code> · required · secret
 >
@@ -587,7 +587,7 @@ A secret text value provided directly.
 
 
 
-##### SecretKeyOptional
+### SecretKeyOptional
 
 An optional secret value, or none.
 
@@ -600,13 +600,13 @@ An optional secret value, or none.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -622,42 +622,42 @@ PostgreSQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -673,35 +673,35 @@ MySQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >

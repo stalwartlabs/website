@@ -11,245 +11,245 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `accessTokens`
+### `accessTokens`
 
 > Type: <code>Size</code> · default: `10485760` · min: 2048
 >
 > Maximum size of the access tokens cache
 
 
-##### `contacts`
+### `contacts`
 
 > Type: <code>Size</code> · default: `33554432` · min: 2048
 >
 > Maximum size of the address books and contacts cache
 
 
-##### `dnsIpv4`
+### `dnsIpv4`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the IPv4 record cache
 
 
-##### `dnsIpv6`
+### `dnsIpv6`
 
 > Type: <code>Size</code> · default: `1048576` · min: 2048
 >
 > Maximum size of the IPv6 record cache
 
 
-##### `dnsMtaSts`
+### `dnsMtaSts`
 
 > Type: <code>Size</code> · default: `1048576` · min: 2048
 >
 > Maximum size of the MTA-STS record cache
 
 
-##### `dnsMx`
+### `dnsMx`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the MX record cache
 
 
-##### `dnsPtr`
+### `dnsPtr`
 
 > Type: <code>Size</code> · default: `1048576` · min: 2048
 >
 > Maximum size of the PTR record cache
 
 
-##### `spamLookup`
+### `spamLookup`
 
 > Type: <code>Size</code> · default: `6291456` · min: 2048
 >
 > Maximum size of the spam filter lookup cache, which holds DNSBL results and resolved URL redirects
 
 
-##### `dnsTlsa`
+### `dnsTlsa`
 
 > Type: <code>Size</code> · default: `1048576` · min: 2048
 >
 > Maximum size of the TLSA record cache
 
 
-##### `dnsTxt`
+### `dnsTxt`
 
 > Type: <code>Size</code> · default: `8388608` · min: 2048
 >
 > Maximum size of the TXT record cache
 
 
-##### `events`
+### `events`
 
 > Type: <code>Size</code> · default: `50331648` · min: 2048
 >
 > Maximum size of the calendar and events cache
 
 
-##### `scheduling`
+### `scheduling`
 
 > Type: <code>Size</code> · default: `6291456` · min: 2048
 >
 > Maximum size of the scheduling cache
 
 
-##### `files`
+### `files`
 
 > Type: <code>Size</code> · default: `25165824` · min: 2048
 >
 > Maximum size of the file storage data cache
 
 
-##### `exchange`
+### `exchange`
 
 > Type: <code>Size</code> · default: `33554432` · min: 2048
 >
 > Maximum size of the Exchange account cache, which holds for each account the identifiers that Exchange clients use for messages, calendar and contact items and folders and their mapping to the stored items, along with the account's replica GUIDs, named properties, categories, ActiveSync devices and folder change numbers
 
 
-##### `httpAuth`
+### `httpAuth`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the HTTP authorization headers cache
 
 
-##### `messages`
+### `messages`
 
 > Type: <code>Size</code> · default: `335544320` · min: 2048
 >
 > Maximum size of the e-mail data cache
 
 
-##### `messagesLarge`
+### `messagesLarge`
 
 > Type: <code>Size</code> · default: `536870912`
 >
 > Maximum size of the e-mail data cache for accounts too large for the main e-mail data cache. Set it to zero to disable it, so that these accounts are only shared between the requests using them at the same time
 
 
-##### `messagesLargeTtl`
+### `messagesLargeTtl`
 
 > Type: <code>Duration</code> · default: `3600000`
 >
 > Minimum time the e-mail data cache of a large account is kept in memory after it was last used. Once it has passed, the cache is released the next time an e-mail data cache is updated. Set it to zero to keep these caches until the space is needed for another large account
 
 
-##### `groupwareLarge`
+### `groupwareLarge`
 
 > Type: <code>Size</code> · default: `536870912`
 >
 > Maximum size of the calendar, contact, file and scheduling caches for accounts too large for their main cache. Set it to zero to disable it, so that these accounts are only shared between the requests using them at the same time
 
 
-##### `groupwareLargeTtl`
+### `groupwareLargeTtl`
 
 > Type: <code>Duration</code> · default: `3600000`
 >
 > Minimum time the calendar, contact, file or scheduling cache of a large account is kept in memory after it was last used. Once it has passed, the cache is released the next time one of these caches is updated. Set it to zero to keep these caches until the space is needed for another large account
 
 
-##### `domains`
+### `domains`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the domains cache
 
 
-##### `domainNames`
+### `domainNames`
 
 > Type: <code>Size</code> · default: `1048576` · min: 2048
 >
 > Maximum size of the domain name lookup cache
 
 
-##### `domainNamesNegative`
+### `domainNamesNegative`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the domain name lookup negative cache
 
 
-##### `emailAddresses`
+### `emailAddresses`
 
 > Type: <code>Size</code> · default: `8388608` · min: 2048
 >
 > Maximum size of the email addresses lookup cache
 
 
-##### `emailAddressesNegative`
+### `emailAddressesNegative`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the email addresses lookup negative cache
 
 
-##### `accounts`
+### `accounts`
 
 > Type: <code>Size</code> · default: `16777216` · min: 2048
 >
 > Maximum size of the accounts cache
 
 
-##### `roles`
+### `roles`
 
 > Type: <code>Size</code> · default: `1048576` · min: 2048
 >
 > Maximum size of the roles cache
 
 
-##### `tenants`
+### `tenants`
 
 > Type: <code>Size</code> · [enterprise](/docs/server/enterprise) · default: `1048576` · min: 2048
 >
 > Maximum size of the tenants cache
 
 
-##### `mailingLists`
+### `mailingLists`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the mailing lists cache
 
 
-##### `dkimSignatures`
+### `dkimSignatures`
 
 > Type: <code>Size</code> · default: `8388608` · min: 2048
 >
 > Maximum size of the DKIM signatures cache
 
 
-##### `negativeTtl`
+### `negativeTtl`
 
 > Type: <code>Duration</code> · default: `3600000`
 >
 > Time-to-live for negative cache entries of domain and account name lookups, and the maximum time a negative DNS answer is cached
 
 
-##### `directoryRecipients`
+### `directoryRecipients`
 
 > Type: <code>Size</code> · default: `2097152` · min: 2048
 >
 > Maximum size of the cache that records which recipients were recently resolved against an external directory
 
 
-##### `directoryRecipientsTtl`
+### `directoryRecipientsTtl`
 
 > Type: <code>Duration</code> · default: `600000`
 >
 > How long a recipient resolved against an external directory is trusted before the directory is queried again
 
 
-##### `externalPublicKeys`
+### `externalPublicKeys`
 
 > Type: <code>Size</code> · default: `16777216` · min: 2048
 >
 > Maximum size of the cache of parsed recipient keys used by the encryption gateway
 
 
-##### `swap`
+### `swap`
 
 > Type: [<code>CacheSwap</code>](#cacheswap) · default: `{"@type":"Disabled"}`
 >
@@ -369,41 +369,41 @@ Where account cache snapshots are persisted.
 
 
 
-#### LocalFileSwap
+### LocalFileSwap
 
 Cache snapshots stored on this node's filesystem.
 
 
 
-##### `path`
+#### `path`
 
 > Type: <code>String</code> · required
 >
 > Directory in which cache snapshots are stored
 
 
-##### `flushChanges`
+#### `flushChanges`
 
 > Type: <code>UnsignedInt</code> · default: `2000` · min: 1
 >
 > Minimum number of changes accumulated against an account cache before its snapshot is rewritten. Large accounts need proportionally more: one sixteenth of the messages or resources in the cache
 
 
-##### `flushInterval`
+#### `flushInterval`
 
 > Type: <code>Duration</code> · default: `600000`
 >
 > Shortest interval between two snapshot writes for the same account
 
 
-##### `maxAccountSize`
+#### `maxAccountSize`
 
 > Type: <code>Size</code> · default: `1073741824` · min: 2048
 >
 > Largest snapshot that will be persisted. Accounts whose snapshot would exceed this are skipped
 
 
-##### `minAccountSize`
+#### `minAccountSize`
 
 > Type: <code>Size</code> · default: `1048576`
 >
@@ -413,55 +413,55 @@ Cache snapshots stored on this node's filesystem.
 
 
 
-#### InMemorySwap
+### InMemorySwap
 
 Cache snapshots stored in Stalwart Keep or Redis, shared across all nodes in the cluster.
 
 
 
-##### `store`
+#### `store`
 
 > Type: [<code>InMemorySwapStore</code>](#inmemoryswapstore) · default: `{"@type":"Default"}`
 >
 > Stalwart Keep or Redis deployment in which cache snapshots are stored
 
 
-##### `chunkSize`
+#### `chunkSize`
 
 > Type: <code>Size</code> · default: `262144` · min: 65536 · max: 1048576
 >
 > Size of each snapshot chunk, stored as one value. Smaller chunks hold up other requests to the store for less time
 
 
-##### `retention`
+#### `retention`
 
 > Type: <code>Duration</code> · default: `604800000`
 >
 > How long a snapshot survives in Stalwart Keep or Redis without being rewritten before it expires. Loading a snapshot does not extend it, so the deployment holds the snapshots of every account written within this period, which can need far more memory than the rest of the in-memory data
 
 
-##### `flushChanges`
+#### `flushChanges`
 
 > Type: <code>UnsignedInt</code> · default: `2000` · min: 1
 >
 > Minimum number of changes accumulated against an account cache before its snapshot is rewritten. Large accounts need proportionally more: one sixteenth of the messages or resources in the cache
 
 
-##### `flushInterval`
+#### `flushInterval`
 
 > Type: <code>Duration</code> · default: `600000`
 >
 > Shortest interval between two snapshot writes for the same account
 
 
-##### `maxAccountSize`
+#### `maxAccountSize`
 
 > Type: <code>Size</code> · default: `1073741824` · min: 2048
 >
 > Largest snapshot that will be persisted. Accounts whose snapshot would exceed this are skipped
 
 
-##### `minAccountSize`
+#### `minAccountSize`
 
 > Type: <code>Size</code> · default: `1048576`
 >
@@ -471,7 +471,7 @@ Cache snapshots stored in Stalwart Keep or Redis, shared across all nodes in the
 
 
 
-##### InMemorySwapStore
+### InMemorySwapStore
 
 Stalwart Keep or Redis deployment used to store cache snapshots.
 
@@ -485,55 +485,55 @@ Stalwart Keep or Redis deployment used to store cache snapshots.
 
 
 
-##### RedisStore
+### RedisStore
 
 Redis/Valkey store.
 
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · default: `"redis://127.0.0.1"`
 >
 > URL of the Redis server
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum time to wait for a new connection to the Redis server to be established
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the Redis server
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 8192 · min: 1
 >
 > Maximum number of connections to the store
 
 
-##### `poolTimeoutCreate`
+#### `poolTimeoutCreate`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for creating a new connection
 
 
-##### `poolTimeoutWait`
+#### `poolTimeoutWait`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for waiting for a connection from the pool
 
 
-##### `poolTimeoutRecycle`
+#### `poolTimeoutRecycle`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
@@ -543,104 +543,104 @@ Redis/Valkey store.
 
 
 
-##### RedisClusterStore
+### RedisClusterStore
 
 Redis Cluster store.
 
 
 
-##### `urls`
+#### `urls`
 
 > Type: <code>Set&lt;Uri&gt;</code> · default: `{"redis://127.0.0.1":true}`
 >
 > URL(s) of the Redis server(s)
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum time to wait for a new connection to the Redis server to be established
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the Redis server
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code>
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `maxRetryWait`
+#### `maxRetryWait`
 
 > Type: <code>Duration?</code> · max: 1024 · min: 1
 >
 > Maximum time to wait between retries
 
 
-##### `minRetryWait`
+#### `minRetryWait`
 
 > Type: <code>Duration?</code> · max: 1024 · min: 1
 >
 > Minimum time to wait between retries
 
 
-##### `maxRetries`
+#### `maxRetries`
 
 > Type: <code>UnsignedInt?</code> · max: 1024 · min: 1
 >
 > Number of retries to connect to the Redis cluster
 
 
-##### `readFromReplicas`
+#### `readFromReplicas`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to read from replicas
 
 
-##### `protocolVersion`
+#### `protocolVersion`
 
 > Type: [<code>RedisProtocol</code>](#redisprotocol) · default: `"resp2"`
 >
 > Protocol Version
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 8192 · min: 1
 >
 > Maximum number of connections to the store
 
 
-##### `poolTimeoutCreate`
+#### `poolTimeoutCreate`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for creating a new connection
 
 
-##### `poolTimeoutWait`
+#### `poolTimeoutWait`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for waiting for a connection from the pool
 
 
-##### `poolTimeoutRecycle`
+#### `poolTimeoutRecycle`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
@@ -650,7 +650,7 @@ Redis Cluster store.
 
 
 
-##### SecretKeyOptional
+### SecretKeyOptional
 
 An optional secret value, or none.
 
@@ -663,13 +663,13 @@ An optional secret value, or none.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -679,13 +679,13 @@ A secret value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -695,13 +695,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -711,97 +711,97 @@ A secret value read from a file.
 
 
 
-##### RedisSentinelStore
+### RedisSentinelStore
 
 Redis Sentinel store.
 
 
 
-##### `urls`
+#### `urls`
 
 > Type: <code>Set&lt;Uri&gt;</code> · default: `{"redis://127.0.0.1:26379":true}`
 >
 > Address(es) of the Sentinel node(s)
 
 
-##### `serviceName`
+#### `serviceName`
 
 > Type: <code>String</code> · default: `"mymaster"`
 >
 > Name of the monitored master (service) to query via the Sentinels
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum time to wait for a new connection to the Redis server to be established
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the Redis server
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code>
 >
 > Username to connect to the data nodes
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the data nodes
 
 
-##### `sentinelUsername`
+#### `sentinelUsername`
 
 > Type: <code>String?</code>
 >
 > Username to connect to the Sentinel nodes
 
 
-##### `sentinelSecret`
+#### `sentinelSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the Sentinel nodes
 
 
-##### `protocolVersion`
+#### `protocolVersion`
 
 > Type: [<code>RedisProtocol</code>](#redisprotocol) · default: `"resp2"`
 >
 > Protocol Version
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 8192 · min: 1
 >
 > Maximum number of connections to the store
 
 
-##### `poolTimeoutCreate`
+#### `poolTimeoutCreate`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for creating a new connection
 
 
-##### `poolTimeoutWait`
+#### `poolTimeoutWait`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for waiting for a connection from the pool
 
 
-##### `poolTimeoutRecycle`
+#### `poolTimeoutRecycle`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
@@ -811,76 +811,76 @@ Redis Sentinel store.
 
 
 
-##### KeepStore
+### KeepStore
 
 Stalwart Keep store.
 
 
 
-##### `hosts`
+#### `hosts`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"127.0.0.1:7000":true}` · min items: 1
 >
 > Stalwart Keep servers to connect to, as host:port pairs. With cluster discovery these are the seeds from which the members are learned; without it only the first one is used
 
 
-##### `clusterDiscovery`
+#### `clusterDiscovery`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Learn the members of a Stalwart Keep cluster from the servers listed and place each key on the member that owns it. Requires the cluster secret
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Cluster secret, as 32 hexadecimal digits. Required for cluster discovery and for connections without TLS. When set, each request is sent directly to the shard that owns its key
 
 
-##### `tls`
+#### `tls`
 
 > Type: [<code>KeepTls</code>](#keeptls) · default: `{"@type":"Disabled"}`
 >
 > How connections to Stalwart Keep are protected and authenticated
 
 
-##### `connections`
+#### `connections`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 1024
 >
 > Number of connections per server when no cluster secret is set
 
 
-##### `shardConnections`
+#### `shardConnections`
 
 > Type: <code>UnsignedInt</code> · default: `2` · min: 1 · max: 8
 >
 > Number of connections per server shard when the cluster secret is set
 
 
-##### `streamMode`
+#### `streamMode`
 
 > Type: [<code>KeepStreamMode</code>](#keepstreammode) · default: `"everywhere"`
 >
 > Which servers carry cluster events when this store is the cluster coordinator
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Maximum time to wait for the servers when the store is opened, and for a connection to be established
 
 
-##### `attemptTimeout`
+#### `attemptTimeout`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Maximum time to wait for the reply to one attempt of a request
 
 
-##### `deadline`
+#### `deadline`
 
 > Type: <code>Duration</code> · default: `5000`
 >
@@ -890,7 +890,7 @@ Stalwart Keep store.
 
 
 
-##### KeepTls
+### KeepTls
 
 How connections to Stalwart Keep are protected and authenticated.
 
@@ -902,20 +902,20 @@ How connections to Stalwart Keep are protected and authenticated.
 
 
 
-##### KeepTlsRawPublicKeys
+### KeepTlsRawPublicKeys
 
 Mutual TLS 1.3 with raw public keys. Files are read from each node's filesystem when the store is opened, so every node can have its own key at the same path.
 
 
 
-##### `keyPath`
+#### `keyPath`
 
 > Type: <code>String</code> · required
 >
 > Path of this node's private key file, in PEM or DER format
 
 
-##### `serverKeysPath`
+#### `serverKeysPath`
 
 > Type: <code>String</code> · required
 >
@@ -925,34 +925,34 @@ Mutual TLS 1.3 with raw public keys. Files are read from each node's filesystem 
 
 
 
-##### KeepTlsAuthority
+### KeepTlsAuthority
 
 Mutual TLS 1.3 with certificates from a cluster CA. Files are read from each node's filesystem when the store is opened, so every node can have its own certificate at the same path.
 
 
 
-##### `caPath`
+#### `caPath`
 
 > Type: <code>String</code> · required
 >
 > Path of the cluster CA certificate file
 
 
-##### `certPath`
+#### `certPath`
 
 > Type: <code>String</code> · required
 >
 > Path of this node's certificate chain file
 
 
-##### `keyPath`
+#### `keyPath`
 
 > Type: <code>String</code> · required
 >
 > Path of this node's private key file
 
 
-##### `serverName`
+#### `serverName`
 
 > Type: <code>String?</code>
 >
@@ -962,48 +962,48 @@ Mutual TLS 1.3 with certificates from a cluster CA. Files are read from each nod
 
 
 
-#### BlobStoreSwap
+### BlobStoreSwap
 
 Cache snapshots stored in a blob store, shared across all nodes in the cluster.
 
 
 
-##### `store`
+#### `store`
 
 > Type: [<code>BlobSwapStore</code>](#blobswapstore) · default: `{"@type":"Default"}`
 >
 > Blob store in which cache snapshots are stored
 
 
-##### `retention`
+#### `retention`
 
 > Type: <code>Duration</code> · default: `604800000`
 >
 > Minimum time a snapshot survives in the blob store without being rewritten. Expiry times are rounded up to a multiple of this period, so the cleanup task removes a snapshot between one and two periods after its last write
 
 
-##### `flushChanges`
+#### `flushChanges`
 
 > Type: <code>UnsignedInt</code> · default: `2000` · min: 1
 >
 > Minimum number of changes accumulated against an account cache before its snapshot is rewritten. Large accounts need proportionally more: one sixteenth of the messages or resources in the cache
 
 
-##### `flushInterval`
+#### `flushInterval`
 
 > Type: <code>Duration</code> · default: `600000`
 >
 > Shortest interval between two snapshot writes for the same account
 
 
-##### `maxAccountSize`
+#### `maxAccountSize`
 
 > Type: <code>Size</code> · default: `1073741824` · min: 2048
 >
 > Largest snapshot that will be persisted. Accounts whose snapshot would exceed this are skipped
 
 
-##### `minAccountSize`
+#### `minAccountSize`
 
 > Type: <code>Size</code> · default: `1048576`
 >
@@ -1013,7 +1013,7 @@ Cache snapshots stored in a blob store, shared across all nodes in the cluster.
 
 
 
-##### BlobSwapStore
+### BlobSwapStore
 
 Blob store used to store cache snapshots.
 
@@ -1028,83 +1028,83 @@ Blob store used to store cache snapshots.
 
 
 
-##### S3Store
+### S3Store
 
 S3-compatible blob store.
 
 
 
-##### `region`
+#### `region`
 
 > Type: [<code>S3StoreRegion</code>](#s3storeregion) · default: `{"@type":"UsEast1"}`
 >
 > The S3 region where the bucket resides
 
 
-##### `bucket`
+#### `bucket`
 
 > Type: <code>String</code> · required
 >
 > The S3 bucket where blobs (e-mail messages, Sieve scripts, etc.) will be stored
 
 
-##### `accessKeyId`
+#### `accessKeyId`
 
 > Type: [<code>PublicStringOptional</code>](#publicstringoptional) · default: `{"@type":"None"}`
 >
 > Access key ID that identifies the S3 account
 
 
-##### `secretKey`
+#### `secretKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > The secret access key for the S3 account
 
 
-##### `sessionToken`
+#### `sessionToken`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Session token for temporary credentials, sent as the x-amz-security-token header
 
 
-##### `profile`
+#### `profile`
 
 > Type: <code>String?</code>
 >
 > Used when retrieving credentials from a shared credentials file. If specified, the server will use the access key ID, secret access key, and session token (if available) associated with the given profile
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for S3 operations
 
 
-##### `maxRetries`
+#### `maxRetries`
 
 > Type: <code>UnsignedInt</code> · default: `3` · max: 10
 >
 > The maximum number of times to retry failed requests. Set to 0 to disable retries
 
 
-##### `keyPrefix`
+#### `keyPrefix`
 
 > Type: <code>String?</code>
 >
 > A prefix that will be added to the keys of all objects stored in the blob store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the S3 service
 
 
-##### `verifyAfterWrite`
+#### `verifyAfterWrite`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -1114,7 +1114,7 @@ S3-compatible blob store.
 
 
 
-##### S3StoreRegion
+### S3StoreRegion
 
 Predefined S3 regions.
 
@@ -1166,20 +1166,20 @@ Predefined S3 regions.
 
 
 
-##### S3StoreCustomRegion
+### S3StoreCustomRegion
 
 Custom S3-compatible endpoint.
 
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · required
 >
 > Endpoint URL
 
 
-##### `region`
+#### `region`
 
 > Type: <code>String</code> · required
 >
@@ -1189,7 +1189,7 @@ Custom S3-compatible endpoint.
 
 
 
-##### PublicStringOptional
+### PublicStringOptional
 
 An optional public value, or none.
 
@@ -1202,13 +1202,13 @@ An optional public value, or none.
 
 
 
-##### PublicStringValue
+### PublicStringValue
 
 A public value provided directly.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>String</code> · required
 >
@@ -1218,62 +1218,62 @@ A public value provided directly.
 
 
 
-##### AzureStore
+### AzureStore
 
 Azure Blob Storage store.
 
 
 
-##### `storageAccount`
+#### `storageAccount`
 
 > Type: <code>String</code> · required
 >
 > The Azure Storage Account where blobs (e-mail messages, Sieve scripts, etc.) will be stored
 
 
-##### `container`
+#### `container`
 
 > Type: <code>String</code> · required
 >
 > The name of the container in the Storage Account
 
 
-##### `environment`
+#### `environment`
 
 > Type: [<code>AzureEnvironment</code>](#azureenvironment) · default: `"public"`
 >
 > Azure cloud environment, used to derive the default blob service URL and the Microsoft Entra ID authority
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Custom blob service URL, for private endpoints or the Azurite emulator. When empty, it is derived from the storage account and the cloud environment
 
 
-##### `auth`
+#### `auth`
 
 > Type: [<code>AzureAuth</code>](#azureauth) · required
 >
 > Authentication method used to access the Storage Account
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Request timeout for Azure Blob Storage operations
 
 
-##### `maxRetries`
+#### `maxRetries`
 
 > Type: <code>UnsignedInt</code> · default: `3` · max: 10
 >
 > The maximum number of times to retry failed requests. Set to 0 to disable retries
 
 
-##### `keyPrefix`
+#### `keyPrefix`
 
 > Type: <code>String?</code>
 >
@@ -1283,7 +1283,7 @@ Azure Blob Storage store.
 
 
 
-##### AzureAuth
+### AzureAuth
 
 Azure Blob Storage authentication method.
 
@@ -1297,13 +1297,13 @@ Azure Blob Storage authentication method.
 
 
 
-##### AzureAuthSharedKey
+### AzureAuthSharedKey
 
 Azure Storage Account shared key authentication.
 
 
 
-##### `accountKey`
+#### `accountKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -1313,7 +1313,7 @@ Azure Storage Account shared key authentication.
 
 
 
-##### SecretKey
+### SecretKey
 
 A secret value provided directly, from an environment variable, or from a file.
 
@@ -1325,13 +1325,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-##### AzureAuthSasToken
+### AzureAuthSasToken
 
 Azure shared access signature (SAS) token authentication.
 
 
 
-##### `sasToken`
+#### `sasToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -1341,27 +1341,27 @@ Azure shared access signature (SAS) token authentication.
 
 
 
-##### AzureAuthClientSecret
+### AzureAuthClientSecret
 
 Microsoft Entra ID service principal authentication using a client secret.
 
 
 
-##### `tenantId`
+#### `tenantId`
 
 > Type: <code>String</code> · required
 >
 > Microsoft Entra ID tenant ID
 
 
-##### `clientId`
+#### `clientId`
 
 > Type: <code>String</code> · required
 >
 > Application (client) ID of the service principal
 
 
-##### `clientSecret`
+#### `clientSecret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -1371,13 +1371,13 @@ Microsoft Entra ID service principal authentication using a client secret.
 
 
 
-##### AzureAuthManagedIdentity
+### AzureAuthManagedIdentity
 
 Azure managed identity authentication.
 
 
 
-##### `clientId`
+#### `clientId`
 
 > Type: <code>String?</code>
 >
@@ -1387,27 +1387,27 @@ Azure managed identity authentication.
 
 
 
-##### AzureAuthWorkloadIdentity
+### AzureAuthWorkloadIdentity
 
 Microsoft Entra Workload ID authentication using a federated token file.
 
 
 
-##### `tenantId`
+#### `tenantId`
 
 > Type: <code>String?</code>
 >
 > Microsoft Entra ID tenant ID. When empty, the AZURE_TENANT_ID environment variable is used
 
 
-##### `clientId`
+#### `clientId`
 
 > Type: <code>String?</code>
 >
 > Application (client) ID. When empty, the AZURE_CLIENT_ID environment variable is used
 
 
-##### `tokenFile`
+#### `tokenFile`
 
 > Type: <code>String?</code>
 >
@@ -1417,62 +1417,62 @@ Microsoft Entra Workload ID authentication using a federated token file.
 
 
 
-##### FoundationDbStore
+### FoundationDbStore
 
 FoundationDB data store.
 
 
 
-##### `cluster`
+#### `cluster`
 
 > Type: [<code>FoundationDbCluster</code>](#foundationdbcluster) · default: `{"@type":"File"}`
 >
 > How the FoundationDB cluster is located: from a cluster file or from coordinators entered manually
 
 
-##### `tls`
+#### `tls`
 
 > Type: [<code>FoundationDbTls</code>](#foundationdbtls) · default: `{"@type":"Default"}`
 >
 > TLS certificates and policy used for coordinators and servers with a ':tls' address
 
 
-##### `protocol`
+#### `protocol`
 
 > Type: [<code>FoundationDbProtocol</code>](#foundationdbprotocol) · default: `"negotiate"`
 >
 > FoundationDB protocol version to speak. Negotiate accepts every supported version; a fixed version refuses clusters running any other
 
 
-##### `datacenterId`
+#### `datacenterId`
 
 > Type: <code>String?</code>
 >
 > Data center ID (optional)
 
 
-##### `machineId`
+#### `machineId`
 
 > Type: <code>String?</code>
 >
 > Machine ID in the FoundationDB cluster (optional)
 
 
-##### `transactionRetryDelay`
+#### `transactionRetryDelay`
 
 > Type: <code>Duration?</code>
 >
 > Transaction maximum retry delay
 
 
-##### `transactionRetryLimit`
+#### `transactionRetryLimit`
 
 > Type: <code>UnsignedInt?</code> · max: 1000 · min: 1
 >
 > Transaction retry limit
 
 
-##### `transactionTimeout`
+#### `transactionTimeout`
 
 > Type: <code>Duration?</code>
 >
@@ -1482,7 +1482,7 @@ FoundationDB data store.
 
 
 
-##### FoundationDbCluster
+### FoundationDbCluster
 
 How the FoundationDB cluster is located.
 
@@ -1493,13 +1493,13 @@ How the FoundationDB cluster is located.
 
 
 
-##### FoundationDbClusterFile
+### FoundationDbClusterFile
 
 Locates the cluster from a FoundationDB cluster file. FoundationDB environment variables such as FDB_CLUSTER_FILE are not read.
 
 
 
-##### `path`
+#### `path`
 
 > Type: <code>String?</code>
 >
@@ -1509,27 +1509,27 @@ Locates the cluster from a FoundationDB cluster file. FoundationDB environment v
 
 
 
-##### FoundationDbClusterManual
+### FoundationDbClusterManual
 
 Locates the cluster from coordinators entered manually, without a cluster file. Coordinator changes made in the cluster are followed until restart only, so update these settings after changing coordinators.
 
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Cluster description, the part of the connection string before ':' (letters, digits and underscores)
 
 
-##### `id`
+#### `id`
 
 > Type: <code>String</code> · required
 >
 > Cluster ID, the part of the connection string between ':' and '@' (letters and digits)
 
 
-##### `coordinators`
+#### `coordinators`
 
 > Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 64
 >
@@ -1539,7 +1539,7 @@ Locates the cluster from coordinators entered manually, without a cluster file. 
 
 
 
-##### FoundationDbTls
+### FoundationDbTls
 
 TLS settings for connections to FoundationDB.
 
@@ -1550,48 +1550,48 @@ TLS settings for connections to FoundationDB.
 
 
 
-##### FoundationDbTlsManual
+### FoundationDbTlsManual
 
 TLS settings entered manually. Only the values given here are used: no default files and no FoundationDB environment variables (FDB_TLS_*) are read.
 
 
 
-##### `certificate`
+#### `certificate`
 
 > Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
 >
 > Client certificate chain in PEM format, leaf certificate first. Certificates read from a file are reloaded when the file changes
 
 
-##### `privateKey`
+#### `privateKey`
 
 > Type: [<code>SecretTextOptional</code>](#secrettextoptional) · default: `{"@type":"None"}`
 >
 > Client private key in PEM format (PKCS#8, optionally encrypted). Keys read from a file are reloaded when the file changes
 
 
-##### `privateKeyPassword`
+#### `privateKeyPassword`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Passphrase of an encrypted private key
 
 
-##### `caCertificate`
+#### `caCertificate`
 
 > Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
 >
 > Trusted CA certificates in PEM format. When empty, the last certificate of the client chain is the trusted certificate
 
 
-##### `verifyPeers`
+#### `verifyPeers`
 
 > Type: <code>Set&lt;String&gt;</code> · max items: 16
 >
 > Peer verification rules in FoundationDB tls_verify_peers syntax; a peer is accepted when any rule matches. When empty, Check.Valid=1
 
 
-##### `disablePlaintextConnection`
+#### `disablePlaintextConnection`
 
 > Type: <code>Boolean</code> · default: `false`
 >
@@ -1601,7 +1601,7 @@ TLS settings entered manually. Only the values given here are used: no default f
 
 
 
-##### PublicTextOptional
+### PublicTextOptional
 
 An optional text value provided directly, from an environment variable, or from a file, or none.
 
@@ -1614,13 +1614,13 @@ An optional text value provided directly, from an environment variable, or from 
 
 
 
-##### PublicTextValue
+### PublicTextValue
 
 A text value provided directly.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>Text</code> · required
 >
@@ -1630,7 +1630,7 @@ A text value provided directly.
 
 
 
-##### SecretTextOptional
+### SecretTextOptional
 
 An optional secret text value, or none.
 
@@ -1643,13 +1643,13 @@ An optional secret text value, or none.
 
 
 
-##### SecretTextValue
+### SecretTextValue
 
 A secret text value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>Text</code> · required · secret
 >
@@ -1659,97 +1659,97 @@ A secret text value provided directly.
 
 
 
-##### PostgreSqlStore
+### PostgreSqlStore
 
 PostgreSQL data store.
 
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Maximum time to wait for a connection to the database server to be established
 
 
-##### `responseTimeout`
+#### `responseTimeout`
 
 > Type: <code>Duration?</code> · default: `120000`
 >
 > Maximum time to wait for the database server to start answering a request before the connection is closed and the request fails. When unset, requests wait indefinitely.
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolRecyclingMethod`
+#### `poolRecyclingMethod`
 
 > Type: [<code>PostgreSqlRecyclingMethod</code>](#postgresqlrecyclingmethod) · default: `"fast"`
 >
 > Method to use when recycling connections in the pool
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>PostgreSqlSettings</code>](#postgresqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -1759,48 +1759,48 @@ PostgreSQL data store.
 
 
 
-##### PostgreSqlSettings
+### PostgreSqlSettings
 
 PostgreSQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -1810,90 +1810,90 @@ PostgreSQL connection settings.
 
 
 
-##### MySqlStore
+### MySqlStore
 
 MySQL data store.
 
 
 
-##### `idleTimeout`
+#### `idleTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Time an idle connection may stay open before the server closes it (sets the MySQL wait_timeout session variable)
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `maxAllowedPacket`
+#### `maxAllowedPacket`
 
 > Type: <code>UnsignedInt?</code> · max: 1073741824 · min: 1024
 >
 > Maximum size of a packet in bytes
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolMinConnections`
+#### `poolMinConnections`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · max: 8192 · min: 1
 >
 > Minimum number of connections to the store
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>MySqlSettings</code>](#mysqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
@@ -1903,41 +1903,41 @@ MySQL data store.
 
 
 
-##### MySqlSettings
+### MySqlSettings
 
 MySQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >

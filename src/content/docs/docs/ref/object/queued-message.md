@@ -11,84 +11,84 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > When the message was received and queued
 
 
-##### `nextRetry`
+### `nextRetry`
 
 > Type: <code>UTCDateTime?</code>
 >
 > When the next delivery attempt is scheduled
 
 
-##### `nextNotify`
+### `nextNotify`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
 > When the next DSN notification is scheduled
 
 
-##### `blobId`
+### `blobId`
 
 > Type: <code>BlobId</code> · server-set
 >
 > Reference to the stored message content
 
 
-##### `returnPath`
+### `returnPath`
 
 > Type: <code>String</code> · server-set
 >
 > Envelope sender address (MAIL FROM)
 
 
-##### `recipients`
+### `recipients`
 
 > Type: <code>Map&lt;EmailAddress, </code>[<code>QueuedRecipient</code>](#queuedrecipient)<code>&gt;</code>
 >
 > List of envelope recipients and their delivery status
 
 
-##### `receivedFromIp`
+### `receivedFromIp`
 
 > Type: <code>IpAddr</code> · server-set
 >
 > IP address of the client that submitted the message
 
 
-##### `receivedViaPort`
+### `receivedViaPort`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `25` · min: 1 · max: 65535
 >
 > Local port on which the message was received
 
 
-##### `flags`
+### `flags`
 
 > Type: <code>Set&lt;</code>[<code>MessageFlag</code>](#messageflag)<code>&gt;</code> · server-set
 >
 > Classification flags for the message
 
 
-##### `envId`
+### `envId`
 
 > Type: <code>String?</code>
 >
 > SMTP ENVID parameter for delivery status notifications
 
 
-##### `priority`
+### `priority`
 
 > Type: <code>Integer</code> · default: `0` · min: -100 · max: 100
 >
 > Message priority from the MT-PRIORITY parameter (RFC 6710); higher values mean higher priority
 
 
-##### `size`
+### `size`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
@@ -288,63 +288,63 @@ Delivery status and scheduling for a message recipient.
 
 
 
-##### `retryCount`
+#### `retryCount`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of delivery attempts made
 
 
-##### `retryDue`
+#### `retryDue`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > When the next delivery attempt is scheduled
 
 
-##### `notifyCount`
+#### `notifyCount`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of DSN notifications sent
 
 
-##### `notifyDue`
+#### `notifyDue`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > When the next DSN notification is scheduled
 
 
-##### `expires`
+#### `expires`
 
 > Type: [<code>QueueExpiry</code>](#queueexpiry) · required
 >
 > Message expiry information for this recipient
 
 
-##### `queueName`
+#### `queueName`
 
 > Type: <code>String</code> · server-set · max length: 8
 >
 > Queue name for this recipient
 
 
-##### `status`
+#### `status`
 
 > Type: [<code>RecipientStatus</code>](#recipientstatus) · default: `{"@type":"Scheduled"}`
 >
 > Current delivery status
 
 
-##### `flags`
+#### `flags`
 
 > Type: <code>Set&lt;</code>[<code>RecipientFlag</code>](#recipientflag)<code>&gt;</code> · server-set
 >
 > Status flags for this recipient
 
 
-##### `orcpt`
+#### `orcpt`
 
 > Type: <code>String?</code>
 >
@@ -354,7 +354,7 @@ Delivery status and scheduling for a message recipient.
 
 
 
-#### QueueExpiry
+### QueueExpiry
 
 Message expiry strategy for a queued recipient.
 
@@ -365,13 +365,13 @@ Message expiry strategy for a queued recipient.
 
 
 
-##### QueueExpiryTtl
+### QueueExpiryTtl
 
 TTL-based message expiry settings.
 
 
 
-##### `expiresAt`
+#### `expiresAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
@@ -381,13 +381,13 @@ TTL-based message expiry settings.
 
 
 
-##### QueueExpiryAttempts
+### QueueExpiryAttempts
 
 Attempt-based message expiry settings.
 
 
 
-##### `expiresAttempts`
+#### `expiresAttempts`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
@@ -397,7 +397,7 @@ Attempt-based message expiry settings.
 
 
 
-#### RecipientStatus
+### RecipientStatus
 
 Delivery status for a queued message recipient.
 
@@ -410,34 +410,34 @@ Delivery status for a queued message recipient.
 
 
 
-##### ServerResponse
+### ServerResponse
 
 SMTP server response details.
 
 
 
-##### `responseHostname`
+#### `responseHostname`
 
 > Type: <code>String?</code>
 >
 > Hostname of the remote server that responded
 
 
-##### `responseCode`
+#### `responseCode`
 
 > Type: <code>UnsignedInt?</code> · min: 100 · max: 599
 >
 > SMTP response code from the remote server
 
 
-##### `responseEnhanced`
+#### `responseEnhanced`
 
 > Type: <code>String?</code>
 >
 > SMTP enhanced status code (e.g., "4.7.1")
 
 
-##### `responseMessage`
+#### `responseMessage`
 
 > Type: <code>String?</code>
 >
@@ -447,55 +447,55 @@ SMTP server response details.
 
 
 
-##### DeliveryError
+### DeliveryError
 
 Details of a delivery error including the triggering command.
 
 
 
-##### `errorType`
+#### `errorType`
 
 > Type: [<code>DeliveryErrorType</code>](#deliveryerrortype) · required
 >
 > Type of delivery error encountered
 
 
-##### `errorMessage`
+#### `errorMessage`
 
 > Type: <code>String?</code>
 >
 > Detailed error message
 
 
-##### `errorCommand`
+#### `errorCommand`
 
 > Type: <code>String?</code>
 >
 > SMTP command that triggered an unexpected response
 
 
-##### `responseHostname`
+#### `responseHostname`
 
 > Type: <code>String?</code>
 >
 > Hostname of the remote server that responded
 
 
-##### `responseCode`
+#### `responseCode`
 
 > Type: <code>UnsignedInt?</code> · min: 100 · max: 599
 >
 > SMTP response code from the remote server
 
 
-##### `responseEnhanced`
+#### `responseEnhanced`
 
 > Type: <code>String?</code>
 >
 > SMTP enhanced status code (e.g., "4.7.1")
 
 
-##### `responseMessage`
+#### `responseMessage`
 
 > Type: <code>String?</code>
 >

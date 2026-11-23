@@ -6,7 +6,7 @@ description: "Plan the addresses of the source, the new deployment and the proxy
 
 The migration needs four components besides the existing server, which this guide calls the source: the new Stalwart deployment, the Stalwart command-line interface, the migration proxy and Vandelay. This first stage plans the addresses that they use, and installs them. None of the components touches the source, so the stage causes no downtime and no change that clients can observe.
 
-The migration proxy and Vandelay are separate products, with their own 1.x release series. Use the current release of each. Neither needs to match the release of Stalwart.
+The migration proxy and Vandelay are separate products, each with its own release series. Use the current release of each. Neither needs to match the release of Stalwart.
 
 ## Planning the addresses
 
@@ -37,7 +37,7 @@ The interface does not need to match the server's release. It reads the schema o
 
 ## Installing the migration proxy
 
-The migration proxy is installed on the host that will take over the public ports, by following the proxy [installation instructions](/docs/migration/proxy/installation/). The proxy is configured in a later step and started only at the cutover, so installing it has no effect on the running system.
+The migration proxy is installed on the host that will take over the public ports, by following the proxy [installation instructions](/docs/cluster/proxy/installation/). On a fresh installation, the install script, like the container image, starts the proxy with only its management interface on the loopback address. It serves no client ports until it is configured in a later step and restarted at the cutover, so installing it has no effect on the running system.
 
 When the proxy runs as a container, pin the image to a specific release tag. An image that changed when the container was recreated would change the proxy's behaviour in the middle of the migration.
 

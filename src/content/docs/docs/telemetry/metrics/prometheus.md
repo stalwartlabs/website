@@ -38,7 +38,7 @@ Prometheus authSecret is set but authUsername is not, Prometheus endpoint disabl
 
 A request with wrong or missing credentials is refused and logged as an `auth.failed` event. That event is logged at `debug`, so a tracer at the usual `info` level does not show it.
 
-Without credentials, the endpoint is a public endpoint like any other, so the anonymous HTTP rate limit, [`rateLimitAnonymous`](/docs/ref/object/http#ratelimitanonymous), applies to it per client address. A scrape over the limit receives `429 Too Many Requests`. The default of <!-- default:Http.rateLimitAnonymous -->100 per minute<!-- /default --> leaves ample room for a scraper, but the limit counts every anonymous request from the same address, including those of other scrapers that run there. The exemptions described in [Rate limiting](/docs/http/settings#rate-limiting) apply, so a scraper's address can be added to the allowed IP list. With credentials configured, scrapes are not rate limited.
+Without credentials, the endpoint is a public endpoint like any other, so the anonymous HTTP rate limit, [`rateLimitAnonymous`](/docs/ref/object/http#ratelimitanonymous), applies to it per client address. A scrape over the limit receives `429 Too Many Requests`. The default of <!-- default:Http.rateLimitAnonymous -->100 per minute<!-- /default --> leaves ample room for a scraper, but the limit counts every anonymous request from the same address, including those of other scrapers that run there. The exemptions described in [Rate limiting](/docs/server/http/settings#rate-limiting) apply, so a scraper's address can be added to the allowed IP list. With credentials configured, scrapes are not rate limited.
 
 ## Example
 

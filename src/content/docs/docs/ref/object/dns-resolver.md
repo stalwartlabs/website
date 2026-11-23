@@ -18,42 +18,42 @@ DnsResolver is a **multi-variant** object: each instance has an `@type` discrimi
 System Resolver
 
 
-##### `attempts`
+#### `attempts`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Number of times a resolution request will be retried before it is considered failed
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Maximum number of name servers queried in parallel for each lookup (0 or 1 queries them one at a time)
 
 
-##### `enableEdns`
+#### `enableEdns`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable EDNS (Extension Mechanisms for DNS) support
 
 
-##### `preserveIntermediates`
+#### `preserveIntermediates`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to preserve the intermediate name servers in the DNS resolution results
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Time after which a resolution request will be timed out if no response is received
 
 
-##### `tcpOnError`
+#### `tcpOnError`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -66,49 +66,49 @@ System Resolver
 Custom DNS
 
 
-##### `servers`
+#### `servers`
 
 > Type: <code>List&lt;</code>[<code>DnsCustomResolver</code>](#dnscustomresolver)<code>&gt;</code> · min items: 1
 >
 > List of custom DNS server URLs to use for resolution
 
 
-##### `attempts`
+#### `attempts`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Number of times a resolution request will be retried before it is considered failed
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Maximum number of name servers queried in parallel for each lookup (0 or 1 queries them one at a time)
 
 
-##### `enableEdns`
+#### `enableEdns`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable EDNS (Extension Mechanisms for DNS) support
 
 
-##### `preserveIntermediates`
+#### `preserveIntermediates`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to preserve the intermediate name servers in the DNS resolution results
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Time after which a resolution request will be timed out if no response is received
 
 
-##### `tcpOnError`
+#### `tcpOnError`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -121,49 +121,49 @@ Custom DNS
 Cloudflare DNS
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to use TLS for DNS resolution
 
 
-##### `attempts`
+#### `attempts`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Number of times a resolution request will be retried before it is considered failed
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Maximum number of name servers queried in parallel for each lookup (0 or 1 queries them one at a time)
 
 
-##### `enableEdns`
+#### `enableEdns`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable EDNS (Extension Mechanisms for DNS) support
 
 
-##### `preserveIntermediates`
+#### `preserveIntermediates`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to preserve the intermediate name servers in the DNS resolution results
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Time after which a resolution request will be timed out if no response is received
 
 
-##### `tcpOnError`
+#### `tcpOnError`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -176,49 +176,49 @@ Cloudflare DNS
 Quad9 DNS
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to use TLS for DNS resolution
 
 
-##### `attempts`
+#### `attempts`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Number of times a resolution request will be retried before it is considered failed
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Maximum number of name servers queried in parallel for each lookup (0 or 1 queries them one at a time)
 
 
-##### `enableEdns`
+#### `enableEdns`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable EDNS (Extension Mechanisms for DNS) support
 
 
-##### `preserveIntermediates`
+#### `preserveIntermediates`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to preserve the intermediate name servers in the DNS resolution results
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Time after which a resolution request will be timed out if no response is received
 
 
-##### `tcpOnError`
+#### `tcpOnError`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -231,42 +231,42 @@ Quad9 DNS
 Google DNS
 
 
-##### `attempts`
+#### `attempts`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Number of times a resolution request will be retried before it is considered failed
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `2`
 >
 > Maximum number of name servers queried in parallel for each lookup (0 or 1 queries them one at a time)
 
 
-##### `enableEdns`
+#### `enableEdns`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable EDNS (Extension Mechanisms for DNS) support
 
 
-##### `preserveIntermediates`
+#### `preserveIntermediates`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to preserve the intermediate name servers in the DNS resolution results
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Time after which a resolution request will be timed out if no response is received
 
 
-##### `tcpOnError`
+#### `tcpOnError`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -380,21 +380,21 @@ Custom DNS server endpoint.
 
 
 
-##### `protocol`
+#### `protocol`
 
 > Type: [<code>DnsResolverProtocol</code>](#dnsresolverprotocol) · default: `"udp"`
 >
 > Protocol to use for DNS queries
 
 
-##### `address`
+#### `address`
 
 > Type: <code>IpAddr</code> · default: `"127.0.0.1"`
 >
 > Address of the DNS server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `53` · min: 1 · max: 65535
 >

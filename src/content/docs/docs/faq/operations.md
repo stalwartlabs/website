@@ -14,7 +14,7 @@ Back up each store with the tools of its backend, such as a filesystem snapshot 
 2. Keep the daily blob purge out of the interval between the two backups.
 3. Back up `config.json` and the environment as well.
 
-Two stores need no backup. The search index can be rebuilt, and the in-memory store holds only short-lived data. The built-in export is not a substitute: it is an offline dump of a stopped server, intended for moving to another backend, and not a backup of a running one. See [Backup and restore](/docs/management/maintenance/backup).
+Two stores need no backup. The search index can be rebuilt, and the in-memory store holds only short-lived data. The built-in export is not a substitute: it is an offline dump of a stopped server, intended for moving to another backend, and not a backup of a running one. See [Backup and restore](/docs/management/backup).
 
 ### I deleted mail but disk usage did not drop. Why?
 
@@ -34,7 +34,7 @@ Export the data from the old store and import it into the new one, with the serv
 2. Point a configuration at the new data store.
 3. Import the export with `--import` into an empty database.
 
-The import refuses a target that already contains data, and an export written with another database schema version. Export formats are compatible across 1.x releases. The search index is not part of the export, so run a `StoreMaintenance` task of type `reindexAccounts` afterwards to rebuild it. See [Database migration](/docs/management/maintenance/migration).
+The import refuses a target that already contains data, and an export written with another database schema version. Export formats are compatible across 1.x releases. The search index is not part of the export, so run a `StoreMaintenance` task of type `reindexAccounts` afterwards to rebuild it. See [Database migration](/docs/storage/migration).
 
 ### Which PostgreSQL permissions does Stalwart need?
 
@@ -119,7 +119,7 @@ A cluster also needs a shared in-memory store: [Stalwart Keep](/docs/cluster/kee
 
 ### Which coordinator should I use?
 
-The coordinator distributes setting reloads and cache invalidations between the nodes of a cluster. Stalwart Keep is the recommended coordinator. Keep, Redis, Redis Cluster, Redis Sentinel and NATS are included in the official binaries, and the `Default` coordinator reuses the Keep or Redis connection of the in-memory store, so a cluster that runs either needs no further service. Kafka and Zenoh require a custom build. See [Choosing a coordinator](/docs/cluster/configuration/coordination#choosing-a-coordinator).
+The coordinator distributes setting reloads and cache invalidations between the nodes of a cluster. Stalwart Keep is the recommended coordinator. Keep, Redis, Redis Cluster, Redis Sentinel and NATS are included in the official binaries, and the `Default` coordinator reuses the Keep or Redis connection of the in-memory store, so a cluster that runs either needs no further service. Kafka and Zenoh require a custom build. See [Choosing a coordinator](/docs/cluster/coordination/configuration#choosing-a-coordinator).
 
 ### How many nodes can a cluster have?
 

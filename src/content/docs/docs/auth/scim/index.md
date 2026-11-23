@@ -29,7 +29,7 @@ flowchart LR
 
 The identity provider is the SCIM client and the source of truth for identities. Examples are Microsoft Entra ID, Okta, and Keycloak with a SCIM extension. Stalwart holds the mailboxes and the data that belongs to each account.
 
-SCIM only creates and maintains accounts. It does not verify sign-ins, so it is always combined with a directory that does. The deployment SCIM is designed for pairs it with an [OpenID Connect directory](/docs/auth/backend/oidc). In that setup, the identity provider authenticates the users, and Stalwart validates the access tokens the provider issues. SCIM creates each account before its owner signs in for the first time. SCIM also works with LDAP and SQL directories, and there it adds what those directories lack: explicit suspension and deletion of accounts ([Provisioning models](/docs/auth/scim/provisioning)).
+SCIM only creates and maintains accounts. It does not verify sign-ins, so it is always combined with a directory that does. The deployment SCIM is designed for pairs it with an [OpenID Connect directory](/docs/auth/directories/oidc). In that setup, the identity provider authenticates the users, and Stalwart validates the access tokens the provider issues. SCIM creates each account before its owner signs in for the first time. SCIM also works with LDAP and SQL directories, and there it adds what those directories lack: explicit suspension and deletion of accounts ([Provisioning models](/docs/auth/scim/provisioning)).
 
 No credential crosses the SCIM interface, because the identity provider holds the credentials. For this reason the server advertises `changePassword` as unsupported and does not publish a `password` attribute.
 

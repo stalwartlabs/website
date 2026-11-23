@@ -33,11 +33,13 @@ For telemetry data and permission identifiers referenced from this documentation
 | [Authentication](/docs/ref/object/authentication) | Singleton | Configures authentication settings including password policies and default roles. |
 | [BlobStore](/docs/ref/object/blob-store) | Singleton | Configures the blob storage backend for messages and files. |
 | [BlockedIp](/docs/ref/object/blocked-ip) | Object | Defines a blocked IP address or network range. |
+| [BlockedSender](/docs/ref/object/blocked-sender) | Object | A sender whose mail goes to the Junk folder. |
 | [Bootstrap](/docs/ref/object/bootstrap) | Singleton | Initial setup shown the first time Stalwart starts. |
 | [Cache](/docs/ref/object/cache) | Singleton | Configures in-memory cache sizes for data, DNS records, and authorization tokens. |
 | [Calendar](/docs/ref/object/calendar) | Singleton | Configures calendar settings including iCalendar limits and default names. |
 | [CalendarAlarm](/docs/ref/object/calendar-alarm) | Singleton | Configures calendar alarm email notifications. |
 | [CalendarScheduling](/docs/ref/object/calendar-scheduling) | Singleton | Configures calendar scheduling, iTIP messaging, and HTTP RSVP settings. |
+| [CalendarSettings](/docs/ref/object/calendar-settings) | Singleton | Calendar preferences of an account, such as the working hours published in free/busy answers and as the CalDAV calendar availability. |
 | [Certificate](/docs/ref/object/certificate) | Object | Defines a TLS certificate and its associated private key. |
 | [ClusterNode](/docs/ref/object/cluster-node) | Object | Represents a node in the cluster. |
 | [ClusterRole](/docs/ref/object/cluster-role) | Object | Defines a cluster node role with enabled tasks and listeners. |
@@ -58,6 +60,7 @@ For telemetry data and permission identifiers referenced from this documentation
 | [Encryption](/docs/ref/object/encryption) | Singleton | Configures encryption at rest and the encryption gateway. |
 | [Enterprise](/docs/ref/object/enterprise) | Singleton | Configures enterprise licensing and branding settings. |
 | [EventTracingLevel](/docs/ref/object/event-tracing-level) | Object | Defines a custom logging level override for a specific event type. |
+| [Exchange](/docs/ref/object/exchange) | Singleton | Configures the Exchange protocols: Exchange Web Services (EWS), Exchange ActiveSync (EAS), MAPI over HTTP and Exchange Autodiscover. |
 | [ExternalPublicKey](/docs/ref/object/external-public-key) | Object | Public key of a remote recipient used by the encryption gateway, entered manually, kept up to date from a discovery method or learned from received mail. |
 | [FileStorage](/docs/ref/object/file-storage) | Singleton | Configures file storage limits, compression and encryption. |
 | [Http](/docs/ref/object/http) | Singleton | Configures HTTP server settings including rate limiting, CORS, and security headers. |
@@ -68,6 +71,7 @@ For telemetry data and permission identifiers referenced from this documentation
 | [IndexQueueStatus](/docs/ref/object/index-queue-status) | Object | Represents the processing state of a search index queue. |
 | [Jmap](/docs/ref/object/jmap) | Singleton | Configures JMAP protocol limits for requests, uploads, and push notifications. |
 | [Log](/docs/ref/object/log) | Object | Represents a server log entry. |
+| [MailRule](/docs/ref/object/mail-rule) | Object | A rule applied to mail delivered to the account: when a message matches its conditions, the rule's actions run. |
 | [MailingList](/docs/ref/object/mailing-list) | Object | Defines a mailing list that distributes messages to a group of recipients. |
 | [MaskedEmail](/docs/ref/object/masked-email) | Object | Defines a masked email address for privacy protection. |
 | [MemoryLookupKey](/docs/ref/object/memory-lookup-key) | Object | Defines an in-memory lookup key for fast data access. |
@@ -105,6 +109,7 @@ For telemetry data and permission identifiers referenced from this documentation
 | [QueuedMessage](/docs/ref/object/queued-message) | Object | Represents a queued email message pending delivery. |
 | [ReportSettings](/docs/ref/object/report-settings) | Singleton | Configures inbound report analysis and outbound report settings. |
 | [Role](/docs/ref/object/role) | Object | Defines a named set of permissions that can be assigned to accounts and groups. |
+| [SafeSender](/docs/ref/object/safe-sender) | Object | A trusted sender whose mail is not moved to the Junk folder. |
 | [Search](/docs/ref/object/search) | Singleton | Configures full-text search indexing for emails, calendars, contacts, files, and tracing. |
 | [SearchStore](/docs/ref/object/search-store) | Singleton | Configures the full-text search backend. |
 | [Security](/docs/ref/object/security) | Singleton | Configures automatic IP banning rules for abuse, authentication failures, and port scanning. |

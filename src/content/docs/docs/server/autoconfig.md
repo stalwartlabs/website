@@ -18,7 +18,7 @@ The documents are generated from [SystemSettings](/docs/ref/object/system-settin
 
 A client looks for the documents on host names under the user's domain, and fetches them over HTTPS. For an address such as `user@example.com`, discovery works when four conditions hold:
 
-1. DNS points `autoconfig.example.com`, `autodiscover.example.com` and `ua-auto-config.example.com` at the server, and `_ua-auto-config.example.com` holds the PACC digest record. Stalwart generates these records together with the domain's other records, as described in [Setting up DNS](/docs/install/dns#autoconfiguration).
+1. DNS points `autoconfig.example.com`, `autodiscover.example.com` and `ua-auto-config.example.com` at the server, and `_ua-auto-config.example.com` holds the PACC digest record. Stalwart generates these records together with the domain's other records, as described in [DNS records](/docs/server/dns/records#autoconfiguration).
 2. The certificate served on port 443 covers these names. The default ACME certificate for a domain includes them with every challenge type, as described in [Names in a certificate](/docs/server/tls/acme/configuration#names-in-a-certificate).
 3. HTTPS on port 443 reaches Stalwart for these host names. Behind a reverse proxy, the proxy must route them to Stalwart as well.
 4. The advertised settings are correct. The host name of each service in [`SystemSettings.services`](/docs/server/general#mail-exchangers-and-advertised-services), or the default hostname, must be the name that clients connect to, and the certificate must cover it.
@@ -49,6 +49,8 @@ The document lists the IMAP, POP3 and SMTP servers with password authentication.
 
 ## Outlook Autodiscover
 
+This section describes Autodiscover while [Exchange support](/docs/email/exchange/) is disabled, which is the default. Once it is enabled, the XML form of Autodiscover requires authentication and returns the Exchange endpoints instead, as described in [Autodiscover and DNS](/docs/email/exchange/autodiscover).
+
 Outlook sends `POST /autodiscover/autodiscover.xml` to `autodiscover.<domain>`, with the address in the request body. Autodiscover defines several response schemas, and Stalwart answers only the Outlook schema (`http://schemas.microsoft.com/exchange/autodiscover/outlook/responseschema/2006a`). Its answer contains the IMAP, POP3 and SMTP settings, with the email address as login name. Requests for other schemas, such as the Exchange ActiveSync schema, receive an error response with code 601.
 
 `/autodiscover/autodiscover.json` is the JSON variant. It accepts the address as a path segment or in the `Email` query parameter. It answers only `Protocol=AutodiscoverV1`, with a JSON document that points to the XML endpoint on the default hostname:
@@ -57,7 +59,7 @@ Outlook sends `POST /autodiscover/autodiscover.xml` to `autodiscover.<domain>`, 
 {"Protocol":"AutodiscoverV1","Url":"https://mail.example.com/autodiscover/autodiscover.xml"}
 ```
 
-Any other protocol, such as `ActiveSync` or `Ews`, receives `400` with the error code `InvalidProtocol`, because Stalwart implements neither Exchange ActiveSync nor EWS.
+Any other protocol, such as `ActiveSync` or `Ews`, receives `400` with the error code `InvalidProtocol`, because those protocols are served only while Exchange support is enabled.
 
 ## PACC
 
@@ -81,7 +83,7 @@ The digest covers the whole document, so the TXT record must be updated whenever
 
 How to update the record depends on how the domain's DNS is managed:
 
-- With [automatic DNS management](/docs/domains/dns-records#refresh-records), the record is updated only when a `DnsManagement` task runs for the domain. The changes above do not start one by themselves, so run one after the change.
+- With [automatic DNS management](/docs/server/dns/automatic#refresh-records), the record is updated only when a `DnsManagement` task runs for the domain. The changes above do not start one by themselves, so run one after the change.
 - With manual DNS, copy the new record from the zone file.
 
 ## Discovery failures

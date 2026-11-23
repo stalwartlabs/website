@@ -31,9 +31,9 @@ The same applies to changes made to a Certificate object: they take effect only 
 
 ### Which DNS records does automatic DNS publish, and when are they updated?
 
-The domain's `publishRecords` setting selects the record types to publish. Among them are MX, SPF, DKIM, DMARC, TLS-RPT, MTA-STS, SRV, CAA, the autoconfiguration records and TLSA.
+The domain's `publishRecords` setting selects the record types to publish. Among them are MX, SPF, DKIM, DMARC, TLS-RPT, MTA-STS, SRV, CAA, the autoconfiguration records, TLSA and the DKIM2 Domain Policy Record.
 
-The records are written by a `DnsManagement` task, not continuously. A later change to the settings they are derived from, such as the mail exchangers or the service hostnames, is therefore published only when such a task runs. See [Records published](/docs/domains/dns-records#records-published) and [Refresh records](/docs/domains/dns-records#refresh-records).
+The records are written by a `DnsManagement` task, not continuously. A later change to the settings they are derived from, such as the mail exchangers or the service hostnames, is therefore published only when such a task runs. See [Records published](/docs/server/dns/automatic#records-published) and [Refresh records](/docs/server/dns/automatic#refresh-records).
 
 ### Automatic DNS fails with my provider. What should I check?
 

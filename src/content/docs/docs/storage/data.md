@@ -36,7 +36,7 @@ The object can be edited in the WebUI, the CLI or the JMAP API like any other ob
 
 The second concerns timing: a change takes effect only when the node restarts.
 
-The third concerns the data. A change selects where the server looks for its data, and it does not copy any data. A node pointed at an empty database therefore starts without any of the existing accounts, messages or settings. Moving existing data to another backend is a separate task, described in [Database migration](/docs/management/maintenance/migration).
+The third concerns the data. A change selects where the server looks for its data, and it does not copy any data. A node pointed at an empty database therefore starts without any of the existing accounts, messages or settings. Moving existing data to another backend is a separate task, described in [Database migration](/docs/storage/migration).
 
 ## Maintenance and tuning
 

@@ -11,21 +11,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `registration`
+### `registration`
 
 > Type: [<code>PasskeyRegistration</code>](#passkeyregistration)<code>?</code> · read-only
 >
 > WebAuthn registration response produced by the authenticator, only accepted on creation
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required · max length: 64
 >
 > Name of the passkey
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · read-only · server-set
 >
@@ -259,14 +259,14 @@ WebAuthn registration response produced by the authenticator.
 
 
 
-##### `clientDataJson`
+#### `clientDataJson`
 
 > Type: <code>String</code> · required
 >
 > Client data JSON returned by the authenticator, base64url encoded
 
 
-##### `attestationObject`
+#### `attestationObject`
 
 > Type: <code>String</code> · required
 >

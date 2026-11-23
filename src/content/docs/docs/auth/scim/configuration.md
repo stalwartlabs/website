@@ -125,9 +125,9 @@ The following expression answers `404` to SCIM requests from any address outside
 }
 ```
 
-[Access control](/docs/http/access-control) describes further patterns, such as serving SCIM only on an internal listener.
+[Access control](/docs/server/http/access-control) describes further patterns, such as serving SCIM only on an internal listener.
 
-SCIM requests are rate limited like other authenticated HTTP requests ([Rate limiting](/docs/http/settings#rate-limiting)). A client over the limit receives `429 Too Many Requests` with a `Retry-After` header.
+SCIM requests are rate limited like other authenticated HTTP requests ([Rate limiting](/docs/server/http/settings#rate-limiting)). A client over the limit receives `429 Too Many Requests` with a `Retry-After` header.
 
 ## Verifying the endpoint
 

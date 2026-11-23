@@ -35,11 +35,11 @@ sections:
       with per-client scopes and a list of connected applications that
       users can review and revoke.
     bullets:
-      - "[LDAP and Active Directory](/docs/auth/backend/ldap), including OpenLDAP, with failover to secondary servers."
+      - "[LDAP and Active Directory](/docs/auth/directories/ldap), including OpenLDAP, with failover to secondary servers."
       - "[OpenID Connect](/docs/auth/oauth/openid-connect) providers (Keycloak, Authentik, generic OIDC)."
       - OAuth 2.0 identity providers.
-      - "[SQL directories](/docs/auth/backend/sql) (PostgreSQL, MySQL, MariaDB, SQLite)."
-      - "[Built-in directory](/docs/auth/backend/internal) for self-managed deployments."
+      - "[SQL directories](/docs/auth/directories/sql) (PostgreSQL, MySQL, MariaDB, SQLite)."
+      - "[Built-in directory](/docs/auth/directories/internal) for self-managed deployments."
 
   - kind: chapter
     title: Storage and search
@@ -199,10 +199,11 @@ sections:
   - kind: list
     band: alt
     eyebrow: Mail clients
-    title: Any JMAP, IMAP or POP3 client.
+    title: Any JMAP, IMAP, POP3 or Exchange client.
     body: >-
       Stalwart speaks every standard mail protocol, so any RFC-compliant
-      client works. Automatic account configuration is supported through
+      client works, and it implements the Microsoft Exchange protocols
+      for Outlook and ActiveSync devices. Automatic account configuration is supported through
       the IETF UA Autoconfig and Microsoft Autodiscover V2.
     bullets:
       - Any JMAP for Mail client.
@@ -211,8 +212,8 @@ sections:
       - Any ManageSieve client.
       - Apple Mail.
       - Mozilla Thunderbird.
-      - Microsoft Outlook.
-      - Mobile clients on iOS and Android via autoconfig.
+      - Microsoft Outlook for Windows and Mac.
+      - Mobile clients on iOS and Android via autoconfig or Exchange ActiveSync.
 
   - kind: list
     eyebrow: Calendar and contact clients
@@ -220,10 +221,11 @@ sections:
     body: >-
       CalDAV with scheduling, CardDAV 
       and WebDAV are all supported, alongside the JMAP
-      equivalents. Autoconfig and assisted resource discovery work for
+      equivalents and the Microsoft Exchange protocols. Autoconfig and assisted resource discovery work for
       CalDAV, CardDAV and WebDAV.
     bullets:
       - Apple Calendar and Apple Contacts.
+      - Microsoft Outlook for Windows and Mac.
       - Mozilla Thunderbird (TbSync, calendar add-ons).
       - GNOME Evolution.
       - KDE Kontact.

@@ -6,7 +6,7 @@ description: "When Stalwart sends delivery status notifications, how the NOTIFY,
 
 When a message cannot reach a recipient, the sender needs to know, because otherwise the message is silently lost. A delivery status notification (DSN, [RFC 3464](https://www.rfc-editor.org/rfc/rfc3464)) is the message that carries this news. A mail server sends it to the envelope sender of a message to report what happened to the message. It can report three outcomes: that the message could not be delivered to a recipient, that its delivery is delayed and still being retried, or, when the sender asked for it, that it was delivered. Users know these notifications as bounces.
 
-Stalwart sends DSNs for the messages in its [queue](/docs/mta/outbound/queue). This page describes when it sends them, how senders control them, who they come from and how to suppress them. It also covers the other direction: how Stalwart uses DKIM2 to check the DSNs it receives.
+Stalwart sends DSNs for the messages in its [queue](/docs/mta/outbound/queue/). This page describes when it sends them, how senders control them, who they come from and how to suppress them. It also covers the other direction: how Stalwart uses DKIM2 to check the DSNs it receives.
 
 ## Notification types
 

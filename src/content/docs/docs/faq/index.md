@@ -55,7 +55,7 @@ Only one small file lives on the local disk: `config.json`. It names the data st
 
 Stalwart keeps its data in established database and storage systems, such as RocksDB, PostgreSQL, MySQL, FoundationDB or S3-compatible object storage, chosen separately for each store.
 
-The server does not take backups itself, and two things that may look like backups are not. Copying the files of a running data store is not a backup. The built-in export is an offline dump of a stopped server, intended for moving between backends. Back up each store with the tools of its backend instead. See [Backup and restore](/docs/management/maintenance/backup).
+The server does not take backups itself, and two things that may look like backups are not. Copying the files of a running data store is not a backup. The built-in export is an offline dump of a stopped server, intended for moving between backends. Back up each store with the tools of its backend instead. See [Backup and restore](/docs/management/backup).
 
 ### Does Stalwart still use TOML configuration files?
 

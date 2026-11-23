@@ -32,7 +32,7 @@ The first, `/healthz/live`, returns `200` whenever the process is running and se
 
 The second, `/healthz/ready`, returns `200` when the node has its data store open, and `503` otherwise. It is suited to readiness checks, which decide whether a node receives traffic.
 
-Both endpoints are unauthenticated, and they count towards the rate limit for anonymous HTTP requests, so a check interval of a few seconds is appropriate. Any other path, such as `/health`, returns `404`. The [HTTP API](/docs/http/api) reference lists the endpoints with the other HTTP routes.
+Both endpoints are unauthenticated, and they count towards the rate limit for anonymous HTTP requests, so a check interval of a few seconds is appropriate. Any other path, such as `/health`, returns `404`. The [HTTP API](/docs/server/http/api) reference lists the endpoints with the other HTTP routes.
 
 Mail protocols are checked differently. Most load balancers have no SMTP or IMAP health checks, so a TCP connection check on the protocol port is the usual choice.
 

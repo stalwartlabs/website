@@ -8,7 +8,7 @@ A password on its own protects an account only as long as nobody else learns it.
 
 Stalwart implements time-based one-time passwords (TOTP), as defined in [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238). The server and the authenticator application share a secret. Every period, normally 30 seconds, the application derives a new code from the secret and the current time. The server performs the same computation and accepts the code when the results match.
 
-Two-factor authentication is available only for accounts of the [internal directory](/docs/auth/backend/internal), whose passwords are stored on the server. Accounts of an LDAP or SQL directory are never asked for a code, and a TOTP URL stored on such an account is ignored at sign-in. Two-factor authentication is also enabled account by account: no setting requires it for every account of a server, domain or tenant.
+Two-factor authentication is available only for accounts of the [internal directory](/docs/auth/directories/internal), whose passwords are stored on the server. Accounts of an LDAP or SQL directory are never asked for a code, and a TOTP URL stored on such an account is ignored at sign-in. Two-factor authentication is also enabled account by account: no setting requires it for every account of a server, domain or tenant.
 
 ## Signing in with two-factor authentication
 

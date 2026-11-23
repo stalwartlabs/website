@@ -11,126 +11,126 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `maxAttachmentSize`
+### `maxAttachmentSize`
 
 > Type: <code>Size</code> · default: `50000000` · min: 1
 >
 > Specifies the maximum size for an email attachment
 
 
-##### `maxMessageSize`
+### `maxMessageSize`
 
 > Type: <code>Size</code> · default: `75000000` · min: 1
 >
 > Determines the maximum size for an email message
 
 
-##### `maxMailboxDepth`
+### `maxMailboxDepth`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1
 >
 > Restricts the maximum depth of nested mailboxes a user can create
 
 
-##### `maxMailboxNameLength`
+### `maxMailboxNameLength`
 
 > Type: <code>UnsignedInt</code> · default: `255` · min: 1
 >
 > Establishes the maximum length of a mailbox name
 
 
-##### `compressionAlgorithm`
+### `compressionAlgorithm`
 
 > Type: [<code>CompressionAlgo</code>](#compressionalgo) · default: `"lz4"`
 >
 > Algorithm to use to compress email and Sieve script data
 
 
-##### `blobEncryptionKey`
+### `blobEncryptionKey`
 
 > Type: <code>Id&lt;</code>[<code>SymmetricKey</code>](/docs/ref/object/symmetric-key)<code>&gt;?</code>
 >
 > Key used to encrypt new email and Sieve script blobs; when empty, they are stored unencrypted
 
 
-##### `defaultFolders`
+### `defaultFolders`
 
 > Type: <code>Map&lt;</code>[<code>SpecialUse</code>](#specialuse)<code>, </code>[<code>EmailFolder</code>](#emailfolder)<code>&gt;</code>
 >
 > Default special-use folders to create for new users
 
 
-##### `maxMessages`
+### `maxMessages`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The default maximum number of emails a user can create
 
 
-##### `maxSubmissions`
+### `maxSubmissions`
 
 > Type: <code>UnsignedInt?</code> · default: `500` · min: 1
 >
 > The default maximum number of email submissions a user can create
 
 
-##### `maxIdentities`
+### `maxIdentities`
 
 > Type: <code>UnsignedInt?</code> · default: `20` · min: 1
 >
 > The default maximum number of identities a user can create
 
 
-##### `maxMailboxes`
+### `maxMailboxes`
 
 > Type: <code>UnsignedInt?</code> · default: `250` · min: 1
 >
 > The default maximum number of mailboxes a user can create
 
 
-##### `maxMaskedAddresses`
+### `maxMaskedAddresses`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · min: 1
 >
 > The default maximum number of masked email addresses a user can create
 
 
-##### `maxPublicKeys`
+### `maxPublicKeys`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · min: 1
 >
 > The default maximum number of encryption-at-rest public keys a user can create
 
 
-##### `maxMailboxesPerEmail`
+### `maxMailboxesPerEmail`
 
 > Type: <code>UnsignedInt</code> · default: `100` · min: 1
 >
 > Maximum number of mailboxes a single email can belong to
 
 
-##### `maxFlagsPerEmail`
+### `maxFlagsPerEmail`
 
 > Type: <code>UnsignedInt</code> · default: `100` · min: 1
 >
 > Maximum number of flags (keywords) that can be set on a single email
 
 
-##### `maxFlagLength`
+### `maxFlagLength`
 
 > Type: <code>UnsignedInt</code> · default: `128` · min: 1 · max: 1024
 >
 > Maximum length in bytes of a single flag (keyword) name
 
 
-##### `maxHeaderSize`
+### `maxHeaderSize`
 
 > Type: <code>Size</code> · default: `524288` · min: 1024
 >
 > Maximum size in bytes of the header section of a message
 
 
-##### `maxHeaderCount`
+### `maxHeaderCount`
 
 > Type: <code>UnsignedInt</code> · default: `5000` · min: 100
 >
@@ -243,28 +243,28 @@ Defines a default email folder configuration.
 
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Default name for the folder
 
 
-##### `create`
+#### `create`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to create the folder automatically
 
 
-##### `subscribe`
+#### `subscribe`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to subscribe to the folder automatically
 
 
-##### `aliases`
+#### `aliases`
 
 > Type: <code>Set&lt;String&gt;</code>
 >

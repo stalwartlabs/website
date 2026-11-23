@@ -11,70 +11,70 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `model`
+### `model`
 
 > Type: [<code>SpamClassifierModel</code>](#spamclassifiermodel) · required
 >
 > The spam classifier model to use.
 
 
-##### `learnHamFromCard`
+### `learnHamFromCard`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to automatically learn ham messages from senders in the user's address book.
 
 
-##### `learnSpamFromRblHits`
+### `learnSpamFromRblHits`
 
 > Type: <code>UnsignedInt</code> · default: `2` · max: 100
 >
 > Minimum number of distinct DNSBL tags (named with the `RBL_` prefix and scoring above 1.0) that a message classified as spam must receive to be auto-learned as spam. Set to 0 to disable
 
 
-##### `learnSpamFromTraps`
+### `learnSpamFromTraps`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Train as spam messages sent to spam trap addresses
 
 
-##### `holdSamplesFor`
+### `holdSamplesFor`
 
 > Type: <code>Duration</code> · default: `15552000000`
 >
 > Duration to hold training samples for
 
 
-##### `minHamSamples`
+### `minHamSamples`
 
 > Type: <code>UnsignedInt</code> · default: `100` · max: 10000 · min: 1
 >
 > Minimum number of ham samples required for training
 
 
-##### `minSpamSamples`
+### `minSpamSamples`
 
 > Type: <code>UnsignedInt</code> · default: `100` · max: 10000 · min: 1
 >
 > Minimum number of spam samples required for training
 
 
-##### `reservoirCapacity`
+### `reservoirCapacity`
 
 > Type: <code>UnsignedInt</code> · default: `1024` · max: 100000 · min: 100
 >
 > The capacity of the training sample reservoir
 
 
-##### `trainInterval`
+### `trainInterval`
 
 > Type: <code>Duration?</code> · default: `43200000`
 >
 > How often to train the spam classifier
 
 
-##### `learnHamFromReply`
+### `learnHamFromReply`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -195,27 +195,27 @@ Defines the model used for spam classification.
 
 
 
-#### SpamClassifierFtrlFh
+### SpamClassifierFtrlFh
 
 Defines a spam classifier model using FTRL-Proximal optimization with feature hashing.
 
 
 
-##### `parameters`
+#### `parameters`
 
 > Type: [<code>FtrlParameters</code>](#ftrlparameters) · default: `{"numFeatures":"20"}`
 >
 > Hyperparameters for the FTRL-FH model
 
 
-##### `featureL2Normalize`
+#### `featureL2Normalize`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to L2-normalize feature values in the spam classifier
 
 
-##### `featureLogScale`
+#### `featureLogScale`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -225,41 +225,41 @@ Defines a spam classifier model using FTRL-Proximal optimization with feature ha
 
 
 
-##### FtrlParameters
+### FtrlParameters
 
 Hyperparameters for the FTRL-Proximal optimization algorithm.
 
 
 
-##### `alpha`
+#### `alpha`
 
 > Type: <code>Float</code> · default: `2` · min: 0
 >
 > The alpha parameter for the FTRL-Proximal algorithm
 
 
-##### `beta`
+#### `beta`
 
 > Type: <code>Float</code> · default: `1` · min: 0
 >
 > The beta parameter for the FTRL-Proximal algorithm
 
 
-##### `numFeatures`
+#### `numFeatures`
 
 > Type: [<code>ModelSize</code>](#modelsize) · default: `"20"`
 >
 > The number of parameters (2^n)
 
 
-##### `l1Ratio`
+#### `l1Ratio`
 
 > Type: <code>Float</code> · default: `0.001` · min: 0
 >
 > The L1 regularization parameter for the FTRL-Proximal algorithm
 
 
-##### `l2Ratio`
+#### `l2Ratio`
 
 > Type: <code>Float</code> · default: `0.0001` · min: 0
 >
@@ -269,34 +269,34 @@ Hyperparameters for the FTRL-Proximal optimization algorithm.
 
 
 
-#### SpamClassifierFtrlCcfh
+### SpamClassifierFtrlCcfh
 
 Defines a spam classifier model using FTRL-Proximal optimization with cuckoo feature hashing.
 
 
 
-##### `indicatorParameters`
+#### `indicatorParameters`
 
 > Type: [<code>FtrlParameters</code>](#ftrlparameters) · default: `{"numFeatures":"18"}`
 >
 > Hyperparameters for the indicator features in the FTRL-CCFH model
 
 
-##### `parameters`
+#### `parameters`
 
 > Type: [<code>FtrlParameters</code>](#ftrlparameters) · default: `{"numFeatures":"20"}`
 >
 > Hyperparameters for the FTRL-FH model
 
 
-##### `featureL2Normalize`
+#### `featureL2Normalize`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to L2-normalize feature values in the spam classifier
 
 
-##### `featureLogScale`
+#### `featureLogScale`
 
 > Type: <code>Boolean</code> · default: `true`
 >

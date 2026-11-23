@@ -18,7 +18,7 @@ SpamDnsblServer is a **multi-variant** object: each instance has an `@type` disc
 Any
 
 
-##### `tag`
+#### `tag`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -27,7 +27,7 @@ Any
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `zone`
+#### `zone`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -36,21 +36,21 @@ Any
 > Available variables: [`SpamGenericVariable`](/docs/ref/expression/variable/spam-generic-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > A unique name for this DNSBL server configuration
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the DNSBL server
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -63,7 +63,7 @@ Any
 URL
 
 
-##### `tag`
+#### `tag`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -72,7 +72,7 @@ URL
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `zone`
+#### `zone`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -81,21 +81,21 @@ URL
 > Available variables: [`SpamUrlVariable`](/docs/ref/expression/variable/spam-url-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > A unique name for this DNSBL server configuration
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the DNSBL server
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -108,7 +108,7 @@ URL
 Domain
 
 
-##### `tag`
+#### `tag`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -117,7 +117,7 @@ Domain
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `zone`
+#### `zone`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -126,21 +126,21 @@ Domain
 > Available variables: [`SpamGenericVariable`](/docs/ref/expression/variable/spam-generic-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > A unique name for this DNSBL server configuration
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the DNSBL server
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -153,7 +153,7 @@ Domain
 E-mail
 
 
-##### `tag`
+#### `tag`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -162,7 +162,7 @@ E-mail
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `zone`
+#### `zone`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -171,21 +171,21 @@ E-mail
 > Available variables: [`SpamEmailVariable`](/docs/ref/expression/variable/spam-email-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > A unique name for this DNSBL server configuration
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the DNSBL server
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -198,7 +198,7 @@ E-mail
 IP
 
 
-##### `tag`
+#### `tag`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -207,7 +207,7 @@ IP
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `zone`
+#### `zone`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -216,21 +216,21 @@ IP
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > A unique name for this DNSBL server configuration
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the DNSBL server
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -243,7 +243,7 @@ IP
 Header
 
 
-##### `tag`
+#### `tag`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -252,7 +252,7 @@ Header
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `zone`
+#### `zone`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -261,21 +261,21 @@ Header
 > Available variables: [`SpamHeaderVariable`](/docs/ref/expression/variable/spam-header-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > A unique name for this DNSBL server configuration
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the DNSBL server
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -288,7 +288,7 @@ Header
 Body
 
 
-##### `tag`
+#### `tag`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -297,7 +297,7 @@ Body
 > Available variables: [`SpamIpVariable`](/docs/ref/expression/variable/spam-ip-variable).
 
 
-##### `zone`
+#### `zone`
 
 > Type: [<code>Expression</code>](#expression) · required
 >
@@ -306,21 +306,21 @@ Body
 > Available variables: [`SpamGenericVariable`](/docs/ref/expression/variable/spam-generic-variable).
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > A unique name for this DNSBL server configuration
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
 > Description for the DNSBL server
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -564,14 +564,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -581,20 +581,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

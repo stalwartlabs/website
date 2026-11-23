@@ -9,13 +9,13 @@ description: "Symptoms, causes and fixes for the problems that occur most often 
 
 This page lists the problems that occur most often during the migration, grouped by the stage at which they appear. Each entry describes the symptom, its cause and the way to confirm it, and the fix. Most of the problems have one of three origins: the way the proxy announces clients to each server, the trust that each server places in the proxy, and the relaying that split delivery depends on.
 
-The main diagnostic tools are the proxy's log and [management API](/docs/migration/proxy/management/api), and the logs of both servers. On the new deployment and on a Stalwart source, raise the log level to debug while investigating, to see the details of each connection and delivery.
+The main diagnostic tools are the proxy's log and [management API](/docs/cluster/proxy/management/api), and the logs of both servers. On the new deployment and on a Stalwart source, raise the log level to debug while investigating, to see the details of each connection and delivery.
 
 ## Connections between the proxy and the servers
 
 ### Every connection through the proxy fails after it starts
 
-Every forwarded connection fails. The proxy log records a backend connection error, often a TLS handshake that ends in a decode error, and `GET /destinations` reports a climbing failure count for the destination.
+Every forwarded connection fails. The proxy log records a backend connection error, often a TLS handshake that ends in a decode error, and `GET /api/v1/destinations` reports a climbing failure count for the destination.
 
 The proxy is starting the connection with a PROXY protocol header that the server does not expect, so the server reads the header as the start of the protocol. Every connection that the proxy opens, HTTP connections included, starts with a PROXY header unless the destination sets another mode, because `proxy_protocol` defaults to `true`.
 
@@ -104,11 +104,11 @@ To tell the two apart, sign in once against the new deployment's internal addres
 
 The proxy routes by the exact login that the client presents, after the normalisation configured in the mapping store. An account that signs in sometimes with its address and sometimes with a bare name therefore needs a mapping entry for each form, or one of them resolves to the source.
 
-To see how a login resolves, call `GET /mappings?identifier=<login>` on the management API. It also shows whether the result is cached, and whether it falls through to the default destination.
+To see how a login resolves, call `GET /api/v1/mappings/lookup?identifier=<login>` on the management API. It also shows whether the result is cached, and whether it falls through to the default destination.
 
 ### An administrative tool reaches the wrong server
 
-For a source running a previous Stalwart version, Vandelay runs through the proxy as the administrator, and is routed by the administrator's mapping entry. That entry points at the source while reading and at the new deployment while writing. A tool that works on the wrong server finds the entry pointing at the other one. `GET /mappings?identifier=admin` shows its current value.
+For a source running a previous Stalwart version, Vandelay runs through the proxy as the administrator, and is routed by the administrator's mapping entry. That entry points at the source while reading and at the new deployment while writing. A tool that works on the wrong server finds the entry pointing at the other one. `GET /api/v1/mappings/lookup?identifier=admin` shows its current value.
 
 ### Calendar or contact clients receive "404 Not Found" after an account moves
 

@@ -19,7 +19,7 @@ How a report is delivered depends on the address the domain publishes:
 - Reports to an `https://` address are posted over HTTPS, with the same restrictions as the fetching of MTA-STS policies ([Fetching policies](/docs/mta/transport-security/mta-sts#fetching-policies)).
 - Reports to a `mailto:` address are sent by mail.
 
-Reports are sent between five and fifteen minutes after the end of the period. A report that would exceed `maxReportSize` keeps the rows that cover the most connections. Once the period has ended, pending reports are TlsInternalReport objects until they are sent ([Queue and report management](/docs/mta/management#outgoing-reports)).
+Reports are sent between five and fifteen minutes after the end of the period. A report that would exceed `maxReportSize` keeps the rows that cover the most connections. Once the period has ended, pending reports are TlsInternalReport objects until they are sent ([Queue and report management](/docs/mta/reports/management#outgoing-reports)).
 
 The reports are configured on the [TlsReportSettings](/docs/ref/object/tls-report-settings) singleton (found in the WebUI under <!-- breadcrumb:TlsReportSettings --><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg> Settings › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></svg> MTA › Reports › TLS<!-- /breadcrumb:TlsReportSettings -->). Each field is an expression, and the moment at which it is evaluated decides which variables it can use:
 
@@ -54,6 +54,6 @@ The following object body sends weekly reports with a contact address:
 
 ## Receiving reports
 
-The domains hosted on Stalwart can receive TLS reports as well. To receive them for a domain, publish a TLS reporting record for it. With [automatic DNS management](/docs/domains/dns-records), the record is published by default.
+The domains hosted on Stalwart can receive TLS reports as well. To receive them for a domain, publish a TLS reporting record for it. With [automatic DNS management](/docs/server/dns/automatic), the record is published by default.
 
 Reports that arrive at the intercepted report addresses are analysed and stored as described in [Analysis](/docs/mta/reports/analysis). Reports that describe failed connections are logged as `incoming-report.tls-report-with-warnings`.

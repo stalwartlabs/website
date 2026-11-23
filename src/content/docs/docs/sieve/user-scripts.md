@@ -31,11 +31,11 @@ A new installation has a ManageSieve listener named `sieve` on port 4190, withou
 
 Leave [`implicitTls`](/docs/ref/object/network-listener#implicittls) at `false` on this port. Setting it to `true` makes the listener start TLS immediately, which ManageSieve clients do not expect on port 4190.
 
-ManageSieve has no authentication settings of its own. It shares them, and its limits, with IMAP and POP3, as described in [IMAP and POP3](/docs/email/settings/imap#authentication). In practice, this has three consequences:
+ManageSieve has no authentication settings of its own. It shares them, and its limits, with IMAP and POP3, as described in [IMAP authentication](/docs/email/imap#authentication). In practice, this has three consequences:
 
 - By default, [`allowPlainTextAuth`](/docs/ref/object/imap#allowplaintextauth) is <!-- default:Imap.allowPlainTextAuth as=enabled -->disabled<!-- /default -->. While it is disabled, the capability list on a cleartext connection announces an empty SASL list (`"SASL" ""`) and `AUTHENTICATE` is refused with `NO (ENCRYPT-NEEDED) "Cannot authenticate over plain-text."`, so a client must issue `STARTTLS` before it can authenticate.
 - The `OAUTHBEARER` and `XOAUTH2` mechanisms are offered only on TLS connections. After `STARTTLS` the list is `"SASL" "PLAIN OAUTHBEARER XOAUTH2"`, and on a cleartext connection with `allowPlainTextAuth` enabled it is `"SASL" "PLAIN"`. A server in bootstrap or recovery mode also offers the bearer mechanisms on cleartext connections.
-- Logins count towards the per-account session limit and request rate described in [Rate limiting](/docs/email/settings/ratelimit).
+- Logins count towards the per-account session limit and request rate described in [Session limits](/docs/email/sessions).
 
 Besides the SASL mechanisms, the capability list announces what a script may use: the enabled Sieve extensions (`SIEVE`), the allowed notification methods (`NOTIFY`) and the redirect limit (`MAXREDIRECTS`).
 
@@ -58,7 +58,7 @@ Saving a script takes two steps. The script text is uploaded as a blob, and its 
 
 The errors mirror those of ManageSieve. A script that does not compile is refused with an `invalidScript` error, or `tooLarge` when it exceeds `maxScriptSize`. Creating a script beyond `maxScripts` fails with `overQuota` and `There are too many sieve scripts, please delete some before adding a new one.`
 
-The active script is protected against deletion. Until another script is activated or the script is deactivated, an attempt to destroy it fails with `scriptIsActive` and the description `Deactivate Sieve script before deletion.`
+The active script is protected against deletion. Until another script is activated or the script is deactivated, an attempt to destroy it fails with `sieveIsActive` and the description `Deactivate Sieve script before deletion.`
 
 Access to JMAP for Sieve requires the corresponding JMAP [permissions](/docs/auth/authorization/permissions), which the default User role holds. Removing them from an account's roles disables the feature for that account.
 
@@ -66,8 +66,10 @@ Access to JMAP for Sieve requires the corresponding JMAP [permissions](/docs/aut
 
 Most users never write a Sieve script, but many set an out-of-office reply. JMAP clients configure one through the `VacationResponse` object (`urn:ietf:params:jmap:vacationresponse`), with the properties `isEnabled`, `fromDate`, `toDate`, `subject`, `textBody` and `htmlBody`.
 
-Stalwart implements the vacation response with Sieve. It stores the response as a Sieve script named `vacation`, generated from these properties. The reply is therefore sent by the same mechanism as a `vacation` action in a user script, and follows the settings described in [Vacation replies](/docs/sieve/interpreter/untrusted#vacation-replies-and-generated-messages).
+Stalwart implements the vacation response with Sieve. It stores the response in the account's managed script, a read-only Sieve script named `managed` that the server generates from these properties, together with the account's [mail rules](/docs/sieve/mail-rules) and its blocked and safe senders. The reply is therefore sent by the same mechanism as a `vacation` action in a user script, and follows the settings described in [Vacation replies](/docs/sieve/interpreter/untrusted#vacation-replies-and-generated-messages). It is never sent in reply to a message classified as spam, and a delivery produces at most one automatic reply: when the vacation response is due, a mail rule that replies to the same message does not send its own reply, and a rejection of the message withdraws the reply, as described in [Automatic replies](/docs/sieve/mail-rules#automatic-replies). Out of office settings made in Outlook or another Exchange client edit the same vacation response.
 
-This implementation has a consequence for users who also filter their mail. Enabling the vacation response makes the `vacation` script the account's active script. Because only one script is active at a time, the script the user had active before stops running. It is not reactivated when the vacation response is disabled, so it must be activated again over ManageSieve or JMAP. A user who needs filtering and an automatic reply at the same time uses a `vacation` action in the filter script instead.
+This implementation has a consequence for users who also filter their mail. Enabling the vacation response makes the `managed` script the account's active script, unless the active script already includes it. Because only one script is active at a time, a script the user had active before stops running, and it is not reactivated when the vacation response is disabled. A user who needs a filter script of their own and an automatic reply at the same time adds `include "managed";` to the filter script, as described in [Activation](/docs/sieve/mail-rules#activation). While the managed script is not in effect, `VacationResponse/get` reports `isEnabled` as `false`.
 
-The name `vacation` is reserved for this script. `SieveScript/set` refuses to create another script with that name (`The 'vacation' name is reserved, please use a different name.`). It also refuses to modify the generated script (`The 'vacation' script cannot be modified, use VacationResponse/set instead.`).
+The response is a singleton: clients update it and cannot create or destroy it. Its subject must be shorter than 512 bytes, and each body shorter than 2048 bytes.
+
+The name `managed` is reserved for the generated script. `SieveScript/set` and ManageSieve refuse to create another script with that name (`The 'managed' name is reserved, please use a different name.`), and `SieveScript/set` refuses to modify the generated script (`The 'managed' script cannot be modified, use VacationResponse/set or x:MailRule/set instead.`).

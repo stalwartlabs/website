@@ -11,98 +11,98 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `trustContacts`
+### `trustContacts`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Never classify messages as spam if they are sent from addresses present in the user's address book.
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable the spam filter
 
 
-##### `greylistFor`
+### `greylistFor`
 
 > Type: <code>Duration?</code>
 >
 > How long a sender and recipient pair is remembered after its first delivery attempt was deferred. Retries for the same pair within this period are accepted; once it expires, the pair is greylisted again. Only applies to unauthenticated sessions. Disabled when unset.
 
 
-##### `scoreDiscard`
+### `scoreDiscard`
 
 > Type: <code>Float</code> · default: `0` · max: 100 · min: -100
 >
 > Discard messages with a score at or above this threshold. Set to 0 or below to disable; rejection takes precedence
 
 
-##### `scoreReject`
+### `scoreReject`
 
 > Type: <code>Float</code> · default: `0` · max: 100 · min: -100
 >
 > Reject messages with a score at or above this threshold. Set to 0 or below to disable
 
 
-##### `scoreSpam`
+### `scoreSpam`
 
 > Type: <code>Float</code> · default: `5` · max: 100 · min: -100
 >
 > Mark as Spam messages with a score at or above this threshold
 
 
-##### `trustReplies`
+### `trustReplies`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Never classify messages as spam if they are replies to messages sent by the recipient.
 
 
-##### `spamFilterRulesUrl`
+### `spamFilterRulesUrl`
 
 > Type: <code>Uri?</code> · default: `"https://github.com/stalwartlabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz"`
 >
 > URL to download spam filter rules from
 
 
-##### `maxBodyText`
+### `maxBodyText`
 
 > Type: <code>Size</code> · default: `262144` · min: 1024 · max: 16777216
 >
 > Maximum amount of text analysed from each body text part, the rest is ignored
 
 
-##### `maxAttachmentText`
+### `maxAttachmentText`
 
 > Type: <code>Size</code> · default: `65536` · min: 1024 · max: 16777216
 >
 > Maximum amount of text analysed from each non-body text part, such as text attachments
 
 
-##### `maxMessageText`
+### `maxMessageText`
 
 > Type: <code>Size</code> · default: `1048576` · min: 1024 · max: 67108864
 >
 > Maximum amount of text analysed per message across all parts
 
 
-##### `maxRedirectUrls`
+### `maxRedirectUrls`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 1000
 >
 > Maximum number of URL redirector requests sent per message; cached results do not count towards this limit
 
 
-##### `redirectTimeout`
+### `redirectTimeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Time after which a URL redirector request is considered failed
 
 
-##### `redirectCacheTtl`
+### `redirectCacheTtl`
 
 > Type: <code>Duration</code> · default: `86400000`
 >

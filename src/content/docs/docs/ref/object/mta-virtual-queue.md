@@ -11,21 +11,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · read-only · max length: 8
 >
 > Unique identifier for the queue, max 8 characters
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > A short description of the queue, which can be used to identify it in the list of queues
 
 
-##### `threadsPerNode`
+### `threadsPerNode`
 
 > Type: <code>UnsignedInt</code> · default: `25` · min: 1
 >

@@ -54,7 +54,7 @@ A cluster needs a data store that all nodes share: PostgreSQL, MySQL or Foundati
 
 Edit `config.json` and restart. The data store is the only setting kept outside the database, in that file, so the change is made there, on every node of a cluster.
 
-The new backend starts empty. To bring the existing data along, move it with the offline export and import described in [Database migration](/docs/management/maintenance/migration). See [Changing a backend later](/docs/install/store#changing-a-backend-later).
+The new backend starts empty. To bring the existing data along, move it with the offline export and import described in [Database migration](/docs/storage/migration). See [Changing a backend later](/docs/install/store#changing-a-backend-later).
 
 ### I lost the administrator password. How do I get back in?
 
@@ -72,7 +72,7 @@ That depends on who is signing in:
 - `/account` opens the Account Manager, in which users manage their own credentials and settings.
 - `/login` is the OAuth authorization page that applications open during sign-in. It is not a page to bookmark.
 
-A request for `/` is redirected to <!-- default:Http.redirectRoot -->`/account`<!-- /default -->, unless `redirectRoot` on the [Http](/docs/ref/object/http) object names another path ([Root redirect](/docs/http/settings#root-redirect)). See [URLs](/docs/management/webui/#urls).
+A request for `/` is redirected to <!-- default:Http.redirectRoot -->`/account`<!-- /default -->, unless `redirectRoot` on the [Http](/docs/ref/object/http) object names another path ([Root redirect](/docs/server/http/settings#root-redirect)). See [URLs](/docs/management/webui/#urls).
 
 ### Why does `/admin` return 404?
 
@@ -94,7 +94,7 @@ Use the public hostname over HTTPS. Until TLS works, [recovery mode](/docs/confi
 
 Write a rule in the `allowedEndpoints` expression of the Http object. The server evaluates this expression for every request, and its result is the HTTP status to answer with: `200` lets the request through, and any other status is sent back to the client instead. The expression can test the client address with the `remote_ip` variable and the request path with `path`; there is no `url_path` variable.
 
-Requests from loopback addresses are never restricted, so a mistaken rule cannot lock out access from the server itself. See [Access control](/docs/http/access-control).
+Requests from loopback addresses are never restricted, so a mistaken rule cannot lock out access from the server itself. See [Access control](/docs/server/http/access-control).
 
 ### Can the WebUI be shown in another language?
 

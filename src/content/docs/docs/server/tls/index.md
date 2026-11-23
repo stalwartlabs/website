@@ -19,7 +19,7 @@ Both kinds are stored as Certificate objects. For each connection, the server ch
 
 ## Scope of this section
 
-This section covers the server side of TLS, which means the connections that clients and other servers open to Stalwart. TLS for the deliveries that Stalwart itself makes over SMTP is configured separately, including DANE and MTA-STS enforcement. [Outbound TLS](/docs/mta/outbound/tls), [DANE](/docs/mta/transport-security/dane) and [MTA-STS](/docs/mta/transport-security/mta-sts) describe it.
+This section covers the server side of TLS, which means the connections that clients and other servers open to Stalwart. TLS for the deliveries that Stalwart itself makes over SMTP is configured separately, including DANE and MTA-STS enforcement. [Outbound TLS](/docs/mta/outbound/tls), [DANE](/docs/mta/transport-security/dane) and [MTA-STS](/docs/mta/transport-security/mta-sts#applying-recipient-policies) describe it.
 
 ## Listener settings
 

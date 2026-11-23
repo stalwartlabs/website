@@ -11,49 +11,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `from`
+### `from`
 
 > Type: <code>EmailAddress</code> · read-only · server-set
 >
 > Email address of the sender of the message associated with this training sample
 
 
-##### `subject`
+### `subject`
 
 > Type: <code>String</code> · server-set
 >
 > Subject of the message associated with this training sample
 
 
-##### `blobId`
+### `blobId`
 
 > Type: <code>BlobId</code> · read-only
 >
 > Reference to the stored message content
 
 
-##### `isSpam`
+### `isSpam`
 
 > Type: <code>Boolean</code> · read-only · default: `false`
 >
 > Indicates whether the sample is spam (true) or ham (false)
 
 
-##### `accountId`
+### `accountId`
 
 > Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;?</code> · read-only
 >
 > Identifier of the account associated with this training sample
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Timestamp when the training sample is scheduled to expire
 
 
-##### `deleteAfterUse`
+### `deleteAfterUse`
 
 > Type: <code>Boolean</code> · read-only · default: `false`
 >

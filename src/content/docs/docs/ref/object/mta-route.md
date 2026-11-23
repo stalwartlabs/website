@@ -18,35 +18,35 @@ MtaRoute is a **multi-variant** object: each instance has an `@type` discriminat
 Remote Delivery (MX)
 
 
-##### `ipLookupStrategy`
+#### `ipLookupStrategy`
 
 > Type: [<code>MtaIpStrategy</code>](#mtaipstrategy) · default: `"v4ThenV6"`
 >
 > IP resolution strategy for MX hosts
 
 
-##### `maxMultihomed`
+#### `maxMultihomed`
 
 > Type: <code>UnsignedInt</code> · default: `2` · min: 1
 >
 > For multi-homed remote servers, it is the maximum number of IP addresses to try on each delivery attempt
 
 
-##### `maxMxHosts`
+#### `maxMxHosts`
 
 > Type: <code>UnsignedInt</code> · default: `5` · min: 1
 >
 > Maximum number of MX hosts to try on each delivery attempt
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short identifier for the route
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
@@ -59,63 +59,63 @@ Remote Delivery (MX)
 Relay Host
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname or IP address of the remote SMTP server
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > The secret to use when authenticating with the remote server
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code>
 >
 > The username to use when authenticating with the remote server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `25` · max: 65535 · min: 1
 >
 > The port number of the remote server, which is typically 25 for SMTP and 11200 for LMTP
 
 
-##### `protocol`
+#### `protocol`
 
 > Type: [<code>MtaProtocol</code>](#mtaprotocol) · default: `"smtp"`
 >
 > The protocol to use when delivering messages to the remote server, which can be either SMTP or LMTP
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow connections to servers with invalid TLS certificates
 
 
-##### `implicitTls`
+#### `implicitTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to use TLS encryption for all connections to the remote server
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short identifier for the route
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
@@ -128,14 +128,14 @@ Relay Host
 Local Delivery
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short identifier for the route
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >
@@ -376,13 +376,13 @@ An optional secret value, or none.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -392,13 +392,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -408,13 +408,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >

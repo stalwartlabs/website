@@ -11,21 +11,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `apiKey`
+### `apiKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > API key for license retrieval and automatic renewals. Obtain your API key at https://license.stalw.art.
 
 
-##### `licenseKey`
+### `licenseKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Upgrade to the enterprise version of Stalwart by entering your license key here. Obtain your license at https://license.stalw.art/buy
 
 
-##### `logo`
+### `logo`
 
 > Type: <code>String?</code> · [enterprise](/docs/server/enterprise)
 >
@@ -145,13 +145,13 @@ An optional secret value, or none.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -161,13 +161,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -177,13 +177,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >

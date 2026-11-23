@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `namespace`
+### `namespace`
 
 > Type: <code>String</code> · required
 >
 > The namespace of the key
 
 
-##### `key`
+### `key`
 
 > Type: <code>String</code> · required · max length: 255
 >
 > The key name
 
 
-##### `value`
+### `value`
 
 > Type: <code>String</code> · required
 >
 > The key value
 
 
-##### `isGlobPattern`
+### `isGlobPattern`
 
 > Type: <code>Boolean</code> · default: `false`
 >

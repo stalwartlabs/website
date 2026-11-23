@@ -11,14 +11,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `allowInvalidCerts`
+### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether Stalwart should connect to a Milter filter server that has an invalid TLS certificate
 
 
-##### `enable`
+### `enable`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"true"}`
 >
@@ -27,84 +27,84 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `host`
+### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname or IP address of the server where the Milter filter is running
 
 
-##### `maxResponseSize`
+### `maxResponseSize`
 
 > Type: <code>Size</code> · default: `52428800`
 >
 > Maximum size, in bytes, of a response that Stalwart will accept from this Milter server
 
 
-##### `tempFailOnError`
+### `tempFailOnError`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to respond with a temporary failure (typically a 4xx SMTP status code) when Stalwart encounters an error while communicating with this Milter server
 
 
-##### `protocolVersion`
+### `protocolVersion`
 
 > Type: [<code>MilterVersion</code>](#milterversion) · default: `"v6"`
 >
 > Version of the Milter protocol that Stalwart should use when communicating with the Milter server
 
 
-##### `port`
+### `port`
 
 > Type: <code>UnsignedInt</code> · default: `11332` · max: 65535 · min: 1
 >
 > Network port on the Milter filter host server
 
 
-##### `stages`
+### `stages`
 
 > Type: <code>Set&lt;</code>[<code>MtaStage</code>](#mtastage)<code>&gt;</code> · default: `{"data":true}` · min items: 1
 >
 > Which SMTP stages to run the milter on
 
 
-##### `commandTimeout`
+### `commandTimeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > How long Stalwart will wait to send a command to the Milter server
 
 
-##### `connectTimeout`
+### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Maximum amount of time that Stalwart will wait to establish a connection with this Milter server
 
 
-##### `dataTimeout`
+### `dataTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Maximum amount of time Stalwart will wait for a response from the Milter server
 
 
-##### `useTls`
+### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to use Transport Layer Security (TLS) for the connection between Stalwart and the Milter filter
 
 
-##### `flagsAction`
+### `flagsAction`
 
 > Type: <code>UnsignedInt?</code>
 >
 > Optional flags to set on the Milter connection. See the Milter protocol documentation for details on available flags.
 
 
-##### `flagsProtocol`
+### `flagsProtocol`
 
 > Type: <code>UnsignedInt?</code>
 >
@@ -329,14 +329,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -346,20 +346,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

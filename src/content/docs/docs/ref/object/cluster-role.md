@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Unique identifier for the role
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the role
 
 
-##### `tasks`
+### `tasks`
 
 > Type: [<code>ClusterTaskGroup</code>](#clustertaskgroup) · default: `{"@type":"EnableAll"}`
 >
 > Which tasks are enabled for this cluster role
 
 
-##### `listeners`
+### `listeners`
 
 > Type: [<code>ClusterListenerGroup</code>](#clusterlistenergroup) · default: `{"@type":"EnableAll"}`
 >
@@ -279,13 +279,13 @@ Defines which cluster tasks are enabled for a cluster role.
 
 
 
-#### ClusterTaskGroupProperties
+### ClusterTaskGroupProperties
 
 Specifies which tasks are enabled or disabled.
 
 
 
-##### `taskTypes`
+#### `taskTypes`
 
 > Type: <code>Set&lt;</code>[<code>ClusterTaskType</code>](#clustertasktype)<code>&gt;</code>
 >
@@ -308,13 +308,13 @@ Defines which network listeners are enabled for a cluster role.
 
 
 
-#### ClusterListenerGroupProperties
+### ClusterListenerGroupProperties
 
 Specifies which listeners are enabled or disabled.
 
 
 
-##### `listenerIds`
+#### `listenerIds`
 
 > Type: <code>Set&lt;Id&lt;</code>[<code>NetworkListener</code>](/docs/ref/object/network-listener)<code>&gt;&gt;</code>
 >

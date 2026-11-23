@@ -11,133 +11,133 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Unique identifier for the listener
 
 
-##### `bind`
+### `bind`
 
 > Type: <code>Set&lt;SocketAddr&gt;</code> · min items: 1
 >
 > The addresses the listener will bind to
 
 
-##### `protocol`
+### `protocol`
 
 > Type: [<code>NetworkListenerProtocol</code>](#networklistenerprotocol) · default: `"smtp"`
 >
 > The protocol used by the listener
 
 
-##### `overrideProxyTrustedNetworks`
+### `overrideProxyTrustedNetworks`
 
 > Type: <code>Set&lt;IpMask&gt;</code>
 >
 > Enable proxy protocol for connections from these networks
 
 
-##### `socketBacklog`
+### `socketBacklog`
 
 > Type: <code>UnsignedInt?</code> · default: `1024` · min: 1
 >
 > The maximum number of incoming connections that can be pending in the backlog queue
 
 
-##### `socketNoDelay`
+### `socketNoDelay`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether the Nagle algorithm should be disabled for the socket
 
 
-##### `socketReceiveBufferSize`
+### `socketReceiveBufferSize`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The size of the buffer used for receiving data
 
 
-##### `socketReuseAddress`
+### `socketReuseAddress`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether the socket can be bound to an address that is already in use by another socket
 
 
-##### `socketReusePort`
+### `socketReusePort`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether multiple sockets can be bound to the same address and port
 
 
-##### `socketSendBufferSize`
+### `socketSendBufferSize`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The size of the buffer used for sending data
 
 
-##### `socketTosV4`
+### `socketTosV4`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The type of service (TOS) value for the socket, which determines the priority of the traffic sent through the socket
 
 
-##### `socketTtl`
+### `socketTtl`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > Time-to-live (TTL) value for the socket, which determines how many hops a packet can make before it is discarded
 
 
-##### `useTls`
+### `useTls`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable TLS for this listener
 
 
-##### `tlsDisableCipherSuites`
+### `tlsDisableCipherSuites`
 
 > Type: <code>Set&lt;</code>[<code>TlsCipherSuite</code>](#tlsciphersuite)<code>&gt;</code>
 >
 > Which cipher suites to disable
 
 
-##### `tlsDisableProtocols`
+### `tlsDisableProtocols`
 
 > Type: <code>Set&lt;</code>[<code>TlsVersion</code>](#tlsversion)<code>&gt;</code>
 >
 > Which TLS protocols to disable
 
 
-##### `tlsIgnoreClientOrder`
+### `tlsIgnoreClientOrder`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to ignore the client's cipher order
 
 
-##### `implicitTls`
+### `implicitTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to use implicit TLS
 
 
-##### `tlsTimeout`
+### `tlsTimeout`
 
 > Type: <code>Duration?</code> · default: `60000`
 >
 > TLS handshake timeout
 
 
-##### `maxConnections`
+### `maxConnections`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >

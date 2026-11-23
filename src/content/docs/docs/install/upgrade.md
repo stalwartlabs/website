@@ -22,7 +22,7 @@ Stalwart publishes release notes with each release on the [releases page](https:
 
 ## Before upgrading
 
-Back up the data stores and `config.json` before every minor or major upgrade, as described in [Backup and restore](/docs/management/maintenance/backup). A newer release can write data that an older release cannot read, so a backup is the only way back if the upgrade has to be reverted.
+Back up the data stores and `config.json` before every minor or major upgrade, as described in [Backup and restore](/docs/management/backup). A newer release can write data that an older release cannot read, so a backup is the only way back if the upgrade has to be reverted.
 
 ## Upgrading a script installation
 

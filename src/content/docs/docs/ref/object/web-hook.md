@@ -11,91 +11,91 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable or disable the webhook
 
 
-##### `level`
+### `level`
 
 > Type: [<code>TracingLevel</code>](#tracinglevel) · default: `"info"`
 >
 > The minimum level of the events sent to the webhook
 
 
-##### `lossy`
+### `lossy`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to drop events if there is backlog
 
 
-##### `signatureKey`
+### `signatureKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > The HMAC key used to sign the webhook request body to prevent tampering
 
 
-##### `throttle`
+### `throttle`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > The minimum amount of time that must pass between each request to the webhook endpoint
 
 
-##### `discardAfter`
+### `discardAfter`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > The duration after which the webhook will be discarded if it cannot be delivered
 
 
-##### `url`
+### `url`
 
 > Type: <code>Uri</code> · required
 >
 > URL of the webhook endpoint
 
 
-##### `timeout`
+### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Timeout for HTTP requests
 
 
-##### `allowInvalidCerts`
+### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid SSL certificates
 
 
-##### `httpAuth`
+### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in HTTP requests
 
 
-##### `events`
+### `events`
 
 > Type: <code>Set&lt;</code>[<code>EventType</code>](/docs/ref/events)<code>&gt;</code>
 >
 > List of events to include or exclude based on filter mode
 
 
-##### `eventsPolicy`
+### `eventsPolicy`
 
 > Type: [<code>EventPolicy</code>](#eventpolicy) · default: `"exclude"`
 >
@@ -339,13 +339,13 @@ An optional secret value, or none.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -355,13 +355,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -371,13 +371,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -399,20 +399,20 @@ Defines the HTTP authentication method to use for HTTP requests.
 
 
 
-#### HttpAuthBasic
+### HttpAuthBasic
 
 HTTP Basic authentication credentials.
 
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Username for HTTP Basic Authentication
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -422,7 +422,7 @@ HTTP Basic authentication credentials.
 
 
 
-##### SecretKey
+### SecretKey
 
 A secret value provided directly, from an environment variable, or from a file.
 
@@ -434,13 +434,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-#### HttpAuthBearer
+### HttpAuthBearer
 
 HTTP Bearer token authentication.
 
 
 
-##### `bearerToken`
+#### `bearerToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >

@@ -50,7 +50,7 @@ DNS-01 is defined in [RFC 8555](https://www.rfc-editor.org/rfc/rfc8555). It prov
 
 DNS-01 needs no inbound connection at all, so it suits servers that are not reachable from the internet. Together with DNS-PERSIST-01, it is also the only challenge that can validate wildcard names.
 
-In exchange, it requires [automatic DNS management](/docs/domains/dns-records) on the domain, with a DNS provider whose credentials allow creating and deleting TXT records. The requirement is checked at one point only. When a domain is switched to automatic certificate management with a DNS-01 provider and has no automatic DNS management, the save is refused with `ACME provider requires automatic DNS management`. A domain can still reach the same state later, for example because the challenge type of its provider was changed. It then fails at the next order, with `Invalid request: ACME provider requires DNS challenge but a DNS provider was not configured`.
+In exchange, it requires [automatic DNS management](/docs/server/dns/automatic) on the domain, with a DNS provider whose credentials allow creating and deleting TXT records. The requirement is checked at one point only. When a domain is switched to automatic certificate management with a DNS-01 provider and has no automatic DNS management, the save is refused with `ACME provider requires automatic DNS management`. A domain can still reach the same state later, for example because the challenge type of its provider was changed. It then fails at the next order, with `Invalid request: ACME provider requires DNS challenge but a DNS provider was not configured`.
 
 The wait for the record to become visible is governed by the DNS server's `pollInterval` and `propagationTimeout`. Providers that are slow to serve new records need a longer timeout, as described in [DNS provider notes](/docs/server/dns/provider-notes).
 
@@ -70,7 +70,7 @@ Failed to create ACME account: Invalid request: The ACME server does not support
 
 The record must be present before the first order. Once the ACME account exists, Stalwart computes the record for every domain with automatic certificate management whose provider uses DNS-PERSIST-01, as part of the domain's CAA records. It reaches the zone in one of two ways:
 
-- With [automatic DNS management](/docs/domains/dns-records) and the `caa` record type in `publishRecords`, the record is published with the other records.
+- With [automatic DNS management](/docs/server/dns/automatic) and the `caa` record type in `publishRecords`, the record is published with the other records.
 - Otherwise, copy the `_validation-persist` record from the domain's zone file into the zone by hand. The zone file is shown under **View Zone File** in the WebUI, and in the [`dnsZoneFile`](/docs/ref/object/domain#dnszonefile) field.
 
 No DNS provider is needed for this challenge, only the records.

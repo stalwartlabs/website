@@ -18,14 +18,14 @@ SpamTag is a **multi-variant** object: each instance has an `@type` discriminato
 Assign Score
 
 
-##### `tag`
+#### `tag`
 
 > Type: <code>String</code> · required
 >
 > The spam tag name
 
 
-##### `score`
+#### `score`
 
 > Type: <code>Float</code> · default: `0` · min: -999999 · max: 999999
 >
@@ -38,7 +38,7 @@ Assign Score
 Discard
 
 
-##### `tag`
+#### `tag`
 
 > Type: <code>String</code> · required
 >
@@ -51,7 +51,7 @@ Discard
 Reject
 
 
-##### `tag`
+#### `tag`
 
 > Type: <code>String</code> · required
 >

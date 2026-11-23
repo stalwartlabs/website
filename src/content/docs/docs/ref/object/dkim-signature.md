@@ -18,105 +18,105 @@ DkimSignature is a **multi-variant** object: each instance has an `@type` discri
 DKIM1 (Ed25519 SHA-256)
 
 
-##### `auid`
+#### `auid`
 
 > Type: <code>String?</code>
 >
 > Agent or user identifier included in the DKIM signature header
 
 
-##### `canonicalization`
+#### `canonicalization`
 
 > Type: [<code>DkimCanonicalization</code>](#dkimcanonicalization) · default: `"relaxed/relaxed"`
 >
 > Canonicalization algorithm applied to the headers and body before signing
 
 
-##### `expire`
+#### `expire`
 
 > Type: <code>Duration?</code>
 >
 > Time after which this DKIM signature expires and should no longer be considered valid
 
 
-##### `headers`
+#### `headers`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"Date":true,"From":true,"Message-ID":true,"Subject":true,"To":true}`
 >
 > List of message headers to include in the DKIM signature
 
 
-##### `privateKey`
+#### `privateKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > PEM-encoded private key used to sign outgoing messages
 
 
-##### `publicKey`
+#### `publicKey`
 
 > Type: <code>Text</code> · server-set
 >
 > Base64-encoded public key published in the p= tag of the DNS record, derived from the private key
 
 
-##### `report`
+#### `report`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to request failure reports when signature verification fails on the recipient side
 
 
-##### `thirdParty`
+#### `thirdParty`
 
 > Type: <code>String?</code>
 >
 > Authorized third-party signature value, used when signing on behalf of another domain
 
 
-##### `thirdPartyHash`
+#### `thirdPartyHash`
 
 > Type: [<code>DkimHash</code>](#dkimhash)<code>?</code>
 >
 > Hashing algorithm used to verify the authorized third-party signature DNS record
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this DKIM signature is associated with
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DKIM signature belongs to
 
 
-##### `selector`
+#### `selector`
 
 > Type: <code>String</code> · required
 >
 > Selector used to locate the DKIM public key in DNS
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the DKIM signature
 
 
-##### `nextTransitionAt`
+#### `nextTransitionAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Date when this key will transition to the next rotation stage, or null if no transition is scheduled
 
 
-##### `stage`
+#### `stage`
 
 > Type: [<code>DkimRotationStage</code>](#dkimrotationstage) · default: `"active"`
 >
@@ -129,105 +129,105 @@ DKIM1 (Ed25519 SHA-256)
 DKIM1 (RSA SHA-256)
 
 
-##### `auid`
+#### `auid`
 
 > Type: <code>String?</code>
 >
 > Agent or user identifier included in the DKIM signature header
 
 
-##### `canonicalization`
+#### `canonicalization`
 
 > Type: [<code>DkimCanonicalization</code>](#dkimcanonicalization) · default: `"relaxed/relaxed"`
 >
 > Canonicalization algorithm applied to the headers and body before signing
 
 
-##### `expire`
+#### `expire`
 
 > Type: <code>Duration?</code>
 >
 > Time after which this DKIM signature expires and should no longer be considered valid
 
 
-##### `headers`
+#### `headers`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"Date":true,"From":true,"Message-ID":true,"Subject":true,"To":true}`
 >
 > List of message headers to include in the DKIM signature
 
 
-##### `privateKey`
+#### `privateKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > PEM-encoded private key used to sign outgoing messages
 
 
-##### `publicKey`
+#### `publicKey`
 
 > Type: <code>Text</code> · server-set
 >
 > Base64-encoded public key published in the p= tag of the DNS record, derived from the private key
 
 
-##### `report`
+#### `report`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to request failure reports when signature verification fails on the recipient side
 
 
-##### `thirdParty`
+#### `thirdParty`
 
 > Type: <code>String?</code>
 >
 > Authorized third-party signature value, used when signing on behalf of another domain
 
 
-##### `thirdPartyHash`
+#### `thirdPartyHash`
 
 > Type: [<code>DkimHash</code>](#dkimhash)<code>?</code>
 >
 > Hashing algorithm used to verify the authorized third-party signature DNS record
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this DKIM signature is associated with
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DKIM signature belongs to
 
 
-##### `selector`
+#### `selector`
 
 > Type: <code>String</code> · required
 >
 > Selector used to locate the DKIM public key in DNS
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the DKIM signature
 
 
-##### `nextTransitionAt`
+#### `nextTransitionAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Date when this key will transition to the next rotation stage, or null if no transition is scheduled
 
 
-##### `stage`
+#### `stage`
 
 > Type: [<code>DkimRotationStage</code>](#dkimrotationstage) · default: `"active"`
 >
@@ -240,70 +240,70 @@ DKIM1 (RSA SHA-256)
 DKIM2 (Ed25519 SHA-256)
 
 
-##### `flags`
+#### `flags`
 
 > Type: <code>Set&lt;</code>[<code>Dkim2Flag</code>](#dkim2flag)<code>&gt;</code>
 >
 > Flags added to the signature, such as a request for feedback about how the message is handled
 
 
-##### `instanceHashes`
+#### `instanceHashes`
 
 > Type: <code>Set&lt;</code>[<code>Dkim2HashAlgorithm</code>](#dkim2hashalgorithm)<code>&gt;</code> · default: `{"sha256":true}` · min items: 1
 >
 > Hash algorithms used for the header and body hashes of the Message-Instance header fields added when signing
 
 
-##### `privateKey`
+#### `privateKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > PEM-encoded private key used to sign outgoing messages
 
 
-##### `publicKey`
+#### `publicKey`
 
 > Type: <code>Text</code> · server-set
 >
 > Base64-encoded public key published in the p= tag of the DNS record, derived from the private key
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this DKIM signature is associated with
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DKIM signature belongs to
 
 
-##### `selector`
+#### `selector`
 
 > Type: <code>String</code> · required
 >
 > Selector used to locate the DKIM public key in DNS
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the DKIM signature
 
 
-##### `nextTransitionAt`
+#### `nextTransitionAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Date when this key will transition to the next rotation stage, or null if no transition is scheduled
 
 
-##### `stage`
+#### `stage`
 
 > Type: [<code>DkimRotationStage</code>](#dkimrotationstage) · default: `"active"`
 >
@@ -316,70 +316,70 @@ DKIM2 (Ed25519 SHA-256)
 DKIM2 (RSA SHA-256)
 
 
-##### `flags`
+#### `flags`
 
 > Type: <code>Set&lt;</code>[<code>Dkim2Flag</code>](#dkim2flag)<code>&gt;</code>
 >
 > Flags added to the signature, such as a request for feedback about how the message is handled
 
 
-##### `instanceHashes`
+#### `instanceHashes`
 
 > Type: <code>Set&lt;</code>[<code>Dkim2HashAlgorithm</code>](#dkim2hashalgorithm)<code>&gt;</code> · default: `{"sha256":true}` · min items: 1
 >
 > Hash algorithms used for the header and body hashes of the Message-Instance header fields added when signing
 
 
-##### `privateKey`
+#### `privateKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > PEM-encoded private key used to sign outgoing messages
 
 
-##### `publicKey`
+#### `publicKey`
 
 > Type: <code>Text</code> · server-set
 >
 > Base64-encoded public key published in the p= tag of the DNS record, derived from the private key
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this DKIM signature is associated with
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DKIM signature belongs to
 
 
-##### `selector`
+#### `selector`
 
 > Type: <code>String</code> · required
 >
 > Selector used to locate the DKIM public key in DNS
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the DKIM signature
 
 
-##### `nextTransitionAt`
+#### `nextTransitionAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Date when this key will transition to the next rotation stage, or null if no transition is scheduled
 
 
-##### `stage`
+#### `stage`
 
 > Type: [<code>DkimRotationStage</code>](#dkimrotationstage) · default: `"active"`
 >
@@ -392,70 +392,70 @@ DKIM2 (RSA SHA-256)
 DKIM2 (ML-DSA-44)
 
 
-##### `flags`
+#### `flags`
 
 > Type: <code>Set&lt;</code>[<code>Dkim2Flag</code>](#dkim2flag)<code>&gt;</code>
 >
 > Flags added to the signature, such as a request for feedback about how the message is handled
 
 
-##### `instanceHashes`
+#### `instanceHashes`
 
 > Type: <code>Set&lt;</code>[<code>Dkim2HashAlgorithm</code>](#dkim2hashalgorithm)<code>&gt;</code> · default: `{"sha256":true}` · min items: 1
 >
 > Hash algorithms used for the header and body hashes of the Message-Instance header fields added when signing
 
 
-##### `privateKey`
+#### `privateKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > PEM-encoded private key used to sign outgoing messages
 
 
-##### `publicKey`
+#### `publicKey`
 
 > Type: <code>Text</code> · server-set
 >
 > Base64-encoded public key published in the p= tag of the DNS record, derived from the private key
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this DKIM signature is associated with
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this DKIM signature belongs to
 
 
-##### `selector`
+#### `selector`
 
 > Type: <code>String</code> · required
 >
 > Selector used to locate the DKIM public key in DNS
 
 
-##### `createdAt`
+#### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Creation date of the DKIM signature
 
 
-##### `nextTransitionAt`
+#### `nextTransitionAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Date when this key will transition to the next rotation stage, or null if no transition is scheduled
 
 
-##### `stage`
+#### `stage`
 
 > Type: [<code>DkimRotationStage</code>](#dkimrotationstage) · default: `"active"`
 >
@@ -705,13 +705,13 @@ A secret text value provided directly, from an environment variable, or from a f
 
 
 
-#### SecretTextValue
+### SecretTextValue
 
 A secret text value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>Text</code> · required · secret
 >
@@ -721,13 +721,13 @@ A secret text value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -737,13 +737,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >

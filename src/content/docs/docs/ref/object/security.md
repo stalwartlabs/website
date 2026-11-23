@@ -11,63 +11,63 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `abuseBanRate`
+### `abuseBanRate`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":35,"period":86400000}`
 >
 > The maximum number of abuse attempts (relaying or failed RCPT TO attempts) before the IP is banned
 
 
-##### `abuseBanPeriod`
+### `abuseBanPeriod`
 
 > Type: <code>Duration?</code>
 >
 > The duration of the ban for abuse attempts
 
 
-##### `authBanRate`
+### `authBanRate`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":100,"period":86400000}`
 >
 > The maximum number of failed login attempts before the IP is banned
 
 
-##### `authBanPeriod`
+### `authBanPeriod`
 
 > Type: <code>Duration?</code>
 >
 > The duration of the ban for failed login attempts
 
 
-##### `loiterBanRate`
+### `loiterBanRate`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":150,"period":86400000}`
 >
 > The maximum number of loitering disconnections before the IP is banned
 
 
-##### `loiterBanPeriod`
+### `loiterBanPeriod`
 
 > Type: <code>Duration?</code>
 >
 > The duration of the ban for loitering connections.
 
 
-##### `scanBanPaths`
+### `scanBanPaths`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"*../*":true,"*.asp*":true,"*.cgi*":true,"*.php*":true,"*/..*":true,"*/cgi-bin*":true,"*/php*":true,"*/wp-*":true,"*drupal*":true,"*joomla*":true,"*wordpress*":true,"*xmlrpc*":true}`
 >
 > The paths that will trigger an immediate ban if accessed. Each path should be a glob expression
 
 
-##### `scanBanRate`
+### `scanBanRate`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":30,"period":86400000}`
 >
 > The maximum number of port scanning attempts before the IP is banned
 
 
-##### `scanBanPeriod`
+### `scanBanPeriod`
 
 > Type: <code>Duration?</code>
 >
@@ -183,14 +183,14 @@ Defines a rate limit as a count over a time period.
 
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0` · min: 1 · max: 1000000
 >
 > Count
 
 
-##### `period`
+#### `period`
 
 > Type: <code>Duration</code> · default: `0` · min: 1
 >

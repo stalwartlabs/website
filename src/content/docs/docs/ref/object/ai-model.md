@@ -22,105 +22,105 @@ AiModel is a **multi-variant** object: each instance has an `@type` discriminato
 OpenAI compatible
 
 
-##### `profile`
+#### `profile`
 
 > Type: [<code>AiOpenAiProfile</code>](#aiopenaiprofile) · default: `"OpenAi"`
 >
 > Server profile, which selects the token limit parameter, the structured output format and the authentication header
 
 
-##### `logprobs`
+#### `logprobs`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to request token log probabilities and use them as the classifier confidence
 
 
-##### `maxOutputTokens`
+#### `maxOutputTokens`
 
 > Type: <code>UnsignedInt</code> · default: `4096` · min: 1 · max: 1000000
 >
 > Maximum number of tokens the model may generate, including reasoning tokens. The spam classifier uses its own smaller limit.
 
 
-##### `temperature`
+#### `temperature`
 
 > Type: <code>Float?</code> · min: 0 · max: 2
 >
 > Sampling temperature. When empty, the parameter is omitted and the provider default is used.
 
 
-##### `reasoning`
+#### `reasoning`
 
 > Type: [<code>AiReasoning</code>](#aireasoning) · default: `"Default"`
 >
 > Reasoning effort requested from the model
 
 
-##### `extraParameters`
+#### `extraParameters`
 
 > Type: <code>Text?</code>
 >
 > JSON object whose members are merged into every request body
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Short name used to reference this model
 
 
-##### `model`
+#### `model`
 
 > Type: <code>String</code> · required
 >
 > Model identifier sent to the provider
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Base URL of the provider API. When empty, the provider's default URL is used.
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > API key sent to the provider using its native authentication header
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in requests to the provider
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to accept invalid TLS certificates from the endpoint
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Maximum time to wait for a single response from the endpoint
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 4096
 >
 > Maximum number of requests sent to this model at the same time
 
 
-##### `rateLimit`
+#### `rateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code>
 >
@@ -133,91 +133,91 @@ OpenAI compatible
 Anthropic
 
 
-##### `maxOutputTokens`
+#### `maxOutputTokens`
 
 > Type: <code>UnsignedInt</code> · default: `4096` · min: 1 · max: 1000000
 >
 > Maximum number of tokens the model may generate, including reasoning tokens. The spam classifier uses its own smaller limit.
 
 
-##### `temperature`
+#### `temperature`
 
 > Type: <code>Float?</code> · min: 0 · max: 2
 >
 > Sampling temperature. When empty, the parameter is omitted and the provider default is used.
 
 
-##### `reasoning`
+#### `reasoning`
 
 > Type: [<code>AiReasoning</code>](#aireasoning) · default: `"Default"`
 >
 > Reasoning effort requested from the model
 
 
-##### `extraParameters`
+#### `extraParameters`
 
 > Type: <code>Text?</code>
 >
 > JSON object whose members are merged into every request body
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Short name used to reference this model
 
 
-##### `model`
+#### `model`
 
 > Type: <code>String</code> · required
 >
 > Model identifier sent to the provider
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Base URL of the provider API. When empty, the provider's default URL is used.
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > API key sent to the provider using its native authentication header
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in requests to the provider
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to accept invalid TLS certificates from the endpoint
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Maximum time to wait for a single response from the endpoint
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 4096
 >
 > Maximum number of requests sent to this model at the same time
 
 
-##### `rateLimit`
+#### `rateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code>
 >
@@ -230,98 +230,98 @@ Anthropic
 Google Gemini
 
 
-##### `logprobs`
+#### `logprobs`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to request token log probabilities and use them as the classifier confidence
 
 
-##### `maxOutputTokens`
+#### `maxOutputTokens`
 
 > Type: <code>UnsignedInt</code> · default: `4096` · min: 1 · max: 1000000
 >
 > Maximum number of tokens the model may generate, including reasoning tokens. The spam classifier uses its own smaller limit.
 
 
-##### `temperature`
+#### `temperature`
 
 > Type: <code>Float?</code> · min: 0 · max: 2
 >
 > Sampling temperature. When empty, the parameter is omitted and the provider default is used.
 
 
-##### `reasoning`
+#### `reasoning`
 
 > Type: [<code>AiReasoning</code>](#aireasoning) · default: `"Default"`
 >
 > Reasoning effort requested from the model
 
 
-##### `extraParameters`
+#### `extraParameters`
 
 > Type: <code>Text?</code>
 >
 > JSON object whose members are merged into every request body
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Short name used to reference this model
 
 
-##### `model`
+#### `model`
 
 > Type: <code>String</code> · required
 >
 > Model identifier sent to the provider
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Base URL of the provider API. When empty, the provider's default URL is used.
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > API key sent to the provider using its native authentication header
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in requests to the provider
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to accept invalid TLS certificates from the endpoint
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Maximum time to wait for a single response from the endpoint
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 4096
 >
 > Maximum number of requests sent to this model at the same time
 
 
-##### `rateLimit`
+#### `rateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code>
 >
@@ -334,105 +334,105 @@ Google Gemini
 Ollama
 
 
-##### `logprobs`
+#### `logprobs`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to request token log probabilities and use them as the classifier confidence
 
 
-##### `keepAlive`
+#### `keepAlive`
 
 > Type: <code>Duration?</code>
 >
 > How long Ollama keeps the model loaded after a request. When empty, the server default is used.
 
 
-##### `maxOutputTokens`
+#### `maxOutputTokens`
 
 > Type: <code>UnsignedInt</code> · default: `4096` · min: 1 · max: 1000000
 >
 > Maximum number of tokens the model may generate, including reasoning tokens. The spam classifier uses its own smaller limit.
 
 
-##### `temperature`
+#### `temperature`
 
 > Type: <code>Float?</code> · min: 0 · max: 2
 >
 > Sampling temperature. When empty, the parameter is omitted and the provider default is used.
 
 
-##### `reasoning`
+#### `reasoning`
 
 > Type: [<code>AiReasoning</code>](#aireasoning) · default: `"Default"`
 >
 > Reasoning effort requested from the model
 
 
-##### `extraParameters`
+#### `extraParameters`
 
 > Type: <code>Text?</code>
 >
 > JSON object whose members are merged into every request body
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Short name used to reference this model
 
 
-##### `model`
+#### `model`
 
 > Type: <code>String</code> · required
 >
 > Model identifier sent to the provider
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Base URL of the provider API. When empty, the provider's default URL is used.
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > API key sent to the provider using its native authentication header
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in requests to the provider
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to accept invalid TLS certificates from the endpoint
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Maximum time to wait for a single response from the endpoint
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 4096
 >
 > Maximum number of requests sent to this model at the same time
 
 
-##### `rateLimit`
+#### `rateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code>
 >
@@ -445,63 +445,63 @@ Ollama
 TypeSafe
 
 
-##### `name`
+#### `name`
 
 > Type: <code>String</code> · required
 >
 > Short name used to reference this model
 
 
-##### `model`
+#### `model`
 
 > Type: <code>String</code> · required
 >
 > Model identifier sent to the provider
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > Base URL of the provider API. When empty, the provider's default URL is used.
 
 
-##### `apiKey`
+#### `apiKey`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > API key sent to the provider using its native authentication header
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in requests to the provider
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to accept invalid TLS certificates from the endpoint
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Maximum time to wait for a single response from the endpoint
 
 
-##### `maxConcurrentRequests`
+#### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 4096
 >
 > Maximum number of requests sent to this model at the same time
 
 
-##### `rateLimit`
+#### `rateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code>
 >
@@ -743,13 +743,13 @@ An optional secret value, or none.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -759,13 +759,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -775,13 +775,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -797,14 +797,14 @@ Defines a rate limit as a count over a time period.
 
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0` · min: 1 · max: 1000000
 >
 > Count
 
 
-##### `period`
+#### `period`
 
 > Type: <code>Duration</code> · default: `0` · min: 1
 >

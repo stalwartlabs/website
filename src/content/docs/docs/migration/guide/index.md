@@ -21,7 +21,7 @@ For a Stalwart source, it is the procedure to use in four situations:
 
 A hosted service such as Google Workspace or Microsoft 365 cannot be placed behind the proxy. It is migrated as described in [Hosted services](/docs/migration/guide/hosted) instead, which replaces the proxy and the account-by-account steps with a cutover of the whole domain.
 
-Two tools carry the migration. The [migration proxy](/docs/migration/proxy/) sits in front of both servers. It routes each client connection to the server that holds the account, based on the credentials the client presents. [Vandelay](/docs/migration/import-export/) copies each account's data from the source to the new deployment, through a local archive file.
+Two tools carry the migration. The [migration proxy](/docs/cluster/proxy/) sits in front of both servers. It routes each client connection to the server that holds the account, based on the credentials the client presents. [Vandelay](/docs/migration/import-export/) copies each account's data from the source to the new deployment, through a local archive file.
 
 ## Migration process
 
@@ -109,7 +109,7 @@ Vandelay copies an account's data: its mailboxes and messages, identities, Sieve
 - **Groups and mailing lists.** They are recreated on the new deployment by hand.
 - **Sharing.** Access rights granted to other accounts on mailboxes, calendars, address books and files are not copied. They are granted again after both accounts have moved.
 - **Domain settings.** DKIM keys and other per-domain settings are set up on the new deployment, as described in [Configuring the new deployment](/docs/migration/guide/configure-new/).
-- **Vacation responses from other sources.** Vandelay copies the vacation response of a Stalwart source. Other sources keep an automatic reply in a Sieve script, which is copied with the other scripts. The new deployment, however, reserves the script name `vacation` for its own vacation response, and refuses a script with that name with `The 'vacation' name is reserved, please use a different name.` Such a script is therefore renamed on the source before the copy.
+- **Vacation responses from other sources.** Vandelay copies the vacation response of a Stalwart source. Other sources keep an automatic reply in a Sieve script, which is copied with the other scripts. The new deployment, however, reserves the script name `managed` for the script that holds its own vacation response and [mail rules](/docs/sieve/mail-rules), and refuses a script with that name with `The 'managed' name is reserved, please use a different name.` A source script with that name is therefore renamed on the source before the copy.
 - **Server settings and server-wide Sieve scripts.** Only the scripts that belong to an account are copied.
 - **Client authorisations.** Push subscriptions, OAuth grants and WebUI sessions are tied to the server that issued them. Clients that use OAuth therefore sign in again after their account moves.
 

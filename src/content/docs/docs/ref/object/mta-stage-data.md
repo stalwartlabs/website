@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `addAuthResultsHeader`
+### `addAuthResultsHeader`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"local_port == 25","then":"true"}}}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `addDateHeader`
+### `addDateHeader`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"local_port == 25","then":"true"}}}`
 >
@@ -29,14 +29,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `addDeliveredToHeader`
+### `addDeliveredToHeader`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to add a Delivered-To header to the message
 
 
-##### `addMessageIdHeader`
+### `addMessageIdHeader`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"local_port == 25","then":"true"}}}`
 >
@@ -45,7 +45,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `addReceivedHeader`
+### `addReceivedHeader`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"local_port == 25","then":"true"}}}`
 >
@@ -54,7 +54,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `addReceivedSpfHeader`
+### `addReceivedSpfHeader`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"local_port == 25","then":"true"}}}`
 >
@@ -63,7 +63,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `addReturnPathHeader`
+### `addReturnPathHeader`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"local_port == 25","then":"true"}}}`
 >
@@ -72,7 +72,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `maxMessages`
+### `maxMessages`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"10"}`
 >
@@ -81,7 +81,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `maxReceivedHeaders`
+### `maxReceivedHeaders`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"50"}`
 >
@@ -90,7 +90,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `maxMessageSize`
+### `maxMessageSize`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"104857600"}`
 >
@@ -99,7 +99,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `script`
+### `script`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false"}`
 >
@@ -108,7 +108,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `enableSpamFilter`
+### `enableSpamFilter`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"is_empty(authenticated_as)"}`
 >
@@ -117,7 +117,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `dkimSignDomain`
+### `dkimSignDomain`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"is_local_domain(sender_domain) && !is_empty(authenticated_as)","then":"sender_domain"}}}`
 >
@@ -240,14 +240,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -257,20 +257,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

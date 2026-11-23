@@ -1,7 +1,8 @@
 title: Stalwart Collaboration Server | Stalwart Labs
 description: >-
-  Calendars, contacts and file storage over CalDAV, CardDAV, WebDAV and JMAP,
-  with scheduling, sharing and email notifications built in.
+  Calendars, contacts and file storage over CalDAV, CardDAV, WebDAV, JMAP and
+  Microsoft Exchange, with scheduling, room booking, sharing and email
+  notifications built in.
 slug: /collaboration
 
 hero:
@@ -12,14 +13,15 @@ hero:
     Calendars, contacts and shared files live in the same Stalwart
     server as your mail, with the same accounts, the same disk quotas,
     the same sharing model and the same backups. Every standard
-    collaboration protocol is supported, so any client your team
-    already runs keeps working without an add-on.
+    collaboration protocol is supported, along with Microsoft Exchange,
+    so any client your team already runs, Outlook included, keeps
+    working without an add-on.
   ctas:
     - label: Get started
       href: /docs/install/
   meta:
     - Calendars, contacts, files
-    - DAV and JMAP
+    - DAV, JMAP and Exchange
   visual:
     kind: screenshot
     src: /images/webadmin/calendar-edit-light.webp
@@ -39,14 +41,16 @@ sections:
     title: Calendars on every device.
     body: >-
       Calendars in Stalwart show up in the apps your team already uses.
-      CalDAV covers Apple Calendar, Outlook, Thunderbird and every
-      mobile calendar app in the field; JMAP for Calendars covers
-      modern clients. Personal, group and shared calendars all behave
+      CalDAV covers Apple Calendar, Thunderbird and every mobile
+      calendar app in the field, the Exchange protocols cover Outlook
+      and ActiveSync devices, and JMAP for Calendars covers modern
+      clients. Personal, group and shared calendars all behave
       the same way; per-account and per-tenant caps stop a single team
       from filling up a shared deployment.
     bullets:
       - CalDAV with scheduling for desktop and mobile clients.
       - JMAP for Calendars for modern clients.
+      - Microsoft Exchange protocols for Outlook and ActiveSync devices.
       - Personal, group and shared calendars.
       - Per-account and per-tenant calendar caps.
       - Free/busy lookups for scheduling.
@@ -73,6 +77,8 @@ sections:
       - Invitations and replies for events on any client.
       - Email fallback for attendees outside the deployment.
       - Free/busy availability for scheduling.
+      - Working hours, shown as unavailable time outside them.
+      - Free/busy visible across the organisation without explicit sharing.
       - Federated attendee scheduling for cross-server events.
       - Configurable recipient limits to prevent abuse.
     learnMore:
@@ -103,6 +109,30 @@ sections:
     visual:
       kind: diagram
       id: valarm-email
+
+  - kind: feature
+    reverse: true
+    eyebrow: Rooms and equipment
+    title: Meeting room and equipment booking.
+    body: >-
+      Meeting rooms, projectors and pool cars are booked the same way as
+      people: the organiser invites them to the event. Each room or piece
+      of equipment is a resource account with its own calendar, a
+      capacity and a location, and it answers invitations by itself,
+      accepting when it is free and declining when it is taken, or waits
+      for one of its delegates to approve the booking. Outlook and other
+      Exchange clients find rooms in the global address list.
+    bullets:
+      - Resource accounts for rooms and equipment, with capacity and location.
+      - Automatic booking with conflict detection, or manual approval by delegates.
+      - Delegates manage the resource calendar from their own account.
+      - Resource free/busy visible to organisers in any calendar client.
+    learnMore:
+      - label: Read Resources
+        href: /docs/collaboration/resources
+    visual:
+      kind: diagram
+      id: resource-booking
 
   - kind: chapter
     title: Contacts and files
@@ -190,14 +220,15 @@ sections:
     title: Works with every standard mail and calendar client.
     body: >-
       Stalwart supports automatic discovery and configuration, so users
-      can point any standard CalDAV, CardDAV, WebDAV or JMAP client at
+      can point any standard CalDAV, CardDAV, WebDAV, JMAP or Exchange client at
       the server and get to work without manual setup. No vendor
       lock-in, no proprietary client required.
     bullets:
       - Apple Mail, Calendar and Contacts.
+      - Microsoft Outlook for Windows and Mac.
       - Mozilla Thunderbird.
       - GNOME Evolution and KDE Kontact.
-      - iOS, Android and any standards-compliant mobile client.
+      - iOS, Android and any standards-compliant mobile client, over CalDAV, CardDAV or Exchange ActiveSync.
       - Any JMAP-compliant calendar, contacts or file-storage client.
 
 footerCta:

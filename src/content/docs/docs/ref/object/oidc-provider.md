@@ -11,63 +11,63 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `authCodeExpiry`
+### `authCodeExpiry`
 
 > Type: <code>Duration</code> · default: `600000` · min: 600000
 >
 > Expiration time of an authorization code issued by the authorization code flow. OAuth clients require at least 10 minutes.
 
 
-##### `refreshTokenExpiry`
+### `refreshTokenExpiry`
 
 > Type: <code>Duration</code> · default: `2592000000` · min: 86400000
 >
 > How long an OAuth application can stay unused before it is signed out. Each refresh issues a new refresh token valid for this long, so a grant ends only after this much inactivity. Values below 30 days do not follow the OAuth profile for open public clients and make mail applications ask users to sign in again more often.
 
 
-##### `accessTokenExpiry`
+### `accessTokenExpiry`
 
 > Type: <code>Duration</code> · default: `3600000` · min: 600000
 >
 > Expiration time of an OAuth access token. OAuth clients require at least 10 minutes and expect at least 1 hour.
 
 
-##### `userCodeExpiry`
+### `userCodeExpiry`
 
 > Type: <code>Duration</code> · default: `1800000`
 >
 > Expiration time of a user code issued by the device authentication flow
 
 
-##### `idTokenExpiry`
+### `idTokenExpiry`
 
 > Type: <code>Duration</code> · default: `900000`
 >
 > Expiration time of an OpenID Connect ID token
 
 
-##### `encryptionKey`
+### `encryptionKey`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
 > Encryption key to use for OAuth
 
 
-##### `signatureAlgorithm`
+### `signatureAlgorithm`
 
 > Type: [<code>JwtSignatureAlgorithm</code>](#jwtsignaturealgorithm) · default: `"hs256"`
 >
 > JWT signature algorithm to use for OpenID Connect.
 
 
-##### `signatureKey`
+### `signatureKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > Contents of the private key PEM used to sign JWTs for OpenID Connect.
 
 
-##### `clientMetadataDocuments`
+### `clientMetadataDocuments`
 
 > Type: [<code>OAuthClientMetadataPolicy</code>](#oauthclientmetadatapolicy) · default: `"disabled"`
 >
@@ -186,13 +186,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -202,13 +202,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -218,13 +218,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -246,13 +246,13 @@ A secret text value provided directly, from an environment variable, or from a f
 
 
 
-#### SecretTextValue
+### SecretTextValue
 
 A secret text value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>Text</code> · required · secret
 >

@@ -11,35 +11,35 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `maxSize`
+### `maxSize`
 
 > Type: <code>Size</code> · default: `26214400`
 >
 > Specifies the maximum size of a file that can be uploaded to the server
 
 
-##### `maxFiles`
+### `maxFiles`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The default maximum number of files a user can create
 
 
-##### `maxFolders`
+### `maxFolders`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The default maximum number of file folders a user can create
 
 
-##### `compressionAlgorithm`
+### `compressionAlgorithm`
 
 > Type: [<code>CompressionAlgo</code>](#compressionalgo) · default: `"lz4"`
 >
 > Algorithm to use to compress file data
 
 
-##### `blobEncryptionKey`
+### `blobEncryptionKey`
 
 > Type: <code>Id&lt;</code>[<code>SymmetricKey</code>](/docs/ref/object/symmetric-key)<code>&gt;?</code>
 >

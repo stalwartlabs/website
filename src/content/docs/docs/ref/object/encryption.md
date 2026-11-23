@@ -11,21 +11,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `atRestEnable`
+### `atRestEnable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Encrypt stored messages for accounts that configured encryption at rest
 
 
-##### `gatewayEnable`
+### `gatewayEnable`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Enable the encryption gateway, which encrypts messages for remote recipients and maintains their public keys
 
 
-##### `gatewayOutbound`
+### `gatewayOutbound`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"opportunistic","match":{"0":{"if":"is_local_domain(rcpt_domain)","then":"disable"}}}`
 >
@@ -36,7 +36,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`EncryptionModeConstant`](/docs/ref/expression/constant/encryption-mode-constant).
 
 
-##### `gatewayMinTrust`
+### `gatewayMinTrust`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"harvested"}`
 >
@@ -47,28 +47,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`KeyTrustConstant`](/docs/ref/expression/constant/key-trust-constant).
 
 
-##### `gatewayMethods`
+### `gatewayMethods`
 
 > Type: <code>Set&lt;</code>[<code>PublicKeyKind</code>](#publickeykind)<code>&gt;</code> · default: `{"openPgp":true,"smime":true}`
 >
 > Key types the gateway encrypts with; when a DNS lookup returns both an OpenPGP key and an S/MIME certificate for a new key, the certificate is stored
 
 
-##### `gatewayHeaderProtection`
+### `gatewayHeaderProtection`
 
 > Type: [<code>HeaderProtection</code>](#headerprotection) · default: `"baseline"`
 >
 > Header protection for messages encrypted for remote recipients. Signed messages are not header protected.
 
 
-##### `gatewayEncryptSigned`
+### `gatewayEncryptSigned`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to encrypt messages that are signed but not encrypted
 
 
-##### `harvestKeys`
+### `harvestKeys`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"!is_local_domain(sender_domain)"}`
 >
@@ -77,49 +77,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`EncryptionHarvestVariable`](/docs/ref/expression/variable/encryption-harvest-variable).
 
 
-##### `hkpServers`
+### `hkpServers`
 
 > Type: <code>Set&lt;Uri&gt;</code>
 >
 > Keyservers queried for keys that use the HKP discovery method
 
 
-##### `discoveryProxy`
+### `discoveryProxy`
 
 > Type: <code>Uri?</code>
 >
 > HTTP proxy for key fetches and certificate revocation list downloads
 
 
-##### `sourceTimeout`
+### `sourceTimeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Maximum time spent fetching one key
 
 
-##### `keyRefreshInterval`
+### `keyRefreshInterval`
 
 > Type: <code>Duration</code> · default: `86400000`
 >
 > How often keys are fetched again from their discovery method
 
 
-##### `negativeCacheTtl`
+### `negativeCacheTtl`
 
 > Type: <code>Duration</code> · default: `86400000`
 >
 > How long an address with no key is remembered before the store is read again
 
 
-##### `useBundledRoots`
+### `useBundledRoots`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Trust the bundled Mozilla S/MIME root certificates when validating recipient certificates
 
 
-##### `maxCrlSize`
+### `maxCrlSize`
 
 > Type: <code>Size</code> · default: `20000000` · min: 1
 >
@@ -232,14 +232,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -249,20 +249,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

@@ -13,7 +13,7 @@ The plan consists of `upsert` operations, which update an object when it exists 
 * Restore tests on a clean server.
 * Capturing a configuration made by hand as the starting point of [infrastructure as code](/docs/management/cli/infrastructure-as-code).
 
-A snapshot has two limits. It covers configuration objects only, and it leaves out secrets unless asked to keep them. It therefore complements a [backup](/docs/management/maintenance/backup) of the stores and does not replace it.
+A snapshot has two limits. It covers configuration objects only, and it leaves out secrets unless asked to keep them. It therefore complements a [backup](/docs/management/backup) of the stores and does not replace it.
 
 The ids that the source server assigned mean nothing on another server. The snapshot therefore replaces them with deterministic references of the form `#<type>-<server-id>`, so the plan recreates the references between its objects whatever ids the target server assigns.
 

@@ -85,7 +85,7 @@ Cache swap is optional. Snapshots occupy Keep's memory until they expire, and th
 
 ## Order of configuration
 
-The server refuses a coordinator while the in-memory store is the local default, so the two settings are changed in this order, as described in [Order of configuration](/docs/cluster/configuration/coordination#order-of-configuration):
+The server refuses a coordinator while the in-memory store is the local default, so the two settings are changed in this order, as described in [Order of configuration](/docs/cluster/coordination/configuration#order-of-configuration):
 
 1. Set the InMemoryStore to `Keep`.
 2. Set the Coordinator.

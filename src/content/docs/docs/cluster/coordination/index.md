@@ -45,13 +45,15 @@ An unreachable coordinator does not stop the cluster: the nodes continue to serv
 
 The buffer is kept small while it waits. Repeated changes to the same object are merged. When many cache invalidations accumulate, they are replaced by a single instruction to discard all caches. When the buffer exceeds 65,536 notifications or 8 MiB, the pending state changes and other notifications are dropped, and the other nodes are told to discard all their caches instead, so that no node keeps serving stale data.
 
-A node may also have missed notifications from the others during the outage. When it reconnects to the coordinator, it therefore discards its own caches, and checks its outbound mail queue and its task and index queues.
+A node may also have missed notifications from the others during the outage. When it reconnects to the coordinator, or learns from Keep that it may have missed events, it therefore discards its own caches and checks its outbound mail queue and its task and index queues. It also reloads from the database its settings, TLS certificates, lookup stores, blocked IP addresses, applications and spam classifier model. The reload is local: the other nodes are not asked to reload.
+
+A few changes are not recovered this way. Pausing or resuming the outbound queue is held only in memory, so a node that missed the action keeps its previous queue state until the action is repeated. A change to an account's push subscriptions made on another node during the outage takes effect on this node the next time that account's subscriptions change, or when the node restarts. Clients connected to the node through IMAP IDLE, JMAP push or EventSource are not notified of changes made on other nodes during the outage; they see them at their next synchronisation.
 
 The cost of an outage is therefore limited. For a while, IDLE sessions and push subscribers on other nodes are not notified, and afterwards the caches are rebuilt, but no data is lost. The buffer is held in memory, so the notifications pending on a node that restarts are lost, with the same effect.
 
 ## Coordination services
 
-[Coordination mechanism](/docs/cluster/configuration/coordination) describes how to configure the coordinator. It includes a comparison of the options, and the requirement for a shared in-memory store. The following services are available:
+[Coordination mechanism](/docs/cluster/coordination/configuration) describes how to configure the coordinator. It includes a comparison of the options, and the requirement for a shared in-memory store. The following services are available:
 
 - [Stalwart Keep](/docs/cluster/coordination/keep), the recommended choice, which also serves as the in-memory store, either through the in-memory store's connection or through a separate one.
 - [Redis](/docs/cluster/coordination/redis), including Valkey, Redis Cluster and Redis Sentinel, either through the in-memory store's connection or through a separate one.

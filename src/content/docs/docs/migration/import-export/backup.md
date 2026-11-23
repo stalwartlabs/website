@@ -6,7 +6,7 @@ description: "Use Vandelay archives as per-account backups: scheduled imports, r
 
 An archive is a self-contained SQLite file that describes one account: its mailboxes and messages, identities, Sieve scripts, address books and contacts, calendars and events, and files. Vandelay can therefore make per-account backups. An import run on a schedule refreshes the archive, the archive file is the backup, and an export restores it.
 
-This backs up the contents of individual accounts, not the server. A backup of a whole Stalwart server, including its configuration, is described in [Backup and restore](/docs/management/maintenance/backup).
+This backs up the contents of individual accounts, not the server. A backup of a whole Stalwart server, including its configuration, is described in [Backup and restore](/docs/management/backup).
 
 ## Archive as a backup
 

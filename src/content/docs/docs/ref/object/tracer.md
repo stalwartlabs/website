@@ -18,70 +18,70 @@ Tracer is a **multi-variant** object: each instance has an `@type` discriminator
 Log file
 
 
-##### `path`
+#### `path`
 
 > Type: <code>String</code> · required
 >
 > Directory in which log files are written
 
 
-##### `prefix`
+#### `prefix`
 
 > Type: <code>String</code> · default: `"stalwart.log"`
 >
 > The prefix for the log file names. When rotation is enabled, the date is appended to it
 
 
-##### `rotate`
+#### `rotate`
 
 > Type: [<code>LogRotateFrequency</code>](#logrotatefrequency) · default: `"daily"`
 >
 > The frequency to rotate the log file
 
 
-##### `ansi`
+#### `ansi`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to use ANSI colors in logs
 
 
-##### `multiline`
+#### `multiline`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to write log entries as a single line or multiline
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable or disable the tracer
 
 
-##### `level`
+#### `level`
 
 > Type: [<code>TracingLevel</code>](#tracinglevel) · default: `"info"`
 >
 > The logging level for this tracer
 
 
-##### `lossy`
+#### `lossy`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to drop log entries if there is backlog
 
 
-##### `events`
+#### `events`
 
 > Type: <code>Set&lt;</code>[<code>EventType</code>](/docs/ref/events)<code>&gt;</code>
 >
 > List of events to include or exclude based on filter mode
 
 
-##### `eventsPolicy`
+#### `eventsPolicy`
 
 > Type: [<code>EventPolicy</code>](#eventpolicy) · default: `"exclude"`
 >
@@ -94,56 +94,56 @@ Log file
 Console
 
 
-##### `buffered`
+#### `buffered`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to buffer log entries before writing to console
 
 
-##### `ansi`
+#### `ansi`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to use ANSI colors in logs
 
 
-##### `multiline`
+#### `multiline`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to write log entries as a single line or multiline
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable or disable the tracer
 
 
-##### `level`
+#### `level`
 
 > Type: [<code>TracingLevel</code>](#tracinglevel) · default: `"info"`
 >
 > The logging level for this tracer
 
 
-##### `lossy`
+#### `lossy`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to drop log entries if there is backlog
 
 
-##### `events`
+#### `events`
 
 > Type: <code>Set&lt;</code>[<code>EventType</code>](/docs/ref/events)<code>&gt;</code>
 >
 > List of events to include or exclude based on filter mode
 
 
-##### `eventsPolicy`
+#### `eventsPolicy`
 
 > Type: [<code>EventPolicy</code>](#eventpolicy) · default: `"exclude"`
 >
@@ -156,35 +156,35 @@ Console
 Systemd Journal
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable or disable the tracer
 
 
-##### `level`
+#### `level`
 
 > Type: [<code>TracingLevel</code>](#tracinglevel) · default: `"info"`
 >
 > The logging level for this tracer
 
 
-##### `lossy`
+#### `lossy`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to drop log entries if there is backlog
 
 
-##### `events`
+#### `events`
 
 > Type: <code>Set&lt;</code>[<code>EventType</code>](/docs/ref/events)<code>&gt;</code>
 >
 > List of events to include or exclude based on filter mode
 
 
-##### `eventsPolicy`
+#### `eventsPolicy`
 
 > Type: [<code>EventPolicy</code>](#eventpolicy) · default: `"exclude"`
 >
@@ -197,91 +197,91 @@ Systemd Journal
 Open Telemetry (HTTP)
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · required
 >
 > Base URL of the OpenTelemetry collector; /v1/traces and /v1/logs are appended
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid TLS certificates when connecting to the OpenTelemetry collector
 
 
-##### `enableLogExporter`
+#### `enableLogExporter`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to export logs to OpenTelemetry
 
 
-##### `enableSpanExporter`
+#### `enableSpanExporter`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to export spans to OpenTelemetry
 
 
-##### `throttle`
+#### `throttle`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Maximum amount of time that events are held before they are sent to the OpenTelemetry endpoint
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry endpoint
 
 
-##### `httpAuth`
+#### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in HTTP requests
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable or disable the tracer
 
 
-##### `level`
+#### `level`
 
 > Type: [<code>TracingLevel</code>](#tracinglevel) · default: `"info"`
 >
 > The logging level for this tracer
 
 
-##### `lossy`
+#### `lossy`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to drop log entries if there is backlog
 
 
-##### `events`
+#### `events`
 
 > Type: <code>Set&lt;</code>[<code>EventType</code>](/docs/ref/events)<code>&gt;</code>
 >
 > List of events to include or exclude based on filter mode
 
 
-##### `eventsPolicy`
+#### `eventsPolicy`
 
 > Type: [<code>EventPolicy</code>](#eventpolicy) · default: `"exclude"`
 >
@@ -294,91 +294,91 @@ Open Telemetry (HTTP)
 Open Telemetry (gRPC)
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri?</code>
 >
 > URL of the OpenTelemetry collector; when unset, the collector on localhost port 4317 is used
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid TLS certificates when connecting to the OpenTelemetry collector
 
 
-##### `enableLogExporter`
+#### `enableLogExporter`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to export logs to OpenTelemetry
 
 
-##### `enableSpanExporter`
+#### `enableSpanExporter`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to export spans to OpenTelemetry
 
 
-##### `throttle`
+#### `throttle`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Maximum amount of time that events are held before they are sent to the OpenTelemetry endpoint
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry endpoint
 
 
-##### `httpAuth`
+#### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+#### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
 > Additional headers to include in HTTP requests
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable or disable the tracer
 
 
-##### `level`
+#### `level`
 
 > Type: [<code>TracingLevel</code>](#tracinglevel) · default: `"info"`
 >
 > The logging level for this tracer
 
 
-##### `lossy`
+#### `lossy`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to drop log entries if there is backlog
 
 
-##### `events`
+#### `events`
 
 > Type: <code>Set&lt;</code>[<code>EventType</code>](/docs/ref/events)<code>&gt;</code>
 >
 > List of events to include or exclude based on filter mode
 
 
-##### `eventsPolicy`
+#### `eventsPolicy`
 
 > Type: [<code>EventPolicy</code>](#eventpolicy) · default: `"exclude"`
 >
@@ -613,20 +613,20 @@ Defines the HTTP authentication method to use for HTTP requests.
 
 
 
-#### HttpAuthBasic
+### HttpAuthBasic
 
 HTTP Basic authentication credentials.
 
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Username for HTTP Basic Authentication
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -636,7 +636,7 @@ HTTP Basic authentication credentials.
 
 
 
-##### SecretKey
+### SecretKey
 
 A secret value provided directly, from an environment variable, or from a file.
 
@@ -648,13 +648,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -664,13 +664,13 @@ A secret value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -680,13 +680,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -696,13 +696,13 @@ A secret value read from a file.
 
 
 
-#### HttpAuthBearer
+### HttpAuthBearer
 
 HTTP Bearer token authentication.
 
 
 
-##### `bearerToken`
+#### `bearerToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >

@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `address`
+### `address`
 
 > Type: <code>IpMask</code> · read-only
 >
 > The IP address or mask to block
 
 
-##### `reason`
+### `reason`
 
 > Type: [<code>BlockReason</code>](#blockreason) · default: `"manual"`
 >
 > The reason for blocking this IP address
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > The date and time when this IP address was blocked
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime?</code>
 >

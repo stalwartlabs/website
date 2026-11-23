@@ -20,7 +20,7 @@ The section is organised by these questions, followed by the systems that supply
 - [Authentication](/docs/auth/authentication/) describes the credentials the server accepts on each protocol: passwords and their policy, two-factor authentication, app passwords and API keys.
 - [Authorization](/docs/auth/authorization/) describes permissions, roles, administrators, tenants and quotas.
 - [OAuth and OpenID Connect](/docs/auth/oauth/) describes the built-in authorization server, from which mail applications, the WebUI and third-party applications obtain their tokens, and the OpenID Connect provider built on it.
-- [Directories](/docs/auth/backend/) describes where accounts and passwords come from: the internal directory, or an LDAP, SQL or OpenID Connect directory.
+- [Directories](/docs/auth/directories/) describes where accounts and passwords come from: the internal directory, or an LDAP, SQL or OpenID Connect directory.
 - [SCIM](/docs/auth/scim/) describes how an identity provider provisions accounts and groups on the server (Enterprise).
 
 ## Accounts owned by an external system

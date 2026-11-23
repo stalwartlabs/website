@@ -71,7 +71,7 @@ SMTP extensions add features to the basic protocol, and a client may use only th
 
 Each setting of MtaExtensions is an expression, so an extension can be offered to some clients and not to others. An expression that returns `false` withdraws its extension. A client that uses an extension that was not advertised to it receives a `501 5.5.4` reply naming the extension, for example `501 5.5.4 DSN extension has been disabled.`
 
-`VRFY` and `EXPN` reveal which addresses exist and who is on a [mailing list](/docs/email/management/mailing-lists), which is why they are not offered to unauthenticated clients. Some commands are not available at all: `ETRN`, `ATRN` and `BURL` are not implemented and are answered with `502 5.5.1 Command not implemented.`
+`VRFY` and `EXPN` reveal which addresses exist and who is on a [mailing list](/docs/email/addresses/mailing-lists), which is why they are not offered to unauthenticated clients. Some commands are not available at all: `ETRN`, `ATRN` and `BURL` are not implemented and are answered with `502 5.5.1 Command not implemented.`
 
 The following object body offers delivery status notifications and future release to every client, and keeps `VRFY` disabled:
 

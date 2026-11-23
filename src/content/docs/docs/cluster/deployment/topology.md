@@ -64,7 +64,7 @@ A cluster of three nodes can use the same idea at a smaller scale: two nodes ser
 
 The client access group can itself be divided by protocol. IMAP, POP3 and ManageSieve each have their own listeners, so a role can open them on one group of nodes while another group opens only the HTTP listeners. The reason to do so is the different shape of the load. IMAP clients hold long-lived sessions, and each session in IDLE keeps state in the node's memory while it waits, whereas most HTTP requests are short. Separating them lets each group be sized for its own pattern, and a surge of IMAP connections no longer competes with JMAP and WebDAV requests.
 
-The division stops at the HTTP listener. JMAP, CalDAV, CardDAV and WebDAV file storage, the WebUI, the OAuth endpoints and autoconfiguration are all served by the same HTTP listener, so roles cannot place them on different nodes. A load balancer that routes HTTP requests by path can still send them to different groups, but Stalwart itself does not distinguish them. SMTP submission is a listener of its own and can be placed with either group.
+The division stops at the HTTP listener. JMAP, CalDAV, CardDAV and WebDAV file storage, the Exchange protocols, the WebUI, the OAuth endpoints and autoconfiguration are all served by the same HTTP listener, so roles cannot place them on different nodes. A load balancer that routes HTTP requests by path can still send them to different groups, but Stalwart itself does not distinguish them. SMTP submission is a listener of its own and can be placed with either group.
 
 The IMAP group keeps the plain HTTP listener for health checks, like every other group.
 
@@ -72,12 +72,12 @@ The IMAP group keeps the plain HTTP listener for health checks, like every other
 
 Each node caches the data of the accounts it serves. When connections are distributed without affinity, an active account is eventually cached on every node that has served it, and the cluster holds several copies of the same data. Routing all the connections of an account to the same node keeps one copy, which lowers the memory needed per node and keeps the cache of each account warm, as [Tuning a cluster](/docs/performance/cluster) explains.
 
-A Stalwart cluster needs no proxy, but the [migration proxy](/docs/migration/proxy/) can be placed in front of it as a permanent router that provides this affinity. [Cluster routing](/docs/migration/proxy/examples/cluster) describes the configuration. The following diagram shows the arrangement:
+A Stalwart cluster needs no proxy, but the [Stalwart proxy](/docs/cluster/proxy/) can be placed in front of it as a permanent router that provides this affinity. [Cluster routing](/docs/cluster/proxy/examples/cluster) describes the configuration. The following diagram shows the arrangement:
 
 ```mermaid
 flowchart LR
     CL(["IMAP, submission, HTTP clients"]):::ink
-    P["Migration proxy<br/><small>account to node table</small>"]:::muted
+    P["Stalwart proxy<br/><small>account to node table</small>"]:::muted
     MX(["SMTP from other servers"]):::ink
     LB["Load balancer"]
     subgraph N["Stalwart nodes"]

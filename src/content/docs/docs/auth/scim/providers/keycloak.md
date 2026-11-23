@@ -8,7 +8,7 @@ description: "The state of outbound SCIM provisioning in Keycloak, what its comm
 This feature is available in the [Enterprise edition](/docs/server/enterprise) of Stalwart.
 :::
 
-Keycloak is often used as the OpenID Connect provider for Stalwart. In that role it is configured as an [OpenID Connect directory](/docs/auth/backend/oidc), and it needs no SCIM. Provisioning accounts from Keycloak is a separate task, and it is less direct than with the hosted identity providers. The reason is that Keycloak 26.7, the version current at the time of writing, has no outbound SCIM client: it cannot push its users to another system on its own. This page describes what Keycloak offers, the community extensions that fill the gap, and the alternatives to them.
+Keycloak is often used as the OpenID Connect provider for Stalwart. In that role it is configured as an [OpenID Connect directory](/docs/auth/directories/oidc), and it needs no SCIM. Provisioning accounts from Keycloak is a separate task, and it is less direct than with the hosted identity providers. The reason is that Keycloak 26.7, the version current at the time of writing, has no outbound SCIM client: it cannot push its users to another system on its own. This page describes what Keycloak offers, the community extensions that fill the gap, and the alternatives to them.
 
 ## Inbound SCIM in Keycloak
 

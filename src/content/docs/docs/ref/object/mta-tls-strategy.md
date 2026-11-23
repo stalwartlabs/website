@@ -11,56 +11,56 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short identifier for the TLS strategy
 
 
-##### `allowInvalidCerts`
+### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow connections to servers with invalid TLS certificates
 
 
-##### `dane`
+### `dane`
 
 > Type: [<code>MtaRequiredOrOptional</code>](#mtarequiredoroptional) · default: `"optional"`
 >
 > Whether DANE is required, optional, or disabled
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > A short description of the TLS strategy, which can be used to identify it in the list of strategies
 
 
-##### `mtaSts`
+### `mtaSts`
 
 > Type: [<code>MtaRequiredOrOptional</code>](#mtarequiredoroptional) · default: `"optional"`
 >
 > Whether MTA-STS is required, optional, or disabled
 
 
-##### `startTls`
+### `startTls`
 
 > Type: [<code>MtaRequiredOrOptional</code>](#mtarequiredoroptional) · default: `"optional"`
 >
 > Whether TLS support is required, optional, or disabled
 
 
-##### `mtaStsTimeout`
+### `mtaStsTimeout`
 
 > Type: <code>Duration</code> · default: `300000`
 >
 > Maximum time to wait for the MTA-STS policy lookup to complete
 
 
-##### `tlsTimeout`
+### `tlsTimeout`
 
 > Type: <code>Duration</code> · default: `180000`
 >

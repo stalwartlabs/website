@@ -8,11 +8,11 @@ sidebar_position: 4
 
 ### Can I use LDAP or Active Directory, and what stays in Stalwart?
 
-Yes. An [LDAP directory](/docs/auth/backend/ldap), which also covers Active Directory, takes over the identity side of each account. The directory decides which accounts and addresses exist, checks passwords and supplies the display name, aliases and group memberships.
+Yes. An [LDAP directory](/docs/auth/directories/ldap), which also covers Active Directory, takes over the identity side of each account. The directory decides which accounts and addresses exist, checks passwords and supplies the display name, aliases and group memberships.
 
 Everything else stays on the server: roles, permissions, quotas, the tenant, Sieve scripts and other settings, as well as app passwords, API keys and OAuth grants. The same division applies to SQL directories.
 
-An OpenID Connect directory takes a smaller share. It validates sign-in tokens and supplies the account's details, but it does not decide which recipient addresses exist. See [Directory responsibilities](/docs/auth/backend/#directory-responsibilities).
+An OpenID Connect directory takes a smaller share. It validates sign-in tokens and supplies the account's details, but it does not decide which recipient addresses exist. See [Directory responsibilities](/docs/auth/directories/#directory-responsibilities).
 
 ### A user deleted in LDAP, SQL or the OIDC provider still has a mailbox. Why?
 
@@ -24,28 +24,28 @@ An identity provider that provisions accounts through [SCIM](/docs/auth/scim/) b
 
 ### Can I sign in to the WebUI with Keycloak, Authentik or another OIDC provider?
 
-Yes, for the users of a domain served by an [OpenID Connect directory](/docs/auth/backend/oidc). The provider has to recognise the WebUI as a client, and the WebUI identifies itself in one of two ways:
+Yes, for the users of a domain served by an [OpenID Connect directory](/docs/auth/directories/oidc). The provider has to recognise the WebUI as a client, and the WebUI identifies itself in one of two ways:
 
 - By default, with the URL of its Client ID Metadata Document, a document that describes the client and that the provider fetches instead of requiring a registration.
 - With the static `oauthClientId` of its Application, when one is set.
 
 A provider that does not support Client ID Metadata Documents needs a public client registered for the WebUI, with PKCE and the WebUI's redirect URIs. The id of that client is then set as `oauthClientId`. Set it only in that case, because while it is set, sign-in through Stalwart's own authorization server fails with `Unknown client id` unless an [OAuthClient](/docs/auth/oauth/clients) with the same client id exists. That OAuthClient must allow the `full` scope, and the Application must list `urn:stalwart:oauth:scope:full` in `oauthScopes`.
 
-The provider's audience must also match the server or be listed in `acceptedAudiences`. See [Signing in to the WebUI](/docs/auth/backend/oidc#signing-in-to-the-webui) and the [provider checklist](/docs/auth/backend/oidc#provider-checklist).
+The provider's audience must also match the server or be listed in `acceptedAudiences`. See [Signing in to the WebUI](/docs/auth/directories/oidc#signing-in-to-the-webui) and the [provider checklist](/docs/auth/directories/oidc#provider-checklist).
 
 ### What does "Failed to decode token ... configured as the default directory under the Authentication object" mean?
 
 A request carried a bearer token that Stalwart did not issue, and no OpenID Connect directory is set up to handle it. Set the directory as the `directoryId` of the [Authentication](/docs/ref/object/authentication) object, or of the user's domain.
 
-The token format matters too. If the provider issues opaque access tokens, which carry no readable content, either configure it to issue JWT access tokens or set `opaqueTokenValidation` on the directory. See [Troubleshooting](/docs/auth/backend/oidc#troubleshooting).
+The token format matters too. If the provider issues opaque access tokens, which carry no readable content, either configure it to issue JWT access tokens or set `opaqueTokenValidation` on the directory. See [Troubleshooting](/docs/auth/directories/oidc#troubleshooting).
 
 ### Do groups from my identity provider become roles?
 
-No, they become local groups. The `claimGroups` setting of the OpenID Connect directory names the token claim that lists the user's groups. Each group named by the provider is mapped to a local group, which is created as needed. Roles and permissions are then assigned to those groups on the server. See [Mapping tokens to accounts](/docs/auth/backend/oidc#mapping-tokens-to-accounts).
+No, they become local groups. The `claimGroups` setting of the OpenID Connect directory names the token claim that lists the user's groups. Each group named by the provider is mapped to a local group, which is created as needed. Roles and permissions are then assigned to those groups on the server. See [Mapping tokens to accounts](/docs/auth/directories/oidc#mapping-tokens-to-accounts).
 
 ### Can several OIDC clients share one directory?
 
-Yes. A token is accepted when its audience contains a resource identifier of the server or one of the values listed in the directory's `acceptedAudiences`. List the audience of each client there, and the directory accepts tokens from all of them. See [Audience](/docs/auth/backend/oidc#audience).
+Yes. A token is accepted when its audience contains a resource identifier of the server or one of the values listed in the directory's `acceptedAudiences`. List the audience of each client there, and the directory accepts tokens from all of them. See [Audience](/docs/auth/directories/oidc#audience).
 
 ### Why can't my mail client sign in with OAuth?
 

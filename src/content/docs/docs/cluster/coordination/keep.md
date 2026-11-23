@@ -6,7 +6,7 @@ description: "Use Stalwart Keep as the cluster coordinator, on its own or togeth
 
 [Stalwart Keep](/docs/cluster/keep/) carries cluster events as well as short-lived state, which makes it the recommended [coordinator](/docs/cluster/coordination/) for a Stalwart cluster. A cluster that already uses Keep as its [in-memory store](/docs/storage/in-memory) needs no other service.
 
-Keep does not store events. A node that is not connected when an event is published does not receive it, but Keep numbers each subscription's events, so the node learns that it may have missed some. Stalwart responds as described in [Coordinator outages](/docs/cluster/coordination/#coordinator-outages): the node discards its caches and checks its queues.
+Keep does not store events. A node that is not connected when an event is published does not receive it, but Keep numbers each subscription's events, so the node learns that it may have missed some. Stalwart responds as described in [Coordinator outages](/docs/cluster/coordination/#coordinator-outages): the node discards its caches, checks its queues and reloads its settings.
 
 ## Configuration
 

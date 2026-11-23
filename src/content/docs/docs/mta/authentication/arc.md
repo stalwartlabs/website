@@ -32,4 +32,4 @@ ARC signatures take their `a=` tag from DKIM, and with it their algorithms ([RFC
 
 Stalwart verifies ARC chains, but it no longer adds ARC sets to the messages it forwards, and it has no setting to do so. The role of ARC passes to [DKIM2](/docs/mta/authentication/dkim/dkim2), the successor to DKIM. In DKIM2, every system that handles a message adds its own signature and records the changes it makes. RFC 8617 is expected to move to Historic status once DKIM2 is published, and Stalwart stopped sealing ahead of that change.
 
-Messages that Stalwart relays, for example through [mailing lists](/docs/email/management/mailing-lists), are still signed with DKIM and DKIM2 when the [signing expression](/docs/mta/authentication/dkim/sign#signing-domain) selects a domain. They carry no ARC seal of this server.
+Messages that Stalwart relays, for example through [mailing lists](/docs/email/addresses/mailing-lists), are still signed with DKIM and DKIM2 when the [signing expression](/docs/mta/authentication/dkim/sign#signing-domain) selects a domain. They carry no ARC seal of this server.

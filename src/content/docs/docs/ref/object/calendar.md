@@ -11,102 +11,109 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `defaultDisplayName`
+### `defaultDisplayName`
 
 > Type: <code>String?</code> · default: `"Stalwart Calendar"`
 >
 > Specifies the default display name for a calendar when it is created
 
 
-##### `defaultHrefName`
+### `defaultHrefName`
 
 > Type: <code>String?</code> · default: `"default"`
 >
 > Specifies the default href name for a calendar when it is created
 
 
-##### `maxAttendees`
+### `maxAttendees`
 
 > Type: <code>UnsignedInt</code> · default: `20` · max: 100000
 >
 > Specifies the maximum number of attendees that can be included in a single iCalendar instance
 
 
-##### `maxRecurrenceExpansions`
+### `maxRecurrenceExpansions`
 
 > Type: <code>UnsignedInt</code> · default: `3000`
 >
 > Specifies the maximum number of instances that can be generated from a recurring iCalendar event
 
 
-##### `maxICalendarSize`
+### `maxICalendarSize`
 
 > Type: <code>Size</code> · default: `524288`
 >
 > Specifies the maximum size of an iCalendar file that can be uploaded to the server
 
 
-##### `maxCalendars`
+### `maxCalendars`
 
 > Type: <code>UnsignedInt?</code> · default: `250` · min: 1
 >
 > The default maximum number of calendars a user can create
 
 
-##### `maxEvents`
+### `maxEvents`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The default maximum number of calendar events a user can create
 
 
-##### `maxParticipantIdentities`
+### `maxParticipantIdentities`
 
 > Type: <code>UnsignedInt?</code> · default: `100` · min: 1
 >
 > The default maximum number of participant identities a user can create
 
 
-##### `maxEventNotifications`
+### `maxEventNotifications`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The default maximum number of notifications a user can create for calendar events
 
 
-##### `maxCalendarsPerEvent`
+### `maxCalendarsPerEvent`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1
 >
 > Maximum number of calendars a single calendar event can belong to
 
 
-##### `maxExpandedQueryDuration`
+### `maxExpandedQueryDuration`
 
 > Type: <code>Duration</code> · default: `31536000000`
 >
 > Maximum time span between the after and before arguments of a calendar event query that expands recurrences
 
 
-##### `maxAvailabilityDuration`
+### `maxAvailabilityDuration`
 
 > Type: <code>Duration</code> · default: `31536000000`
 >
 > Maximum time span that can be requested when querying the availability (free/busy) of a principal
 
 
-##### `availabilityRateLimit`
+### `availabilityRateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":100,"period":60000}`
 >
 > Maximum rate at which an account can query principal availability
 
 
-##### `maxAttachmentsSize`
+### `maxAttachmentsSize`
 
 > Type: <code>Size</code> · default: `5242880`
 >
 > Maximum total size of the attachments embedded in a single calendar event
+
+
+### `shareFreeBusy`
+
+> Type: <code>Boolean</code> · default: `true`
+>
+> Lets every account see the free/busy time of the other accounts in its tenant, or of every account on the server when tenants are not used, without a share; event details still require a share
 
 
 
@@ -215,14 +222,14 @@ Defines a rate limit as a count over a time period.
 
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0` · min: 1 · max: 1000000
 >
 > Count
 
 
-##### `period`
+#### `period`
 
 > Type: <code>Duration</code> · default: `0` · min: 1
 >

@@ -11,49 +11,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>EmailLocalPart</code> · required
 >
 > Name of the mailing list, typically an email address local part.
 
 
-##### `domainId`
+### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain this mailing list belongs to. This is used to determine the email address of the mailing list, which is formed as name@domain.
 
 
-##### `emailAddress`
+### `emailAddress`
 
 > Type: <code>EmailAddress</code> · server-set
 >
 > The email address of the mailing list, formed as name@domain.
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the mailing list
 
 
-##### `aliases`
+### `aliases`
 
 > Type: <code>List&lt;</code>[<code>EmailAlias</code>](#emailalias)<code>&gt;</code>
 >
 > List of email aliases for the mailing list
 
 
-##### `memberTenantId`
+### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this mailing list belongs to
 
 
-##### `recipients`
+### `recipients`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code>
 >
@@ -294,28 +294,28 @@ Defines an email alias for an account or mailing list.
 
 
 
-##### `enable`
+#### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether this email alias is enabled
 
 
-##### `name`
+#### `name`
 
 > Type: <code>EmailLocalPart</code> · required
 >
 > The local part of the email alias (the part before the @ symbol)
 
 
-##### `domainId`
+#### `domainId`
 
 > Type: <code>Id&lt;</code>[<code>Domain</code>](/docs/ref/object/domain)<code>&gt;</code> · required
 >
 > Identifier for the domain of the email alias (the part after the @ symbol).
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String?</code>
 >

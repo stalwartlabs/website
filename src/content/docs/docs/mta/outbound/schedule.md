@@ -12,7 +12,7 @@ Each schedule is an [MtaDeliverySchedule](/docs/ref/object/mta-delivery-schedule
 
 A schedule makes four decisions, each held in one field:
 
-- [`queueId`](/docs/ref/object/mta-delivery-schedule#queueid) names the [virtual queue](/docs/mta/outbound/queue) that delivers the recipient. It holds the identifier of an [MtaVirtualQueue](/docs/ref/object/mta-virtual-queue), not its name.
+- [`queueId`](/docs/ref/object/mta-delivery-schedule#queueid) names the [virtual queue](/docs/mta/outbound/queue/) that delivers the recipient. It holds the identifier of an [MtaVirtualQueue](/docs/ref/object/mta-virtual-queue), not its name.
 - [`retry`](/docs/ref/object/mta-delivery-schedule#retry) sets the intervals between attempts: `Default`, or `Custom` with a list of `intervals`.
 - [`notify`](/docs/ref/object/mta-delivery-schedule#notify) sets when delay notifications are sent: `Default`, or `Custom` with a list of `intervals`.
 - [`expiry`](/docs/ref/object/mta-delivery-schedule#expiry) sets when to give up: `Ttl` with a duration in `expire`, or `Attempts` with a number in `maxAttempts`.

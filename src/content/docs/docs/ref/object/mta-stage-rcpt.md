@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `maxFailures`
+### `maxFailures`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"5"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `waitOnFail`
+### `waitOnFail`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"5s"}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `maxRecipients`
+### `maxRecipients`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"100"}`
 >
@@ -38,7 +38,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `allowRelaying`
+### `allowRelaying`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"!is_empty(authenticated_as)"}`
 >
@@ -47,7 +47,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `rewrite`
+### `rewrite`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false"}`
 >
@@ -56,7 +56,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `script`
+### `script`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false"}`
 >
@@ -173,14 +173,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -190,20 +190,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

@@ -75,7 +75,7 @@ The private key of an ACME certificate is an ECDSA P-256 key. Servers that need 
 
 All names of a certificate are requested in a single order. If the validation of any name fails, the whole order fails, and no certificate is issued, not even for the names that passed.
 
-A typical case is an `autoconfig` or `mta-sts` name that has no DNS record pointing at the server. With TLS-ALPN-01 or HTTP-01, the validation of that name fails and blocks the certificate for all the others. There are two ways out: publish the records for every name in the set, as listed in [Setting up DNS](/docs/install/dns), or list in `subjectAlternativeNames` only the names that resolve.
+A typical case is an `autoconfig` or `mta-sts` name that has no DNS record pointing at the server. With TLS-ALPN-01 or HTTP-01, the validation of that name fails and blocks the certificate for all the others. There are two ways out: publish the records for every name in the set, as listed in [DNS records](/docs/server/dns/records), or list in `subjectAlternativeNames` only the names that resolve.
 
 With DNS-01, the TXT records created for the order are removed after it, whether it succeeded or failed.
 
@@ -110,7 +110,7 @@ The usual causes of failed orders are the following:
 
 - **The challenge does not reach the server.** Port 443 (TLS-ALPN-01) or port 80 (HTTP-01) is blocked by a firewall, or a reverse proxy terminates TLS in front of Stalwart. In that case nothing is logged on Stalwart's side except the authority's reason in `acme.auth-error`, and no `acme.tls-alpn-received` event appears. `acme.tls-alpn-error`, by contrast, means that a handshake reached Stalwart but failed.
 - **A name does not resolve to the server.** An `autoconfig`, `autodiscover`, `mta-sts` or `ua-auto-config` record is missing, or a mail exchanger is hosted elsewhere.
-- **The authority refuses because of CAA.** CAA records let a domain name the authorities that may issue certificates for it. A CAA record in the zone names another authority, or an `accounturi` for another account, as described in [CAA](/docs/install/dns#caa).
+- **The authority refuses because of CAA.** CAA records let a domain name the authorities that may issue certificates for it. A CAA record in the zone names another authority, or an `accounturi` for another account, as described in [CAA](/docs/server/dns/records#caa).
 - **The DNS record is not visible in time with DNS-01.** Stalwart submits the challenge once `propagationTimeout` has passed, even if it has not seen the record, and the authority may then not find it either. Increase the DNS server's `propagationTimeout` or `propagationDelay`.
 - **Rate limits.** When the authority answers HTTP 429 or 503, or asks for a long wait, the task reason reads `Rate limited. Retry after <n> seconds`, and the next attempt waits for that time. Let's Encrypt limits the number of certificates and failed validations per domain and account, so use the staging directory while testing.
 

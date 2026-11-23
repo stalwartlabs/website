@@ -10,7 +10,8 @@ hero:
   titleHighlight: scale when you need
   lead: >-
     Stalwart serves every mail and collaboration protocol your clients
-    need (SMTP, IMAP, JMAP, POP3, ManageSieve, CalDAV, CardDAV, WebDAV)
+    need (SMTP, IMAP, JMAP, POP3, ManageSieve, CalDAV, CardDAV, WebDAV,
+    Microsoft Exchange)
     and stores data in the storage backends
     you already run. The same product scales from a single node to a
     multi-region cluster, with Stalwart Keep for coordination and short-lived state.
@@ -112,7 +113,7 @@ sections:
     bullets:
       - "**Encryption at rest**: per-mailbox encryption with S/MIME or OpenPGP, including post-quantum ML-KEM keys; the server holds only public keys. See [encryption at rest](/docs/encryption/at-rest)."
       - "**Encryption gateway**: outgoing mail encrypted for each remote recipient whose key is discovered or harvested. See [encryption gateway](/docs/encryption/gateway)."
-      - "**Blob encryption**: messages and files encrypted with server-held AES-256-GCM or ChaCha20-Poly1305 keys before they reach the blob store, so an S3 or Azure provider holds only ciphertext; keys rotate without downtime. See [blob encryption](/docs/storage/blob-encryption)."
+      - "**Blob encryption**: messages and files encrypted with server-held AES-256-GCM or ChaCha20-Poly1305 keys before they reach the blob store, so an S3 or Azure provider holds only ciphertext; keys rotate without downtime. See [blob encryption](/docs/encryption/blob-store)."
       - "**Sign-in security**: passkeys for passwordless, phishing-resistant sign-in, two-factor authentication, and app passwords and API keys with their own IP restrictions and expiry. See [passkeys](/docs/auth/authentication/passkeys)."
       - "**Transport security**: ACME, DANE, MTA-STS and TLS reporting."
       - "**Network defence**: rate limiting, automated banning, ASN and GeoIP blocking, ACLs and per-account IP restrictions."

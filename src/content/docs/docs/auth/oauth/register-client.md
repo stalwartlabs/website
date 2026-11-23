@@ -7,7 +7,7 @@ description: "Register OAuth clients with Stalwart: dynamic registration for mai
 An application must be known to the authorization server before it can obtain tokens. How it becomes known depends on the kind of application, and this page gives the procedure for each path:
 
 - Mail, calendar and contacts applications usually register themselves, at the moment a user adds an account. They use the dynamic client registration endpoint defined in [RFC 7591](https://www.rfc-editor.org/rfc/rfc7591).
-- Web applications and services that need a client secret, https redirect URIs or the device grant are registered by an administrator. Alternatively, they register through the same endpoint with an authenticated request.
+- Web applications and services that need a client secret or https redirect URIs are registered by an administrator. Alternatively, they register through the same endpoint with an authenticated request.
 - An application that publishes a Client ID Metadata Document, or a trusted application that needs full access, is registered by a superuser.
 
 [OAuth clients](/docs/auth/oauth/clients) explains which path fits which kind of client. Whatever the path, a client id that the server cannot resolve is always refused with `invalid_client`. No setting makes the server accept arbitrary client ids.
@@ -52,7 +52,7 @@ The server checks each registration against the OAuth Profile for Open Public Cl
 
 - `redirect_uris` must not be empty. Each entry must be either a loopback URI with a path, `http://127.0.0.1[:port]/<path>` or `http://[::1][:port]/<path>`, or a URI with a private-use scheme that contains a dot, such as `com.example.mail:/oauth`. A port given at registration is accepted, and any port matches at authorization time, as [RFC 8252](https://www.rfc-editor.org/rfc/rfc8252) requires for native applications. The following are refused with `invalid_redirect_uri`: https URIs, `http://localhost`, other `http://` hosts, schemes without a dot, URIs with a fragment, and a loopback URI without a path (`http://127.0.0.1`).
 - `token_endpoint_auth_method` must be `none` or absent, because a dynamically registered client never has a secret.
-- `grant_types`, when present, must include both `authorization_code` and `refresh_token`. `response_types`, when present, must include `code`. The device grant cannot be registered this way.
+- `grant_types`, when present, must include both `authorization_code` and `refresh_token`. `response_types`, when present, must include `code`. A client that signs in devices without a browser may add the device grant, `urn:ietf:params:oauth:grant-type:device_code`.
 - `client_uri`, `logo_uri`, `tos_uri` and `policy_uri` must be https URLs.
 - `client_name` is at most 256 bytes and must not contain control or bidirectional override characters.
 - The encoded client id is at most 2048 bytes. A request body over 20 KiB is not read and fails as a malformed request.
@@ -98,9 +98,9 @@ The response carries a generated client id and secret. `client_secret_expires_at
 
 The secret is returned only in this response. The server stores it hashed, so it cannot be retrieved later. The redirect URIs must be https, loopback or private-use URIs, which is stricter than creating the same client through the management API.
 
-The registration members become fields of the stored client. `scope`, `grant_types` and `contacts` are stored as the client's `scopes`, `grantTypes` and `contacts`. A client registered without `grant_types` may use the authorization code grant and refresh tokens, and an unknown grant type is refused with `Unsupported grant type.`. Unlike a public client, a confidential client may register the device grant, `urn:ietf:params:oauth:grant-type:device_code`.
+The registration members become fields of the stored client. `scope`, `grant_types` and `contacts` are stored as the client's `scopes`, `grantTypes` and `contacts`. A client registered without `grant_types` may use the authorization code grant and refresh tokens, and an unknown grant type is refused with `Unsupported grant type.`. Public and confidential clients alike may register the device grant, `urn:ietf:params:oauth:grant-type:device_code`.
 
-`logo_uri` is stored as well. The consent screen, however, displays only `data:image/` logos, so a logo URL registered this way is never shown. The `full` scope is kept only when a superuser registers the client; for anyone else the registration is refused. An anonymous registration that asks for `full` has it removed, and the response leaves it out of `scope`.
+`logo_uri` is stored as well. The consent screen, however, displays only `data:image/` logos, so a logo URL registered this way is never shown. An authenticated registration may include the `full` scope only when a superuser makes it; for anyone else it is refused with `Only a superuser can register a client with full access.` An anonymous registration may ask for `full` and keeps it. Such a client is never verified, so the user is asked for consent at every sign-in, and the decision to grant full access rests with the user.
 
 In the Enterprise edition, a request from a tenant administrator creates a client of that tenant. Once the tenant's `maxOauthClients` quota is used up, the request fails with `The tenant has reached its OAuth client quota.`.
 

@@ -18,7 +18,7 @@ The same process expires a few other kinds of data, each after its own period. S
 
 Expunging a message, whether by this process or by the user, has two effects at different times. Its record is removed from the data store, and the space it used is credited to the account's [quota](/docs/auth/authorization/quotas) at once. Its contents, however, stay in the blob store until no message, in any account, references them.
 
-The deleted-item archive adds a further delay, in exchange for the ability to undo a deletion. With the archive enabled through [`archiveDeletedItemsFor`](/docs/ref/object/data-retention#archivedeleteditemsfor), expunged messages, files, calendar events, contacts and Sieve scripts are kept for that period before they are deleted. During that time they can be restored as described in [Recovering deleted items](/docs/management/maintenance/deleted-items), and they keep using disk space until the period ends.
+The deleted-item archive adds a further delay, in exchange for the ability to undo a deletion. With the archive enabled through [`archiveDeletedItemsFor`](/docs/ref/object/data-retention#archivedeleteditemsfor), expunged messages, files, calendar events, contacts and Sieve scripts are kept for that period before they are deleted. During that time they can be restored as described in [Recovering deleted items](/docs/storage/deleted-items), and they keep using disk space until the period ends.
 
 :::tip[Enterprise feature]
 The deleted-item and deleted-account archives are available in the [Enterprise edition](/docs/server/enterprise) of Stalwart.
@@ -55,7 +55,7 @@ When message contents are kept in the database (the blob store set to `Default` 
 
 An account is not removed in one step either. Deleting it schedules a `DestroyAccount` [task](/docs/management/tasks-actions/tasks), which removes the account's messages, calendars, contacts, files and settings in the background. The contents of the account's messages are then removed by the next blob purge, like any other unreferenced blob.
 
-With [`archiveDeletedAccountsFor`](/docs/ref/object/data-retention#archivedeletedaccountsfor) set, the deletion of the account's data is postponed by that period. Until the task runs, deleting the task restores the account (Enterprise, see [Restore a deleted account](/docs/management/maintenance/deleted-items#restore-a-deleted-account)).
+With [`archiveDeletedAccountsFor`](/docs/ref/object/data-retention#archivedeletedaccountsfor) set, the deletion of the account's data is postponed by that period. Until the task runs, deleting the task restores the account (Enterprise, see [Restore a deleted account](/docs/storage/deleted-items#restore-a-deleted-account)).
 
 ## Other data that grows
 

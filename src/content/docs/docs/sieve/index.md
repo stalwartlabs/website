@@ -73,6 +73,7 @@ The base Sieve language is small, and most of its abilities come from extensions
 - [RFC 5293](https://www.rfc-editor.org/rfc/rfc5293): editing headers (`editheader`)
 - [RFC 5429](https://www.rfc-editor.org/rfc/rfc5429): reject and extended reject (`reject`, `ereject`)
 - [RFC 5435](https://www.rfc-editor.org/rfc/rfc5435): notifications (`enotify`)
+- [RFC 5436](https://www.rfc-editor.org/rfc/rfc5436): the `mailto` notification method
 - [RFC 5463](https://www.rfc-editor.org/rfc/rfc5463): testing for extensions (`ihave`)
 - [RFC 5490](https://www.rfc-editor.org/rfc/rfc5490): mailbox status and metadata (`mailbox`, `mboxmetadata`, `servermetadata`)
 - [RFC 5703](https://www.rfc-editor.org/rfc/rfc5703): MIME parts, iteration, replacement and enclosure (`mime`, `foreverypart`, `extracttext`, `replace`, `enclose`)
@@ -88,6 +89,30 @@ The base Sieve language is small, and most of its abilities come from extensions
 - [draft-ietf-sieve-regex](https://datatracker.ietf.org/doc/draft-ietf-sieve-regex/): regular expressions (`regex`)
 
 Two extensions are specific to Stalwart. `vnd.stalwart.expressions` adds [expressions](/docs/sieve/expressions) and the [function library](/docs/sieve/reference). `vnd.stalwart.while` adds `while` loops to system scripts.
+
+Two of the standard extensions accept more than their specifications define. The `:zone` argument of the `date` and `currentdate` tests takes an IANA time zone name, such as `"Europe/Paris"`, as well as the numeric offset of RFC 5260. With a name, the offset is the one in effect at the date being tested, so daylight saving time is taken into account:
+
+```sieve
+require ["date", "relational", "fileinto"];
+
+if date :value "ge" :comparator "i;ascii-numeric" :zone "Europe/Paris" "received" "hour" "18" {
+    fileinto "After hours";
+}
+```
+
+<!-- sievepad skip: uses an IANA time zone name -->
+
+The `extlists` extension can test addresses against the user's address books. The list `:addrbook:default` (or its full form `urn:ietf:params:sieve:addrbook:default`) contains every address of every contact in the user's address books, and `:addrbook:<name>` the addresses of the contacts in the address book with that name. A script that names an address book the user does not have is refused when it is uploaded. One test may look up at most 64 values, and the scripts of one delivery at most 256. Address book lists are available to user scripts:
+
+```sieve
+require ["extlists", "fileinto"];
+
+if not address :list "from" ":addrbook:default" {
+    fileinto "Unknown senders";
+}
+```
+
+<!-- sievepad skip: depends on the address books of an account -->
 
 Clients do not need to guess which extensions they may use. The capability list a ManageSieve or JMAP client receives names the extensions that are enabled for user scripts.
 

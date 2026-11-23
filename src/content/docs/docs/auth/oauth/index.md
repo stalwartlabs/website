@@ -41,8 +41,8 @@ A fresh installation generates both keys. No other setting has to change before 
 
 ## External identity providers
 
-Stalwart can also rely on an external OpenID Connect provider, such as a corporate identity platform, for some or all of its domains. The accounts of a domain served by an [OpenID Connect directory](/docs/auth/backend/oidc) authenticate at that provider. The provider then acts as the authorization server, and Stalwart only validates the tokens the provider issues.
+Stalwart can also rely on an external OpenID Connect provider, such as a corporate identity platform, for some or all of its domains. The accounts of a domain served by an [OpenID Connect directory](/docs/auth/directories/oidc) authenticate at that provider. The provider then acts as the authorization server, and Stalwart only validates the tokens the provider issues.
 
 The two roles are independent of each other. The built-in server keeps serving the domains that use the internal, LDAP or SQL directory, while the external provider serves its own domains.
 
-Stalwart never brokers sign-ins on behalf of an external provider. A native mail application registers with the provider and requests its tokens there, which means that the provider must itself implement the OAuth Profile for Open Public Clients for these applications to work. Most providers do not yet implement it in full. [OpenID Connect directory](/docs/auth/backend/oidc) describes the consequences, and the compatibility settings that let web clients such as the WebUI sign in regardless.
+Stalwart never brokers sign-ins on behalf of an external provider. A native mail application registers with the provider and requests its tokens there, which means that the provider must itself implement the OAuth Profile for Open Public Clients for these applications to work. Most providers do not yet implement it in full. [OpenID Connect directory](/docs/auth/directories/oidc) describes the consequences, and the compatibility settings that let web clients such as the WebUI sign in regardless.

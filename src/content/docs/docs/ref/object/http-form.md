@@ -11,84 +11,84 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `deliverTo`
+### `deliverTo`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code>
 >
 > List of local e-mail addresses to deliver the contact form to.
 
 
-##### `defaultFromAddress`
+### `defaultFromAddress`
 
 > Type: <code>String</code> · default: `"postmaster@localhost"`
 >
 > The default e-mail address to use when the sender does not provide one.
 
 
-##### `fieldEmail`
+### `fieldEmail`
 
 > Type: <code>String?</code>
 >
 > The name of the field in the contact form that contains the e-mail address of the sender.
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to enable contact form submissions.
 
 
-##### `fieldHoneyPot`
+### `fieldHoneyPot`
 
 > Type: <code>String?</code>
 >
 > The name of the field in the contact form that is used as a honey pot to catch spam bots.
 
 
-##### `maxSize`
+### `maxSize`
 
 > Type: <code>Size</code> · default: `102400`
 >
 > Maximum size of the contact form submission in bytes.
 
 
-##### `defaultName`
+### `defaultName`
 
 > Type: <code>String</code> · default: `"Anonymous"`
 >
 > The default name to use when the sender does not provide one.
 
 
-##### `fieldName`
+### `fieldName`
 
 > Type: <code>String?</code>
 >
 > The name of the field in the contact form that contains the name of the sender.
 
 
-##### `rateLimit`
+### `rateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":5,"period":3600000}`
 >
 > Maximum number of contact form submissions that can be made in a timeframe by a given IP address.
 
 
-##### `defaultSubject`
+### `defaultSubject`
 
 > Type: <code>String</code> · default: `"Contact form submission"`
 >
 > The default subject to use when the sender does not provide one.
 
 
-##### `fieldSubject`
+### `fieldSubject`
 
 > Type: <code>String?</code>
 >
 > The name of the field in the contact form that contains the subject of the message.
 
 
-##### `validateDomain`
+### `validateDomain`
 
 > Type: <code>Boolean</code> · default: `true`
 >
@@ -201,14 +201,14 @@ Defines a rate limit as a count over a time period.
 
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0` · min: 1 · max: 1000000
 >
 > Count
 
 
-##### `period`
+#### `period`
 
 > Type: <code>Duration</code> · default: `0` · min: 1
 >

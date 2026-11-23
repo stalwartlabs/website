@@ -1,7 +1,7 @@
 title: Stalwart Mail Server | Stalwart Labs
 description: >-
-  Modern mail server with JMAP, IMAP4rev2, POP3 and SMTP, automated DNS and
-  DKIM, ACME certificates, and disk quotas per user and tenant.
+  Modern mail server with JMAP, IMAP4rev2, POP3, SMTP and Microsoft Exchange
+  protocols, automated DNS and DKIM, ACME certificates, and disk quotas per user and tenant.
 slug: /mail-server
 
 hero:
@@ -11,7 +11,7 @@ hero:
   lead: >-
     Stalwart speaks every standard mail protocol your users' clients
     already use, so no one in your fleet gets left behind. JMAP for new
-    apps, IMAP for everything else.
+    apps, IMAP for everything else, and Microsoft Exchange for Outlook.
   ctas:
     - label: Get started
       href: /docs/install/
@@ -50,7 +50,7 @@ sections:
       - JMAP Quotas.
     learnMore:
       - label: Read the JMAP overview
-        href: /docs/http/jmap/
+        href: /docs/email/jmap/
     visual:
       kind: code
       lang: json
@@ -89,6 +89,38 @@ sections:
       id: imap-client-grid
 
   - kind: feature
+    eyebrow: Microsoft Exchange
+    title: Drop-in replacement for Microsoft Exchange.
+    body: >-
+      Outlook users keep Outlook. Stalwart speaks the protocols that
+      Exchange clients use, so classic Outlook, Outlook for Mac, Apple
+      Mail and the mail apps on phones connect to it as they would to an
+      Exchange server, with mail, calendars, contacts, tasks and notes in
+      one account. An organisation can replace Exchange without asking
+      anyone to change the client they work in every day. The Exchange
+      protocols share the same accounts as IMAP, JMAP, CalDAV and
+      CardDAV, so a message filed in Outlook or a meeting accepted on a
+      phone is visible in every other client. They are off until an
+      administrator enables them.
+    bullets:
+      - MAPI over HTTP for classic Outlook for Windows, in cached and online mode.
+      - Exchange Web Services (EWS) for Outlook for Mac and Apple Mail, Calendar and Contacts.
+      - Exchange ActiveSync for phones and tablets.
+      - Global address list, offline address book, shared mailboxes and delegates.
+      - Outlook rules and out of office stored and run on the server.
+    learnMore:
+      - label: Read the Exchange docs
+        href: /docs/email/exchange/
+    visual:
+      kind: screenshot
+      src: /images/exchange/outlook-windows.webp
+      width: 1440
+      height: 905
+      alt: Classic Outlook for Windows connected to a Stalwart account, with the folder list, inbox, reading pane and a meeting reminder for a booked meeting room
+      url: Outlook for Windows / owner@contoso.com
+
+  - kind: feature
+    reverse: true
     band: alt
     eyebrow: Autoconfig and Autodiscover
     title: Automatic client configuration.
@@ -103,7 +135,7 @@ sections:
     bullets:
       - Modern UA Autoconfig discovery.
       - Mozilla Autoconfig for older Thunderbird-based clients.
-      - Microsoft Autodiscover v1 and v2 for Outlook and Exchange clients.
+      - Microsoft Autodiscover (POX, SOAP and JSON) for Outlook and Exchange clients.
     learnMore:
       - label: Read Autoconfig
         href: /docs/server/autoconfig
@@ -133,7 +165,7 @@ sections:
       - Automatic publication of MX, SPF, DKIM, DMARC, TLSA and autoconfig records.
     learnMore:
       - label: Read DNS records
-        href: /docs/domains/dns-records
+        href: /docs/server/dns/automatic
     visual:
       kind: diagram
       id: dns-records-tile
@@ -154,7 +186,7 @@ sections:
       - Emergency rotation on demand for suspected key compromise.
     learnMore:
       - label: Read DKIM rotation
-        href: /docs/domains/dkim-rotation
+        href: /docs/mta/authentication/dkim/rotation
     visual:
       kind: screenshot
       src: /images/webadmin/dkim-signatures-light.webp
@@ -302,7 +334,7 @@ sections:
       - Per-account limit on the number of masked addresses.
     learnMore:
       - label: Read masked email
-        href: /docs/email/management/masked-email
+        href: /docs/email/addresses/masked-email
     visual:
       kind: screenshot
       src: /images/webadmin/masked-email-light.webp
@@ -354,6 +386,30 @@ sections:
 
   - kind: feature
     reverse: true
+    band: alt
+    eyebrow: Mail rules
+    title: Server-side mail rules for every user.
+    body: >-
+      Most users want their mail sorted, not a scripting language. Mail
+      rules let them pick conditions and actions from a form in the web
+      interface, from a JMAP client or from Outlook's Rules and Alerts,
+      and the server runs them at delivery, so they apply whichever
+      client is open. Rules are compiled to Sieve together with the
+      vacation response, and every account also gets blocked and safe
+      sender lists.
+    bullets:
+      - Conditions on senders, recipients, subject, body, headers, size, attachments and schedules.
+      - Move, copy, mark as read, forward, reply with a template, mark as junk or reject.
+      - Blocked senders, safe senders and safe recipients per account.
+      - Rules created in Outlook are visible and editable in the web interface.
+    learnMore:
+      - label: Read Mail rules
+        href: /docs/sieve/mail-rules
+    visual:
+      kind: diagram
+      id: mail-rules
+
+  - kind: feature
     band: alt
     eyebrow: Web admin
     title: Manage everything from a browser.

@@ -11,42 +11,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether the Exchange protocol endpoints and Exchange Autodiscover are served
 
 
-##### `ewsVersion`
+### `ewsVersion`
 
 > Type: [<code>EwsVersion</code>](#ewsversion) · default: `"exchange2016"`
 >
 > Exchange Web Services version advertised to clients in the server version information
 
 
-##### `maxRequestSize`
+### `maxRequestSize`
 
 > Type: <code>Size</code> · default: `52428800`
 >
 > Maximum size of an Exchange request that the server will accept
 
 
-##### `maxDevices`
+### `maxDevices`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 1024
 >
 > Maximum number of Exchange ActiveSync devices an account may register
 
 
-##### `maxHeartbeat`
+### `maxHeartbeat`
 
 > Type: <code>Duration</code> · default: `3540000` · min: 60000 · max: 3540000
 >
 > Longest time a client may wait for changes in a single request: the Exchange ActiveSync Ping and Sync heartbeat, the EWS streaming subscription connection and the MAPI over HTTP NotificationWait (which never waits longer than 5 minutes)
 
 
-##### `maxObjectSize`
+### `maxObjectSize`
 
 > Type: <code>Size</code> · default: `262144` · min: 1024
 >

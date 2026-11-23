@@ -10,6 +10,8 @@ sidebar_position: 8
 
 [Setting up clients](/docs/server/clients) lists the ports and addresses to enter and notes how each common client behaves. The main difference between clients is whether they can find their settings on their own. Thunderbird finds them through Mozilla autoconfig, and Outlook through Autodiscover. Apple Mail, Calendar and Contacts on macOS and iOS read neither, so they are set up manually, with a separate CalDAV account for calendars and CardDAV account for contacts. See [Per-client notes](/docs/server/clients#per-client-notes).
 
+With [Exchange support](/docs/email/exchange/) enabled, Outlook connects over MAPI over HTTP with mail, calendars and contacts in one account, the Mac connects through a single Microsoft Exchange account, and phones through Exchange ActiveSync.
+
 ### What is the CalDAV or CardDAV address of an account?
 
 Calendars are at `https://<host>/dav/cal/<account>/` and address books at `https://<host>/dav/card/<account>/`. The `<account>` part identifies the account in one of two ways:

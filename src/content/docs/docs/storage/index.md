@@ -44,7 +44,7 @@ The [in-memory store](/docs/storage/in-memory) holds short-lived data: rate-limi
 
 Each of these objects is a multi-variant object. Its `@type` selects the backend, and the fields of that variant configure it. [Storage backends](/docs/storage/backends/) compares the backends available for each store.
 
-Two rules apply to every store. First, changing a store's backend only changes where the server looks for its data: it does not move the existing data, so moving it is a separate task, described in [Database migration](/docs/management/maintenance/migration). Second, changes to any store take effect only after a restart.
+Two rules apply to every store. First, changing a store's backend only changes where the server looks for its data: it does not move the existing data, so moving it is a separate task, described in [Database migration](/docs/storage/migration). Second, changes to any store take effect only after a restart.
 
 ## Other stores
 
@@ -60,4 +60,4 @@ Deleted and expired data is not removed at once. Purge processes remove it on a 
 
 ## Recovering deleted items
 
-Deleted messages, files, calendar events, contacts and Sieve scripts can be restored from the deleted-item archive, as described in [Recovering deleted items](/docs/management/maintenance/deleted-items).
+Deleted messages, files, calendar events, contacts and Sieve scripts can be restored from the deleted-item archive, as described in [Recovering deleted items](/docs/storage/deleted-items).

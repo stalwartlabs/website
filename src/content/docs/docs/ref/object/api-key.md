@@ -11,42 +11,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >
 > Description of the credential
 
 
-##### `secret`
+### `secret`
 
 > Type: <code>String</code> · read-only · server-set · secret
 >
 > Secret value of the credential
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · read-only · server-set
 >
 > Creation date of the credential
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime?</code>
 >
 > Expiration date of the credential
 
 
-##### `permissions`
+### `permissions`
 
 > Type: [<code>CredentialPermissions</code>](#credentialpermissions) · default: `{"@type":"Inherit"}`
 >
 > List of permissions assigned to this credential
 
 
-##### `allowedIps`
+### `allowedIps`
 
 > Type: <code>Set&lt;IpMask&gt;</code>
 >
@@ -292,13 +292,13 @@ Permission assignment mode for a credential.
 
 
 
-#### CredentialPermissionsList
+### CredentialPermissionsList
 
 List of permissions to assign to a credential.
 
 
 
-##### `permissions`
+#### `permissions`
 
 > Type: <code>Set&lt;</code>[<code>Permission</code>](/docs/ref/permissions)<code>&gt;</code>
 >

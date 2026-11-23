@@ -11,98 +11,98 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `expungeTrashAfter`
+### `expungeTrashAfter`
 
 > Type: <code>Duration?</code> · default: `2592000000`
 >
 > How long to keep messages in the Trash and Junk Mail folders before auto-expunging
 
 
-##### `expungeSubmissionsAfter`
+### `expungeSubmissionsAfter`
 
 > Type: <code>Duration?</code> · default: `259200000`
 >
 > How long to keep sent e-mail submissions before auto-expunging
 
 
-##### `expungeShareNotifyAfter`
+### `expungeShareNotifyAfter`
 
 > Type: <code>Duration?</code> · default: `2592000000`
 >
 > Specifies the duration for which the JMAP share notification history is retained before it is automatically purged.
 
 
-##### `expungeSchedulingInboxAfter`
+### `expungeSchedulingInboxAfter`
 
 > Type: <code>Duration?</code> · default: `2592000000`
 >
 > Sets the duration after which the iTIP inbox will automatically expunge old messages.
 
 
-##### `expungeSchedule`
+### `expungeSchedule`
 
 > Type: [<code>Cron</code>](#cron) · default: `{"@type":"Daily","hour":0,"minute":0}`
 >
 > Specifies when to run the auto-expunge process
 
 
-##### `dataCleanupSchedule`
+### `dataCleanupSchedule`
 
 > Type: [<code>Cron</code>](#cron) · default: `{"@type":"Daily","hour":2,"minute":0}`
 >
 > How often to purge the data store. Expects a cron expression.
 
 
-##### `blobCleanupSchedule`
+### `blobCleanupSchedule`
 
 > Type: [<code>Cron</code>](#cron) · default: `{"@type":"Daily","hour":4,"minute":0}`
 >
 > When to delete blobs that are no longer referenced, such as expired uploads and the contents of deleted messages. Expects a cron expression.
 
 
-##### `maxChangesHistory`
+### `maxChangesHistory`
 
 > Type: <code>UnsignedInt?</code> · default: `10000`
 >
 > How many changes to keep in the history for each account. This is used to determine the changes that have occurred since the last time the client requested changes.
 
 
-##### `archiveDeletedItemsFor`
+### `archiveDeletedItemsFor`
 
 > Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise)
 >
 > How long to keep deleted items in the archive before they are permanently deleted. If null, deleted items will not be archived and will be permanently deleted immediately.
 
 
-##### `archiveDeletedAccountsFor`
+### `archiveDeletedAccountsFor`
 
 > Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise)
 >
 > How long to keep deleted accounts in the archive before they are permanently deleted. If null, deleted accounts will be permanently deleted immediately.
 
 
-##### `holdMtaReportsFor`
+### `holdMtaReportsFor`
 
 > Type: <code>Duration?</code> · default: `2592000000`
 >
 > The duration for which MTA reports should be stored before being deleted, or None to disable storage
 
 
-##### `holdTracesFor`
+### `holdTracesFor`
 
 > Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise) · default: `2592000000`
 >
 > How long to keep message delivery history before it is permanently deleted.
 
 
-##### `holdMetricsFor`
+### `holdMetricsFor`
 
 > Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise) · default: `7776000000`
 >
 > How long to keep metrics history before it is permanently deleted.
 
 
-##### `metricsCollectionInterval`
+### `metricsCollectionInterval`
 
 > Type: [<code>Cron</code>](#cron) · [enterprise](/docs/server/enterprise) · default: `{"@type":"Hourly","minute":0}`
 >
@@ -221,20 +221,20 @@ Defines a recurring schedule.
 
 
 
-#### CronDaily
+### CronDaily
 
 A daily recurring schedule at a specific time.
 
 
 
-##### `hour`
+#### `hour`
 
 > Type: <code>UnsignedInt</code> · default: `0` · max: 23
 >
 > Hour
 
 
-##### `minute`
+#### `minute`
 
 > Type: <code>UnsignedInt</code> · default: `0` · max: 59
 >
@@ -244,27 +244,27 @@ A daily recurring schedule at a specific time.
 
 
 
-#### CronWeekly
+### CronWeekly
 
 A weekly recurring schedule on a specific day and time.
 
 
 
-##### `day`
+#### `day`
 
 > Type: <code>UnsignedInt</code> · default: `0` · max: 6
 >
 > Day
 
 
-##### `hour`
+#### `hour`
 
 > Type: <code>UnsignedInt</code> · default: `0` · max: 23
 >
 > Hour
 
 
-##### `minute`
+#### `minute`
 
 > Type: <code>UnsignedInt</code> · default: `0` · max: 59
 >
@@ -274,13 +274,13 @@ A weekly recurring schedule on a specific day and time.
 
 
 
-#### CronHourly
+### CronHourly
 
 An hourly recurring schedule at a specific minute.
 
 
 
-##### `minute`
+#### `minute`
 
 > Type: <code>UnsignedInt</code> · default: `0` · max: 59
 >

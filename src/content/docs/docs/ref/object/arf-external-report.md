@@ -11,49 +11,49 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `report`
+### `report`
 
 > Type: [<code>ArfFeedbackReport</code>](#arffeedbackreport) · required
 >
 > Parsed ARF feedback report content
 
 
-##### `from`
+### `from`
 
 > Type: <code>EmailAddress</code> · required
 >
 > Email address of the report sender
 
 
-##### `subject`
+### `subject`
 
 > Type: <code>String</code> · required
 >
 > Subject line of the report email
 
 
-##### `to`
+### `to`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code>
 >
 > List of recipient email addresses
 
 
-##### `receivedAt`
+### `receivedAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > When the report email was received
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > When the report is scheduled to be deleted
 
 
-##### `memberTenantId`
+### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
@@ -199,189 +199,189 @@ Parsed content of an ARF feedback report.
 
 
 
-##### `feedbackType`
+#### `feedbackType`
 
 > Type: [<code>ArfFeedbackType</code>](#arffeedbacktype) · required
 >
 > Type of feedback being reported
 
 
-##### `arrivalDate`
+#### `arrivalDate`
 
 > Type: <code>UTCDateTime?</code>
 >
 > When the original message arrived
 
 
-##### `authenticationResults`
+#### `authenticationResults`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
 > Authentication-Results header values from the original message
 
 
-##### `incidents`
+#### `incidents`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > Number of incidents represented by this report
 
 
-##### `originalEnvelopeId`
+#### `originalEnvelopeId`
 
 > Type: <code>String?</code>
 >
 > Original SMTP envelope ID (ENVID)
 
 
-##### `originalMailFrom`
+#### `originalMailFrom`
 
 > Type: <code>EmailAddress?</code>
 >
 > Original envelope sender address (MAIL FROM)
 
 
-##### `originalRcptTo`
+#### `originalRcptTo`
 
 > Type: <code>EmailAddress?</code>
 >
 > Original envelope recipient address (RCPT TO)
 
 
-##### `reportedDomains`
+#### `reportedDomains`
 
 > Type: <code>Set&lt;DomainName&gt;</code>
 >
 > Domains being reported
 
 
-##### `reportedUris`
+#### `reportedUris`
 
 > Type: <code>Set&lt;Uri&gt;</code>
 >
 > URIs being reported
 
 
-##### `reportingMta`
+#### `reportingMta`
 
 > Type: <code>String?</code>
 >
 > Hostname of the MTA generating this report
 
 
-##### `sourceIp`
+#### `sourceIp`
 
 > Type: <code>IpAddr?</code>
 >
 > IP address of the original message source
 
 
-##### `sourcePort`
+#### `sourcePort`
 
 > Type: <code>UnsignedInt?</code> · min: 1 · max: 65535
 >
 > Port of the original message source
 
 
-##### `userAgent`
+#### `userAgent`
 
 > Type: <code>String?</code>
 >
 > Software that generated this report
 
 
-##### `version`
+#### `version`
 
 > Type: <code>UnsignedInt</code> · default: `1`
 >
 > ARF format version
 
 
-##### `authFailure`
+#### `authFailure`
 
 > Type: [<code>ArfAuthFailureType</code>](#arfauthfailuretype) · required
 >
 > Type of authentication failure (for auth-failure reports)
 
 
-##### `deliveryResult`
+#### `deliveryResult`
 
 > Type: [<code>ArfDeliveryResult</code>](#arfdeliveryresult) · required
 >
 > What happened to the original message
 
 
-##### `dkimAdspDns`
+#### `dkimAdspDns`
 
 > Type: <code>String?</code>
 >
 > DKIM ADSP DNS record content
 
 
-##### `dkimCanonicalizedBody`
+#### `dkimCanonicalizedBody`
 
 > Type: <code>String?</code>
 >
 > Message body after DKIM canonicalization
 
 
-##### `dkimCanonicalizedHeader`
+#### `dkimCanonicalizedHeader`
 
 > Type: <code>String?</code>
 >
 > Message headers after DKIM canonicalization
 
 
-##### `dkimDomain`
+#### `dkimDomain`
 
 > Type: <code>String?</code>
 >
 > Domain from the DKIM signature
 
 
-##### `dkimIdentity`
+#### `dkimIdentity`
 
 > Type: <code>String?</code>
 >
 > Identity from the DKIM signature (i= tag)
 
 
-##### `dkimSelector`
+#### `dkimSelector`
 
 > Type: <code>String?</code>
 >
 > Selector from the DKIM signature
 
 
-##### `dkimSelectorDns`
+#### `dkimSelectorDns`
 
 > Type: <code>String?</code>
 >
 > DKIM selector DNS record content
 
 
-##### `spfDns`
+#### `spfDns`
 
 > Type: <code>String?</code>
 >
 > SPF DNS record content
 
 
-##### `identityAlignment`
+#### `identityAlignment`
 
 > Type: [<code>ArfIdentityAlignment</code>](#arfidentityalignment) · required
 >
 > Which identities were aligned
 
 
-##### `message`
+#### `message`
 
 > Type: <code>String?</code>
 >
 > Original message content that triggered the report
 
 
-##### `headers`
+#### `headers`
 
 > Type: <code>String?</code>
 >

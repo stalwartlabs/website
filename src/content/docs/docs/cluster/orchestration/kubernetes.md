@@ -72,7 +72,7 @@ The in-memory store and the [Coordinator](/docs/ref/object/coordinator) (found i
 
 1. Install the chart with `replicaCount: 1` and the shared data store in `.Values.config`.
 2. Sign in to the first pod with the recovery administrator (`recoveryAdmin.enabled: true`, see [Bootstrapping](#bootstrapping)) and set the blob store, the search store and a Keep or Redis [in-memory store](/docs/storage/in-memory).
-3. Set the Coordinator. The registry refuses a coordinator while the in-memory store is still the local default, so this step must follow the previous one, as described in [Coordination mechanism](/docs/cluster/configuration/coordination#order-of-configuration).
+3. Set the Coordinator. The registry refuses a coordinator while the in-memory store is still the local default, so this step must follow the previous one, as described in [Coordination mechanism](/docs/cluster/coordination/configuration#order-of-configuration).
 4. Restart the pod so that the new stores take effect, then raise `replicaCount` and run `helm upgrade`. The new pods read the same configuration from the shared data store.
 
 ### One role per release

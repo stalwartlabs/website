@@ -11,42 +11,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `certificate`
+### `certificate`
 
 > Type: [<code>PublicText</code>](#publictext) · required
 >
 > TLS certificate in PEM format
 
 
-##### `privateKey`
+### `privateKey`
 
 > Type: [<code>SecretText</code>](#secrettext) · required
 >
 > Private key in PEM format
 
 
-##### `subjectAlternativeNames`
+### `subjectAlternativeNames`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
 > Subject Alternative Names (SAN) for the certificate
 
 
-##### `notValidAfter`
+### `notValidAfter`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Expiration date of the certificate
 
 
-##### `notValidBefore`
+### `notValidBefore`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Issuance date of the certificate
 
 
-##### `issuer`
+### `issuer`
 
 > Type: <code>String</code> · server-set
 >
@@ -297,13 +297,13 @@ A text value provided directly, from an environment variable, or from a file.
 
 
 
-#### PublicTextValue
+### PublicTextValue
 
 A text value provided directly.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>Text</code> · required
 >
@@ -313,13 +313,13 @@ A text value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -329,13 +329,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -357,13 +357,13 @@ A secret text value provided directly, from an environment variable, or from a f
 
 
 
-#### SecretTextValue
+### SecretTextValue
 
 A secret text value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>Text</code> · required · secret
 >

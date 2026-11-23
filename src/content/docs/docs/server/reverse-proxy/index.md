@@ -69,7 +69,7 @@ A forwarding header is an HTTP header that the proxy adds to each request it for
 
 Stalwart reads the header when [`Http.clientIpSource`](/docs/ref/object/http#clientipsource) is set to `xForwardedFor` or `forwarded`. While the field keeps its default, <!-- default:Http.clientIpSource -->`peer`<!-- /default -->, both headers are ignored.
 
-Each proxy on the way appends an entry to the header, so the header can list several addresses. [`forwardedHops`](/docs/ref/object/http#forwardedhops) is the number of proxies that append to it, <!-- default:Http.forwardedHops -->1<!-- /default --> unless changed, and the client address is taken that many entries from the right. [HTTP settings](/docs/http/settings#client-ip-address) describe the exact behaviour.
+Each proxy on the way appends an entry to the header, so the header can list several addresses. [`forwardedHops`](/docs/ref/object/http#forwardedhops) is the number of proxies that append to it, <!-- default:Http.forwardedHops -->1<!-- /default --> unless changed, and the client address is taken that many entries from the right. [HTTP settings](/docs/server/http/settings#client-ip-address) describe the exact behaviour.
 
 ### Choosing a mechanism
 

@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `smtpGreeting`
+### `smtpGreeting`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('hostname') + ' Stalwart ESMTP at your service'"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaConnectionVariable`](/docs/ref/expression/variable/mta-connection-variable).
 
 
-##### `hostname`
+### `hostname`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('hostname')"}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaConnectionVariable`](/docs/ref/expression/variable/mta-connection-variable).
 
 
-##### `script`
+### `script`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false"}`
 >
@@ -146,14 +146,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -163,20 +163,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

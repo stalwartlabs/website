@@ -45,7 +45,7 @@ The server binary takes a small number of command-line options, because almost e
 | Option | Effect |
 |---|---|
 | `-c <path>`, `--config <path>` | Starts the server with the given configuration file. |
-| `-e <path>`, `--export <path>` | Exports all data of the data store to a directory, then exits. See [Database migration](/docs/management/maintenance/migration). |
+| `-e <path>`, `--export <path>` | Exports all data of the data store to a directory, then exits. See [Database migration](/docs/storage/migration). |
 | `-i <path>`, `--import <path>` | Imports data exported with `--export`, then exits. |
 | `-o`, `--console` | Opens the store console. It takes no value, so it must follow the other options: `stalwart --config <path> --console`. |
 | `-h`, `--help` | Prints the options. |

@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this quota
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Short description for the quota
 
 
-##### `key`
+### `key`
 
 > Type: <code>Set&lt;</code>[<code>MtaQueueQuotaKey</code>](#mtaqueuequotakey)<code>&gt;</code>
 >
 > Optional list of context variables that determine where this quota should be applied
 
 
-##### `match`
+### `match`
 
 > Type: [<code>Expression</code>](#expression)
 >
@@ -41,14 +41,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaQueueHostVariable`](/docs/ref/expression/variable/mta-queue-host-variable).
 
 
-##### `messages`
+### `messages`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > Maximum number of messages in the queue that this quota will allow
 
 
-##### `size`
+### `size`
 
 > Type: <code>Size?</code>
 >
@@ -278,14 +278,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -295,20 +295,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

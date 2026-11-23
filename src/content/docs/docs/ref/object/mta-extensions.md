@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `chunking`
+### `chunking`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"true"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `deliverBy`
+### `deliverBy`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"!is_empty(authenticated_as)","then":"15d"}}}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `dsn`
+### `dsn`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"!is_empty(authenticated_as)","then":"true"}}}`
 >
@@ -38,7 +38,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `expn`
+### `expn`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"!is_empty(authenticated_as)","then":"true"}}}`
 >
@@ -47,7 +47,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `futureRelease`
+### `futureRelease`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"!is_empty(authenticated_as)","then":"7d"}}}`
 >
@@ -56,7 +56,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `mtPriority`
+### `mtPriority`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"!is_empty(authenticated_as)","then":"mixer"}}}`
 >
@@ -67,7 +67,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaPriorityConstant`](/docs/ref/expression/constant/mta-priority-constant).
 
 
-##### `noSoliciting`
+### `noSoliciting`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"''"}`
 >
@@ -76,7 +76,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `pipelining`
+### `pipelining`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"true"}`
 >
@@ -85,7 +85,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `requireTls`
+### `requireTls`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"true"}`
 >
@@ -94,7 +94,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaMailFromVariable`](/docs/ref/expression/variable/mta-mail-from-variable).
 
 
-##### `vrfy`
+### `vrfy`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"!is_empty(authenticated_as)","then":"true"}}}`
 >
@@ -211,14 +211,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -228,20 +228,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

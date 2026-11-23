@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `address`
+### `address`
 
 > Type: <code>IpMask</code> · read-only
 >
 > The IP address or mask to allow
 
 
-##### `reason`
+### `reason`
 
 > Type: <code>String?</code>
 >
 > The reason for allowing this IP address
 
 
-##### `createdAt`
+### `createdAt`
 
 > Type: <code>UTCDateTime</code> · read-only
 >
 > The date and time when this IP address was allowed
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime?</code>
 >

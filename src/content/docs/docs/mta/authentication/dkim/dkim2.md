@@ -10,7 +10,7 @@ First, each DKIM2 signature covers the SMTP envelope: the `MAIL FROM` and `RCPT 
 
 Second, every system that handles the message adds its own signature. Together, the signatures form a chain of custody from the author's server to the final recipient. A system that modifies the message records the changes, so that the earlier signatures can still be verified. The chain also lets a server check that a delivery status notification really concerns a message it sent.
 
-Third, DKIM2 ties the signature to the author. The `From` header field of a message must be what the specification calls Authentic: its domain must be the signing domain of the signature that covers it, or a subdomain of that domain. A message whose chain verifies therefore carries a signature by the domain of its author, or by a parent domain of it.
+Third, DKIM2 ties the signature to the author. The `From` header field of a message must be what the specification calls Authentic: its domain must be the signing domain of the signature that covers it, a subdomain of that domain, or a parent domain of it. The last case, a signature by a subdomain of the author's domain, is allowed unless the author's domain forbids it ([Subdomain signing](#subdomain-signing)). A message whose chain verifies therefore carries a signature by the domain of its author, by a parent domain of it or, where the author's domain permits it, by one of its subdomains.
 
 DKIM2 uses two header fields:
 
@@ -54,7 +54,7 @@ The following object defines an Ed25519 DKIM2 key whose `Message-Instance` heade
 
 ### Automatic key management
 
-[Automatic key management](/docs/mta/authentication/dkim/sign#automatic-key-management) does not create DKIM2 keys on its own. It creates them only when their types are listed in the domain's [`algorithms`](/docs/ref/object/domain#algorithms), which by default contains only <!-- default:Domain.algorithms -->`Dkim1Ed25519Sha256` and `Dkim1RsaSha256`<!-- /default -->. Adding `Dkim2Ed25519Sha256`, `Dkim2RsaSha256` or `Dkim2MlDsa44` to the list makes Stalwart generate, publish and rotate a key of each listed type, in the same way as the DKIM keys ([DKIM key rotation](/docs/domains/dkim-rotation)). With the default selector template, the selectors read `v2-ed25519-<date>`, `v2-rsa-<date>` and `v2-mldsa44-<date>`.
+[Automatic key management](/docs/mta/authentication/dkim/sign#automatic-key-management) does not create DKIM2 keys on its own. It creates them only when their types are listed in the domain's [`algorithms`](/docs/ref/object/domain#algorithms), which by default contains only <!-- default:Domain.algorithms -->`Dkim1Ed25519Sha256` and `Dkim1RsaSha256`<!-- /default -->. Adding `Dkim2Ed25519Sha256`, `Dkim2RsaSha256` or `Dkim2MlDsa44` to the list makes Stalwart generate, publish and rotate a key of each listed type, in the same way as the DKIM keys ([DKIM key rotation](/docs/mta/authentication/dkim/rotation)). With the default selector template, the selectors read `v2-ed25519-<date>`, `v2-rsa-<date>` and `v2-mldsa44-<date>`.
 
 ## Choosing an algorithm
 
@@ -66,7 +66,7 @@ The three algorithms differ in how widely verifiers implement them, in what they
 | Ed25519-SHA256 | 88 base64 characters |
 | ML-DSA-44 | 3,228 base64 characters |
 
-Support among verifiers is still settling. The DKIM2 specification requires verifiers to implement all three algorithms, but the [DKIM2 DNS specification](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-dns/) still requires only RSA-SHA256 and asks verifiers to implement Ed25519, which it announces will become mandatory once DKIM2 is complete. Ed25519 has much shorter keys and signatures than RSA. Until every deployed verifier implements all three algorithms, an Ed25519 key together with an RSA key gives signatures that every DKIM2 verifier can check.
+Support among verifiers is still settling. The DKIM2 specification and the [DKIM2 DNS specification](https://datatracker.ietf.org/doc/draft-ietf-dkim-dkim2-dns/) both require verifiers to implement all three algorithms, but verifiers written against earlier drafts may implement fewer of them. Ed25519 has much shorter keys and signatures than RSA. Until every deployed verifier implements all three algorithms, an Ed25519 key together with an RSA key gives signatures that every DKIM2 verifier can check.
 
 ML-DSA-44 is a post-quantum signature algorithm: the smallest parameter set of ML-DSA, the module-lattice signature scheme standardised in [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final). RSA and Ed25519 signatures could be forged by a quantum computer large enough to break them, and ML-DSA is designed to resist one. DKIM2 uses it in its pure form: the `Message-Instance` and `DKIM2-Signature` header fields that every DKIM2 signature covers are signed directly, without being hashed first, with the string `DKIM2` as the signature context. Because no separate hash is involved, the algorithm name carries no hash, and the choice does not affect the `Message-Instance` hashes, which `instanceHashes` selects.
 
@@ -82,8 +82,8 @@ DKIM2 uses the same decision as DKIM about which messages are signed and by whic
 
 DKIM2 places requirements on the signer that DKIM does not. Stalwart signs only messages whose signature would be valid. A message that fails one of the following conditions is sent with its DKIM signatures and without a new DKIM2 signature:
 
-- The signing domain must be the domain of the envelope sender, or a parent domain of it, because a verifier checks every signature's `d=` against its `mf=`. Otherwise the reason is `DKIM2-Signature i=<n> MAIL FROM and d= do not match`.
-- For a new message, and for a message whose `From` header field changed on the server, the `From` header field must hold a single address whose domain is the signing domain or a subdomain of it. Otherwise the reason is `DKIM2-Signature i=1 matching From is not authentic`. The default `dkimSignDomain` signs with the domain of the envelope sender. A user who sends with a `From` address outside that domain and its subdomains therefore gets no DKIM2 signature.
+- The signing domain must be the domain of the envelope sender, or a parent domain of it, because a verifier checks every signature's `d=` against its `mf=`. Otherwise the reason is `DKIM2-Signature i=<n> mf= and d= do not match`.
+- For a new message, and for a message whose `From` header field changed on the server, the `From` header field must be Authentic for the signing domain. It must hold a single address, not a domain literal, whose domain is the signing domain, a subdomain of it, or a parent domain of it that permits [subdomain signing](#subdomain-signing). Otherwise the reason is `DKIM2-Signature i=<n> matching From is not authentic`, `DKIM2-Signature i=<n> From has more than one address` or `DKIM2-Signature i=<n> From uses a domain literal`, or one of the policy reasons listed under [Subdomain signing](#subdomain-signing). The default `dkimSignDomain` signs with the domain of the envelope sender. A user who sends with a `From` address outside that domain, its subdomains and its parent domains therefore gets no DKIM2 signature.
 - A message that already carries DKIM2 header fields, such as one that Stalwart relays or forwards, is added to its chain only when the chain passed [verification](#verification) on arrival. When the chain is broken, its header fields are removed before the message is relayed ([Broken chains](#broken-chains)).
 
 These refusals are logged at the `debug` level as one of the [DKIM2 events](/docs/ref/events#dkim2), `dkim2.custody-broken` or `dkim2.chain-invalid`, with the reason in their details. A refusal does not stop the delivery of the message.
@@ -91,6 +91,56 @@ These refusals are logged at the `debug` level as one of the [DKIM2 events](/doc
 A signature can also fail because of the configuration of the key. Examples are an invalid key, selector or signing domain, too many entries in one signature, or an error in the cryptographic operation. These failures need the attention of the administrator, so they are logged at the `warn` level as `dkim2.signing-failed`, with the exact error as its cause. The message is then also sent without a DKIM2 signature.
 
 Sometimes Stalwart extends a chain for a message that was changed on the server, for example by a milter or a Sieve script. In that case, the new `Message-Instance` header field carries recipes that recreate the version Stalwart received, so the earlier signatures can still be verified.
+
+### Subdomain signing
+
+A domain often signs its mail with one of its subdomains. With the default `dkimSignDomain`, a message whose envelope sender is `bounces@mail.example.org` is signed by `mail.example.org`, even when its `From` address is `jane@example.org`. DKIM2 accepts such a signature as making the `From` header field Authentic. The same rule, however, lets whoever controls a subdomain sign mail in the name of its parent: a subdomain delegated to a hosting platform or to another organisation could send Authentic mail as `example.org`. The specification therefore lets a domain forbid subdomain signing with a Domain Policy Record.
+
+The Domain Policy Record is a TXT record at `_domainkey.<domain>`, the name directly above the domain's key records. The `strict` flag in its `f=` tag forbids subdomain signing, and the flag is written in lowercase:
+
+```text
+_domainkey.example.org.                              IN TXT "v=DKIM1; f=strict"
+```
+
+A verifier looks the record up only when the signing domain is a subdomain of the `From` domain, and the answer decides the outcome:
+
+- No record, or a record without the `strict` flag such as `v=DKIM1`: subdomains may sign, and the `From` header field is Authentic.
+- A record with `f=strict`: the chain fails with `DKIM2-Signature i=<n> From <domain> forbids subdomain signing`.
+- More than one record that begins with `v=DKIM1`: the result is `permerror`, with `DKIM2-Signature i=<n> multiple records for <domain> policy`. TXT records at the name that begin with anything else, such as site-verification tokens, are ignored.
+- A temporary DNS failure: the result is `temperror`, with `DKIM2-Signature i=<n> policy for <domain> unavailable`.
+
+The record applies only to the domain that holds it. A strict record at `example.org` does not restrict the subdomains of `sub.example.org`, which needs a record of its own. DKIM verifiers do not use the record.
+
+The [`allowSubdomainSigning`](/docs/ref/object/domain#allowsubdomainsigning) setting of a [Domain](/docs/ref/object/domain) holds the policy of a domain hosted on the server. It is <!-- default:Domain.allowSubdomainSigning as=enabled -->enabled<!-- /default --> by default, which matches a domain without a record. It appears in the DKIM section of each domain listed in the WebUI under <!-- breadcrumb:Domain --><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></svg> Management › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg> Domains › Domains<!-- /breadcrumb:Domain -->. Disable it for a domain whose subdomains are delegated to, or hosted by, other parties, as the specification recommends.
+
+#### Signing with a subdomain
+
+Before it signs a message with a subdomain of the `From` domain, Stalwart checks the policy of that domain, so that it never adds a signature that receivers would fail. How it checks depends on where the `From` domain is hosted:
+
+- A domain hosted on the server with `allowSubdomainSigning` disabled: the signature is refused, without a DNS lookup.
+- A domain hosted on the server, with automatic DNS management and `allowSubdomainSigning` enabled: the message is signed, without a DNS lookup.
+- A domain hosted on the server with manual DNS management and `allowSubdomainSigning` enabled, and any domain hosted elsewhere: Stalwart looks up the Domain Policy Record, through its DNS cache, and signs only when the record permits it. Several records, or a record that cannot be fetched, also prevent the signature.
+
+A refused message is delivered with its DKIM signatures and without a DKIM2 signature, like a message that fails the other [conditions](#conditions-for-a-dkim2-signature). The refusal is logged as `dkim2.custody-broken`, with one of the reasons listed above.
+
+With automatic DNS management, Stalwart trusts the setting and never reads the record. A strict record published at the provider by other means is therefore not seen by Stalwart, which keeps signing with subdomains while receivers fail those chains. For such a domain, let Stalwart publish the record, as described next.
+
+#### Publishing the policy
+
+The setting restricts only Stalwart's own signatures. Other signers and every verifier learn the policy from DNS, so a domain that forbids subdomain signing also needs the record:
+
+- With automatic DNS management, add `dkim2Policy` to the domain's [`publishRecords`](/docs/ref/object/domain#publishrecords). Stalwart then publishes `v=DKIM1; f=strict` while `allowSubdomainSigning` is disabled and `v=DKIM1` while it is enabled, and republishes the record whenever the setting changes ([Automatic DNS records](/docs/server/dns/automatic#records-published)). The type is not in the default set, because a missing record already permits subdomain signing.
+- With manual DNS management, the domain's [`dnsZoneFile`](/docs/ref/object/domain#dnszonefile) lists the strict record while `allowSubdomainSigning` is disabled. Publish it by hand. When the setting is enabled again, remove the record by hand as well: Stalwart looks the record up for such a domain, and a strict record left in the zone keeps refusing the signatures.
+
+The following command forbids subdomain signing for a domain with automatic DNS management and publishes the record:
+
+```sh
+stalwart-cli update Domain <id> \
+  --field allowSubdomainSigning=false \
+  --field 'dnsManagement/publishRecords/dkim2Policy=true'
+```
+
+A domain's aliases follow its `allowSubdomainSigning` setting when Stalwart signs, but [no records are published for aliases](/docs/server/dns/provider-notes#credential-scope). An alias that needs the strict policy towards other signers gets its record by hand, with `allowSubdomainSigning` disabled on its domain so that Stalwart's own signatures follow the same policy.
 
 ### Broken chains
 
@@ -110,7 +160,7 @@ What Stalwart sends next depends on the `From` header field. When it is Authenti
 
 A message whose recipients are all local is not relayed, so it keeps its DKIM2 header fields unchanged. A broken chain is not a reason to refuse the message at SMTP, because the specification leaves the decision to accept it to local policy.
 
-A temporary failure needs separate treatment. When a public key lookup fails temporarily, the chain cannot be verified and has the result `temperror`, and Stalwart cannot tell whether to extend it or remove it. How it proceeds depends on the [`dkimVerify`](/docs/ref/object/sender-auth#dkimverify) mode, the same setting that decides whether DKIM failures refuse a message:
+A temporary failure needs separate treatment. When the lookup of a public key or of a [Domain Policy Record](#subdomain-signing) fails temporarily, the chain cannot be verified and has the result `temperror`, and Stalwart cannot tell whether to extend it or remove it. How it proceeds depends on the [`dkimVerify`](/docs/ref/object/sender-auth#dkimverify) mode, the same setting that decides whether DKIM failures refuse a message:
 
 - When `dkimVerify` is `strict`, DKIM2 keys sign the message and at least one recipient is on another system, Stalwart replies `451 4.7.5 Unable to verify DKIM2 signatures, try again later.` at DATA. The sender then retries once the lookup can succeed, with the reply code that the specification recommends for this case. The reply is decided before the spam filter, milters and Sieve scripts run, so a retried message never repeats their actions, such as a redirect.
 - Otherwise the message is accepted, and the spam filter adds the `DKIM2_TEMPFAIL` tag. When DKIM2 keys sign the message, the chain is then treated as broken, as described above. When none do, the header fields are passed on unchanged.
@@ -139,7 +189,7 @@ A Sieve script that produces more than one copy of a message has the same effect
 
 ## DNS records
 
-DKIM2 public keys are published in the same place and format as DKIM keys: a TXT record at `<selector>._domainkey.<domain>` that begins with `v=DKIM1`. The version stays `DKIM1` because the DKIM2 DNS specification reuses the DKIM key record without changing it. Each DKIM2 key has its own selector, and no other kind of DNS record is needed. With automatic DNS management, the records are published together with those of the DKIM keys. Without it, they are listed in the domain's [`dnsZoneFile`](/docs/ref/object/domain#dnszonefile). The records of the three types read:
+DKIM2 public keys are published in the same place and format as DKIM keys: a TXT record at `<selector>._domainkey.<domain>` that begins with `v=DKIM1`. The version stays `DKIM1` because the DKIM2 DNS specification defines a single key record format for DKIM and DKIM2. Each DKIM2 key has its own selector, and the keys need no other kind of DNS record. The only other DKIM2 record, the optional Domain Policy Record, is described in [Subdomain signing](#subdomain-signing). With automatic DNS management, the records are published together with those of the DKIM keys. Without it, they are listed in the domain's [`dnsZoneFile`](/docs/ref/object/domain#dnszonefile). The records of the three types read:
 
 ```text
 v2-rsa-20260101._domainkey.example.org.              IN TXT "v=DKIM1; k=rsa; h=sha256; p=<base64 key>"
@@ -147,12 +197,12 @@ v2-ed25519-20260101._domainkey.example.org.          IN TXT "v=DKIM1; k=ed25519;
 v2-mldsa44-20260101._domainkey.example.org.          IN TXT "v=DKIM1; k=mldsa44; p=<base64 key>"
 ```
 
-The `k=` tag names the key type. A verifier checks it against the algorithm of the signature entry, and a mismatch fails with `DKIM2-Signature i=<n> public key <selector> algorithm mismatch`. The `h=` tag on the RSA and Ed25519 records is retired in DKIM2, and DKIM2 verifiers ignore it. The DKIM2 DNS specification does not yet list the `mldsa44` key type, which DKIM2 introduced after it; Stalwart publishes ML-DSA-44 keys with `k=mldsa44`, the name of the algorithm in the signature.
+The `k=` tag names the key type. A verifier checks it against the algorithm of the signature entry, and a mismatch fails with `DKIM2-Signature i=<n> public key <selector> algorithm mismatch`. The `h=` tag on the RSA and Ed25519 records is retired in DKIM2, and DKIM2 verifiers ignore it.
 
 The ML-DSA-44 key needs more room than the others. Its `p=` value is the 1,312-byte public key in base64, exactly 1,752 characters; a key of any other length is malformed. The record is about 1,780 characters long, so it must be published as several strings of at most 255 characters within one TXT record, as the RSA record is. The zone file in `dnsZoneFile` lists it already split.
 
 :::caution
-Not every DNS provider accepts a TXT record of this length. Before adding an ML-DSA-44 key, check that the provider of the zone supports it, including when the records are published through [automatic DNS management](/docs/domains/dns-records).
+Not every DNS provider accepts a TXT record of this length. Before adding an ML-DSA-44 key, check that the provider of the zone supports it, including when the records are published through [automatic DNS management](/docs/server/dns/automatic).
 :::
 
 [Automatic key management](#automatic-key-management) generates ML-DSA-44 keys. A key defined by hand needs its private key in PKCS#8, in PEM or bare base64, in one of the two forms that [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881) defines that contain the 32-byte seed: the seed alone, or the seed together with the expanded key. A key holding only the expanded key has no seed and is refused with `Not an ML-DSA-44 PKCS #8 key with a seed`. OpenSSL 3.5 and later implement ML-DSA, and the PEM key that the following command writes to `mldsa44.key` contains both forms, which Stalwart accepts:
@@ -169,20 +219,20 @@ DKIM2 signatures are verified at the [DATA stage](/docs/mta/inbound/data#order-o
 
 Verification determines whether the message is a Fully Verified DKIM2 Message in the sense of the specification. It checks the following, in order, and stops at the first failure:
 
-1. Every `DKIM2-Signature` and `Message-Instance` header field is well formed, and both are numbered without gaps.
+1. Every `DKIM2-Signature` and `Message-Instance` header field is well formed, both are numbered without gaps or duplicates, and the first signature does not carry the `exploded` flag.
 2. No signature is more than 14 days old or more than one day in the future.
-3. The `MAIL FROM` of the session equals the `mf=` of the most recent signature, and every `RCPT TO` appears in its `rt=`, so a message replayed to recipients that the last signer did not address fails.
+3. The `MAIL FROM` of the session equals the `mf=` of the most recent signature, and every `RCPT TO` appears in its `rt=`, so a message replayed to recipients that the last signer did not address fails. The most recent signature must name the envelope, so an `nd=` tag on it fails with `DKIM2-Signature i=<n> unexpected nd= tag`.
 4. The signing domain of every signature matches its `mf=`, and each hop received the message from the previous one: its `mf=`, or its signing domain, matches a recipient of the signature before it.
-5. Every signature verifies with its public keys: at least one `|` alternative of its `s=` tag passes, which for a `,` group means every entry of the group. Stalwart implements all three algorithms. An entry with any other algorithm does not pass, with the reason `DKIM2-Signature i=<n> selector <selector> algorithm unknown`. When several entries were tried and none passed, the reason is `DKIM2-Signature i=<n> no group of signatures passed`.
-6. The hashes of the message match the most recent `Message-Instance`, and the recipes of each instance recreate an earlier version whose hashes match the instance before it.
-7. Every `From` header field, current or recreated, is Authentic.
+5. Every signature verifies with its public keys: at least one `|` alternative of its `s=` tag passes, which for a `,` group means every entry of the group. Stalwart implements all three algorithms. An entry with any other algorithm does not pass, with the reason `DKIM2-Signature i=<n> selector <selector> algorithm unknown`, and neither does an entry whose RSA key is shorter than 1024 bits, with `DKIM2-Signature i=<n> public key <selector> too short`. When several entries were tried and none passed, the reason is `DKIM2-Signature i=<n> no group of signatures passed`.
+6. The hashes of the message match the most recent `Message-Instance`, and the recipes of each instance recreate an earlier version whose hashes match the instance before it. A null body recipe leaves the earlier versions unverifiable, and gives `Message-Instance m=<n> has a null recipe`.
+7. Every `From` header field, current or recreated, is Authentic for the signature that covers it. When that signature was made by a subdomain of the `From` domain, the Domain Policy Record of the `From` domain must permit it ([Subdomain signing](#subdomain-signing)).
 
 Verification has four possible results:
 
 - `pass`: every check succeeded.
-- `fail`: verification completed, but the message is not a Fully Verified DKIM2 Message. A signature or hash does not match, a signature is expired or from the future, the envelope or the chain of custody does not match, a `From` header field is not Authentic, or an earlier version of the message cannot be recreated.
-- `permerror`: a header field or a public key record is invalid or missing, or the numbering of the chain has a gap.
-- `temperror`: a public key could not be fetched.
+- `fail`: verification completed, but the message is not a Fully Verified DKIM2 Message. A signature or hash does not match, a signature is expired or from the future, the envelope or the chain of custody does not match, a `From` header field is not Authentic, the `From` domain forbids subdomain signing, or an earlier version of the message cannot be recreated.
+- `permerror`: a header field or a public key record is invalid or missing, the numbering of the chain has a gap or a duplicate, a `Message-Instance` has a null body recipe, or the `From` domain has more than one Domain Policy Record.
+- `temperror`: a public key or a Domain Policy Record could not be fetched.
 
 The result is recorded in the `Authentication-Results` header as a `dkim2` entry. A failure carries its reason as a comment, in the wording that the specification recommends, for example `DKIM2-Signature i=2 signature expired`. Verification is logged as `smtp.dkim2-pass` or `smtp.dkim2-fail` ([SMTP events](/docs/ref/events#smtp)). A failure also carries a nested event from the [DKIM2 events](/docs/ref/events#dkim2), such as `dkim2.timestamp-invalid` or `dkim2.custody-broken`, whose details hold the reason in the same wording as the `Authentication-Results` comment.
 
@@ -199,7 +249,7 @@ When `dkimVerify` is enabled, as it is with its default of <!-- default:SenderAu
 - The signing domain of the DSN is not the domain of a recipient of the returned message, or a parent domain of it.
 - The last signature of the returned message was not made by the domain of the address that receives the DSN, or by a parent domain of it.
 
-A public key lookup may fail temporarily, so that the verification cannot be completed. The outcome then follows the mode of `dkimVerify`. In `strict` mode, the DSN is refused with `451 4.7.5 Unable to verify DKIM2 DSN, try again later.`, so that the sender retries. Both this reply and the `550` are the ones the specification recommends. In `relaxed` mode, the DSN is accepted, and its `temperror` is logged as `smtp.dkim2-fail` like that of any other message.
+A DNS lookup may fail temporarily, so that the verification cannot be completed. The outcome then follows the mode of `dkimVerify`. In `strict` mode, the DSN is refused with `451 4.7.5 Unable to verify DKIM2 DSN, try again later.`, so that the sender retries. Both this reply and the `550` are the ones the specification recommends. In `relaxed` mode, the DSN is accepted, and its `temperror` is logged as `smtp.dkim2-fail` like that of any other message.
 
 Each refusal, with either reply, is logged as `smtp.dkim2-dsn-rejected` ([SMTP events](/docs/ref/events#smtp)), whose details hold the reason.
 

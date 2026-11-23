@@ -69,11 +69,11 @@ A cluster requires the following components, each described on the linked page:
 - A shared blob store: [S3-compatible](/docs/storage/backends/s3) storage, [Azure Blob Storage](/docs/storage/backends/azure), a separate database, or the shared data store (the `Default` variant).
 - A shared search store: the shared data store (`Default`), a separate PostgreSQL, MySQL or FoundationDB database, [ElasticSearch](/docs/storage/backends/elasticsearch) or [Meilisearch](/docs/storage/backends/meilisearch).
 - A shared in-memory store: [Stalwart Keep](/docs/cluster/keep/), the recommended choice, or [Redis](/docs/storage/backends/redis), Valkey, Redis Cluster, Redis Sentinel, or a sharded store of Redis servers (Enterprise). The local in-memory store of a single-node installation is refused when a coordinator is configured.
-- A [coordinator](/docs/cluster/configuration/coordination). The official binaries support Stalwart Keep, NATS and Redis, and the `Default` coordinator reuses the connection of a Keep or Redis in-memory store.
+- A [coordinator](/docs/cluster/coordination/configuration). The official binaries support Stalwart Keep, NATS and Redis, and the `Default` coordinator reuses the connection of a Keep or Redis in-memory store.
 - A unique hostname per node, or a unique `STALWART_HOSTNAME`, from which the [node identifier](/docs/cluster/configuration/node-id) is derived.
 - Optionally, a shared [cache swap](/docs/storage/cache-swap) tier in Stalwart Keep, Redis or the blob store, so that an account served by a different node after a restart does not have to be rebuilt from the data store. A tier in Keep or Redis needs memory for the snapshots of every account written within the retention period ([Memory for in-memory snapshots](/docs/storage/cache-swap#memory-for-in-memory-snapshots)).
 
-Two of these components depend on each other: the in-memory store must be configured before the coordinator. [Coordination mechanism](/docs/cluster/configuration/coordination#order-of-configuration) describes the order of configuration, and the errors returned when it is not followed.
+Two of these components depend on each other: the in-memory store must be configured before the coordinator. [Coordination mechanism](/docs/cluster/coordination/configuration#order-of-configuration) describes the order of configuration, and the errors returned when it is not followed.
 
 Once these components are in place, the cluster can grow at any time. A new node joins by starting with the same `config.json` as the others.
 
@@ -86,4 +86,4 @@ The rest of this section, and a few related pages, cover each part in depth:
 - [Stalwart Keep](/docs/cluster/keep/) covers installing and running the recommended in-memory store and coordinator.
 - [Orchestration](/docs/cluster/orchestration/) covers Kubernetes and Docker Swarm.
 - [Tuning a cluster](/docs/performance/cluster) covers performance.
-- The [proxy cluster routing example](/docs/migration/proxy/examples/cluster) places the migration proxy in front of a cluster as a permanent router that assigns each account to one node, so that the node's caches for the account stay warm.
+- The [proxy cluster routing example](/docs/cluster/proxy/examples/cluster) places the Stalwart proxy in front of a cluster as a permanent router that assigns each account to one node, so that the node's caches for the account stay warm.

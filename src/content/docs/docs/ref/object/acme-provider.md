@@ -11,105 +11,105 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `challengeType`
+### `challengeType`
 
 > Type: [<code>AcmeChallengeType</code>](#acmechallengetype) · default: `"TlsAlpn01"`
 >
 > The ACME challenge type used to validate domain ownership
 
 
-##### `contact`
+### `contact`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code> · min items: 1
 >
 > Contact email address, which is used for important communications regarding your ACME account and certificates
 
 
-##### `directory`
+### `directory`
 
 > Type: <code>Uri</code> · read-only · default: `"https://acme-v02.api.letsencrypt.org/directory"`
 >
 > The URL of the ACME directory endpoint
 
 
-##### `eabHmacKey`
+### `eabHmacKey`
 
 > Type: <code>String?</code> · read-only · secret
 >
 > The External Account Binding (EAB) HMAC key
 
 
-##### `eabKeyId`
+### `eabKeyId`
 
 > Type: <code>String?</code> · read-only
 >
 > The External Account Binding (EAB) key ID
 
 
-##### `accountKey`
+### `accountKey`
 
 > Type: <code>String</code> · server-set · secret
 >
 > The account key used to authenticate with the ACME provider.
 
 
-##### `accountUri`
+### `accountUri`
 
 > Type: <code>Uri</code> · server-set
 >
 > The account URI returned by the ACME server after registration. Used for CAA record accounturi binding.
 
 
-##### `accountHashPrefix`
+### `accountHashPrefix`
 
 > Type: <code>Uri?</code> · server-set
 >
 > The prefix for hashed account URIs advertised by the ACME server in its directory, used to build DNS-PERSIST-01 validation records.
 
 
-##### `issuerDomainNames`
+### `issuerDomainNames`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
 > The issuer domain names advertised by the ACME server in its directory for DNS-PERSIST-01 validation records.
 
 
-##### `caaIdentities`
+### `caaIdentities`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
 > The CAA issuer domain names advertised by the ACME server in its directory, published in CAA issue records.
 
 
-##### `renewBefore`
+### `renewBefore`
 
 > Type: [<code>AcmeRenewBefore</code>](#acmerenewbefore) · default: `"R23"`
 >
 > How long before expiration the certificate should be renewed
 
 
-##### `memberTenantId`
+### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this ACME provider belongs to
 
 
-##### `preferredChain`
+### `preferredChain`
 
 > Type: <code>String?</code>
 >
 > Preferred certificate chain to use when multiple chains are available
 
 
-##### `reuseKey`
+### `reuseKey`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to reuse the existing private key when renewing a certificate
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >

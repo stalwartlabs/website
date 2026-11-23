@@ -8,7 +8,7 @@ A passkey lets a user sign in to the WebUI and to OAuth applications without typ
 
 Passkeys protect against the most common ways of taking over an account. There is no shared secret for the user to reuse on other sites or for an attacker to steal from the server. The browser also binds every passkey to the domain name it was created for, so a phishing site on another domain cannot obtain a signature for the real one. Before the authenticator signs, it verifies the user with a PIN, a fingerprint or a face scan, which Stalwart requires.
 
-Passkeys are available only for accounts of the [internal directory](/docs/auth/backend/internal). An account counts as external when its domain is served by an LDAP, SQL or OpenID Connect directory, including through the default directory selected in the [Authentication](/docs/ref/object/authentication) singleton. For such accounts the Account Manager does not offer passkeys, registration fails with `Passkeys are not available for accounts in an external directory.`, and a sign-in with a passkey registered earlier is refused.
+Passkeys are available only for accounts of the [internal directory](/docs/auth/directories/internal). An account counts as external when its domain is served by an LDAP, SQL or OpenID Connect directory, including through the default directory selected in the [Authentication](/docs/ref/object/authentication) singleton. For such accounts the Account Manager does not offer passkeys, registration fails with `Passkeys are not available for accounts in an external directory.`, and a sign-in with a passkey registered earlier is refused.
 
 ## Where passkeys work
 

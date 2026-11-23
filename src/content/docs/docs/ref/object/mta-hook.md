@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `enable`
+### `enable`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"true"}`
 >
@@ -20,56 +20,56 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptToVariable`](/docs/ref/expression/variable/mta-rcpt-to-variable).
 
 
-##### `maxResponseSize`
+### `maxResponseSize`
 
 > Type: <code>Size</code> · default: `52428800`
 >
 > Maximum size, in bytes, of a response that Stalwart will accept from this MTA Hook server
 
 
-##### `tempFailOnError`
+### `tempFailOnError`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to respond with a temporary failure (typically a 4xx SMTP status code) when Stalwart encounters an error while communicating with this MTA Hook server
 
 
-##### `stages`
+### `stages`
 
 > Type: <code>Set&lt;</code>[<code>MtaStage</code>](#mtastage)<code>&gt;</code> · default: `{"data":true}`
 >
 > Which SMTP stages to run this hook on
 
 
-##### `url`
+### `url`
 
 > Type: <code>Uri</code> · required
 >
 > URL of the hook endpoint
 
 
-##### `timeout`
+### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Timeout for HTTP requests
 
 
-##### `allowInvalidCerts`
+### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid SSL certificates
 
 
-##### `httpAuth`
+### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
@@ -302,14 +302,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -319,20 +319,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >
@@ -354,20 +354,20 @@ Defines the HTTP authentication method to use for HTTP requests.
 
 
 
-#### HttpAuthBasic
+### HttpAuthBasic
 
 HTTP Basic authentication credentials.
 
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Username for HTTP Basic Authentication
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -377,7 +377,7 @@ HTTP Basic authentication credentials.
 
 
 
-##### SecretKey
+### SecretKey
 
 A secret value provided directly, from an environment variable, or from a file.
 
@@ -389,13 +389,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -405,13 +405,13 @@ A secret value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -421,13 +421,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -437,13 +437,13 @@ A secret value read from a file.
 
 
 
-#### HttpAuthBearer
+### HttpAuthBearer
 
 HTTP Bearer token authentication.
 
 
 
-##### `bearerToken`
+#### `bearerToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >

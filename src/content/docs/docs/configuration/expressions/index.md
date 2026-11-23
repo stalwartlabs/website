@@ -10,7 +10,7 @@ An expression is a small rule that is evaluated each time the setting is needed.
 
 An expression is built from four kinds of element:
 
-- [Variables](/docs/configuration/variables) carry the data of the operation, such as `remote_ip`, `rcpt` or `retry_num`.
+- [Variables](/docs/configuration/expressions/variables) carry the data of the operation, such as `remote_ip`, `rcpt` or `retry_num`.
 - [Values](/docs/configuration/expressions/values) are literal strings, numbers and arrays.
 - [Operators](/docs/configuration/expressions/operators) combine variables and values.
 - [Functions](/docs/configuration/expressions/functions), such as `contains`, `matches` or `is_local_domain`, compute new values from them.

@@ -18,7 +18,7 @@ Action is a **multi-variant** object: each instance has an `@type` discriminator
 Reload: Server settings
 
 
-##### `warnings`
+#### `warnings`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
@@ -55,140 +55,140 @@ Application Management: Update applications
 DMARC: Troubleshooting
 
 
-##### `remoteIp`
+#### `remoteIp`
 
 > Type: <code>IpAddr</code> · required
 >
 > Remote IP address of the SMTP client
 
 
-##### `ehloDomain`
+#### `ehloDomain`
 
 > Type: <code>String</code> · required
 >
 > EHLO domain provided by the SMTP client
 
 
-##### `mailFrom`
+#### `mailFrom`
 
 > Type: <code>EmailAddress?</code>
 >
 > MAIL FROM address provided by the SMTP client, or null for the null reverse-path (MAIL FROM:&lt;>)
 
 
-##### `rcptTo`
+#### `rcptTo`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code>
 >
 > RCPT TO addresses provided by the SMTP client, used for DKIM2 envelope verification
 
 
-##### `message`
+#### `message`
 
 > Type: <code>Text?</code>
 >
 > Body of the email message used for DMARC troubleshooting, if applicable
 
 
-##### `spfEhloDomain`
+#### `spfEhloDomain`
 
 > Type: <code>String</code> · required
 >
 > Domain used for SPF check based on EHLO domain
 
 
-##### `spfEhloResult`
+#### `spfEhloResult`
 
 > Type: [<code>DmarcTroubleshootAuthResult</code>](#dmarctroubleshootauthresult) · server-set · default: `{"@type":"Pass"}`
 >
 > Result of the SPF check based on EHLO domain
 
 
-##### `spfMailFromDomain`
+#### `spfMailFromDomain`
 
 > Type: <code>String</code> · required
 >
 > Domain used for SPF check based on MAIL FROM address
 
 
-##### `spfMailFromResult`
+#### `spfMailFromResult`
 
 > Type: [<code>DmarcTroubleshootAuthResult</code>](#dmarctroubleshootauthresult) · server-set · default: `{"@type":"Pass"}`
 >
 > Result of the SPF check based on MAIL FROM address
 
 
-##### `ipRevResult`
+#### `ipRevResult`
 
 > Type: [<code>DmarcTroubleshootAuthResult</code>](#dmarctroubleshootauthresult) · server-set · default: `{"@type":"Pass"}`
 >
 > Result of the reverse DNS check for the remote IP address
 
 
-##### `ipRevPtr`
+#### `ipRevPtr`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
 > PTR records returned by the reverse DNS lookup for the remote IP address
 
 
-##### `dkimResults`
+#### `dkimResults`
 
 > Type: <code>List&lt;</code>[<code>DmarcTroubleshootAuthResult</code>](#dmarctroubleshootauthresult)<code>&gt;</code> · server-set
 >
 > Results of the DKIM signature verification checks
 
 
-##### `dkimPass`
+#### `dkimPass`
 
 > Type: <code>Boolean</code> · server-set · default: `false`
 >
 > Whether the DKIM checks passed
 
 
-##### `dkim2Result`
+#### `dkim2Result`
 
 > Type: [<code>DmarcTroubleshootAuthResult</code>](#dmarctroubleshootauthresult) · server-set · default: `{"@type":"Pass"}`
 >
 > Result of the DKIM2 signature chain verification
 
 
-##### `dkim2Pass`
+#### `dkim2Pass`
 
 > Type: <code>Boolean</code> · server-set · default: `false`
 >
 > Whether the DKIM2 checks passed
 
 
-##### `arcResult`
+#### `arcResult`
 
 > Type: [<code>DmarcTroubleshootAuthResult</code>](#dmarctroubleshootauthresult) · server-set · default: `{"@type":"Pass"}`
 >
 > Result of the ARC validation check
 
 
-##### `dmarcResult`
+#### `dmarcResult`
 
 > Type: [<code>DmarcTroubleshootAuthResult</code>](#dmarctroubleshootauthresult) · server-set · default: `{"@type":"Pass"}`
 >
 > Result of the DMARC check
 
 
-##### `dmarcPass`
+#### `dmarcPass`
 
 > Type: <code>Boolean</code> · server-set · default: `false`
 >
 > Whether the DMARC check passed
 
 
-##### `dmarcPolicy`
+#### `dmarcPolicy`
 
 > Type: [<code>DmarcDisposition</code>](#dmarcdisposition) · server-set
 >
 > DMARC policy applied to the email message
 
 
-##### `elapsed`
+#### `elapsed`
 
 > Type: <code>Duration</code> · server-set · default: `0`
 >
@@ -201,98 +201,98 @@ DMARC: Troubleshooting
 Spam Filter: Classify a message
 
 
-##### `message`
+#### `message`
 
 > Type: <code>Text</code> · required
 >
 > Raw email message to classify for spam
 
 
-##### `remoteIp`
+#### `remoteIp`
 
 > Type: <code>IpAddr</code> · required
 >
 > Remote IP address of the SMTP client
 
 
-##### `ehloDomain`
+#### `ehloDomain`
 
 > Type: <code>String</code> · required
 >
 > EHLO domain provided by the SMTP client
 
 
-##### `authenticatedAs`
+#### `authenticatedAs`
 
 > Type: <code>String?</code>
 >
 > Authentication identity of the SMTP client, if authenticated
 
 
-##### `isTls`
+#### `isTls`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether the SMTP connection is secured with TLS
 
 
-##### `mailFrom`
+#### `mailFrom`
 
 > Type: <code>EmailAddress?</code>
 >
 > MAIL FROM address provided by the SMTP client, or null for the null reverse-path (MAIL FROM:&lt;>)
 
 
-##### `mailFromParameters`
+#### `mailFromParameters`
 
 > Type: [<code>SpamClassifyParameters</code>](#spamclassifyparameters)<code>?</code>
 >
 > Parameters related to the MAIL FROM address
 
 
-##### `rcptTo`
+#### `rcptTo`
 
 > Type: <code>Set&lt;EmailAddress&gt;</code>
 >
 > List of RCPT TO addresses provided by the SMTP client
 
 
-##### `score`
+#### `score`
 
 > Type: <code>Float</code> · server-set · default: `0`
 >
 > Spam score for the classified message
 
 
-##### `tags`
+#### `tags`
 
 > Type: <code>Map&lt;String, </code>[<code>SpamClassifyTag</code>](#spamclassifytag)<code>&gt;</code> · server-set
 >
 > List of tags contributing to the spam classification of the message
 
 
-##### `result`
+#### `result`
 
 > Type: [<code>SpamClassifyResult</code>](#spamclassifyresult) · server-set
 >
 > Overall spam classification result for the message
 
 
-##### `aiGate`
+#### `aiGate`
 
 > Type: <code>String?</code> · server-set · [enterprise](/docs/server/enterprise)
 >
 > Outcome of the AI classifier gate: "run" when the classifier was queried, otherwise the reason it was skipped
 
 
-##### `aiFacts`
+#### `aiFacts`
 
 > Type: <code>Text?</code> · server-set · [enterprise](/docs/server/enterprise)
 >
 > Message facts sent to the AI classifier, as JSON
 
 
-##### `aiVerdict`
+#### `aiVerdict`
 
 > Type: <code>String?</code> · server-set · [enterprise](/docs/server/enterprise)
 >
@@ -399,13 +399,13 @@ Authentication check result for DMARC troubleshooting.
 
 
 
-#### DmarcTroubleshootDetails
+### DmarcTroubleshootDetails
 
 Details for a failed authentication check.
 
 
 
-##### `details`
+#### `details`
 
 > Type: <code>String?</code> · server-set
 >
@@ -421,14 +421,14 @@ A tag and score contributing to spam classification.
 
 
 
-##### `score`
+#### `score`
 
 > Type: <code>Float</code> · server-set · default: `0`
 >
 > Score associated with the tag
 
 
-##### `disposition`
+#### `disposition`
 
 > Type: [<code>SpamClassifyTagDisposition</code>](#spamclassifytagdisposition) · server-set
 >

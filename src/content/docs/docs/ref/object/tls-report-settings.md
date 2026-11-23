@@ -11,7 +11,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `contactInfo`
+### `contactInfo`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false"}`
 >
@@ -20,7 +20,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `fromAddress`
+### `fromAddress`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'noreply-tls@' + system('report_domain')"}`
 >
@@ -29,7 +29,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `fromName`
+### `fromName`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"'Report Subsystem'"}`
 >
@@ -38,7 +38,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `maxReportSize`
+### `maxReportSize`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"5242880"}`
 >
@@ -47,7 +47,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `orgName`
+### `orgName`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('report_domain')"}`
 >
@@ -56,7 +56,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `sendFrequency`
+### `sendFrequency`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"daily"}`
 >
@@ -67,7 +67,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available constants: [`MtaAggregateConstant`](/docs/ref/expression/constant/mta-aggregate-constant).
 
 
-##### `dkimSignDomain`
+### `dkimSignDomain`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('report_domain')"}`
 >
@@ -184,14 +184,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -201,20 +201,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

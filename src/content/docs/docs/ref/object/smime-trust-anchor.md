@@ -11,35 +11,35 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >
 > Description of the certificate authority
 
 
-##### `certificate`
+### `certificate`
 
 > Type: <code>Text</code> · required
 >
 > CA certificate in PEM format
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether the certificate authority is trusted
 
 
-##### `subject`
+### `subject`
 
 > Type: <code>String</code> · server-set
 >
 > Subject of the CA certificate, taken from the certificate itself
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime</code> · server-set
 >

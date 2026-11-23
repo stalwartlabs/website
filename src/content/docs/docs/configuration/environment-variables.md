@@ -30,7 +30,7 @@ The server reads the following variables:
 | `STALWART_PUSH_SHARD` | `1` | The push notification shard the node serves in a cluster, counted from 1. |
 | `RUN_AS_USER`, `RUN_AS_GROUP` | none | User and group to switch to after the listeners are bound, for a server started as root; see [Running as an unprivileged user](/docs/server/general#running-as-an-unprivileged-user). Not available on Windows. |
 | `TOKIO_WORKER_THREADS` | one per CPU | Number of worker threads that run the server's network and protocol work. |
-| `EXPORT_TYPES` | all | With `--export`, the families of data to export, as a comma-separated list; see [Backup and restore](/docs/management/maintenance/backup). |
+| `EXPORT_TYPES` | all | With `--export`, the families of data to export, as a comma-separated list; see [Backup and restore](/docs/management/backup). |
 | `STALWART_HEALTHCHECK_URL` | `https://127.0.0.1:443/healthz/live` | Container image only: the URL probed by the image's health check; see [Docker](/docs/install/platform/docker#health-check). |
 
 ## Recovery and bootstrap

@@ -21,7 +21,7 @@ An app password is an [AppPassword](/docs/ref/object/app-password) credential of
 
 The server generates the secret when the app password is created, in the form `app_<random characters>`, and returns it once. The server keeps only a hash of it, so the secret cannot be shown again and must be recorded at creation.
 
-The client uses an app password like an ordinary password. It presents the account name as the user name and the app password as the password. This works on any protocol that accepts passwords: IMAP, POP3, SMTP submission, ManageSieve, and HTTP Basic authentication for JMAP, CalDAV, CardDAV and WebDAV.
+The client uses an app password like an ordinary password. It presents the account name as the user name and the app password as the password. This works on any protocol that accepts passwords: IMAP, POP3, SMTP submission, ManageSieve, and HTTP Basic authentication for JMAP, CalDAV, CardDAV, WebDAV and the [Exchange protocols](/docs/email/exchange/). Outlook, Apple's Exchange accounts and mobile mail apps sign in with Basic authentication, so accounts with two-factor authentication need an app password for them.
 
 Each app password has a `description`, which identifies it in listings. Three optional restrictions narrow what it can do:
 

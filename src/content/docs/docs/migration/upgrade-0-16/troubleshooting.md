@@ -74,7 +74,7 @@ The migration handles the official bundle on its own: it replaces the URL of the
 
 ## WebUI sign-in through an external provider
 
-The WebUI has no built-in client id. On a server that signs users in through an [OpenID Connect directory](/docs/auth/backend/oidc), when the provider does not advertise Client ID Metadata Document support and the Application has no `oauthClientId`, the sign-in page shows:
+The WebUI has no built-in client id. On a server that signs users in through an [OpenID Connect directory](/docs/auth/directories/oidc), when the provider does not advertise Client ID Metadata Document support and the Application has no `oauthClientId`, the sign-in page shows:
 
 ```text
 Sign-in is not configured: the identity provider does not support client metadata documents and no OAuth client id is configured for this application.
@@ -82,7 +82,7 @@ Sign-in is not configured: the identity provider does not support client metadat
 
 The repair gives the WebUI a static client id. It must be set in the right order, because the WebUI uses a static id for every sign-in, including those of the recovery administrator and of other accounts that sign in through Stalwart's own authorization server. That server answers `Unknown client id` until an [OAuthClient](/docs/auth/oauth/clients) with the same id exists, and the WebUI keeps full access there only when it requests the `full` scope and that client allows it.
 
-1. Make sure the provider has a public client for the WebUI, as listed in the [provider checklist](/docs/auth/backend/oidc#provider-checklist).
+1. Make sure the provider has a public client for the WebUI, as listed in the [provider checklist](/docs/auth/directories/oidc#provider-checklist).
 2. Create the OAuthClient with that client id, allowing the `full` scope. The command below runs as the [recovery administrator](/docs/configuration/recovery-mode#recovery-administrator), because only a superuser can allow `full`, and the WebUI has no secret, so the object has none either.
 3. Set the id as `oauthClientId` on each [Application](/docs/ref/object/application) that serves the WebUI, and add `urn:stalwart:oauth:scope:full` to its `oauthScopes`, so that the WebUI requests full access.
 

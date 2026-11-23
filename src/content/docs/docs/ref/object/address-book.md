@@ -11,56 +11,56 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `defaultDisplayName`
+### `defaultDisplayName`
 
 > Type: <code>String?</code> · default: `"Stalwart Address Book"`
 >
 > Specifies the default display name for a contact when it is created
 
 
-##### `defaultHrefName`
+### `defaultHrefName`
 
 > Type: <code>String?</code> · default: `"default"`
 >
 > Specifies the default href name for a contact when it is created
 
 
-##### `maxVCardSize`
+### `maxVCardSize`
 
 > Type: <code>Size</code> · default: `524288`
 >
 > Specifies the maximum size of a vCard file that can be uploaded to the server
 
 
-##### `maxAddressBooks`
+### `maxAddressBooks`
 
 > Type: <code>UnsignedInt?</code> · default: `250` · min: 1
 >
 > The default maximum number of address books a user can create
 
 
-##### `maxContacts`
+### `maxContacts`
 
 > Type: <code>UnsignedInt?</code> · min: 1
 >
 > The default maximum number of contact cards a user can create
 
 
-##### `vCardVersion`
+### `vCardVersion`
 
 > Type: [<code>VCardVersion</code>](#vcardversion) · default: `"v4"`
 >
 > vCard version used when serializing contact cards for clients that do not request a specific version
 
 
-##### `maxAddressBooksPerCard`
+### `maxAddressBooksPerCard`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1
 >
 > Maximum number of address books a single contact card can belong to
 
 
-##### `maxMediaSize`
+### `maxMediaSize`
 
 > Type: <code>Size</code> · default: `2097152`
 >

@@ -112,4 +112,4 @@ Each step of a delivery is logged as an event, so the log shows where a TLS deli
 
 The routine steps are logged at the `debug` level only. Among them are `delivery.attempt-start`, `delivery.connect`, `delivery.start-tls`, `delivery.completed`, `dane.tlsa-record-not-dnssec-signed`, `mta-sts.policy-fetch`, `mta-sts.authorized`, `mta-sts.policy-not-found` and `tls-rpt.record-fetch`. Following a delivery step by step therefore requires a tracer at that level ([Telemetry](/docs/telemetry/)).
 
-The error of the last attempt is also recorded with each recipient of a queued message ([Queue management](/docs/mta/management)).
+The error of the last attempt is also recorded with each recipient of a queued message ([Queue management](/docs/mta/outbound/queue/management#inspecting-messages)).

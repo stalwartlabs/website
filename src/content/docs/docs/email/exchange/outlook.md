@@ -70,7 +70,7 @@ Delegates and folder permissions set in Outlook are stored as Stalwart [sharing]
 
 ## Rules and out of office
 
-Rules created in Outlook's **Rules and Alerts** are stored on the server as [mail rules](/docs/sieve/mail-rules) and run there as Sieve, so they apply while Outlook is closed and for mail read in any client. Rules belong to the Inbox: Outlook cannot create a rule on another folder, and it cannot save more than 256 rules. A rule whose action has no server-side equivalent, such as a deferred delivery, a client-only rule or a flag, is kept but never runs on the server.
+Rules created in Outlook's **Rules and Alerts** are stored on the server as [mail rules](/docs/sieve/mail-rules) and run there as Sieve, so they apply while Outlook is closed and for mail read in any client. Rules belong to the Inbox: Outlook cannot create a rule on another folder, and it cannot save more than 256 rules. A rule whose action has no server-side equivalent, such as a deferred delivery, a client-only rule or a flag, is kept but never runs on the server. The server translates each rule into a mail rule, so size conditions are strict ("at least 100 KB" matches messages larger than 100 KB) and a move to the Junk folder also marks the message as spam; [Outlook rules](/docs/sieve/mail-rules#outlook-rules) describes the differences.
 
 Automatic replies set in Outlook become the account's vacation response. Outlook's internal reply text is used for every sender, and the separate text for external senders is not used. The reply is limited to 2 KiB, counted on the HTML that Outlook sends, markup included; a longer reply is refused with `The OOF reply exceeds the maximum length.`
 

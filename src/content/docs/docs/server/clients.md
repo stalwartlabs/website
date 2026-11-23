@@ -50,7 +50,7 @@ JMAP clients start from `https://<host>/.well-known/jmap`, which redirects to th
 Each family of clients looks for its settings in a different place:
 
 - Thunderbird and other clients that use Mozilla autoconfig fetch the settings from `autoconfig.<domain>`.
-- Outlook uses Autodiscover at `autodiscover.<domain>`, which returns the IMAP, POP3 and SMTP settings.
+- Outlook uses Autodiscover at `autodiscover.<domain>`, which returns the IMAP, POP3 and SMTP settings, or the Exchange endpoints when [Exchange support](/docs/email/exchange/) is enabled.
 - Clients that implement PACC fetch a document from `ua-auto-config.<domain>`. It covers mail, calendars and contacts, including OAuth sign-in.
 - Clients that look up SRV records, among them several CalDAV and CardDAV clients, query `_imaps._tcp`, `_submissions._tcp`, `_caldavs._tcp`, `_carddavs._tcp`, `_jmap._tcp` and others.
 
@@ -66,8 +66,9 @@ The common clients differ in how they discover the server and whether they pick 
 | Client | Discovery | Calendars and contacts | Notes |
 |---|---|---|---|
 | Thunderbird | Mozilla autoconfig | Listed in the autoconfig document | |
-| Outlook | Autodiscover | Not included in the Autodiscover response | When discovery fails, add the account manually as IMAP |
-| Apple Mail, Calendar and Contacts (macOS, iOS) | None | Add a CalDAV and a CardDAV account with the server's host name | Enter the settings manually |
+| Outlook | Autodiscover | Included only with [Exchange support](/docs/email/exchange/outlook) enabled, over MAPI over HTTP | Without Exchange support, add the account as IMAP when discovery fails |
+| Apple Mail, Calendar and Contacts (macOS, iOS) | None | Add a CalDAV and a CardDAV account with the server's host name | Enter the settings manually, or on macOS use a [Microsoft Exchange account](/docs/email/exchange/apple) when Exchange support is enabled |
+| Mobile mail apps over ActiveSync | Autodiscover | Synchronised with mail | Requires [Exchange support](/docs/email/exchange/mobile) |
 | DAVx5 and other CalDAV/CardDAV clients | `/.well-known/caldav`, `/.well-known/carddav`, SRV records | Found from the server name and the email address | Enter `https://<host>` as base URL |
 
 [Mail clients and OAuth](/docs/auth/oauth/mail-clients) lists which clients sign in with OAuth. [Autoconfiguration](/docs/server/autoconfig) describes the content of each discovery document and what the server must have in place for discovery to work: the CNAME records for the discovery host names, a certificate that covers them, and HTTPS on port 443.
@@ -77,7 +78,7 @@ The common clients differ in how they discover the server and whether they pick 
 When a client fails to set itself up or to sign in, check the following causes:
 
 - **The certificate does not cover the discovery names.** `autoconfig.<domain>`, `autodiscover.<domain>` and `ua-auto-config.<domain>` must be in the server's certificate. Otherwise clients reject the discovery document, or fall back to guessing host names.
-- **The DNS records are missing.** Without the CNAME records for the discovery names and the SRV records, clients have nothing to query ([Setting up DNS](/docs/install/dns#autoconfiguration)).
+- **The DNS records are missing.** Without the CNAME records for the discovery names and the SRV records, clients have nothing to query ([DNS records](/docs/server/dns/records#autoconfiguration)).
 - **A reverse proxy does not forward the discovery host names to Stalwart**, or answers them itself.
 - **The STARTTLS ports are not offered.** Only implicit-TLS ports are advertised unless the service's `cleartext` flag is set. A client that insists on port 587 or 143 therefore needs manual settings and a listener on that port.
 - **The account has two-factor authentication.** IMAP, POP3 and SMTP sign-in fails with the account password. Create an app password.

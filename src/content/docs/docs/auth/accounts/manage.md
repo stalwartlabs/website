@@ -177,7 +177,7 @@ Deleting an account happens in two stages. The first is immediate: the server re
 
 A background task then completes the deletion. It removes the account from the shares of other accounts, and deletes its public keys, masked addresses and OAuth grants. It then deletes the account's data: mailboxes and messages, calendars, address books, files, Sieve scripts and its search index.
 
-In the Enterprise edition, the deletion of the data can be postponed. When [`archiveDeletedAccountsFor`](/docs/ref/object/data-retention#archivedeletedaccountsfor) is set, the data is kept for that period, and the account can be restored until it ends ([Restore a deleted account](/docs/management/maintenance/deleted-items#restore-a-deleted-account)).
+In the Enterprise edition, the deletion of the data can be postponed. When [`archiveDeletedAccountsFor`](/docs/ref/object/data-retention#archivedeletedaccountsfor) is set, the data is kept for that period, and the account can be restored until it ends ([Restore a deleted account](/docs/storage/deleted-items#restore-a-deleted-account)).
 
 The following command deletes the account `c`:
 

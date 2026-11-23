@@ -11,21 +11,21 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `maxAge`
+### `maxAge`
 
 > Type: <code>Duration</code> · default: `604800000`
 >
 > Maximum time to cache the MTA-STS policy
 
 
-##### `mode`
+### `mode`
 
 > Type: [<code>PolicyEnforcement</code>](#policyenforcement) · default: `"testing"`
 >
 > Whether to enforce, test, or disable the MTA-STS policy
 
 
-##### `mxHosts`
+### `mxHosts`
 
 > Type: <code>Set&lt;String&gt;</code>
 >

@@ -11,14 +11,14 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `namespace`
+### `namespace`
 
 > Type: <code>String</code> · read-only
 >
 > Unique identifier for this store when used in lookups
 
 
-##### `store`
+### `store`
 
 > Type: [<code>LookupStore</code>](#lookupstore) · required
 >
@@ -268,97 +268,97 @@ Lookup store backends.
 
 
 
-#### PostgreSqlStore
+### PostgreSqlStore
 
 PostgreSQL data store.
 
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Maximum time to wait for a connection to the database server to be established
 
 
-##### `responseTimeout`
+#### `responseTimeout`
 
 > Type: <code>Duration?</code> · default: `120000`
 >
 > Maximum time to wait for the database server to start answering a request before the connection is closed and the request fails. When unset, requests wait indefinitely.
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolRecyclingMethod`
+#### `poolRecyclingMethod`
 
 > Type: [<code>PostgreSqlRecyclingMethod</code>](#postgresqlrecyclingmethod) · default: `"fast"`
 >
 > Method to use when recycling connections in the pool
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>PostgreSqlSettings</code>](#postgresqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -368,48 +368,48 @@ PostgreSQL data store.
 
 
 
-##### PostgreSqlSettings
+### PostgreSqlSettings
 
 PostgreSQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -419,7 +419,7 @@ PostgreSQL connection settings.
 
 
 
-##### SecretKeyOptional
+### SecretKeyOptional
 
 An optional secret value, or none.
 
@@ -432,13 +432,13 @@ An optional secret value, or none.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -448,13 +448,13 @@ A secret value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -464,13 +464,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -480,90 +480,90 @@ A secret value read from a file.
 
 
 
-#### MySqlStore
+### MySqlStore
 
 MySQL data store.
 
 
 
-##### `idleTimeout`
+#### `idleTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Time an idle connection may stay open before the server closes it (sets the MySQL wait_timeout session variable)
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `maxAllowedPacket`
+#### `maxAllowedPacket`
 
 > Type: <code>UnsignedInt?</code> · max: 1073741824 · min: 1024
 >
 > Maximum size of a packet in bytes
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolMinConnections`
+#### `poolMinConnections`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · max: 8192 · min: 1
 >
 > Minimum number of connections to the store
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>MySqlSettings</code>](#mysqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
@@ -573,41 +573,41 @@ MySQL data store.
 
 
 
-##### MySqlSettings
+### MySqlSettings
 
 MySQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
@@ -617,27 +617,27 @@ MySQL connection settings.
 
 
 
-#### SqliteStore
+### SqliteStore
 
 SQLite embedded data store.
 
 
 
-##### `path`
+#### `path`
 
 > Type: <code>String</code> · required
 >
 > Path to the SQLite database file, created if missing. When a directory is given, the database is stored in it as stalwart.db
 
 
-##### `poolWorkers`
+#### `poolWorkers`
 
 > Type: <code>UnsignedInt?</code> · max: 64 · min: 1
 >
 > Number of worker threads to use for the store, defaults to the number of cores
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
@@ -647,13 +647,13 @@ SQLite embedded data store.
 
 
 
-#### ShardedInMemoryStore
+### ShardedInMemoryStore
 
 Sharded in-memory store configuration.
 
 
 
-##### `stores`
+#### `stores`
 
 > Type: <code>List&lt;</code>[<code>InMemoryStoreBase</code>](#inmemorystorebase)<code>&gt;</code> · min items: 2
 >
@@ -663,7 +663,7 @@ Sharded in-memory store configuration.
 
 
 
-##### InMemoryStoreBase
+### InMemoryStoreBase
 
 In-memory store backends.
 
@@ -675,55 +675,55 @@ In-memory store backends.
 
 
 
-##### RedisStore
+### RedisStore
 
 Redis/Valkey store.
 
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · default: `"redis://127.0.0.1"`
 >
 > URL of the Redis server
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum time to wait for a new connection to the Redis server to be established
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the Redis server
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 8192 · min: 1
 >
 > Maximum number of connections to the store
 
 
-##### `poolTimeoutCreate`
+#### `poolTimeoutCreate`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for creating a new connection
 
 
-##### `poolTimeoutWait`
+#### `poolTimeoutWait`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for waiting for a connection from the pool
 
 
-##### `poolTimeoutRecycle`
+#### `poolTimeoutRecycle`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
@@ -733,104 +733,104 @@ Redis/Valkey store.
 
 
 
-##### RedisClusterStore
+### RedisClusterStore
 
 Redis Cluster store.
 
 
 
-##### `urls`
+#### `urls`
 
 > Type: <code>Set&lt;Uri&gt;</code> · default: `{"redis://127.0.0.1":true}`
 >
 > URL(s) of the Redis server(s)
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum time to wait for a new connection to the Redis server to be established
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the Redis server
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code>
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `maxRetryWait`
+#### `maxRetryWait`
 
 > Type: <code>Duration?</code> · max: 1024 · min: 1
 >
 > Maximum time to wait between retries
 
 
-##### `minRetryWait`
+#### `minRetryWait`
 
 > Type: <code>Duration?</code> · max: 1024 · min: 1
 >
 > Minimum time to wait between retries
 
 
-##### `maxRetries`
+#### `maxRetries`
 
 > Type: <code>UnsignedInt?</code> · max: 1024 · min: 1
 >
 > Number of retries to connect to the Redis cluster
 
 
-##### `readFromReplicas`
+#### `readFromReplicas`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to read from replicas
 
 
-##### `protocolVersion`
+#### `protocolVersion`
 
 > Type: [<code>RedisProtocol</code>](#redisprotocol) · default: `"resp2"`
 >
 > Protocol Version
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 8192 · min: 1
 >
 > Maximum number of connections to the store
 
 
-##### `poolTimeoutCreate`
+#### `poolTimeoutCreate`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for creating a new connection
 
 
-##### `poolTimeoutWait`
+#### `poolTimeoutWait`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for waiting for a connection from the pool
 
 
-##### `poolTimeoutRecycle`
+#### `poolTimeoutRecycle`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
@@ -840,97 +840,97 @@ Redis Cluster store.
 
 
 
-##### RedisSentinelStore
+### RedisSentinelStore
 
 Redis Sentinel store.
 
 
 
-##### `urls`
+#### `urls`
 
 > Type: <code>Set&lt;Uri&gt;</code> · default: `{"redis://127.0.0.1:26379":true}`
 >
 > Address(es) of the Sentinel node(s)
 
 
-##### `serviceName`
+#### `serviceName`
 
 > Type: <code>String</code> · default: `"mymaster"`
 >
 > Name of the monitored master (service) to query via the Sentinels
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Maximum time to wait for a new connection to the Redis server to be established
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the Redis server
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code>
 >
 > Username to connect to the data nodes
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the data nodes
 
 
-##### `sentinelUsername`
+#### `sentinelUsername`
 
 > Type: <code>String?</code>
 >
 > Username to connect to the Sentinel nodes
 
 
-##### `sentinelSecret`
+#### `sentinelSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the Sentinel nodes
 
 
-##### `protocolVersion`
+#### `protocolVersion`
 
 > Type: [<code>RedisProtocol</code>](#redisprotocol) · default: `"resp2"`
 >
 > Protocol Version
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 8192 · min: 1
 >
 > Maximum number of connections to the store
 
 
-##### `poolTimeoutCreate`
+#### `poolTimeoutCreate`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for creating a new connection
 
 
-##### `poolTimeoutWait`
+#### `poolTimeoutWait`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
 > Timeout for waiting for a connection from the pool
 
 
-##### `poolTimeoutRecycle`
+#### `poolTimeoutRecycle`
 
 > Type: <code>Duration?</code> · default: `30000`
 >
@@ -940,76 +940,76 @@ Redis Sentinel store.
 
 
 
-#### KeepStore
+### KeepStore
 
 Stalwart Keep store.
 
 
 
-##### `hosts`
+#### `hosts`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"127.0.0.1:7000":true}` · min items: 1
 >
 > Stalwart Keep servers to connect to, as host:port pairs. With cluster discovery these are the seeds from which the members are learned; without it only the first one is used
 
 
-##### `clusterDiscovery`
+#### `clusterDiscovery`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Learn the members of a Stalwart Keep cluster from the servers listed and place each key on the member that owns it. Requires the cluster secret
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Cluster secret, as 32 hexadecimal digits. Required for cluster discovery and for connections without TLS. When set, each request is sent directly to the shard that owns its key
 
 
-##### `tls`
+#### `tls`
 
 > Type: [<code>KeepTls</code>](#keeptls) · default: `{"@type":"Disabled"}`
 >
 > How connections to Stalwart Keep are protected and authenticated
 
 
-##### `connections`
+#### `connections`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1 · max: 1024
 >
 > Number of connections per server when no cluster secret is set
 
 
-##### `shardConnections`
+#### `shardConnections`
 
 > Type: <code>UnsignedInt</code> · default: `2` · min: 1 · max: 8
 >
 > Number of connections per server shard when the cluster secret is set
 
 
-##### `streamMode`
+#### `streamMode`
 
 > Type: [<code>KeepStreamMode</code>](#keepstreammode) · default: `"everywhere"`
 >
 > Which servers carry cluster events when this store is the cluster coordinator
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration</code> · default: `5000`
 >
 > Maximum time to wait for the servers when the store is opened, and for a connection to be established
 
 
-##### `attemptTimeout`
+#### `attemptTimeout`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Maximum time to wait for the reply to one attempt of a request
 
 
-##### `deadline`
+#### `deadline`
 
 > Type: <code>Duration</code> · default: `5000`
 >
@@ -1019,7 +1019,7 @@ Stalwart Keep store.
 
 
 
-##### KeepTls
+### KeepTls
 
 How connections to Stalwart Keep are protected and authenticated.
 
@@ -1031,20 +1031,20 @@ How connections to Stalwart Keep are protected and authenticated.
 
 
 
-##### KeepTlsRawPublicKeys
+### KeepTlsRawPublicKeys
 
 Mutual TLS 1.3 with raw public keys. Files are read from each node's filesystem when the store is opened, so every node can have its own key at the same path.
 
 
 
-##### `keyPath`
+#### `keyPath`
 
 > Type: <code>String</code> · required
 >
 > Path of this node's private key file, in PEM or DER format
 
 
-##### `serverKeysPath`
+#### `serverKeysPath`
 
 > Type: <code>String</code> · required
 >
@@ -1054,34 +1054,34 @@ Mutual TLS 1.3 with raw public keys. Files are read from each node's filesystem 
 
 
 
-##### KeepTlsAuthority
+### KeepTlsAuthority
 
 Mutual TLS 1.3 with certificates from a cluster CA. Files are read from each node's filesystem when the store is opened, so every node can have its own certificate at the same path.
 
 
 
-##### `caPath`
+#### `caPath`
 
 > Type: <code>String</code> · required
 >
 > Path of the cluster CA certificate file
 
 
-##### `certPath`
+#### `certPath`
 
 > Type: <code>String</code> · required
 >
 > Path of this node's certificate chain file
 
 
-##### `keyPath`
+#### `keyPath`
 
 > Type: <code>String</code> · required
 >
 > Path of this node's private key file
 
 
-##### `serverName`
+#### `serverName`
 
 > Type: <code>String?</code>
 >

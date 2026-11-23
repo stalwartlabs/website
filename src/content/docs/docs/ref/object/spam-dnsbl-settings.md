@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `domainLimit`
+### `domainLimit`
 
 > Type: <code>UnsignedInt</code> · default: `50` · min: 1
 >
 > Maximum number of DNSBL checks for domain names
 
 
-##### `emailLimit`
+### `emailLimit`
 
 > Type: <code>UnsignedInt</code> · default: `50` · min: 1
 >
 > Maximum number of DNSBL checks for E-mail addresses
 
 
-##### `ipLimit`
+### `ipLimit`
 
 > Type: <code>UnsignedInt</code> · default: `50` · min: 1
 >
 > Maximum number of DNSBL checks for IP addresses
 
 
-##### `urlLimit`
+### `urlLimit`
 
 > Type: <code>UnsignedInt</code> · default: `50` · min: 1
 >

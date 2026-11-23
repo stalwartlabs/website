@@ -53,7 +53,7 @@ Each field of MtaStageData is an [expression](/docs/configuration/expressions/),
 }
 ```
 
-The header limits work differently. They are fields of the [Email](/docs/ref/object/email) singleton, not of MtaStageData, and they apply to every protocol ([Message and mailbox limits](/docs/email/settings/jmap)). At the DATA stage, they apply to messages received from SMTP clients. An exceeded limit is logged as `smtp.message-too-large`.
+The header limits work differently. They are fields of the [Email](/docs/ref/object/email) singleton, not of MtaStageData, and they apply to every protocol ([Message and mailbox limits](/docs/email/mailboxes/limits)). At the DATA stage, they apply to messages received from SMTP clients. An exceeded limit is logged as `smtp.message-too-large`.
 
 The size limit of the DATA stage applies to messages in transit. The size of a message stored in a mailbox is limited separately, by [`maxMessageSize`](/docs/ref/object/email#maxmessagesize) on the Email singleton.
 

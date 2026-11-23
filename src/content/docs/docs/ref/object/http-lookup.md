@@ -11,98 +11,98 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `namespace`
+### `namespace`
 
 > Type: <code>String</code> · read-only
 >
 > Unique identifier for this store when used in lookups
 
 
-##### `enable`
+### `enable`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to enable this HTTP list
 
 
-##### `format`
+### `format`
 
 > Type: [<code>HttpLookupFormat</code>](#httplookupformat) · required
 >
 > Format of the list
 
 
-##### `isGzipped`
+### `isGzipped`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to use gzip compression when downloading the list
 
 
-##### `maxEntries`
+### `maxEntries`
 
 > Type: <code>UnsignedInt</code> · default: `100000` · max: 1048576 · min: 1
 >
 > Maximum number of entries allowed in the list. The list is truncated if it exceeds this limit.
 
 
-##### `maxEntrySize`
+### `maxEntrySize`
 
 > Type: <code>Size</code> · default: `512` · max: 1048576 · min: 1
 >
 > Maximum length of an entry in the list.
 
 
-##### `maxSize`
+### `maxSize`
 
 > Type: <code>Size</code> · default: `104857600` · max: 1073741824 · min: 10
 >
 > Maximum size of the downloaded list and of each of its lines. A download exceeding this size is rejected and the previously loaded list is kept; lines exceeding it are skipped.
 
 
-##### `refreshInterval`
+### `refreshInterval`
 
 > Type: <code>Duration</code> · default: `43200000`
 >
 > How often to refresh the list
 
 
-##### `retry`
+### `retry`
 
 > Type: <code>Duration</code> · default: `3600000`
 >
 > How long to wait before retrying to download the list in case of failure.
 
 
-##### `url`
+### `url`
 
 > Type: <code>Uri</code> · required
 >
 > URL of the list
 
 
-##### `timeout`
+### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Timeout for HTTP requests
 
 
-##### `allowInvalidCerts`
+### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow invalid SSL certificates
 
 
-##### `httpAuth`
+### `httpAuth`
 
 > Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
 >
 > The type of HTTP authentication to use
 
 
-##### `httpHeaders`
+### `httpHeaders`
 
 > Type: <code>Map&lt;String, String&gt;</code>
 >
@@ -342,34 +342,34 @@ Format of HTTP lookup lists.
 
 
 
-#### HttpLookupCsv
+### HttpLookupCsv
 
 CSV parsing settings for HTTP lookup lists.
 
 
 
-##### `indexKey`
+#### `indexKey`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
 > The position of the key field in the HTTP List.
 
 
-##### `indexValue`
+#### `indexValue`
 
 > Type: <code>UnsignedInt?</code>
 >
 > The position of the value field in the HTTP List.
 
 
-##### `separator`
+#### `separator`
 
 > Type: <code>String</code> · default: `","`
 >
 > The separator character used to parse the HTTP list.
 
 
-##### `skipFirst`
+#### `skipFirst`
 
 > Type: <code>Boolean</code> · default: `false`
 >
@@ -391,20 +391,20 @@ Defines the HTTP authentication method to use for HTTP requests.
 
 
 
-#### HttpAuthBasic
+### HttpAuthBasic
 
 HTTP Basic authentication credentials.
 
 
 
-##### `username`
+#### `username`
 
 > Type: <code>String</code> · required
 >
 > Username for HTTP Basic Authentication
 
 
-##### `secret`
+#### `secret`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >
@@ -414,7 +414,7 @@ HTTP Basic authentication credentials.
 
 
 
-##### SecretKey
+### SecretKey
 
 A secret value provided directly, from an environment variable, or from a file.
 
@@ -426,13 +426,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-##### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -442,13 +442,13 @@ A secret value provided directly.
 
 
 
-##### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -458,13 +458,13 @@ A secret value read from an environment variable.
 
 
 
-##### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -474,13 +474,13 @@ A secret value read from a file.
 
 
 
-#### HttpAuthBearer
+### HttpAuthBearer
 
 HTTP Bearer token authentication.
 
 
 
-##### `bearerToken`
+#### `bearerToken`
 
 > Type: [<code>SecretKey</code>](#secretkey) · required
 >

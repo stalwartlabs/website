@@ -11,182 +11,182 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `defaultExpiryDuplicate`
+### `defaultExpiryDuplicate`
 
 > Type: <code>Duration</code> · default: `604800000`
 >
 > Default expiration time for IDs stored by the duplicate extension from user scripts
 
 
-##### `defaultExpiryVacation`
+### `defaultExpiryVacation`
 
 > Type: <code>Duration</code> · default: `2592000000`
 >
 > Default expiration time for IDs stored by the vacation extension
 
 
-##### `disableCapabilities`
+### `disableCapabilities`
 
 > Type: <code>Set&lt;</code>[<code>SieveCapability</code>](#sievecapability)<code>&gt;</code>
 >
 > List of capabilities to disable in the user interpreter
 
 
-##### `allowedNotifyUris`
+### `allowedNotifyUris`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"mailto":true}`
 >
 > List of allowed URIs for the notify extension
 
 
-##### `protectedHeaders`
+### `protectedHeaders`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"Auto-Submitted":true,"Original-From":true,"Original-Subject":true,"Received":true}`
 >
 > List of headers that cannot be deleted or added using the editheader extension
 
 
-##### `defaultSubject`
+### `defaultSubject`
 
 > Type: <code>String</code> · default: `"Automated reply"`
 >
 > Default subject of vacation responses
 
 
-##### `defaultSubjectPrefix`
+### `defaultSubjectPrefix`
 
 > Type: <code>String</code> · default: `"Auto: "`
 >
 > Default subject prefix of vacation responses
 
 
-##### `maxCpuCycles`
+### `maxCpuCycles`
 
 > Type: <code>UnsignedInt</code> · default: `5000` · min: 1
 >
 > Maximum number CPU cycles a script can use
 
 
-##### `maxHeaderSize`
+### `maxHeaderSize`
 
 > Type: <code>UnsignedInt</code> · default: `1024` · min: 1
 >
 > Maximum size of a header
 
 
-##### `maxIncludes`
+### `maxIncludes`
 
 > Type: <code>UnsignedInt</code> · default: `3` · min: 1
 >
 > Maximum number of includes
 
 
-##### `maxLocalVars`
+### `maxLocalVars`
 
 > Type: <code>UnsignedInt</code> · default: `128` · min: 1
 >
 > Maximum number of local variables
 
 
-##### `maxMatchVars`
+### `maxMatchVars`
 
 > Type: <code>UnsignedInt</code> · default: `30` · min: 1
 >
 > Maximum number of match variables
 
 
-##### `maxScriptNameLength`
+### `maxScriptNameLength`
 
 > Type: <code>UnsignedInt</code> · default: `512` · min: 1
 >
 > Maximum length of a script name
 
 
-##### `maxNestedBlocks`
+### `maxNestedBlocks`
 
 > Type: <code>UnsignedInt</code> · default: `15` · min: 1
 >
 > Maximum number of nested blocks
 
 
-##### `maxNestedForEvery`
+### `maxNestedForEvery`
 
 > Type: <code>UnsignedInt</code> · default: `3` · min: 1
 >
 > Maximum number of nested foreach blocks
 
 
-##### `maxNestedIncludes`
+### `maxNestedIncludes`
 
 > Type: <code>UnsignedInt</code> · default: `3` · min: 1
 >
 > Maximum number of nested includes
 
 
-##### `maxNestedTests`
+### `maxNestedTests`
 
 > Type: <code>UnsignedInt</code> · default: `15` · min: 1
 >
 > Maximum number of nested tests
 
 
-##### `maxOutMessages`
+### `maxOutMessages`
 
 > Type: <code>UnsignedInt</code> · default: `3`
 >
 > Maximum number of outgoing messages
 
 
-##### `maxReceivedHeaders`
+### `maxReceivedHeaders`
 
 > Type: <code>UnsignedInt</code> · default: `50` · min: 1
 >
 > Maximum number of received headers
 
 
-##### `maxRedirects`
+### `maxRedirects`
 
 > Type: <code>UnsignedInt</code> · default: `1`
 >
 > Maximum number of redirects
 
 
-##### `maxScriptSize`
+### `maxScriptSize`
 
-> Type: <code>Size</code> · default: `102400` · min: 1
+> Type: <code>Size</code> · default: `524288` · min: 1
 >
 > Maximum size of a script
 
 
-##### `maxStringLength`
+### `maxStringLength`
 
-> Type: <code>UnsignedInt</code> · default: `4096` · min: 1
+> Type: <code>UnsignedInt</code> · default: `8192` · min: 1
 >
 > Maximum length of a string
 
 
-##### `maxVarNameLength`
+### `maxVarNameLength`
 
 > Type: <code>UnsignedInt</code> · default: `32` · min: 1
 >
 > Maximum length of a variable name
 
 
-##### `maxVarSize`
+### `maxVarSize`
 
 > Type: <code>UnsignedInt</code> · default: `4096` · min: 1
 >
 > Maximum size of a variable
 
 
-##### `maxScripts`
+### `maxScripts`
 
 > Type: <code>UnsignedInt?</code> · default: `100` · min: 1
 >
 > The default maximum number of sieve scripts a user can create
 
 
-##### `dkimSignDomain`
+### `dkimSignDomain`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"false","match":{"0":{"if":"is_local_domain(sender_domain)","then":"sender_domain"}}}`
 >
@@ -301,14 +301,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -318,20 +318,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

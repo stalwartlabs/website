@@ -11,182 +11,182 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `emailAddress`
+### `emailAddress`
 
 > Type: <code>EmailAddress</code> · required
 >
 > Address the key is used for
 
 
-##### `key`
+### `key`
 
 > Type: <code>Text?</code>
 >
 > OpenPGP key or S/MIME certificate, armored, PEM, or binary encoded as base64; an S/MIME certificate may be followed by its intermediate certificates
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > Description of the key
 
 
-##### `status`
+### `status`
 
 > Type: [<code>ExternalPublicKeyStatus</code>](#externalpublickeystatus) · default: `"active"`
 >
 > Whether the key is used
 
 
-##### `pinned`
+### `pinned`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Never replace this key automatically
 
 
-##### `authenticatedEncryption`
+### `authenticatedEncryption`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > All mail clients holding the private key can read AES-GCM with RSA-OAEP. Applies to S/MIME RSA and elliptic-curve keys. Apple Mail and Thunderbird ESR cannot read it.
 
 
-##### `source`
+### `source`
 
 > Type: [<code>KeySource</code>](#keysource) · default: `{"@type":"Manual"}`
 >
 > Where the key comes from; it cannot be changed once the key is created
 
 
-##### `trust`
+### `trust`
 
 > Type: [<code>KeyTrust</code>](#keytrust) · server-set
 >
 > Trust level derived from the source and certificate validation
 
 
-##### `kind`
+### `kind`
 
 > Type: [<code>PublicKeyKind</code>](#publickeykind)<code>?</code> · server-set
 >
 > Type of key, taken from the key itself
 
 
-##### `keyType`
+### `keyType`
 
 > Type: <code>String?</code> · server-set
 >
 > Type of key and its encryption algorithms, taken from the key itself
 
 
-##### `fingerprint`
+### `fingerprint`
 
 > Type: <code>String?</code> · server-set
 >
 > Fingerprint of the key or certificate used for encryption
 
 
-##### `capabilities`
+### `capabilities`
 
 > Type: <code>Set&lt;</code>[<code>PublicKeyCapability</code>](#publickeycapability)<code>&gt;</code> · server-set
 >
 > Encryption features supported by the key
 
 
-##### `smimeCiphers`
+### `smimeCiphers`
 
 > Type: <code>Set&lt;</code>[<code>SmimeCipher</code>](#smimecipher)<code>&gt;</code> · server-set
 >
 > Content encryption algorithms advertised by the recipient in signed S/MIME messages
 
 
-##### `smimeOaep`
+### `smimeOaep`
 
 > Type: <code>Boolean</code> · server-set · default: `false`
 >
 > Whether the recipient advertised support for RSA-OAEP in signed S/MIME messages
 
 
-##### `smimeSignedAt`
+### `smimeSignedAt`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
 > Signing time of the message the S/MIME capabilities were learned from
 
 
-##### `firstSeen`
+### `firstSeen`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > When the key was first stored
 
 
-##### `lastSeen`
+### `lastSeen`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > When the key was last seen in a discovery result or received message
 
 
-##### `lastChecked`
+### `lastChecked`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
 > When the key was last confirmed by its discovery method or certificate check
 
 
-##### `nextCheckAt`
+### `nextCheckAt`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
 > When the key is next fetched or checked
 
 
-##### `expiresAt`
+### `expiresAt`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
 > When the key stops being used: its own expiration date or, for keys from DNSSEC, the end of the DNS TTL
 
 
-##### `nextKey`
+### `nextKey`
 
 > Type: <code>Text?</code> · server-set
 >
 > Replacement key waiting for approval, or for the current key to expire
 
 
-##### `nextKeyType`
+### `nextKeyType`
 
 > Type: <code>String?</code> · server-set
 >
 > Type of the replacement key and its encryption algorithms
 
 
-##### `nextFingerprint`
+### `nextFingerprint`
 
 > Type: <code>String?</code> · server-set
 >
 > Fingerprint of the replacement key
 
 
-##### `nextCapabilities`
+### `nextCapabilities`
 
 > Type: <code>Set&lt;</code>[<code>PublicKeyCapability</code>](#publickeycapability)<code>&gt;</code> · server-set
 >
 > Encryption features supported by the replacement key
 
 
-##### `nextExpiresAt`
+### `nextExpiresAt`
 
 > Type: <code>UTCDateTime?</code> · server-set
 >
 > Expiration date of the replacement key
 
 
-##### `blockedFingerprints`
+### `blockedFingerprints`
 
 > Type: <code>Set&lt;String&gt;</code> · server-set
 >
@@ -432,13 +432,13 @@ Where an external public key comes from.
 
 
 
-#### KeySourceAutomatic
+### KeySourceAutomatic
 
 Discovery method that keeps an external public key up to date.
 
 
 
-##### `method`
+#### `method`
 
 > Type: [<code>KeyDiscoverySource</code>](#keydiscoverysource) · required
 >

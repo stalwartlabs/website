@@ -28,5 +28,5 @@ The section covers these tools:
 - [Tasks and actions](/docs/management/tasks-actions/): operations that run immediately on request, and background jobs with retries.
 - [WebUI](/docs/management/webui/): the administration interface, the Account Manager and branding.
 - [CLI](/docs/management/cli/): `stalwart-cli`, its commands, its interactive console and declarative plans.
-- [Maintenance](/docs/management/maintenance/): backup and restore, recovery of deleted items, the database console and data migration between backends.
+- [Backup and restore](/docs/management/backup): what to back up for each store, procedures per deployment type and testing a restore. [Recovering deleted items](/docs/storage/deleted-items), [Database migration](/docs/storage/migration) and the [Database console](/docs/development/database-console) are described in the storage and development sections.
 - [Troubleshooting](/docs/management/troubleshoot): diagnosing delivery, authentication and sign-in problems.

@@ -27,7 +27,7 @@ Stalwart takes part in these mechanisms in both roles: as a sender that applies 
 
 | Task | Page |
 |---|---|
-| Apply the DANE and MTA-STS policies of recipient domains when delivering | [TLS strategies](/docs/mta/outbound/tls), [DANE](/docs/mta/transport-security/dane), [MTA-STS](/docs/mta/transport-security/mta-sts) |
+| Apply the DANE and MTA-STS policies of recipient domains when delivering | [TLS strategies](/docs/mta/outbound/tls), [DANE](/docs/mta/transport-security/dane), [MTA-STS](/docs/mta/transport-security/mta-sts#applying-recipient-policies) |
 | Publish TLSA records for the domains hosted on the server | [DANE](/docs/mta/transport-security/dane#publishing-tlsa-records) |
-| Publish an MTA-STS policy for the domains hosted on the server | [Publishing an MTA-STS policy](/docs/domains/mta-sts) |
+| Publish an MTA-STS policy for the domains hosted on the server | [Publishing an MTA-STS policy](/docs/mta/transport-security/mta-sts#publishing-a-policy) |
 | Send and receive TLS reports | [TLS reports](/docs/mta/reports/tls) |

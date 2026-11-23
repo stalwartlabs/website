@@ -52,6 +52,7 @@ sections:
           - ["IMAP METADATA and JMAP Object Metadata", "yes", "yes"]
           - ["ManageSieve", "yes", "yes"]
           - ["POP3 with STLS and SASL", "yes", "yes"]
+          - ["Mail rules with blocked and safe sender lists", "yes", "yes"]
           - ["Sub-addressing and catch-all", "yes", "yes"]
           - ["Email aliases and mailing lists", "yes", "yes"]
           - ["Email alias descriptions and disable flag", "yes", "yes"]
@@ -59,6 +60,12 @@ sections:
           - ["Disk quotas per user and per tenant", "yes", "yes"]
           - ["Auto-configuration and Autodiscover", "yes", "yes"]
           - ["Masked email addresses (privacy aliases)", "yes", "yes"]
+      - title: Microsoft Exchange
+        rows:
+          - ["MAPI over HTTP for Outlook for Windows", "yes", "yes"]
+          - ["Exchange Web Services (EWS)", "yes", "yes"]
+          - ["Exchange ActiveSync 14.1 and 16.1", "yes", "yes"]
+          - ["Exchange Autodiscover and offline address book", "yes", "yes"]
       - title: MTA
         rows:
           - ["SMTP server with programmable rules", "yes", "yes"]
@@ -104,6 +111,9 @@ sections:
           - ["CalDAV Scheduling", "yes", "yes"]
           - ["iMIP email notifications", "yes", "yes"]
           - ["Free/busy lookup", "yes", "yes"]
+          - ["Working hours and calendar availability", "yes", "yes"]
+          - ["Organisation-wide free/busy", "yes", "yes"]
+          - ["Resource accounts for rooms and equipment", "yes", "yes"]
           - ["Recurrence expansion (RRULE)", "yes", "yes"]
           - ["Calendar event email notifications via VALARM", "yes", "yes"]
           - ["CardDAV with vCard 2.1/3.0", "yes", "yes"]

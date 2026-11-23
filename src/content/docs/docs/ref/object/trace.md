@@ -15,35 +15,35 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `events`
+### `events`
 
 > Type: <code>List&lt;</code>[<code>TraceEvent</code>](#traceevent)<code>&gt;</code>
 >
 > List of events associated with the trace entry
 
 
-##### `timestamp`
+### `timestamp`
 
 > Type: <code>UTCDateTime</code> · server-set
 >
 > Timestamp of the trace entry
 
 
-##### `from`
+### `from`
 
 > Type: <code>String</code> · server-set
 >
 > Sender address
 
 
-##### `to`
+### `to`
 
 > Type: <code>String</code> · server-set
 >
 > Recipient addresses
 
 
-##### `size`
+### `size`
 
 > Type: <code>Size</code> · server-set
 >
@@ -156,21 +156,21 @@ A single event within a delivery trace.
 
 
 
-##### `event`
+#### `event`
 
 > Type: [<code>EventType</code>](/docs/ref/events) · required
 >
 > Event type
 
 
-##### `timestamp`
+#### `timestamp`
 
 > Type: <code>UTCDateTime</code> · required
 >
 > Timestamp when the event occurred
 
 
-##### `keyValues`
+#### `keyValues`
 
 > Type: <code>List&lt;</code>[<code>TraceKeyValue</code>](#tracekeyvalue)<code>&gt;</code>
 >
@@ -180,20 +180,20 @@ A single event within a delivery trace.
 
 
 
-#### TraceKeyValue
+### TraceKeyValue
 
 A key-value pair associated with a trace event.
 
 
 
-##### `key`
+#### `key`
 
 > Type: [<code>Key</code>](/docs/ref/events#keys) · required
 >
 > Key name
 
 
-##### `value`
+#### `value`
 
 > Type: [<code>TraceValue</code>](#tracevalue) · required
 >
@@ -203,7 +203,7 @@ A key-value pair associated with a trace event.
 
 
 
-##### TraceValue
+### TraceValue
 
 A typed value in a trace key-value pair.
 
@@ -223,13 +223,13 @@ A typed value in a trace key-value pair.
 
 
 
-##### TraceValueString
+### TraceValueString
 
 A string trace value.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>String</code> · required
 >
@@ -239,13 +239,13 @@ A string trace value.
 
 
 
-##### TraceValueUnsignedInt
+### TraceValueUnsignedInt
 
 An unsigned integer trace value.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
@@ -255,13 +255,13 @@ An unsigned integer trace value.
 
 
 
-##### TraceValueInteger
+### TraceValueInteger
 
 An integer trace value.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>Integer</code> · default: `0`
 >
@@ -271,13 +271,13 @@ An integer trace value.
 
 
 
-##### TraceValueBoolean
+### TraceValueBoolean
 
 A boolean trace value.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>Boolean</code> · default: `false`
 >
@@ -287,13 +287,13 @@ A boolean trace value.
 
 
 
-##### TraceValueFloat
+### TraceValueFloat
 
 A floating-point trace value.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>Float</code> · default: `0`
 >
@@ -303,13 +303,13 @@ A floating-point trace value.
 
 
 
-##### TraceValueUTCDateTime
+### TraceValueUTCDateTime
 
 A UTC date-time trace value.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>UTCDateTime</code> · required
 >
@@ -319,13 +319,13 @@ A UTC date-time trace value.
 
 
 
-##### TraceValueDuration
+### TraceValueDuration
 
 A duration trace value in milliseconds.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>UnsignedInt</code> · default: `0`
 >
@@ -335,13 +335,13 @@ A duration trace value in milliseconds.
 
 
 
-##### TraceValueIpAddr
+### TraceValueIpAddr
 
 An IP address trace value.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>IpAddr</code> · required
 >
@@ -351,13 +351,13 @@ An IP address trace value.
 
 
 
-##### TraceValueList
+### TraceValueList
 
 A list of trace values.
 
 
 
-##### `value`
+#### `value`
 
 > Type: <code>List&lt;</code>[<code>TraceValue</code>](#tracevalue)<code>&gt;</code>
 >
@@ -367,20 +367,20 @@ A list of trace values.
 
 
 
-##### TraceValueEvent
+### TraceValueEvent
 
 A nested event trace value.
 
 
 
-##### `event`
+#### `event`
 
 > Type: [<code>EventType</code>](/docs/ref/events) · required
 >
 > Event type
 
 
-##### `value`
+#### `value`
 
 > Type: <code>List&lt;</code>[<code>TraceKeyValue</code>](#tracekeyvalue)<code>&gt;</code>
 >

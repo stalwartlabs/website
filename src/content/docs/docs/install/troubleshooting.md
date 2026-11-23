@@ -56,9 +56,9 @@ Two cases need a change of configuration rather than a new order:
 
 ### Certificate not issued
 
-The server retries a failed certificate order automatically, at growing intervals of up to six hours, so the certificate arrives without further action once the cause is fixed. [TLS certificates](/docs/domains/tls-certificates) describes how to start a new order at once instead.
+The server retries a failed certificate order automatically, at growing intervals of up to six hours, so the certificate arrives without further action once the cause is fixed. [Domain certificates](/docs/server/tls/domains) describes how to start a new order at once instead.
 
-With automatic DNS management, the server requests the certificate only once the DNS records are published, and Let's Encrypt validates the order through a temporary TXT record in the zone (the DNS-01 challenge), so port 443 and the CNAME records play no part. The certificate covers the domain and every name one level below it, such as `mail.example.com`. When the log shows no certificate order at all, the DNS update has not succeeded yet, and [Failures](/docs/domains/dns-records#failures) describes how to find its reason.
+With automatic DNS management, the server requests the certificate only once the DNS records are published, and Let's Encrypt validates the order through a temporary TXT record in the zone (the DNS-01 challenge), so port 443 and the CNAME records play no part. The certificate covers the domain and every name one level below it, such as `mail.example.com`. When the log shows no certificate order at all, the DNS update has not succeeded yet, and [Failures](/docs/server/dns/automatic#failures) describes how to find its reason.
 
 With manual DNS management, the certificate covers the names `mta-sts`, `autoconfig`, `autodiscover` and `ua-auto-config` under the default domain, and also the server hostname when it lies within the default domain. Let's Encrypt connects to each of these names on port 443 to confirm that it belongs to this server, and when one name fails this check, it issues no certificate at all. Every one of these names must therefore resolve to the server, which is why the tutorials create them as CNAME records pointing at the hostname before the restart, and why the zone file of Step 6 lists them. The other usual causes with manual DNS management are port 443 not reachable from the internet and a reverse proxy or load balancer that terminates TLS in front of the server. [Failed orders](/docs/server/tls/acme/configuration#failed-orders) describes the remaining causes.
 
@@ -72,7 +72,7 @@ With the *Log file* destination, the server writes daily files named `stalwart.l
 
 ## DNS records do not resolve
 
-Step 6 explains a second SPF record, an MX record that still points at a previous provider and records that have not propagated, for example on [Linux, macOS and FreeBSD](/docs/install/platform/linux#step-6-publish-the-dns-records). [DNS records](/docs/install/dns) describes each record.
+Step 6 explains a second SPF record, an MX record that still points at a previous provider and records that have not propagated, for example on [Linux, macOS and FreeBSD](/docs/install/platform/linux#step-6-publish-the-dns-records). [DNS records](/docs/server/dns/records) describes each record.
 
 ## Mail client cannot sign in or send
 

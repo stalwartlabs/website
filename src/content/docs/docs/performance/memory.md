@@ -31,17 +31,17 @@ The following worksheet adds up the maximum of each limit with every setting at 
 
 | Limit | 2 GiB host | 8 GiB host | 32 GiB host |
 |---|---|---|---|
-| Caches except large accounts, at their default sizes | 509 MiB | 509 MiB | 509 MiB |
+| Caches except large accounts, at their default sizes | 557 MiB | 557 MiB | 557 MiB |
 | Large-account email cache ([`messagesLarge`](/docs/ref/object/cache#messageslarge)) | <!-- default:Cache.messagesLarge -->512 MiB<!-- /default --> | <!-- default:Cache.messagesLarge -->512 MiB<!-- /default --> | <!-- default:Cache.messagesLarge -->512 MiB<!-- /default --> |
 | Large-account groupware cache ([`groupwareLarge`](/docs/ref/object/cache#groupwarelarge)) | <!-- default:Cache.groupwareLarge -->512 MiB<!-- /default --> | <!-- default:Cache.groupwareLarge -->512 MiB<!-- /default --> | <!-- default:Cache.groupwareLarge -->512 MiB<!-- /default --> |
 | RocksDB block cache ([`cacheSize`](/docs/ref/object/data-store#cachesize), one eighth of memory) | 256 MiB | 1024 MiB | 4096 MiB |
 | RocksDB write buffers ([`bufferSize`](/docs/ref/object/data-store#buffersize)) | <!-- default:DataStore.bufferSize -->128 MiB<!-- /default --> | <!-- default:DataStore.bufferSize -->128 MiB<!-- /default --> | <!-- default:DataStore.bufferSize -->128 MiB<!-- /default --> |
 | Memory budget ([`maxBufferedMemory`](/docs/ref/object/system-settings#maxbufferedmemory), one quarter of memory) | 512 MiB | 2048 MiB | 8192 MiB |
-| **Total of the limits at the defaults** | **2429 MiB** | **4733 MiB** | **13949 MiB** |
+| **Total of the limits at the defaults** | **2477 MiB** | **4781 MiB** | **13997 MiB** |
 
 On the 2 GiB host, the limits add up to more than the host's memory before connections and sessions are even counted. Whether this matters depends on the two large-account caches, which are filled only by accounts too large for the main caches. At the default [`messages`](/docs/ref/object/cache#messages) size, such an account holds about 5.6 million messages or more. On the groupware side, it has a calendar, address book or file tree too large for its cache, such as about 270000 events at the default [`events`](/docs/ref/object/cache#events) size.
 
-On a small host these caches normally stay empty, and the other limits then add up to 1405 MiB at the defaults. A small host that does hold such accounts needs lower [`messagesLarge`](/docs/ref/object/cache#messageslarge) and [`groupwareLarge`](/docs/ref/object/cache#groupwarelarge) values and an explicit `maxBufferedMemory`.
+On a small host these caches normally stay empty, and the other limits then add up to 1453 MiB at the defaults. A small host that does hold such accounts needs lower [`messagesLarge`](/docs/ref/object/cache#messageslarge) and [`groupwareLarge`](/docs/ref/object/cache#groupwarelarge) values and an explicit `maxBufferedMemory`.
 
 The limits are maximums, not resident memory. The caches fill only as accounts are used, and the memory budget is reserved only while messages are in transit. As an estimate of how close a busy server comes to the limits, a RocksDB node serving 500 accounts with 1.6 million messages settled at about 12 GiB of resident memory on a 64 GB host during six hours of mixed load. Most of it was the RocksDB block cache, which at one eighth of the memory is 8 GiB, while the message cache held only about 100 MiB. A node running the same load against PostgreSQL stayed at about 650 MiB, because PostgreSQL keeps its cache in its own processes. On both nodes, resident memory grew by less than one percent per hour over the six hours.
 

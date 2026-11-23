@@ -11,217 +11,217 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `parseLimitEvent`
+### `parseLimitEvent`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1
 >
 > Limits the maximum number of iCalendar items that can be parsed in a single request
 
 
-##### `parseLimitContact`
+### `parseLimitContact`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1
 >
 > Limits the maximum number of vCard items that can be parsed in a single request
 
 
-##### `parseLimitEmail`
+### `parseLimitEmail`
 
 > Type: <code>UnsignedInt</code> · default: `10` · min: 1
 >
 > Limits the maximum number of e-mail message that can be parsed in a single request
 
 
-##### `maxChangesResults`
+### `maxChangesResults`
 
 > Type: <code>UnsignedInt</code> · default: `5000` · min: 1
 >
 > Determines the maximum number of change objects that a Changes method can return
 
 
-##### `maxGetResults`
+### `maxGetResults`
 
 > Type: <code>UnsignedInt</code> · default: `500` · min: 1
 >
 > Determines the maximum number of objects that can be fetched in a single method call
 
 
-##### `maxQueryResults`
+### `maxQueryResults`
 
 > Type: <code>UnsignedInt</code> · default: `5000` · min: 1
 >
 > Sets the maximum number of results that a Query method can return
 
 
-##### `maxMethodCalls`
+### `maxMethodCalls`
 
 > Type: <code>UnsignedInt</code> · default: `16` · min: 1
 >
 > Limits the maximum number of method calls that can be included in a single request
 
 
-##### `maxConcurrentRequests`
+### `maxConcurrentRequests`
 
 > Type: <code>UnsignedInt?</code> · default: `4` · min: 1
 >
 > Maximum number of authenticated HTTP requests an account can have in progress at the same time, counted together across JMAP (including WebSocket and EventSource), WebDAV, CalDAV, CardDAV, Exchange, SCIM, OAuth and the management API. Accounts with the unlimitedRequests permission are exempt. The value is also advertised to JMAP clients in the session capabilities
 
 
-##### `maxRequestSize`
+### `maxRequestSize`
 
 > Type: <code>Size</code> · default: `10000000` · min: 1
 >
 > Defines the maximum size of a single request, in bytes, that the server will accept
 
 
-##### `maxSetObjects`
+### `maxSetObjects`
 
 > Type: <code>UnsignedInt</code> · default: `500` · min: 1
 >
 > Establishes the maximum number of objects that can be modified in a single method call
 
 
-##### `maxSnippetResults`
+### `maxSnippetResults`
 
 > Type: <code>UnsignedInt</code> · default: `100` · min: 1
 >
 > Maximum number of search snippets to return in a single request
 
 
-##### `maxConcurrentUploads`
+### `maxConcurrentUploads`
 
 > Type: <code>UnsignedInt?</code> · default: `4` · min: 1
 >
 > Restricts the number of concurrent file uploads a user can perform
 
 
-##### `maxUploadSize`
+### `maxUploadSize`
 
 > Type: <code>Size</code> · default: `50000000` · min: 1
 >
 > Defines the maximum file size for file uploads to the server
 
 
-##### `maxUploadCount`
+### `maxUploadCount`
 
 > Type: <code>UnsignedInt</code> · default: `1000` · min: 1
 >
 > Specifies the maximum number of files that a user can upload within a certain period
 
 
-##### `uploadQuota`
+### `uploadQuota`
 
 > Type: <code>UnsignedInt</code> · default: `50000000` · min: 1
 >
 > Defines the total size of files that a user can upload within a certain period
 
 
-##### `uploadTtl`
+### `uploadTtl`
 
 > Type: <code>Duration</code> · default: `3600000` · min: 1000
 >
 > Specifies the Time-To-Live (TTL) for each uploaded file, after which the file is deleted from temporary storage. Set a long duration to effectively keep uploads until they are referenced
 
 
-##### `eventSourceThrottle`
+### `eventSourceThrottle`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Specifies the minimum time between two event source notifications
 
 
-##### `pushAttemptWait`
+### `pushAttemptWait`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Time to wait between push attempts
 
 
-##### `maxPushAttempts`
+### `maxPushAttempts`
 
 > Type: <code>UnsignedInt</code> · default: `3` · min: 1
 >
 > Maximum number of push attempts before a notification is discarded
 
 
-##### `pushRetryWait`
+### `pushRetryWait`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Time to wait between retry attempts
 
 
-##### `pushThrottle`
+### `pushThrottle`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Time to wait before sending a new request to the push service
 
 
-##### `pushRequestTimeout`
+### `pushRequestTimeout`
 
 > Type: <code>Duration</code> · default: `10000`
 >
 > Time before a connection with a push service URL times out
 
 
-##### `pushVerifyTimeout`
+### `pushVerifyTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Time to wait for the push service to verify a subscription
 
 
-##### `pushShardsTotal`
+### `pushShardsTotal`
 
 > Type: <code>UnsignedInt</code> · default: `1` · min: 1
 >
 > Total number of shards for push notification processing across multiple nodes
 
 
-##### `websocketHeartbeat`
+### `websocketHeartbeat`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Time to wait before sending a new heartbeat to the WebSocket client
 
 
-##### `websocketThrottle`
+### `websocketThrottle`
 
 > Type: <code>Duration</code> · default: `1000`
 >
 > Amount of time to wait before sending a batch of notifications to a WS client
 
 
-##### `websocketTimeout`
+### `websocketTimeout`
 
 > Type: <code>Duration</code> · default: `600000`
 >
 > Time before an inactive WebSocket connection times out
 
 
-##### `maxSubscriptions`
+### `maxSubscriptions`
 
 > Type: <code>UnsignedInt?</code> · default: `15` · min: 1
 >
 > The default maximum number of push subscriptions a user can create
 
 
-##### `webPushKey`
+### `webPushKey`
 
 > Type: [<code>SecretTextOptional</code>](#secrettextoptional) · default: `{"@type":"None"}`
 >
 > ECDSA P-256 private key (PKCS#8 PEM) used to sign VAPID (RFC 8292) authentication tokens for Web Push.
 
 
-##### `webPushContact`
+### `webPushContact`
 
 > Type: <code>String?</code>
 >
 > Optional contact URI (a mailto: or https: address) included as the sub claim of VAPID tokens so that push services can reach the server operator. Leave empty to omit the claim.
 
 
-##### `maxPushSize`
+### `maxPushSize`
 
 > Type: <code>Size</code> · default: `4096` · min: 512
 >
@@ -341,13 +341,13 @@ An optional secret text value, or none.
 
 
 
-#### SecretTextValue
+### SecretTextValue
 
 A secret text value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>Text</code> · required · secret
 >
@@ -357,13 +357,13 @@ A secret text value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -373,13 +373,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >

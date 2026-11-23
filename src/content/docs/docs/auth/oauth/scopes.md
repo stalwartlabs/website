@@ -26,6 +26,8 @@ The server accepts the following scopes, each of which opens the services listed
 
 `openid` and `offline_access` are always allowed. In OAuth generally, `offline_access` asks for a refresh token. Stalwart does not need it, because every authorization code and device grant returns a refresh token anyway.
 
+The [Exchange protocols](/docs/email/exchange/) (MAPI over HTTP, EWS and ActiveSync) accept a token that carries any one of the `mail`, `contacts`, `calendars` or `files` scopes, because one Exchange session reaches mail, calendars and contacts together.
+
 The `files` scope is advertised in the server metadata (`scopes_supported`) only when a JMAP or WebDAV service is configured. The three Stalwart scopes are always advertised. On [OAuthClient](/docs/ref/object/o-auth-client) objects, scopes are written in short form, as `mail`, `contacts`, `calendars`, `files`, `security`, `settings` and `full`.
 
 ## Stalwart scopes
@@ -44,7 +46,7 @@ A scoped token cannot hand out more than it holds itself. An [app password](/doc
 
 ### Full access
 
-Full access never exceeds the account's permissions, but it reaches further than any other scope. A client holding it can create app passwords and API keys, change the password and revoke other grants, which lets it keep access after its own grant is revoked, and on an administrator's account it can administer the server. Because anyone can register a client dynamically or publish a metadata document, under any name, a sign-in link from such a client would be enough to ask an administrator for that access. The server therefore allows `full` only to clients an administrator has vouched for: an OAuthClient created by a superuser outside any tenant. Dynamically registered clients, clients identified by a metadata document and clients registered by a tenant administrator can request `security` and `settings`, but never `full`. Installed [applications](/docs/management/applications/) always receive full access without requesting it.
+Full access never exceeds the account's permissions, but it reaches further than any other scope. A client holding it can create app passwords and API keys, change the password and revoke other grants, which lets it keep access after its own grant is revoked, and on an administrator's account it can administer the server. The server therefore restricts `full`. An OAuthClient created by a superuser outside any tenant may receive it, because an administrator has vouched for it. A dynamically registered client may receive it too when it asked for it at registration, but anyone can register such a client under any name, so it is never verified and the user is asked for consent at every sign-in. An administrator who approves such a request hands the client the administration of the server. Clients identified by a metadata document and clients registered by a tenant administrator can request `security` and `settings`, but never `full`. Installed [applications](/docs/management/applications/) always receive full access without requesting it.
 
 ## Allowed scopes per client
 
@@ -55,7 +57,7 @@ Each client has a set of scopes it may request, and the set depends on the kind 
 - A client identified by a metadata document may request the service scopes in the document's `scope` member, or all four when the member is absent.
 - Installed applications have no restriction and always receive full access.
 
-For every client except installed applications, `full` is allowed only when the client is an OAuthClient created by a superuser outside any tenant. A dynamically registered client that names `full` in its registration has it removed from the registered scopes, and the registration response leaves it out.
+For every client except installed applications, `full` is allowed only for an OAuthClient created by a superuser outside any tenant, and for a dynamically registered client that named it in its registration. An OAuthClient of a tenant and a client identified by a metadata document never receive it.
 
 ## Permissions of scoped tokens
 
@@ -94,6 +96,6 @@ Every token response carries a `scope` member, and the response to an installed 
 
 ## Tokens from external identity providers
 
-A token issued by an external provider for an [OpenID Connect directory](/docs/auth/backend/oidc) is scoped by its `scope` or `scp` claim. Only the four service scope URNs and the three Stalwart scope URNs in that claim count, with the same meaning as above. The provider decides which clients may receive the Stalwart scopes; [OpenID Connect](/docs/auth/backend/oidc#access-granted) describes how to add them at the provider.
+A token issued by an external provider for an [OpenID Connect directory](/docs/auth/directories/oidc) is scoped by its `scope` or `scp` claim. Only the four service scope URNs and the three Stalwart scope URNs in that claim count, with the same meaning as above. The provider decides which clients may receive the Stalwart scopes; [OpenID Connect](/docs/auth/directories/oidc#access-granted) describes how to add them at the provider.
 
 Two kinds of token are handled differently. A token whose client claim identifies the WebUI is unscoped. A token that carries none of these scopes is handled according to the directory's `unscopedTokens` setting, and such a token is refused while the setting is left at <!-- default:Directory.Oidc.unscopedTokens -->`reject`<!-- /default -->.

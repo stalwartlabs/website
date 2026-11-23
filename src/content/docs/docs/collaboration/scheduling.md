@@ -9,7 +9,7 @@ Stalwart offers scheduling to two kinds of client. For JMAP for Calendars client
 
 Both rest on two protocols from the iCalendar family. The iCalendar Transport-Independent Interoperability Protocol (iTIP, [RFC 5546](https://www.rfc-editor.org/rfc/rfc5546)) defines how scheduling messages are structured and processed in the iCalendar format. It does so through a set of methods, such as `REQUEST`, `REPLY` and `CANCEL`, exchanged between organisers and attendees. iTIP does not say how the messages travel. The iCalendar Message-Based Interoperability Protocol (iMIP, [RFC 6047](https://www.rfc-editor.org/rfc/rfc6047)) fills that gap by carrying iTIP messages over email, which makes scheduling possible between systems that do not implement CalDAV.
 
-Stalwart uses iMIP whenever a recipient cannot be reached through CalDAV, as with an external attendee. It then delivers the scheduling message as an email with an attached `.ics` file.
+Stalwart uses iMIP whenever a recipient cannot be reached through CalDAV, as with an external attendee. It then delivers the scheduling message as an email with an attached `.ics` file. Rooms and equipment are booked by inviting them like any attendee, as described in [Resources](/docs/collaboration/resources).
 
 ## Enabling scheduling
 

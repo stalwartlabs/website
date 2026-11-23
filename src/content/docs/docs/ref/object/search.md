@@ -11,140 +11,140 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `indexBatchSize`
+### `indexBatchSize`
 
 > Type: <code>UnsignedInt</code> · default: `100` · min: 1
 >
 > Number of items to process in each batch during indexing operations
 
 
-##### `defaultLanguage`
+### `defaultLanguage`
 
 > Type: [<code>Locale</code>](/docs/ref/enum/locale) · default: `"en-US"`
 >
 > Default language to use when language detection is not possible
 
 
-##### `supportedLanguages`
+### `supportedLanguages`
 
 > Type: <code>Set&lt;</code>[<code>Locale</code>](/docs/ref/enum/locale)<code>&gt;</code> · default: `{"en-US":true}`
 >
 > List of languages to enable for full-text search
 
 
-##### `indexCalendar`
+### `indexCalendar`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable full-text search indexing for calendar data
 
 
-##### `indexCalendarFields`
+### `indexCalendarFields`
 
 > Type: <code>Set&lt;</code>[<code>SearchCalendarField</code>](#searchcalendarfield)<code>&gt;</code> · default: `{"attendee":true,"description":true,"location":true,"owner":true,"title":true}`
 >
 > List of calendar fields to index
 
 
-##### `indexContacts`
+### `indexContacts`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable full-text search indexing for contacts data
 
 
-##### `indexContactFields`
+### `indexContactFields`
 
 > Type: <code>Set&lt;</code>[<code>SearchContactField</code>](#searchcontactfield)<code>&gt;</code> · default: `{"address":true,"email":true,"kind":true,"member":true,"name":true,"nickname":true,"note":true,"onlineService":true,"organization":true,"phone":true}`
 >
 > List of contact fields to index
 
 
-##### `indexEmail`
+### `indexEmail`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable full-text search indexing for email content and metadata
 
 
-##### `indexEmailFields`
+### `indexEmailFields`
 
 > Type: <code>Set&lt;</code>[<code>SearchEmailField</code>](#searchemailfield)<code>&gt;</code> · default: `{"attachment":true,"bcc":true,"body":true,"cc":true,"from":true,"subject":true,"to":true}`
 >
 > List of email fields to index
 
 
-##### `indexTelemetry`
+### `indexTelemetry`
 
 > Type: <code>Boolean</code> · [enterprise](/docs/server/enterprise) · default: `true`
 >
 > Enable full-text search indexing for tracing data
 
 
-##### `maxConcurrentIndexTasks`
+### `maxConcurrentIndexTasks`
 
 > Type: <code>UnsignedInt</code> · default: `5` · min: 1
 >
 > Maximum number of indexing tasks that run at the same time
 
 
-##### `indexFiles`
+### `indexFiles`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Enable full-text search indexing for file storage content (file names are always searchable)
 
 
-##### `maxExtractDocumentSize`
+### `maxExtractDocumentSize`
 
 > Type: <code>Size</code> · default: `67108864` · min: 1
 >
 > Maximum size in bytes of a document (file or email attachment) from which text is extracted for indexing
 
 
-##### `maxExtractTextSize`
+### `maxExtractTextSize`
 
 > Type: <code>Size</code> · default: `4194304` · min: 1
 >
 > Maximum amount of text in bytes extracted from a single document for indexing
 
 
-##### `maxExtractDecompressedSize`
+### `maxExtractDecompressedSize`
 
 > Type: <code>Size</code> · default: `268435456` · min: 1
 >
 > Maximum number of bytes decompressed while extracting text from a single document
 
 
-##### `maxExtractPartSize`
+### `maxExtractPartSize`
 
 > Type: <code>Size</code> · default: `67108864` · min: 1
 >
 > Maximum decompressed size in bytes of a single part (XML part, EPUB chapter or PDF stream) inside a document
 
 
-##### `maxExtractParts`
+### `maxExtractParts`
 
 > Type: <code>UnsignedInt</code> · default: `10000` · min: 1
 >
 > Maximum number of parts (XML parts, slides, sheets or chapters) read from a single document
 
 
-##### `maxExtractArchiveEntries`
+### `maxExtractArchiveEntries`
 
 > Type: <code>UnsignedInt</code> · default: `10000` · min: 1
 >
 > Maximum number of ZIP entries accepted in an Office, OpenDocument or EPUB file
 
 
-##### `maxExtractPdfObjects`
+### `maxExtractPdfObjects`
 
 > Type: <code>UnsignedInt</code> · default: `1048576` · min: 1
 >
 > Maximum number of objects in a PDF cross-reference table
 
 
-##### `maxExtractRtfDepth`
+### `maxExtractRtfDepth`
 
 > Type: <code>UnsignedInt</code> · default: `256` · min: 1
 >

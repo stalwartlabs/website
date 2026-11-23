@@ -15,7 +15,7 @@ There is no need to hurry this step. Running the new deployment behind the proxy
 
 Before anything is removed, confirm that nothing still depends on the source:
 
-- The mapping file, or the mapping store, has an entry pointing to the new deployment for every account, and `GET /mappings?identifier=<account>` on the proxy's [management API](/docs/migration/proxy/management/api) reports `"routed_to_default": false` for each of them.
+- The mapping file, or the mapping store, has an entry pointing to the new deployment for every account, and `GET /api/v1/mappings/lookup?identifier=<account>` on the proxy's [management API](/docs/cluster/proxy/management/api) reports `"routed_to_default": false` for each of them.
 - The relay to the source has stopped: the new deployment's delivery log shows no more messages sent through the `source` route, because every recipient is now local.
 - The source's own logs show no more client sign-ins.
 - A last catch-up import and export has run for every account after the last account moved, so that mail delivered on the source to moved accounts has been copied.

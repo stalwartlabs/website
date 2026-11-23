@@ -18,182 +18,182 @@ Directory is a **multi-variant** object: each instance has an `@type` discrimina
 LDAP Directory
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this directory
 
 
-##### `url`
+#### `url`
 
 > Type: <code>Uri</code> · default: `"ldap://localhost:389"`
 >
 > URL of the LDAP server
 
 
-##### `urlFailover`
+#### `urlFailover`
 
 > Type: <code>Set&lt;Uri&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > URLs of backup LDAP servers, tried in order when the primary server is unreachable
 
 
-##### `timeout`
+#### `timeout`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Timeout for establishing a connection to the LDAP server and for each LDAP operation
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the server
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the remote server
 
 
-##### `baseDn`
+#### `baseDn`
 
 > Type: <code>String</code> · required
 >
 > The base distinguished name (DN) from where searches should begin
 
 
-##### `bindDn`
+#### `bindDn`
 
 > Type: <code>String?</code>
 >
 > The distinguished name of the account that the server will bind as to connect to the LDAP directory
 
 
-##### `bindSecret`
+#### `bindSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > The password or secret for the bind DN account
 
 
-##### `bindAuthentication`
+#### `bindAuthentication`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether to use bind authentication. When enabled, the server will use the filterLogin to search for the user account and then attempt to bind as that account using the provided password. When disabled, the server will use the bind DN and secret to connect to the LDAP server and obtain the secret from the account entry using the attrSecret attribute.
 
 
-##### `filterLogin`
+#### `filterLogin`
 
 > Type: <code>String</code> · default: `"(&(objectClass=inetOrgPerson)(mail=?))"`
 >
 > Searches for user accounts by e-mail address during authentication
 
 
-##### `filterRecipient`
+#### `filterRecipient`
 
 > Type: <code>String</code> · default: `"(|(&(objectClass=inetOrgPerson)(|(mail=?)(mailAlias=?)))(&(objectClass=groupOfNames)(|(mail=?)(mailAlias=?))))"`
 >
 > Searches for users or groups matching a recipient e-mail address or alias
 
 
-##### `filterMemberOf`
+#### `filterMemberOf`
 
 > Type: <code>String?</code> · default: `"(&(objectClass=groupOfNames)(member=?))"`
 >
 > Searches for groups that an account is member of. Use when the group membership is not provided in the account entry. The ? in the filter will be replaced with the account DN.
 
 
-##### `attrClass`
+#### `attrClass`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"objectClass":true}`
 >
 > LDAP attribute for the user's account type, if missing defaults to individual.
 
 
-##### `attrDescription`
+#### `attrDescription`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"description":true}`
 >
 > LDAP attributes used to store the user's description
 
 
-##### `attrEmail`
+#### `attrEmail`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"mail":true}`
 >
 > LDAP attribute for the user's primary email address
 
 
-##### `attrEmailAlias`
+#### `attrEmailAlias`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"mailAlias":true}`
 >
 > LDAP attribute for the user's email alias(es)
 
 
-##### `attrMemberOf`
+#### `attrMemberOf`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"memberOf":true}`
 >
 > LDAP attributes for the groups that a user belongs to. Used when filterMemberOf is not configured or when the group membership is also provided in the account entry.
 
 
-##### `attrSecret`
+#### `attrSecret`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"userPassword":true}`
 >
 > LDAP attribute for the user's password hash. This setting is required when binding as a service user. When using bind authentication, configure the secret-changed attribute instead.
 
 
-##### `attrSecretChanged`
+#### `attrSecretChanged`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"pwdChangeTime":true}`
 >
 > LDAP attribute that provides a password change hash or a timestamp indicating when the password was last changed. When using bind authentication, this attribute is used to determine when to invalidate OAuth tokens.
 
 
-##### `groupClass`
+#### `groupClass`
 
 > Type: <code>String</code> · default: `"groupOfNames"`
 >
 > LDAP object class used to identify group entries
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt</code> · default: `10` · max: 8192
 >
 > Maximum number of connections that can be maintained simultaneously in the connection pool
 
 
-##### `poolTimeoutCreate`
+#### `poolTimeoutCreate`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Maximum amount of time that the connection pool will wait for a new connection to be created
 
 
-##### `poolTimeoutRecycle`
+#### `poolTimeoutRecycle`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Maximum amount of time that the connection pool manager will wait for a connection to be recycled
 
 
-##### `poolTimeoutWait`
+#### `poolTimeoutWait`
 
 > Type: <code>Duration</code> · default: `30000`
 >
 > Maximum amount of time that the connection pool will wait for a connection to become available
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
@@ -206,77 +206,77 @@ LDAP Directory
 SQL Database
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this directory
 
 
-##### `store`
+#### `store`
 
 > Type: [<code>SqlAuthStore</code>](#sqlauthstore) · default: `{"@type":"Default"}`
 >
 > Storage backend where accounts and groups are stored
 
 
-##### `columnEmail`
+#### `columnEmail`
 
 > Type: <code>String</code> · default: `"name"`
 >
 > Column holding the account's primary e-mail address. When the column is missing from the result or does not hold an address, the login name is used as the address at sign-in, and recipient lookups find no aliases or groups.
 
 
-##### `columnSecret`
+#### `columnSecret`
 
 > Type: <code>String</code> · default: `"secret"`
 >
 > Column name for the account password.
 
 
-##### `columnClass`
+#### `columnClass`
 
 > Type: <code>String?</code> · default: `"type"`
 >
 > Column name for account type
 
 
-##### `columnDescription`
+#### `columnDescription`
 
 > Type: <code>String?</code> · default: `"description"`
 >
 > Column name for account full name or description
 
 
-##### `queryLogin`
+#### `queryLogin`
 
 > Type: <code>String</code> · default: `"SELECT name, secret, description, type FROM accounts WHERE name = $1 AND active = true"`
 >
 > Query to obtain the account details by login e-mail address.
 
 
-##### `queryRecipient`
+#### `queryRecipient`
 
 > Type: <code>String</code> · default: `"SELECT name, secret, description, type FROM accounts WHERE name = $1 AND active = true"`
 >
 > Query to obtain the account details by recipient e-mail address or alias.
 
 
-##### `queryMemberOf`
+#### `queryMemberOf`
 
 > Type: <code>String?</code> · default: `"SELECT member_of FROM group_members WHERE name = $1"`
 >
 > Query to obtain the groups an account is member of.
 
 
-##### `queryEmailAliases`
+#### `queryEmailAliases`
 
 > Type: <code>String?</code> · default: `"SELECT address FROM emails WHERE name = $1"`
 >
 > Query to obtain the e-mail aliases of an account.
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
@@ -289,126 +289,126 @@ SQL Database
 OpenID Connect
 
 
-##### `description`
+#### `description`
 
 > Type: <code>String</code> · required
 >
 > Short description of this directory
 
 
-##### `issuerUrl`
+#### `issuerUrl`
 
 > Type: <code>Uri</code> · required
 >
 > The issuer URL of the OpenID Connect provider (e.g. https://sso.example.com/realms/myrealm). It is compared exactly with the issuer reported by the provider, so enter it exactly as the provider reports it, including any trailing slash. Endpoints are discovered from /.well-known/oauth-authorization-server first and then from /.well-known/openid-configuration. For Microsoft Entra ID, use the tenant-specific issuer.
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the OpenID Connect provider
 
 
-##### `claimUsername`
+#### `claimUsername`
 
 > Type: <code>String</code> · default: `"preferred_username"`
 >
 > The claim name used to retrieve the user's login name from the token or user info response. Common values are preferred_username, email, or sub depending on the provider's configuration. If the claim value is not an email address and usernameDomain is set, the domain will be appended automatically (e.g. john becomes john@example.com). If the claim value already contains an @, it is used as-is. If the claim value is not an email address and no usernameDomain is configured, Stalwart will fall back to the email claim. If neither yields a valid email address, authentication will be rejected.
 
 
-##### `usernameDomain`
+#### `usernameDomain`
 
 > Type: <code>String?</code>
 >
 > The domain name to append to the username when the value of claimUsername does not contain an @ symbol (e.g. setting this to example.com will turn john into john@example.com). If not set, Stalwart will fall back to the email claim when the username claim does not contain a valid email address.
 
 
-##### `claimName`
+#### `claimName`
 
 > Type: <code>String?</code>
 >
 > The claim name used to retrieve the user's display name from the token or user info response. Common values are name or display_name. If not set, the display name will not be populated. When it is set and the access token does not carry the claim, every login calls the provider's user info endpoint to fetch it, so leave it unset unless the provider includes it in access tokens or the extra request is acceptable.
 
 
-##### `claimGroups`
+#### `claimGroups`
 
 > Type: <code>String?</code>
 >
 > The claim name used to retrieve the user's group memberships from the token or user info response. Common values are groups or roles depending on the provider's configuration. If not set, group information will not be populated. Note that some providers omit group claims from the token to keep its size small and only return them via the user info endpoint. When it is set and the access token does not carry the claim, every login calls the user info endpoint to fetch it.
 
 
-##### `memberTenantId`
+#### `memberTenantId`
 
 > Type: <code>Id&lt;</code>[<code>Tenant</code>](/docs/ref/object/tenant)<code>&gt;?</code> · [enterprise](/docs/server/enterprise)
 >
 > Identifier for the tenant this directory belongs to
 
 
-##### `acceptedAudiences`
+#### `acceptedAudiences`
 
 > Type: <code>Set&lt;String&gt;</code>
 >
 > Additional values accepted in the token's aud claim besides this server's resource identifiers. Use it for the audience the identity provider puts in access tokens, for example the client id of the web interface, an API identifier, or a project id.
 
 
-##### `opaqueTokenValidation`
+#### `opaqueTokenValidation`
 
 > Type: [<code>OidcOpaqueTokenValidation</code>](#oidcopaquetokenvalidation) · default: `"none"`
 >
 > How access tokens that are not JWTs are validated. Disabled rejects them. User info calls the provider's UserInfo endpoint, which cannot check the token's audience or scopes, so any token the provider issued to any application is accepted, with the access set by the tokens without scopes option. Introspection calls the provider's RFC 7662 introspection endpoint, checks audience and scopes, and requires client credentials. Only one method is used per token.
 
 
-##### `introspectionClientId`
+#### `introspectionClientId`
 
 > Type: <code>String?</code>
 >
 > Client id used to authenticate to the introspection endpoint
 
 
-##### `introspectionClientSecret`
+#### `introspectionClientSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Client secret used to authenticate to the introspection endpoint
 
 
-##### `introspectionAuthMethod`
+#### `introspectionAuthMethod`
 
 > Type: [<code>OidcIntrospectionAuth</code>](#oidcintrospectionauth) · default: `"clientSecretBasic"`
 >
 > How the server authenticates to the introspection endpoint
 
 
-##### `unscopedTokens`
+#### `unscopedTokens`
 
 > Type: [<code>OidcUnscopedTokenPolicy</code>](#oidcunscopedtokenpolicy) · default: `"reject"`
 >
 > How access tokens that carry none of the interoperable mail, contacts, calendars or files scopes are handled. Tokens issued to this server's web interface always have full access. Reject follows the OAuth profile for open public clients. Interoperable services grants access to mail, contacts, calendars and files, which is enough for mail clients when the provider cannot issue these scopes. Full access also grants management permissions to any such token and should only be used together with a strict audience check.
 
 
-##### `skipAudienceValidation`
+#### `skipAudienceValidation`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Accept access tokens whose aud claim is missing or matches none of this server's resource identifiers or accepted audiences. Tokens issued to any application at the provider will then be accepted.
 
 
-##### `allowIdTokenClaims`
+#### `allowIdTokenClaims`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Accept JWT access tokens that carry ID token claims such as nonce or at_hash. Needed for providers whose access tokens are copies of the ID token. When enabled, an ID token can be presented as an access token.
 
 
-##### `lenientIssuerMatch`
+#### `lenientIssuerMatch`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Ignore a trailing slash difference between the configured issuer URL and the issuer reported by the provider and found in tokens
 
 
-##### `trustedProvider`
+#### `trustedProvider`
 
 > Type: <code>Boolean</code> · [enterprise](/docs/server/enterprise) · default: `false`
 >
@@ -659,13 +659,13 @@ An optional secret value, or none.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -675,13 +675,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -691,13 +691,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >
@@ -720,97 +720,97 @@ Defines the SQL database used to store account and group information for SQL dir
 
 
 
-#### PostgreSqlStore
+### PostgreSqlStore
 
 PostgreSQL data store.
 
 
 
-##### `connectTimeout`
+#### `connectTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Maximum time to wait for a connection to the database server to be established
 
 
-##### `responseTimeout`
+#### `responseTimeout`
 
 > Type: <code>Duration?</code> · default: `120000`
 >
 > Maximum time to wait for the database server to start answering a request before the connection is closed and the request fails. When unset, requests wait indefinitely.
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolRecyclingMethod`
+#### `poolRecyclingMethod`
 
 > Type: [<code>PostgreSqlRecyclingMethod</code>](#postgresqlrecyclingmethod) · default: `"fast"`
 >
 > Method to use when recycling connections in the pool
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>PostgreSqlSettings</code>](#postgresqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -820,48 +820,48 @@ PostgreSQL data store.
 
 
 
-##### PostgreSqlSettings
+### PostgreSqlSettings
 
 PostgreSQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `5432` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Password to connect to the store
 
 
-##### `options`
+#### `options`
 
 > Type: <code>String?</code>
 >
@@ -871,90 +871,90 @@ PostgreSQL connection settings.
 
 
 
-#### MySqlStore
+### MySqlStore
 
 MySQL data store.
 
 
 
-##### `idleTimeout`
+#### `idleTimeout`
 
 > Type: <code>Duration?</code> · default: `15000`
 >
 > Time an idle connection may stay open before the server closes it (sets the MySQL wait_timeout session variable)
 
 
-##### `useTls`
+#### `useTls`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Use TLS to connect to the store
 
 
-##### `allowInvalidCerts`
+#### `allowInvalidCerts`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
 
 
-##### `maxAllowedPacket`
+#### `maxAllowedPacket`
 
 > Type: <code>UnsignedInt?</code> · max: 1073741824 · min: 1024
 >
 > Maximum size of a packet in bytes
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >
 > Maximum number of connections to the store. When unset, 4 per CPU core, between 16 and 32.
 
 
-##### `poolMinConnections`
+#### `poolMinConnections`
 
 > Type: <code>UnsignedInt?</code> · default: `5` · max: 8192 · min: 1
 >
 > Minimum number of connections to the store
 
 
-##### `readReplicas`
+#### `readReplicas`
 
 > Type: <code>List&lt;</code>[<code>MySqlSettings</code>](#mysqlsettings)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
 >
 > List of read replicas for the store
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
@@ -964,41 +964,41 @@ MySQL data store.
 
 
 
-##### MySqlSettings
+### MySqlSettings
 
 MySQL connection settings.
 
 
 
-##### `host`
+#### `host`
 
 > Type: <code>String</code> · required
 >
 > Hostname of the database server
 
 
-##### `port`
+#### `port`
 
 > Type: <code>UnsignedInt</code> · default: `3306` · max: 65535 · min: 1
 >
 > Port of the database server
 
 
-##### `database`
+#### `database`
 
 > Type: <code>String</code> · default: `"stalwart"`
 >
 > Name of the database
 
 
-##### `authUsername`
+#### `authUsername`
 
 > Type: <code>String?</code> · default: `"stalwart"`
 >
 > Username to connect to the store
 
 
-##### `authSecret`
+#### `authSecret`
 
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
@@ -1008,27 +1008,27 @@ MySQL connection settings.
 
 
 
-#### SqliteStore
+### SqliteStore
 
 SQLite embedded data store.
 
 
 
-##### `path`
+#### `path`
 
 > Type: <code>String</code> · required
 >
 > Path to the SQLite database file, created if missing. When a directory is given, the database is stored in it as stalwart.db
 
 
-##### `poolWorkers`
+#### `poolWorkers`
 
 > Type: <code>UnsignedInt?</code> · max: 64 · min: 1
 >
 > Number of worker threads to use for the store, defaults to the number of cores
 
 
-##### `poolMaxConnections`
+#### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
 >

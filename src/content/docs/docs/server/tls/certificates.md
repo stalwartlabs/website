@@ -49,7 +49,7 @@ A request for a name without a matching certificate also logs a `tls.certificate
 
 In most deployments the default needs no configuration. Because the certificate for the server hostname becomes the default when `defaultCertificateId` is not set, an ACME certificate that covers the hostname is presented to clients that send no name, and to clients that request an unknown name. Set `defaultCertificateId` only when another certificate must take that role, or when no certificate covers the hostname.
 
-Clients reject the self-signed certificate, and every certificate that does not cover the name they connected to. A server reached under several names therefore needs certificates that cover all of them. [TLS certificates](/docs/domains/tls-certificates) lists the names an ACME certificate covers.
+Clients reject the self-signed certificate, and every certificate that does not cover the name they connected to. A server reached under several names therefore needs certificates that cover all of them. [Domain certificates](/docs/server/tls/domains) lists the names an ACME certificate covers.
 
 ## Renewal and expiry
 

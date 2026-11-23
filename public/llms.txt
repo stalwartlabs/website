@@ -1,6 +1,6 @@
 # Stalwart
 
-> Stalwart is an open-source mail and collaboration server written in Rust. A single binary implements JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, and WebDAV, covering email, calendaring, contacts, and file storage. It is designed to run from a single-node personal deployment up to a clustered multi-node installation.
+> Stalwart is an open-source mail and collaboration server written in Rust. A single binary implements JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV, and the Microsoft Exchange protocols (MAPI over HTTP, EWS, ActiveSync), covering email, calendaring, contacts, and file storage. It is designed to run from a single-node personal deployment up to a clustered multi-node installation.
 
 This file indexes the official Stalwart documentation at https://stalw.art/docs. The documentation is the source of truth for configuration keys, protocol support, deployment topologies, and administration. The server source code lives in a separate repository at https://github.com/stalwartlabs.
 
@@ -18,22 +18,32 @@ The documentation is versioned; links below point at the current release line. O
 - [Setup wizard](https://stalw.art/docs/install/setup-wizard): reference for every field and error of the setup wizard.
 - [Choose a storage backend](https://stalw.art/docs/install/store): the four stores and how to choose their backends.
 - [Choose a directory](https://stalw.art/docs/install/directory): internal vs. external authentication directories.
-- [DNS records](https://stalw.art/docs/install/dns): records required for SPF, DKIM, DMARC, MTA-STS, autoconfig and more.
 - [Troubleshooting installation](https://stalw.art/docs/install/troubleshooting): installation problems by symptom.
 - [Setting up clients](https://stalw.art/docs/server/clients): client settings, DAV and JMAP URLs, and automatic discovery.
 - [Upgrading](https://stalw.art/docs/install/upgrade): upgrading between Stalwart 1.x releases.
 
 ## Email and collaboration
 
-- [Email store overview](https://stalw.art/docs/email/): JMAP/IMAP/POP3 mail storage model.
+- [Email overview](https://stalw.art/docs/email/): mail access protocols (JMAP, IMAP, POP3, Exchange) compared, listeners and settings.
+- [Mailboxes, messages and flags](https://stalw.art/docs/email/mail-model): shared mail data model, UIDs, threads, deletion semantics.
+- [JMAP overview](https://stalw.art/docs/email/jmap/): JMAP Core and Mail endpoints, push, WebSockets.
+- [JMAP for Mail](https://stalw.art/docs/email/jmap/mail): mail capabilities, identities, sending, delayed send, vacation response.
+- [JMAP capabilities](https://stalw.art/docs/email/jmap/capabilities): advertised capabilities and their limits.
+- [IMAP](https://stalw.art/docs/email/imap): capabilities, authentication, namespaces, synchronisation, IDLE, limits.
+- [POP3](https://stalw.art/docs/email/pop3): inbox-only access, UIDL, deletion semantics, authentication.
+- [Microsoft Exchange](https://stalw.art/docs/email/exchange/): MAPI over HTTP, EWS and ActiveSync for Outlook, Apple and mobile clients.
+- [Domains](https://stalw.art/docs/email/domains): managing hosted domains.
+- [Addresses, aliases and catch-all](https://stalw.art/docs/email/addresses/): recipient resolution, aliases, sub-addressing, catch-all, mailing lists and masked email.
 - [Collaboration overview](https://stalw.art/docs/collaboration/): calendars, contacts, file storage, sharing.
 - [Calendaring (CalDAV)](https://stalw.art/docs/collaboration/calendar): calendar scheduling and CalDAV support.
 - [Contacts (CardDAV)](https://stalw.art/docs/collaboration/contact): address book and CardDAV support.
 - [File storage (WebDAV)](https://stalw.art/docs/collaboration/file-storage): file storage and WebDAV.
+- [WebDAV overview](https://stalw.art/docs/collaboration/webdav/): CalDAV, CardDAV, and WebDAV endpoints.
 - [Sharing](https://stalw.art/docs/collaboration/sharing): access control across calendars, address books and files.
 - [Scheduling](https://stalw.art/docs/collaboration/scheduling): iTIP/iMIP calendar scheduling.
 - [Notifications](https://stalw.art/docs/collaboration/notifications): push and email notifications.
-- [Free/busy and availability](https://stalw.art/docs/collaboration/availability): free/busy queries over JMAP and CalDAV.
+- [Free/busy and availability](https://stalw.art/docs/collaboration/availability): free/busy queries over JMAP and CalDAV, working hours and CalDAV calendar availability.
+- [Resources](https://stalw.art/docs/collaboration/resources): room and equipment accounts, automatic and manual booking, delegates.
 
 ## MTA (SMTP)
 
@@ -43,9 +53,11 @@ The documentation is versioned; links below point at the current release line. O
 - [Filtering overview](https://stalw.art/docs/mta/filter/): Sieve, milter, MTA-hooks, and spam filtering.
 - [Sender authentication](https://stalw.art/docs/mta/authentication/): SPF, DKIM, DKIM2, DMARC, ARC and reverse DNS checks.
 - [DKIM](https://stalw.art/docs/mta/authentication/dkim/) and [DKIM2](https://stalw.art/docs/mta/authentication/dkim/dkim2): signing and verification.
+- [DKIM key rotation](https://stalw.art/docs/mta/authentication/dkim/rotation): rotating DKIM keys.
 - [Reports](https://stalw.art/docs/mta/reports/): DMARC, TLS, and DSN reporting.
 - [Transport security](https://stalw.art/docs/mta/transport-security/): DANE, MTA-STS, and TLS reporting.
-- [Queue management](https://stalw.art/docs/mta/management): operating the outbound queue.
+- [Queue management](https://stalw.art/docs/mta/outbound/queue/management): inspecting, rescheduling and cancelling queued messages, pausing the queue.
+- [Report management](https://stalw.art/docs/mta/reports/management): received and pending DMARC, TLS and ARF reports.
 
 ## Spam filter
 
@@ -67,23 +79,13 @@ The documentation is versioned; links below point at the current release line. O
 - [AI models in Sieve](https://stalw.art/docs/sieve/llm): the `llm_prompt` function.
 - [Examples](https://stalw.art/docs/sieve/examples).
 
-## HTTP, JMAP and WebDAV
-
-- [HTTP overview](https://stalw.art/docs/http/): the HTTP service and endpoints.
-- [JMAP overview](https://stalw.art/docs/http/jmap/): JMAP Core and Mail endpoints, push, WebSockets.
-- [JMAP capabilities](https://stalw.art/docs/http/jmap/capabilities): advertised capabilities and their limits.
-- [WebDAV overview](https://stalw.art/docs/http/webdav/): CalDAV, CardDAV, and WebDAV endpoints.
-- [Access control](https://stalw.art/docs/http/access-control): HTTP access control lists.
-- [HTTP server](https://stalw.art/docs/http/settings): response headers, forwarded IPs, HSTS, CORS and request rate limits.
-- [Form submission](https://stalw.art/docs/http/form-submission): contact-form / webhook email submission.
-
 ## Authentication and authorization
 
 - [Auth overview](https://stalw.art/docs/auth/): identity model.
 - [Authentication overview](https://stalw.art/docs/auth/authentication/): passwords, app passwords, API keys, 2FA.
 - [OAuth and OpenID Connect](https://stalw.art/docs/auth/oauth/): the built-in authorization server: clients, scopes, consent, tokens and OpenID Connect.
 - [Authorization overview](https://stalw.art/docs/auth/authorization/): roles, permissions, quotas, tenants.
-- [Directory backends](https://stalw.art/docs/auth/backend/): SQL, LDAP, OIDC and internal directory.
+- [Directory backends](https://stalw.art/docs/auth/directories/): SQL, LDAP, OIDC and internal directory.
 - [Accounts](https://stalw.art/docs/auth/accounts/): user and group accounts.
 - [SCIM provisioning](https://stalw.art/docs/auth/scim/): SCIM 2.0 account lifecycle from an external identity provider.
 
@@ -98,14 +100,23 @@ The documentation is versioned; links below point at the current release line. O
 - [In-memory store](https://stalw.art/docs/storage/in-memory): rate-limit counters, greylisting entries, locks and short-lived tokens; Stalwart Keep or Redis for clusters.
 - [Cache swapping](https://stalw.art/docs/storage/cache-swap): persisted account cache snapshots.
 - [Data retention](https://stalw.art/docs/storage/maintenance): purging deleted and expired data and reclaiming disk space.
+- [Recovering deleted items](https://stalw.art/docs/storage/deleted-items): restoring expunged messages and other items from the deleted-item archive.
+- [Database migration](https://stalw.art/docs/storage/migration): moving a server to another data store backend with export and import.
 - [Backends overview](https://stalw.art/docs/storage/backends/): RocksDB, FoundationDB, SQL, S3, and others.
 
 ## Server
 
 - [General settings](https://stalw.art/docs/server/general): top-level server configuration.
 - [Listeners](https://stalw.art/docs/server/listener): network listeners for each protocol.
+- [HTTP overview](https://stalw.art/docs/server/http/): the HTTP service and endpoints.
+- [HTTP server](https://stalw.art/docs/server/http/settings): response headers, forwarded IPs, HSTS, CORS and request rate limits.
+- [Access control](https://stalw.art/docs/server/http/access-control): HTTP access control lists.
+- [Form submission](https://stalw.art/docs/server/http/form-submission): contact-form / webhook email submission.
 - [TLS overview](https://stalw.art/docs/server/tls/): certificates, ACME, and TLS configuration.
+- [Domain certificates](https://stalw.art/docs/server/tls/domains): ACME and manual certificates.
 - [DNS overview](https://stalw.art/docs/server/dns/): DNS resolver and provider integration.
+- [DNS records](https://stalw.art/docs/server/dns/records): every record a mail domain needs, in the form Stalwart generates: SPF, DKIM, DMARC, MTA-STS, autoconfig and more.
+- [Automatic DNS records](https://stalw.art/docs/server/dns/automatic): per-domain DNS records.
 - [AI models](https://stalw.art/docs/server/ai-models): configuring LLM providers used by the server.
 - [Autoconfig](https://stalw.art/docs/server/autoconfig): autoconfig/autodiscover for mail clients.
 - [Auto-ban](https://stalw.art/docs/server/auto-ban): automatic IP banning.
@@ -120,18 +131,15 @@ The documentation is versioned; links below point at the current release line. O
 - [Bootstrap mode](https://stalw.art/docs/configuration/bootstrap-mode): first-run bootstrap.
 - [Recovery mode](https://stalw.art/docs/configuration/recovery-mode): recovering from a broken configuration.
 - [Declarative deployments](https://stalw.art/docs/configuration/declarative-deployments): configuration-as-code deployments.
-- [Variables](https://stalw.art/docs/configuration/variables): template variables.
+- [Variables](https://stalw.art/docs/configuration/expressions/variables): template variables.
 - [Environment variables](https://stalw.art/docs/configuration/environment-variables): supported environment variables.
 - [Expressions](https://stalw.art/docs/configuration/expressions/): expression language used throughout the configuration.
 - [Object encoding](https://stalw.art/docs/configuration/object-encoding): how configuration values are encoded as JSON (lists, sets, durations, sizes).
 
-## Domains and encryption
+## Encryption
 
-- [Domains overview](https://stalw.art/docs/domains/): managing hosted domains.
-- [DNS records](https://stalw.art/docs/domains/dns-records): per-domain DNS records.
-- [TLS certificates](https://stalw.art/docs/domains/tls-certificates): ACME and manual certificates.
-- [DKIM rotation](https://stalw.art/docs/domains/dkim-rotation): rotating DKIM keys.
 - [Encryption overview](https://stalw.art/docs/encryption/): at-rest encryption for mail.
+- [Blob encryption](https://stalw.art/docs/encryption/blob-store): encrypting the blob store with server-held keys, key rotation and re-encoding.
 - [PGP](https://stalw.art/docs/encryption/pgp) and [S/MIME](https://stalw.art/docs/encryption/smime): per-user encryption.
 - [Managing encryption](https://stalw.art/docs/encryption/manage).
 
@@ -146,6 +154,7 @@ The documentation is versioned; links below point at the current release line. O
 - [Keep testing](https://stalw.art/docs/cluster/keep/testing): test levels and running the Jepsen suite.
 - [Orchestration overview](https://stalw.art/docs/cluster/orchestration/): Kubernetes and Docker Swarm.
 - [Deployment overview](https://stalw.art/docs/cluster/deployment/): sizing and storage.
+- [Proxy](https://stalw.art/docs/cluster/proxy/): per-account routing proxy for pinning accounts to cluster nodes and for zero-downtime migrations, with a web interface and management API ([web interface](https://stalw.art/docs/cluster/proxy/management/web-interface), [management API](https://stalw.art/docs/cluster/proxy/management/api), [security](https://stalw.art/docs/cluster/proxy/management/security)).
 
 ## Management and telemetry
 
@@ -153,7 +162,7 @@ The documentation is versioned; links below point at the current release line. O
 - [CLI overview](https://stalw.art/docs/management/cli/): the `stalwart-cli` command-line tool (describe, get, query, create, update, delete, apply, snapshot) and its [interactive console](https://stalw.art/docs/management/cli/console).
 - [Web UI overview](https://stalw.art/docs/management/webui/): the admin web interface.
 - [Tasks & Actions](https://stalw.art/docs/management/tasks-actions/): operational actions and background tasks, with [Actions](https://stalw.art/docs/management/tasks-actions/actions) and [Tasks](https://stalw.art/docs/management/tasks-actions/tasks).
-- [Backup and restore](https://stalw.art/docs/management/maintenance/backup), [Recovering deleted items](https://stalw.art/docs/management/maintenance/deleted-items), [Database console](https://stalw.art/docs/management/maintenance/database) and [Database migration](https://stalw.art/docs/management/maintenance/migration) (moving to another data store backend).
+- [Backup and restore](https://stalw.art/docs/management/backup): what to back up for each store, procedures per deployment and testing a restore.
 - [Applications](https://stalw.art/docs/management/applications/): web applications served by Stalwart, including the WebUI, and how their bundles are installed and updated.
 - [Troubleshooting](https://stalw.art/docs/management/troubleshoot): diagnostic procedures.
 - [Telemetry overview](https://stalw.art/docs/telemetry/): metrics, traces, events.
@@ -170,7 +179,7 @@ The documentation is versioned; links below point at the current release line. O
 - [Migration overview](https://stalw.art/docs/migration/): moving a populated mail system onto Stalwart with the migration proxy and Vandelay.
 - [Migration guide](https://stalw.art/docs/migration/guide/): side-by-side, account-by-account migration from a self-hosted server.
 - [Migrating from hosted services](https://stalw.art/docs/migration/guide/hosted): Google Workspace and Microsoft 365.
-- [Migration proxy](https://stalw.art/docs/migration/proxy/): routing connections between the old and new servers.
+- [Proxy](https://stalw.art/docs/cluster/proxy/): routing connections between the old and new servers during a migration.
 - [Vandelay](https://stalw.art/docs/migration/import-export/): import and export of mailboxes, calendars and contacts.
 
 ## FAQ
@@ -187,9 +196,10 @@ The documentation is versioned; links below point at the current release line. O
 
 ## Optional
 
-- [HTTP API](https://stalw.art/docs/http/api): HTTP API reference.
+- [HTTP API](https://stalw.art/docs/server/http/api): HTTP API reference.
 - [Compiling from source](https://stalw.art/docs/development/compile): building Stalwart from source.
 - [Database internals](https://stalw.art/docs/development/database): on-disk data layout.
+- [Database console](https://stalw.art/docs/development/database-console): the low-level console for reading and changing data store keys.
 - [Supported RFCs](https://stalw.art/docs/development/rfcs): RFC compliance matrix.
 - [URN reference](https://stalw.art/docs/development/urn): internal URN scheme.
 - [Blog](https://stalw.art/blog): release announcements and articles.

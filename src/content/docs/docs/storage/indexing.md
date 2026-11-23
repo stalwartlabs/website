@@ -54,7 +54,7 @@ stalwart-cli update IndexQueueStatus <id> --field status='{"@type":"Running"}'
 
 ## Rebuilding the index
 
-Some changes leave the index out of step with the data, and the index then has to be rebuilt. This is the case after the search store has been changed, and after the indexed fields have been changed. It is also the case after data has been imported with the [database migration](/docs/management/maintenance/migration) tool, because its export does not include the search index.
+Some changes leave the index out of step with the data, and the index then has to be rebuilt. This is the case after the search store has been changed, and after the indexed fields have been changed. It is also the case after data has been imported with the [database migration](/docs/storage/migration) tool, because its export does not include the search index.
 
 A rebuild queues every item again, at a rate of at most 10,000 items per second for each rebuild task. Existing index entries are overwritten as the items are indexed.
 

@@ -11,42 +11,42 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `name`
+### `name`
 
 > Type: <code>String</code> · read-only
 >
 > Short identifier for the schedule
 
 
-##### `description`
+### `description`
 
 > Type: <code>String?</code>
 >
 > A short description of the schedule, which can be used to identify it in the list of schedules
 
 
-##### `expiry`
+### `expiry`
 
 > Type: [<code>MtaDeliveryExpiration</code>](#mtadeliveryexpiration) · required
 >
 > Whether to expire messages after a number of delivery attempts or after certain time (TTL)
 
 
-##### `notify`
+### `notify`
 
 > Type: [<code>MtaDeliveryScheduleIntervalsOrDefault</code>](#mtadeliveryscheduleintervalsordefault) · default: `{"@type":"Default"}`
 >
 > List of delayed delivery DSN notification intervals
 
 
-##### `queueId`
+### `queueId`
 
 > Type: <code>Id&lt;</code>[<code>MtaVirtualQueue</code>](/docs/ref/object/mta-virtual-queue)<code>&gt;</code> · required
 >
 > The name of the virtual queue to use for this schedule
 
 
-##### `retry`
+### `retry`
 
 > Type: [<code>MtaDeliveryScheduleIntervalsOrDefault</code>](#mtadeliveryscheduleintervalsordefault) · default: `{"@type":"Default"}`
 >
@@ -297,13 +297,13 @@ Defines the message expiration policy for undelivered messages.
 
 
 
-#### MtaDeliveryExpirationTtl
+### MtaDeliveryExpirationTtl
 
 Defines a time-to-live based message expiration policy.
 
 
 
-##### `expire`
+#### `expire`
 
 > Type: <code>Duration</code> · default: `259200000`
 >
@@ -313,13 +313,13 @@ Defines a time-to-live based message expiration policy.
 
 
 
-#### MtaDeliveryExpirationAttempts
+### MtaDeliveryExpirationAttempts
 
 Defines a delivery-attempts based message expiration policy.
 
 
 
-##### `maxAttempts`
+#### `maxAttempts`
 
 > Type: <code>UnsignedInt</code> · default: `5` · min: 1
 >
@@ -340,13 +340,13 @@ Defines whether to use the default delivery schedule intervals or specify custom
 
 
 
-#### MtaDeliveryScheduleIntervals
+### MtaDeliveryScheduleIntervals
 
 Defines a custom list of delivery retry or notification intervals.
 
 
 
-##### `intervals`
+#### `intervals`
 
 > Type: <code>List&lt;</code>[<code>MtaDeliveryScheduleInterval</code>](#mtadeliveryscheduleinterval)<code>&gt;</code> · min items: 1
 >
@@ -356,13 +356,13 @@ Defines a custom list of delivery retry or notification intervals.
 
 
 
-##### MtaDeliveryScheduleInterval
+### MtaDeliveryScheduleInterval
 
 Defines a single time interval entry used in a delivery schedule.
 
 
 
-##### `duration`
+#### `duration`
 
 > Type: <code>Duration</code> · default: `3600000`
 >

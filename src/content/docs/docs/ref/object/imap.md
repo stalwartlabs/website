@@ -11,84 +11,84 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `allowPlainTextAuth`
+### `allowPlainTextAuth`
 
 > Type: <code>Boolean</code> · default: `false`
 >
 > Whether to allow plain text authentication on unencrypted connections
 
 
-##### `maxAuthFailures`
+### `maxAuthFailures`
 
 > Type: <code>UnsignedInt</code> · default: `3` · min: 1
 >
 > Number of authentication attempts a user can make before being disconnected by the server
 
 
-##### `maxConcurrentConnections`
+### `maxConcurrentConnections`
 
 > Type: <code>UnsignedInt?</code> · default: `16` · min: 1
 >
 > Maximum number of concurrent authenticated IMAP connections per account
 
 
-##### `rateLimit`
+### `rateLimit`
 
 > Type: [<code>Rate</code>](#rate)<code>?</code> · default: `{"count":2000,"period":60000}`
 >
 > Maximum number of requests an account may issue within the rate period (applies to IMAP, POP3 and ManageSieve)
 
 
-##### `maxRequestSize`
+### `maxRequestSize`
 
 > Type: <code>Size</code> · default: `52428800`
 >
 > Maximum size of an IMAP request that the server will accept
 
 
-##### `anonymousTimeout`
+### `anonymousTimeout`
 
 > Type: <code>Duration</code> · default: `60000`
 >
 > Time an unauthenticated session can stay inactive before being ended by the server
 
 
-##### `authenticatedTimeout`
+### `authenticatedTimeout`
 
 > Type: <code>Duration</code> · default: `1800000`
 >
 > Time an authenticated session can remain idle before the server terminates it
 
 
-##### `idleTimeout`
+### `idleTimeout`
 
 > Type: <code>Duration</code> · default: `1800000`
 >
 > Time a connection can stay idle in the IMAP IDLE state before the server breaks the connection
 
 
-##### `maxMessagesPerCommand`
+### `maxMessagesPerCommand`
 
 > Type: <code>UnsignedInt</code> · default: `1000000` · min: 1000
 >
 > Maximum number of messages processed by a single FETCH, SEARCH, STORE, MOVE or UID EXPUNGE command, announced to clients through the MESSAGELIMIT capability. Lowering this truncates results for clients that do not implement RFC 9738
 
 
-##### `minUidBatchSize`
+### `minUidBatchSize`
 
 > Type: <code>UnsignedInt</code> · default: `500` · min: 1 · max: 500
 >
 > Smallest batch size a client may ask for in a UIDBATCHES command; smaller requests are rejected with a TOOFEW response code. Cannot exceed 500, which is the batch size every server is required to support
 
 
-##### `maxUidBatches`
+### `maxUidBatches`
 
 > Type: <code>UnsignedInt</code> · default: `10000` · min: 1
 >
 > Maximum number of UID ranges returned by a single UIDBATCHES command; wider requests are rejected with a TOOMANY response code
 
 
-##### `maxMessagesPerSave`
+### `maxMessagesPerSave`
 
 > Type: <code>UnsignedInt</code> · default: `1000000` · min: 1000
 >
@@ -201,14 +201,14 @@ Defines a rate limit as a count over a time period.
 
 
 
-##### `count`
+#### `count`
 
 > Type: <code>UnsignedInt</code> · default: `0` · min: 1 · max: 1000000
 >
 > Count
 
 
-##### `period`
+#### `period`
 
 > Type: <code>Duration</code> · default: `0` · min: 1
 >

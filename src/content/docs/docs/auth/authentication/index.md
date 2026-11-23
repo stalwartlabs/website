@@ -21,9 +21,9 @@ The server accepts five kinds of credential on the protocols, which fall into tw
 | [OAuth access token](/docs/auth/oauth/tokens) | Bearer token | HTTP; `OAUTHBEARER` and `XOAUTH2` on the mail protocols |
 | Access token of an external identity provider | Bearer token | HTTP; `OAUTHBEARER` and `XOAUTH2` on the mail protocols |
 
-Where the account lives decides who checks the password. In most cases the server verifies passwords and app passwords itself. The exception is an [LDAP directory](/docs/auth/backend/ldap) in bind mode, which verifies the passwords of its own accounts. For an account of an LDAP or [SQL directory](/docs/auth/backend/sql) in comparison mode, the directory returns a hash and the server compares the password with it.
+Where the account lives decides who checks the password. In most cases the server verifies passwords and app passwords itself. The exception is an [LDAP directory](/docs/auth/directories/ldap) in bind mode, which verifies the passwords of its own accounts. For an account of an LDAP or [SQL directory](/docs/auth/directories/sql) in comparison mode, the directory returns a hash and the server compares the password with it.
 
-Access tokens of an external provider are accepted only for domains served by an [OpenID Connect directory](/docs/auth/backend/oidc). [SCIM](/docs/auth/scim/) provisioning requests need no special treatment, because they authenticate like any other HTTP request.
+Access tokens of an external provider are accepted only for domains served by an [OpenID Connect directory](/docs/auth/directories/oidc). [SCIM](/docs/auth/scim/) provisioning requests need no special treatment, because they authenticate like any other HTTP request.
 
 Two permissions apply to sign-ins. The first is `authenticate`, which every credential requires, so disabling it suspends all sign-ins of an account at once ([Managing accounts](/docs/auth/accounts/manage#suspend-an-account)). The second is `authenticateWithAlias`, which lets a user sign in with an alias address of the account as well as with its primary address. The default User role includes it.
 
@@ -76,7 +76,7 @@ The settings that apply to every sign-in are kept on one object, the [Authentica
 - The default limits on app passwords, API keys and passkeys.
 - The default roles assigned to users, groups, tenant administrators and administrators ([Roles](/docs/auth/authorization/roles)).
 
-In the Enterprise edition, a domain can name its own directory, which then takes precedence over the default ([Directories](/docs/auth/backend/)).
+In the Enterprise edition, a domain can name its own directory, which then takes precedence over the default ([Directories](/docs/auth/directories/)).
 
 When accounts are owned by an external system, the server learns about them in one of two ways: through the directory, or through SCIM. [Provisioning models](/docs/auth/scim/provisioning) compares the two.
 

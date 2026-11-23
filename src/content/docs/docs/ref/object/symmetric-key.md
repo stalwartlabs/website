@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `description`
+### `description`
 
 > Type: <code>String</code> · required
 >
 > Description of the key
 
 
-##### `cipher`
+### `cipher`
 
 > Type: [<code>SymmetricCipher</code>](#symmetriccipher) · read-only · default: `"aes256Gcm"`
 >
 > Encryption algorithm, which cannot be changed after the key is created
 
 
-##### `key`
+### `key`
 
 > Type: [<code>SecretKey</code>](#secretkey) · read-only
 >
 > Base64-encoded 256-bit key (for example, generated with `openssl rand -base64 32`), which cannot be changed after the key is created
 
 
-##### `fingerprint`
+### `fingerprint`
 
 > Type: <code>String</code> · server-set
 >
@@ -263,13 +263,13 @@ A secret value provided directly, from an environment variable, or from a file.
 
 
 
-#### SecretKeyValue
+### SecretKeyValue
 
 A secret value provided directly.
 
 
 
-##### `secret`
+#### `secret`
 
 > Type: <code>String</code> · required · secret
 >
@@ -279,13 +279,13 @@ A secret value provided directly.
 
 
 
-#### SecretKeyEnvironmentVariable
+### SecretKeyEnvironmentVariable
 
 A secret value read from an environment variable.
 
 
 
-##### `variableName`
+#### `variableName`
 
 > Type: <code>String</code> · required
 >
@@ -295,13 +295,13 @@ A secret value read from an environment variable.
 
 
 
-#### SecretKeyFile
+### SecretKeyFile
 
 A secret value read from a file.
 
 
 
-##### `filePath`
+#### `filePath`
 
 > Type: <code>String</code> · required
 >

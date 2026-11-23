@@ -36,7 +36,7 @@ App passwords and API keys appear in the same list, but they cannot be set throu
 
 [`memberGroupIds`](/docs/ref/object/account#membergroupids) is the set of [groups](/docs/auth/accounts/group) the user belongs to. Membership gives the user access to the group's mailboxes and to everything shared with the group.
 
-Mailing lists are a separate concept, and they are not configured on the account. A [mailing list](/docs/email/management/mailing-lists) is an address that expands to a list of recipients, while a group is an account with its own mailbox.
+Mailing lists are a separate concept, and they are not configured on the account. A [mailing list](/docs/email/addresses/mailing-lists) is an address that expands to a list of recipients, while a group is an account with its own mailbox.
 
 ## Roles and permissions
 

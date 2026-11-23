@@ -15,7 +15,7 @@ Stalwart includes an ACME client. Certificates are therefore obtained and renewe
 Three objects take part in automatic certificate management:
 
 - An [AcmeProvider](/docs/ref/object/acme-provider) holds the account at one certificate authority: the directory URL, the contact address and the challenge type. When automatic certificates are selected in the setup wizard, the wizard creates a provider for Let's Encrypt. [Configuration](/docs/server/tls/acme/configuration) describes the provider's settings.
-- Each [Domain](/docs/ref/object/domain) decides whether its own certificate is managed automatically. Setting its [`certificateManagement`](/docs/ref/object/domain#certificatemanagement) to `Automatic`, with an `acmeProviderId`, enables ACME for the domain. `Manual` leaves the certificate to the administrator. [TLS certificates](/docs/domains/tls-certificates) describes the per-domain settings.
+- Each [Domain](/docs/ref/object/domain) decides whether its own certificate is managed automatically. Setting its [`certificateManagement`](/docs/ref/object/domain#certificatemanagement) to `Automatic`, with an `acmeProviderId`, enables ACME for the domain. `Manual` leaves the certificate to the administrator. [Domain certificates](/docs/server/tls/domains) describes the per-domain settings.
 - The certificate that the server obtains is stored as a [Certificate](/docs/ref/object/certificate) object. From then on it is used like any other certificate, as described in [Certificates](/docs/server/tls/certificates).
 
 ## Renewal

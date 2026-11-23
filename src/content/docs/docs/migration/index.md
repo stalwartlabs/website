@@ -14,7 +14,7 @@ Stalwart provides one tool for each problem. The migration proxy keeps clients c
 
 ## Migration proxy
 
-The [migration proxy](/docs/migration/proxy/) is a multi-protocol mail proxy that sits in front of both the existing server and the new Stalwart deployment. It accepts IMAP, POP3, ManageSieve, SMTP submission and HTTP connections on the public hostname, so users keep the same hostname and ports during the migration.
+The [migration proxy](/docs/cluster/proxy/) is a multi-protocol mail proxy that sits in front of both the existing server and the new Stalwart deployment. It accepts IMAP, POP3, ManageSieve, SMTP submission and HTTP connections on the public hostname, so users keep the same hostname and ports during the migration.
 
 For each connection, the proxy identifies the account from the credentials the client presents, then forwards the session to the server that currently holds that account. Inbound SMTP on port 25 carries no login, so the proxy cannot tell which account it belongs to; that traffic is passed to one server.
 
@@ -74,4 +74,4 @@ In short, `stalwart-migrate` suits small and medium deployments that can hold a 
 
 ## Other operations
 
-Moving a Stalwart server from one storage backend to another, for example from RocksDB to PostgreSQL, is a different operation that uses neither tool. It is described under [Database migration](/docs/management/maintenance/migration).
+Moving a Stalwart server from one storage backend to another, for example from RocksDB to PostgreSQL, is a different operation that uses neither tool. It is described under [Database migration](/docs/storage/migration).

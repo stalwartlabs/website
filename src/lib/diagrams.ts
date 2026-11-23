@@ -35,6 +35,8 @@ import ComplianceRolesDiagram from "../components/ComplianceRolesDiagram.astro";
 import LiCaptureDiagram from "../components/LiCaptureDiagram.astro";
 import LiHandoverDiagram from "../components/LiHandoverDiagram.astro";
 import LiRolesDiagram from "../components/LiRolesDiagram.astro";
+import ResourceBookingDiagram from "../components/ResourceBookingDiagram.astro";
+import MailRulesDiagram from "../components/MailRulesDiagram.astro";
 
 export const diagrams: Record<string, any> = {
   architecture: ArchitectureDiagram,
@@ -71,4 +73,6 @@ export const diagrams: Record<string, any> = {
   "li-capture": LiCaptureDiagram,
   "li-handover": LiHandoverDiagram,
   "li-roles": LiRolesDiagram,
+  "resource-booking": ResourceBookingDiagram,
+  "mail-rules": MailRulesDiagram,
 };

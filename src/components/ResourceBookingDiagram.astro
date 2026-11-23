@@ -1,0 +1,259 @@
+---
+import Icon from "./Icon.astro";
+
+const resources = [
+  { icon: "door-open", name: "Room 4.01", sub: "capacity 12" },
+  { icon: "projector", name: "Projector", sub: "equipment" },
+];
+
+const slots = [
+  { time: "09:00", label: "free" },
+  { time: "10:00", label: "Design review", booked: true },
+  { time: "11:00", label: "free" },
+];
+---
+<div class="dg" role="img" aria-label="Resource booking: an organiser invites a room, Room 4.01 with capacity 12, and a projector to a meeting. Each resource answers in one of two ways: auto-booking accepts the invitation when the slot is free and declines it on a conflict, or a delegate who manages the resource calendar approves or declines it. The booked slot, Design review at 10:00, appears on the resource calendar.">
+  <span class="dg-caption">Invite the room, the room answers</span>
+  <div class="node">
+    <span class="ic"><Icon name="user-round" size={18} /></span>
+    <div><strong>Organiser</strong><span>meeting invitation</span></div>
+  </div>
+  <div class="link">
+    <span class="arrow"><Icon name="arrow-down" size={14} /></span>
+    <span class="chip">REQUEST</span>
+  </div>
+  <div class="pair">
+    {resources.map((r) => (
+      <div class="node is-brand">
+        <span class="ic"><Icon name={r.icon} size={18} /></span>
+        <div><strong>{r.name}</strong><span>{r.sub}</span></div>
+      </div>
+    ))}
+  </div>
+  <div class="link">
+    <span class="arrow"><Icon name="arrow-down" size={14} /></span>
+  </div>
+  <div class="pair">
+    <div class="mode">
+      <div class="head">
+        <span class="ic"><Icon name="zap" size={18} /></span>
+        <div><strong>Auto-booking</strong><span>answers at once</span></div>
+      </div>
+      <ul>
+        <li class="is-yes"><Icon name="check" size={13} />free: accept</li>
+        <li class="is-no"><Icon name="x" size={13} />conflict: decline</li>
+      </ul>
+    </div>
+    <div class="mode">
+      <div class="head">
+        <span class="ic"><Icon name="user-round-check" size={18} /></span>
+        <div><strong>Delegate approval</strong><span>resource manager</span></div>
+      </div>
+      <ul>
+        <li class="is-wait"><Icon name="hourglass" size={13} />pending</li>
+        <li class="is-yes"><Icon name="check" size={13} />approve or decline</li>
+      </ul>
+    </div>
+  </div>
+  <div class="link">
+    <span class="arrow"><Icon name="arrow-down" size={14} /></span>
+    <span class="chip">booked</span>
+  </div>
+  <div class="cal">
+    <div class="cal-head">
+      <Icon name="calendar-check" size={15} />
+      <span>Room 4.01 calendar</span>
+    </div>
+    <ol>
+      {slots.map((s) => (
+        <li class:list={{ "is-booked": s.booked }}>
+          <span class="t">{s.time}</span>
+          <span class="slot">{s.label}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  .dg {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .dg-caption {
+    margin-bottom: 6px;
+  }
+  .node,
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .node,
+  .mode,
+  .cal {
+    padding: 16px;
+    border-radius: var(--r-lg);
+    background: var(--tile);
+    box-shadow: var(--shadow-tile);
+  }
+  .node div,
+  .head div {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 680;
+    line-height: 1.3;
+  }
+  .node div span,
+  .head div span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    line-height: 1.45;
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--rose);
+    color: var(--brand-text);
+  }
+  .is-brand {
+    background: var(--rose);
+    box-shadow: none;
+  }
+  .is-brand .ic {
+    background: var(--brand);
+    color: #fff;
+  }
+  .link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 2px 0;
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--tile);
+    color: var(--brand-text);
+    box-shadow: var(--shadow-tile);
+  }
+  .chip {
+    padding: 2px 10px;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--on-ink);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .mode {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+  ul,
+  ol {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mode li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--canvas);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.6;
+  }
+  .mode li :global(svg) {
+    flex: none;
+  }
+  .mode li.is-yes :global(svg) {
+    color: var(--brand-text);
+  }
+  .mode li.is-no :global(svg),
+  .mode li.is-wait :global(svg) {
+    color: var(--dim);
+  }
+  .cal {
+    display: grid;
+    gap: 10px;
+  }
+  .cal-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--brand-text);
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-weight: 650;
+  }
+  .cal-head span {
+    color: var(--text);
+  }
+  .cal li {
+    display: grid;
+    grid-template-columns: 3.5em minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.6;
+  }
+  .t {
+    color: var(--dim);
+  }
+  .slot {
+    padding: 4px 10px;
+    border-radius: 10px;
+    border: 1px dashed var(--hairline);
+    color: var(--dim);
+  }
+  .is-booked .slot {
+    border: 0;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+  }
+  @container (max-width: 480px) {
+    .node,
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .node,
+    .mode {
+      padding: 14px;
+    }
+  }
+</style>

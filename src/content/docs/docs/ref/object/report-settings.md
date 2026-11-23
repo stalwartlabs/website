@@ -11,28 +11,28 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `inboundReportAddresses`
+### `inboundReportAddresses`
 
 > Type: <code>Set&lt;String&gt;</code> · default: `{"postmaster@*":true}`
 >
 > List of addresses (which may include wildcards) from which reports will be intercepted and analyzed
 
 
-##### `inboundReportForwarding`
+### `inboundReportForwarding`
 
 > Type: <code>Boolean</code> · default: `true`
 >
 > Whether reports should be forwarded to their final recipient after analysis
 
 
-##### `outboundReportDomain`
+### `outboundReportDomain`
 
 > Type: <code>DomainName?</code>
 >
 > Domain name used by default in the sender address and organization name of DSNs and outbound reports, available in expressions as `system('report_domain')`. If left empty, the default domain is used.
 
 
-##### `outboundReportSubmitter`
+### `outboundReportSubmitter`
 
 > Type: [<code>Expression</code>](#expression) · default: `{"else":"system('hostname')"}`
 >
@@ -41,7 +41,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Available variables: [`MtaRcptDomainVariable`](/docs/ref/expression/variable/mta-rcpt-domain-variable).
 
 
-##### `maxInboundReportSize`
+### `maxInboundReportSize`
 
 > Type: <code>Size</code> · default: `26214400` · min: 1024
 >
@@ -156,14 +156,14 @@ A conditional expression with match rules and a default value.
 
 
 
-##### `match`
+#### `match`
 
 > Type: <code>List&lt;</code>[<code>ExpressionMatch</code>](#expressionmatch)<code>&gt;</code>
 >
 > List of conditions and their corresponding results
 
 
-##### `else`
+#### `else`
 
 > Type: <code>String</code> · required
 >
@@ -173,20 +173,20 @@ A conditional expression with match rules and a default value.
 
 
 
-#### ExpressionMatch
+### ExpressionMatch
 
 A single condition-result pair in an expression.
 
 
 
-##### `if`
+#### `if`
 
 > Type: <code>String</code> · required
 >
 > If condition
 
 
-##### `then`
+#### `then`
 
 > Type: <code>String</code> · required
 >

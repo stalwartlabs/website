@@ -11,35 +11,35 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 ## Fields
 
 
-##### `index`
+### `index`
 
 > Type: [<code>IndexType</code>](#indextype) · server-set
 >
 > Search index the queue belongs to
 
 
-##### `partition`
+### `partition`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Account or telemetry bucket the queued documents belong to
 
 
-##### `queuedUpdates`
+### `queuedUpdates`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Number of documents awaiting indexing
 
 
-##### `queuedDeletions`
+### `queuedDeletions`
 
 > Type: <code>UnsignedInt</code> · server-set · default: `0`
 >
 > Number of documents awaiting deletion from the index
 
 
-##### `status`
+### `status`
 
 > Type: [<code>IndexStatus</code>](#indexstatus) · default: `{"@type":"Running"}`
 >
@@ -194,20 +194,20 @@ Processing state of a search index queue.
 
 
 
-#### IndexStatusFailed
+### IndexStatusFailed
 
 Details of the last failed indexing attempt.
 
 
 
-##### `reason`
+#### `reason`
 
 > Type: <code>Text</code> · required
 >
 > Error reported by the last indexing attempt
 
 
-##### `nextRetry`
+#### `nextRetry`
 
 > Type: <code>UTCDateTime</code> · required
 >
