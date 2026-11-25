@@ -56,7 +56,7 @@ The following methods are available:
 
 Saving a script takes two steps. The script text is uploaded as a blob, and its `blobId` is then passed to `SieveScript/set`.
 
-The errors mirror those of ManageSieve. A script that does not compile is refused with an `invalidScript` error, or `tooLarge` when it exceeds `maxScriptSize`. Creating a script beyond `maxScripts` fails with `overQuota` and `There are too many sieve scripts, please delete some before adding a new one.`
+The errors mirror those of ManageSieve. A script that does not compile, or that requires an extension the server does not support, is refused with an `invalidSieve` error (`tooLarge` when it exceeds `maxScriptSize`). Creating a script beyond `maxScripts` fails with `overQuota` and `There are too many sieve scripts, please delete some before adding a new one.`
 
 The active script is protected against deletion. Until another script is activated or the script is deactivated, an attempt to destroy it fails with `sieveIsActive` and the description `Deactivate Sieve script before deletion.`
 
