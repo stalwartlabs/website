@@ -16,7 +16,7 @@ Each calendar collection becomes a JMAP calendar, and its iCalendar objects are 
 2. It reads the current user's principal (`current-user-principal`) and lists its calendar home.
 3. It queries `/.well-known/caldav` on the server and repeats the two previous steps from where it leads.
 
-Redirects are followed at most five times, and the credentials are not sent to another host that a redirect leads to. When no calendar is found, the run stops with `no DAV collections found under --url "<url>"` and exit code 1.
+Redirects are followed at most five times, and the credentials are not sent to another host that a redirect leads to. When no calendar is found, the run stops with `no DAV collections found under --url "<url>"; check the URL and that the account has access` and exit code 1. When one of the discovery requests failed temporarily instead (a `5xx` answer other than `501`, a timeout, a reset or throttling that outlasted the retries), the run stops with that failure and exit code 2, because the collections may exist.
 
 The form of `--url` also decides the scope. Naming a single calendar imports only that calendar. Naming the calendar home is the most reliable form for servers whose discovery is incomplete.
 
@@ -34,13 +34,15 @@ The importer carries the following data:
 | Events (`VEVENT`) | Converted to JSCalendar, with their UID. A recurring event and its modified occurrences form one resource and are carried together |
 | Tasks (`VTODO`) and journal entries (`VJOURNAL`) | Stored as calendar entries |
 
-Entries without a UID are skipped. An iCalendar resource that cannot be parsed is skipped with a warning, and counted towards the partial failure exit code. The rest of the calendar is still imported.
+Entries without a UID are skipped. An iCalendar resource that cannot be parsed is skipped with a warning, and counted towards the partial failure exit code. The rest of the calendar is still imported. An entry that the server lists in two calendars is kept in the first, and skipped in the other with a warning that names both. When the kept copy is later deleted on the source, the other is imported in the same run.
 
 ## Change detection
 
 On each run, the importer compares each calendar's resources and their ETags with the archive. New resources are read, resources whose ETag changed are read again, and resources that disappeared are removed. A dry run has no comparison to make, and reports every resource as new.
 
 The archive records the server and the principal, so a run against another account is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection). CalDAV, CardDAV and WebDAV sources do not conflict with each other.
+
+`--replace-source` removes the other recorded CalDAV sources of the archive, with their entries, before the import, for an account whose server moved and whose old copy is no longer wanted. `--allow-source-change` instead keeps both.
 
 ## Throughput
 

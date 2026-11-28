@@ -12,9 +12,13 @@ This backs up the contents of individual accounts, not the server. A backup of a
 
 An archive is a single file, which is easy to copy, compress, encrypt or upload to object storage. Its integrity can be checked with SQLite's own tools. Message bodies, Sieve scripts and file contents are stored once, identified by a hash of their content, so an account with duplicated messages or attachments takes less space than the sum of its parts. [`vandelay inspect`](/docs/migration/import-export/usage#inspecting-an-archive) shows what an archive contains, without network access.
 
+A backup must stay readable by the Vandelay that restores it. Vandelay upgrades an archive in an older, compatible format in place when an import or export opens it. An archive written by Vandelay 1.x cannot be opened by later releases and is refused with `import into a new archive`, so a 1.x backup is restored with a 1.x release, or replaced by a new import. An archive written by a newer Vandelay is refused with `upgrade vandelay`. The [Usage](/docs/migration/import-export/usage#archive-file) page gives the full messages.
+
 ## Scheduled imports
 
 A backup is taken by running the importer that fits the account's server. A repeated import into the same archive reads only what changed since the previous run, and removes from the archive what was deleted on the source. Running the same command on a schedule therefore maintains an incremental backup.
+
+An import removes only what it saw disappear. When part of the source could not be read completely, such as a WebDAV directory that failed to list or a Maildir folder with unreadable entries, the archive keeps the objects of that part, with a warning, and the next complete run removes them. With a folder filter, an IMAP or Maildir import removes only folders that the filter selects and that disappeared from the source, so narrowing the filter of a scheduled backup does not drop folders already in the archive.
 
 Two importers are exceptions. The Takeout importer does not remove what disappeared from the export. The Graph importer does not refresh items already in the archive, so a scheduled Graph backup misses later changes to them, such as read state or edited events.
 
@@ -53,16 +57,16 @@ vandelay export \
   /backups/alice.sqlite
 ```
 
-The export does not change objects that already exist on the target. A message present on the target keeps its folders and flags, and an event or contact present on the target keeps its content.
+The export does not change most objects that already exist on the target. A message present on the target keeps its folders and flags, unless `--update-keywords` is given, and an event or contact present on the target keeps its content. Identities, Sieve scripts and mail rules are brought in line with the archive, as described under [Matched objects](/docs/migration/import-export/export#matched-objects).
 
-`--prune` goes further. It additionally deletes folders, calendars, address books, contacts, events, Sieve scripts and files on the target that the archive does not describe, but never messages, identities or participant identities, as described under [Pruning](/docs/migration/import-export/export#pruning).
+`--prune` goes further. It additionally deletes folders, calendars, address books, contacts, events, Sieve scripts, mail rules and files on the target that the archive does not describe, but never messages, identities or participant identities, as described under [Pruning](/docs/migration/import-export/export#pruning). An unattended restore with `--prune` needs `--yes`.
 
-The export also activates the archive's active Sieve script on the target. An interrupted restore is completed by running the same export again.
+The export also activates the archive's active Sieve script on the target, and deactivates the target's active script when the archive has none, except Stalwart's reserved `managed` script. An interrupted restore is completed by running the same export again.
 
 ## Account properties and server settings
 
 A backup contains the data of the account, not its surroundings. Access rights granted to other accounts, quotas, account properties such as aliases and credentials, and server settings are not in the archive.
 
-Some data depends on the protocol used. A vacation response is in the archive only when the account was imported over JMAP from a server that advertises `urn:ietf:params:jmap:vacationresponse`. A backup taken over a protocol also contains only what that protocol exposes, and the [importer pages](/docs/migration/import-export/import/) describe what each importer reads.
+Some data depends on the protocol used. Among the per-account importers, only the JMAP importer records a vacation response, from a server that advertises `urn:ietf:params:jmap:vacationresponse`. A backup taken over a protocol also contains only what that protocol exposes, and the [importer pages](/docs/migration/import-export/import/) describe what each importer reads.
 
 An archive holds one account, so several accounts are backed up into one archive each.

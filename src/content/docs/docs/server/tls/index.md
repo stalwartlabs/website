@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "Overview"
-description: "TLS in Stalwart: how certificates are obtained, the protocol versions, cipher suites and key exchange groups offered, and the per-listener TLS settings."
+description: "TLS in Stalwart: how certificates are obtained, the protocol versions, cipher suites and key exchange groups offered, the per-listener TLS settings and client certificates."
 ---
 
 Mail clients send passwords and messages to the server, and other mail servers deliver messages to it. TLS encrypts these connections, so that nobody on the network path can read or alter them, and lets the client verify that it is talking to the right server. Stalwart encrypts connections with TLS on every listener that has TLS enabled.
@@ -19,7 +19,7 @@ Both kinds are stored as Certificate objects. For each connection, the server ch
 
 ## Scope of this section
 
-This section covers the server side of TLS, which means the connections that clients and other servers open to Stalwart. TLS for the deliveries that Stalwart itself makes over SMTP is configured separately, including DANE and MTA-STS enforcement. [Outbound TLS](/docs/mta/outbound/tls), [DANE](/docs/mta/transport-security/dane) and [MTA-STS](/docs/mta/transport-security/mta-sts#applying-recipient-policies) describe it.
+Most of this section covers the server side of TLS, which means the connections that clients and other servers open to Stalwart. The exception is [Outgoing connections](/docs/server/tls/outbound), which covers the trusted certificate authorities and client certificates that Stalwart uses when it connects to SMTP relays, databases and LDAP directories. TLS for the deliveries that Stalwart itself makes to the recipients' mail servers is configured separately, including DANE and MTA-STS enforcement. [Outbound TLS](/docs/mta/outbound/tls), [DANE](/docs/mta/transport-security/dane) and [MTA-STS](/docs/mta/transport-security/mta-sts#applying-recipient-policies) describe it.
 
 ## Listener settings
 
@@ -30,6 +30,7 @@ The first decision is whether the listener uses TLS at all, and when the connect
 - [`useTls`](/docs/ref/object/network-listener#usetls) enables TLS on the listener. [STARTTLS not offered or TLS handshake fails](/docs/server/listener#starttls-not-offered-or-tls-handshake-fails) lists the usual causes of TLS failures on a listener.
 - [`implicitTls`](/docs/ref/object/network-listener#implicittls) starts every connection with a TLS handshake. Without it, the mail protocols begin in plain text and offer STARTTLS, a command with which the client upgrades the connection to TLS. [Listeners](/docs/server/listener#implicit-tls-and-starttls) explains the two modes.
 - [`tlsTimeout`](/docs/ref/object/network-listener#tlstimeout) limits the time a client has to complete the handshake.
+- [`tlsClientAuth`](/docs/ref/object/network-listener#tlsclientauth) requires clients to present a certificate from trusted certificate authorities before the connection is accepted. It needs implicit TLS, and [Client certificates](/docs/server/tls/client-certificates) describes it.
 
 The second decision is which parts of TLS the listener accepts:
 

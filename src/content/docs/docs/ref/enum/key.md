@@ -6,7 +6,7 @@ custom_edit_url: null
 
 
 
-This enumeration defines 97 values.
+This enumeration defines 98 values.
 
 | Value | Label |
 |---|---|
@@ -107,3 +107,4 @@ This enumeration defines 97 values.
 | `confidence` | Confidence |
 | `tier` | Tier |
 | `fingerprint` | Fingerprint |
+| `subject` | Subject |

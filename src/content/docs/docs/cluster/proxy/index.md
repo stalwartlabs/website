@@ -16,7 +16,7 @@ Stalwart does not need a proxy to operate, in a cluster or otherwise: every node
 - **Migrating from another mail server without downtime.** Accounts move one at a time from Dovecot, Cyrus or another IMAP, POP3 and SMTP server to Stalwart. The proxy announces the client to such a backend with the conventions it understands, the XCLIENT extension of Postfix and Dovecot and the IMAP `ID` command, so the backend still records the client's address. [Migrating from Dovecot](/docs/cluster/proxy/examples/dovecot) shows this setup.
 - **Migrating from one Stalwart server to another.** An existing Stalwart deployment and a new one run side by side behind the proxy while accounts move between them, for example during a major upgrade. The proxy reads the account name from Stalwart's OAuth bearer tokens, so it routes HTTP and JMAP traffic, including WebSocket connections, together with the mail protocols. [Migrating between Stalwart servers](/docs/cluster/proxy/examples/stalwart) shows this setup.
 
-For a migration, the proxy is one part of a larger procedure, which the [migration guide](/docs/migration/guide/) describes from preparation to cutover.
+For a migration, the proxy is one part of a larger procedure, in which [Vandelay](/docs/migration/) copies the accounts and drives the proxy's mappings at each switch. [Zero-downtime migration](/docs/migration/proxy-cutover) describes it from preparation to clean-up.
 
 ## Connection routing
 

@@ -891,6 +891,7 @@ Metrics reported alongside events are listed on the [Metrics](/docs/ref/metrics)
 | `store.blob-store-purged` | `info` | Blob store purge completed | The scheduled blob store purge finished, removing orphaned or expired blobs to reclaim storage space. |
 | `store.blob-store-recoded` | `info` | Blob store shard recoded | A blob recode task finished one shard, rewriting blobs with the requested compression and encryption. |
 | `store.data-store-purged` | `info` | Data store purge completed | The scheduled data store purge finished, removing expired records and compacting the database. |
+| `store.data-store-backed-up` | `info` | Data store backup completed | A data store backup finished and, when verification is enabled, passed its integrity check. The server never deletes old backups, so check the destination has enough free space for the next one. |
 
 
 ## TaskManager
@@ -1079,3 +1080,4 @@ Events carry structured key/value pairs. The recognised keys are listed below.
 | `confidence` | Confidence |
 | `tier` | Tier |
 | `fingerprint` | Fingerprint |
+| `subject` | Subject |

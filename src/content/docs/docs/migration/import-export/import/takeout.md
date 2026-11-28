@@ -52,7 +52,7 @@ Each kind of file becomes a different kind of data:
 
 ## Gmail labels
 
-Each message in a Gmail mbox has an `X-Gmail-Labels` header with its labels, separated by commas. Vandelay converts them as follows: system labels become mailboxes with a role, some state labels become keywords, category labels are dropped, and every other label becomes a mailbox:
+Each message in a Gmail mbox has an `X-Gmail-Labels` header with its labels, separated by commas; when a message has several such headers, only the first is read. Vandelay converts them as follows: system labels become mailboxes with a role, some state labels become keywords, category labels are dropped, and every other label becomes a mailbox:
 
 | Label | Becomes |
 | --- | --- |
@@ -70,7 +70,21 @@ Each message in a Gmail mbox has an `X-Gmail-Labels` header with its labels, sep
 | `Category Personal`, `Promotions`, `Social`, `Updates`, `Forums` | Dropped |
 | Any other label | Mailbox with that name, no role; `/` separates nesting levels |
 
-Only the English label names are recognised, so an export from an account whose labels are in another language produces mailboxes without roles.
+Gmail writes the system labels in the account's language. Vandelay recognises English and Portuguese, and detects the language from the export itself: an export is English when its messages carry `Opened` or `Unread`, and Portuguese when they carry `Caixa de entrada` and no English label. For a Portuguese export it logs `Gmail system labels are in Portuguese ("Caixa de entrada")` (shown with `-v`), and applies the same conversion to the Portuguese names:
+
+| Label | Becomes |
+| --- | --- |
+| `Caixa de entrada` | Role `inbox` |
+| `Enviado` | Role `sent` |
+| `Rascunhos` | Role `drafts` |
+| `Lixeira` | Role `trash` |
+| `Spam` | Role `junk` |
+| `Arquivada` | Role `archive` |
+| `Com estrela`, `Importante`, `Aberto` | Keywords `$flagged`, `$important`, `$seen` |
+| `Não lidas` | No `$seen` keyword |
+| `Categoria: pessoal`, `promoções`, `social`, `atualizações`, `fóruns` | Dropped |
+
+An export in another language, or one that shows labels of both languages, produces mailboxes without roles.
 
 A message without an `X-Gmail-Labels` header, as in mbox files from other programs, is placed in a mailbox named after its file, without the extension: the messages of `Thunderbird-Inbox.mbox` go to `Thunderbird-Inbox`.
 
@@ -82,7 +96,7 @@ With `--noautomap`, the system label mailboxes are created with their names but 
 
 A message is identified by a hash of its content. A repeated run against the same, or an identical, tree therefore adds nothing twice, and a message that appears in two mbox files is stored once, in the mailboxes of both. Events and contacts are identified by their UID or, without one, by an identifier derived from the file path.
 
-Repeated runs only add: a message, event or contact removed from the tree stays in the archive. A Takeout export is also a copy taken at one moment. A migration that needs a final pass after the cutover therefore reads mail over [IMAP](/docs/migration/import-export/import/imap), as described in [Migrating from hosted services](/docs/migration/guide/hosted).
+Repeated runs only add: a message, event or contact removed from the tree stays in the archive. A Takeout export is also a copy taken at one moment. A migration that needs a final pass after the cutover therefore reads mail over [IMAP](/docs/migration/import-export/import/imap), or uses `vandelay migrate`, as described on the [Google Workspace](/docs/migration/sources/google-workspace) page.
 
 The archive records the absolute path of the directory, so a run against another path is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection). Extracting the same export again into the same directory keeps the path, and is accepted.
 

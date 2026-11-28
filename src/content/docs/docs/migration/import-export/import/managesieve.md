@@ -11,7 +11,7 @@ A ManageSieve server offers nothing but Sieve scripts, so this importer produces
 ```sh
 vandelay import managesieve \
   --url sieves://host[:port] \
-  (--auth-basic <USER> [--auth-password <PASS>] | --auth-bearer [<TOKEN>] --auth-user <USER>) \
+  (--auth-basic <USER> [--auth-password <PASS>] [--auth-as <USER>] | --auth-bearer [<TOKEN>] --auth-user <USER>) \
   [--allow-cleartext] \
   [--allow-source-change] \
   <ARCHIVE>
@@ -26,13 +26,13 @@ The URL scheme selects the transport. Both schemes use port 4190 when the URL gi
 | `sieve://host[:port]` | Connects without TLS and upgrades with `STARTTLS` whenever the server offers it. |
 | `sieves://host[:port]` | TLS from the first byte. |
 
-RFC 5804 requires servers to implement STARTTLS, so most servers offer it on port 4190, and `sieve://` is the usual scheme. With `sieve://`, an offered STARTTLS is always used. A server that offers no STARTTLS is refused with exit code 2, so that credentials are not sent unencrypted, unless `--allow-cleartext` is given. `--allow-invalid-certs` accepts a self-signed certificate.
+RFC 5804 requires servers to implement STARTTLS, so most servers offer it on port 4190, and `sieve://` is the usual scheme. With `sieve://`, an offered STARTTLS is always used. A server that offers no STARTTLS is refused with exit code 2, so that credentials are not sent unencrypted, unless `--allow-cleartext` is given. A certificate that fails verification also ends the run with exit code 2, without retries, while a connection that fails before TLS starts, such as a refused connection, is reported as a network error. `--allow-invalid-certs` accepts a self-signed certificate.
 
 ## Authentication
 
 Two authentication methods are supported. The [Credentials](/docs/migration/import-export/usage#credentials) section describes how secrets are supplied.
 
-`--auth-basic <USER>` authenticates with `PLAIN`, or with `LOGIN` when the server offers only that. The password comes from `--auth-password`, `VANDELAY_PASSWORD` or a prompt. A Dovecot master user login, such as `alice@example.org%vmadmin`, is given as the user name.
+`--auth-basic <USER>` authenticates with `PLAIN`, or with `LOGIN` when the server offers only that. The password comes from `--auth-password`, `VANDELAY_PASSWORD` or a prompt. A master user reads another account either with a master login string, such as Dovecot's `alice@example.org%vmadmin`, given as the user name, or with `--auth-as alice@example.org` and the master user's own credentials in `--auth-basic`. `--auth-as` sends the account as the SASL `PLAIN` authorization identity, as described under [Credentials](/docs/migration/import-export/usage#credentials); a server that ignores it, Stalwart among them, signs in the `--auth-basic` user.
 
 `--auth-bearer` authenticates with `OAUTHBEARER` ([RFC 7628](https://www.rfc-editor.org/rfc/rfc7628)), with the token inline, from `VANDELAY_TOKEN`, or from a prompt. `--auth-user <USER>` is then required, and names the identity that the token is for.
 

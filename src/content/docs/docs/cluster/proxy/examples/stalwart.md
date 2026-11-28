@@ -4,15 +4,15 @@ title: "Migrating between Stalwart servers"
 description: "Annotated proxy configuration for moving accounts from a Stalwart 0.15 or 0.16 server to a new Stalwart server, including HTTP routing between the two."
 ---
 
-This example places a Stalwart 0.15 server and a new Stalwart server behind the proxy, and moves accounts from the first to the second, one at a time. It is the proxy configuration that the [migration guide](/docs/migration/guide/) uses for a [Stalwart 0.15](/docs/migration/guide/configure-source/previous-stalwart) source. The guide describes the preparation of both servers, and the procedure for each account.
+This example places a Stalwart 0.15 server and a new Stalwart server behind the proxy, and moves accounts from the first to the second, one at a time. It is the proxy configuration for a migration from a [Stalwart 0.15](/docs/migration/sources/stalwart/) source. The source pages describe the preparation of both servers, and the procedure for each account.
 
 The page shows the configuration in parts, one per concern. A complete, ready-to-edit copy ships in the proxy repository as [`resources/config.stalwart-upgrade.toml`](https://github.com/stalwartlabs/proxy/blob/main/resources/config.stalwart-upgrade.toml), with the values to edit marked `CHANGE ME`; besides the parts below, it holds the `[server]` options, the inbound certificate under `[tls.certificate]` and the `[admin]` table, without which the TLS listeners below cannot start.
 
-A [Stalwart 0.16](/docs/migration/guide/configure-source/previous-stalwart) source uses the same configuration, with these differences:
+A [Stalwart 0.16](/docs/migration/sources/stalwart/source-settings) source uses the same configuration, with these differences:
 
 - The routes pinned to `old` for the web administration interface of Stalwart 0.15, `/api/oauth`, `/authorize` and `/authorize/**`, and the `webadmin` mapping entry are left out, because Stalwart 0.16 has neither these routes nor that client.
 - Stalwart 0.16 serves its WebUI and its sign-in under the same paths as the new deployment, which the configuration pins to `new`. Through the proxy, only the new deployment's WebUI is reachable. For the duration of the migration, the WebUI of the source is opened at the source's internal address.
-- OAuth access tokens issued by Stalwart 0.16.27 carry the account name, so the proxy routes requests that carry them by account, as it does for tokens of the new deployment.
+- OAuth access tokens issued by Stalwart 0.16 carry the account name, so the proxy routes requests that carry them by account, as it does for tokens of the new deployment.
 
 Both servers understand the PROXY protocol, so the proxy announces the client to each of them with a PROXY header. Besides the mail protocols, this configuration routes HTTP, including JMAP, WebDAV and WebSocket connections, between the two servers.
 
@@ -44,7 +44,7 @@ alice               new
 
 Both destinations use `forwarding = "proxy"`. Every connection, HTTP included, therefore starts with a PROXY version 2 header, and each server records the client's address. `forwarded = true` also adds the client's address to the `Forwarded` and `X-Forwarded-For` headers of HTTP requests, although a Stalwart server with its default settings ignores these headers and uses the PROXY header.
 
-Both servers trust the proxy's address on every listener except the source's port 25 listener, which receives the relay from the new deployment without a PROXY header. The guide describes this trust for [the new deployment](/docs/migration/guide/configure-new/#trusting-the-proxy) and [the source](/docs/migration/guide/configure-source/previous-stalwart#accepting-the-proxy-on-every-listener-except-port-25).
+Both servers trust the proxy's address on every listener except the source's port 25 listener, which receives the relay from the new deployment without a PROXY header. The guide describes this trust for [the new deployment](/docs/migration/proxy-cutover#proxy-trust) and [the source](/docs/migration/sources/stalwart/source-settings#accepting-the-proxy-on-every-listener-except-port-25).
 
 ```toml
 [destination.old]
@@ -217,4 +217,4 @@ The `pop3`, `pop3s` and `submissions` listeners are declared the same way in the
 
 Accounts are moved with the proxy's [web interface](/docs/cluster/proxy/management/web-interface) or its [management API](/docs/cluster/proxy/management/api), in three steps. Their mapping is switched to `new`. Their sessions are closed, so that clients reconnect to the new deployment. The changes made on the source before the switch are then copied.
 
-The same mapping governs mail and HTTP, so the account's web and JMAP clients follow on their next request. [Migrating accounts](/docs/migration/guide/migrate-accounts/) describes the commands, together with the copy of the account's data with Vandelay, and the rollback.
+The same mapping governs mail and HTTP, so the account's web and JMAP clients follow on their next request. [Moving accounts](/docs/migration/sources/stalwart/accounts) describes the commands, together with the copy of the account's data with Vandelay, and the rollback.

@@ -38,13 +38,13 @@ In containers, choose the image tag with care. The `v1` tag follows the 1.x rele
 
 ### How do I migrate from Dovecot, Exchange, Gmail or another server?
 
-The [migration section](/docs/migration/) describes a procedure for each kind of source: Dovecot and Postfix, other IMAP servers, an [earlier Stalwart version](/docs/migration/guide/configure-source/previous-stalwart), and exports such as Google Takeout or Maildir. Hosted services such as Gmail and Microsoft 365 are covered in [Migrating from hosted services](/docs/migration/guide/hosted).
+The [migration section](/docs/migration/) describes how Vandelay migrates each kind of source, with a page for every supported system: Dovecot and Postfix and the distributions built on them, Zimbra, Exchange Server, Microsoft 365, Google Workspace, any other IMAP server, and an [earlier Stalwart version](/docs/migration/sources/stalwart/). Exports such as Google Takeout or Maildir are read with the [per-account importers](/docs/migration/import-export/import/).
 
-Moving an existing Stalwart server to another database backend is a different task with its own procedure, [Database migration](/docs/storage/migration). See [Choosing a procedure](/docs/migration/#choosing-a-procedure).
+Moving an existing Stalwart server to another database backend is a different task with its own procedure, [Database migration](/docs/storage/migration). See [Sources](/docs/migration/#sources).
 
 ### Can I migrate without changing users' passwords?
 
-Yes, when the source stores password hashes in a format Stalwart accepts. Such a hash is imported as given ([Supported hash formats](/docs/auth/authentication/password#supported-hash-formats)), so the migrated account keeps its password. Any other value is hashed as a clear-text password. Dovecot hashes need their scheme prefix adjusted first. See [Creating the account on the new deployment](/docs/migration/guide/migrate-accounts#creating-the-account-on-the-new-deployment).
+Yes, when the source stores password hashes in a format Stalwart accepts ([Supported hash formats](/docs/auth/authentication/password#supported-hash-formats)). Vandelay reads each account's hash from the source and carries it to Stalwart, so the migrated account keeps its password; an account whose hash uses a scheme Stalwart cannot verify gets a temporary password instead. [Password hashes](/docs/migration/sources/#password-hashes) lists the schemes, and [Passwords](/docs/migration/planning#passwords) the password modes.
 
 ## Is X supported?
 

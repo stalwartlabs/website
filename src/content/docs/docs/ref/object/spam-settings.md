@@ -109,6 +109,34 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Time to cache the destination of a resolved URL redirect
 
 
+### `qrCodeScan`
+
+> Type: <code>Boolean</code> · default: `true`
+>
+> Whether to decode QR codes found in message images and in codes drawn with HTML tables or block characters, and check the URLs they contain
+
+
+### `qrCodeMaxImages`
+
+> Type: <code>UnsignedInt</code> · default: `4` · max: 64
+>
+> Maximum number of images decoded per message when looking for QR codes
+
+
+### `qrCodeMaxImageSize`
+
+> Type: <code>Size</code> · default: `2097152` · min: 1024 · max: 33554432
+>
+> Images larger than this size are not decoded when looking for QR codes
+
+
+### `qrCodeFetchRemote`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Whether to download remote images referenced by HTML messages when looking for QR codes. Downloading an image can confirm to the sender that the address is valid
+
+
 
 ## JMAP API
 

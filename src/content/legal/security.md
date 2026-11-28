@@ -2,7 +2,7 @@
 title: Vulnerability Disclosure Policy
 description: How to report security vulnerabilities in Stalwart software and services, our response commitments, and the legal safe harbour for good-faith research.
 order: 13
-lastUpdated: November 12, 2026
+lastUpdated: November 28, 2026
 ---
 
 Stalwart Labs takes the security of its software and services seriously. This Vulnerability Disclosure Policy sets out how to report a vulnerability, what you can expect from us, and the safe-harbour protections we provide to good-faith security researchers. The corresponding machine-readable file is published at [/.well-known/security.txt](/.well-known/security.txt) in accordance with [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116).
@@ -34,12 +34,14 @@ We provide security updates for the following versions of Stalwart:
 
 | Version | Supported          | End of support |
 | ------- | ------------------ | -------------- |
-| 0.15.x  | :white_check_mark: | TBD            |
-| 0.14.x  | :white_check_mark: | 2026-06-08     |
-| 0.13.x  | :white_check_mark: | 2026-03-31     |
+| 1.x     | :white_check_mark: | TBD            |
+| 0.16.x  | :white_check_mark: | TBD            |
+| 0.15.x  | :x:                | Ended          |
+| 0.14.x  | :x:                | 2026-06-08     |
+| 0.13.x  | :x:                | 2026-03-31     |
 | < 0.13  | :x:                | Ended          |
 
-We support the current major version and one previous major version. We strongly encourage operators to keep their installation on a currently supported version.
+We support the current major version and one previous major version. Within the current major version, security fixes are released in the latest minor release only and are not backported to earlier minor releases: every 1.x release is compatible with the previous ones, and upgrading from one 1.x release to a later one requires no migration. We strongly encourage operators to keep their installation on a currently supported version.
 
 ## How to report a vulnerability
 

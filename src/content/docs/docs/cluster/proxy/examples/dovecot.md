@@ -8,7 +8,7 @@ This example moves accounts one at a time from a Dovecot and Postfix stack to a 
 
 Every account initially resolves to the existing stack, through the default destination. An account receives a mapping to Stalwart when it moves.
 
-This is the proxy configuration that the [migration guide](/docs/migration/guide/) uses for a [Dovecot and Postfix](/docs/migration/guide/configure-source/dovecot-postfix/) source. The guide also describes the changes on Dovecot and Postfix (trusting the proxy, the master user for Vandelay, and the relay from Stalwart), and the procedure for each account.
+This is the proxy configuration for a [zero-downtime migration](/docs/migration/proxy-cutover) from a [Dovecot and Postfix](/docs/migration/sources/dovecot) source. The source page describes the changes on Dovecot and Postfix (trusting the proxy, the master user for Vandelay, and the relay from Stalwart), and [Server migration](/docs/migration/server) the procedure that moves the accounts.
 
 A similar configuration, without the HTTP listener and with the values to edit marked `CHANGE ME`, ships in the proxy repository as [`resources/config.dovecot-postfix.toml`](https://github.com/stalwartlabs/proxy/blob/main/resources/config.dovecot-postfix.toml). The changes for Dovecot 2.3 and Postfix are collected in [`resources/dovecot-postfix-trust.conf`](https://github.com/stalwartlabs/proxy/blob/main/resources/dovecot-postfix-trust.conf).
 
@@ -170,4 +170,4 @@ The pass-through destination is `stalwart`, which declares the `smtp` protocol, 
 
 ## Moving accounts
 
-Accounts are moved with the proxy's [web interface](/docs/cluster/proxy/management/web-interface) or its [management API](/docs/cluster/proxy/management/api), in three steps. Their mapping is switched to `stalwart`. Their sessions are closed, so that clients reconnect to Stalwart. The changes made on the source before the switch are then copied. [Migrating accounts](/docs/migration/guide/migrate-accounts/) describes the commands, together with the copy of the account's data with Vandelay, and the rollback.
+Vandelay moves each account through the proxy's [management API](/docs/cluster/proxy/management/api): it holds the account's new logins, closes its sessions on the source, copies the last changes, maps every login of the account to `stalwart` and closes the remaining sessions, so that clients reconnect to Stalwart. [Account switch](/docs/migration/proxy-cutover#account-switch) describes each step. The same operations are available by hand in the proxy's [web interface](/docs/cluster/proxy/management/web-interface).

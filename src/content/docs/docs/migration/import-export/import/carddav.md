@@ -16,7 +16,7 @@ vandelay import carddav \
   [--allow-cleartext] \
   [--dav-connections <N>] \
   [--multiget-batch <N>] \
-  [--allow-source-change] \
+  [--allow-source-change | --replace-source] \
   <ARCHIVE>
 ```
 
@@ -28,7 +28,7 @@ vandelay import carddav \
 2. It reads the current user's principal ([RFC 5397](https://www.rfc-editor.org/rfc/rfc5397)), and lists its address book home.
 3. It queries `/.well-known/carddav` ([RFC 6764](https://www.rfc-editor.org/rfc/rfc6764)).
 
-Redirects are followed, at most five times, and credentials are not sent to another host. When no address book is found, the run stops with `no DAV collections found under --url "<url>"` and exit code 1. Naming the address book home or one address book is the most reliable form for self-hosted servers whose discovery is incomplete.
+Redirects are followed, at most five times, and credentials are not sent to another host. When no address book is found, the run stops with `no DAV collections found under --url "<url>"; check the URL and that the account has access` and exit code 1. When one of the discovery requests failed temporarily instead (a `5xx` answer other than `501`, a timeout, a reset or throttling that outlasted the retries), the run stops with that failure and exit code 2, because the collections may exist. Naming the address book home or one address book is the most reliable form for self-hosted servers whose discovery is incomplete.
 
 ## Authentication and transport
 
@@ -49,11 +49,15 @@ The archive keeps the JSContact form, not the original vCard text. A contact wit
 
 A vCard that cannot be parsed is skipped with a warning, and counted towards the partial failure exit code. The rest of the address book is still imported.
 
+Duplicates are skipped rather than failed. A contact that the server lists in two address books, or two contacts with the same UID in different address books, are kept once, in the first address book, and the other copy is skipped with a warning that names both. When the kept copy is later deleted on the source, the other is imported in the same run. A contact whose UID the archive already holds from another source is skipped on every run, with a warning.
+
 ## Change detection
 
 On each run, the importer compares each address book's resources and their ETags with the archive. New contacts are read, contacts whose ETag changed are read again, unchanged contacts are skipped, and contacts that disappeared are removed.
 
 The archive records the server and the principal, so a run against another account is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection). CalDAV, CardDAV and WebDAV sources do not conflict with each other.
+
+`--replace-source` removes the other recorded CardDAV sources of the archive, with their contacts, before the import, for an account whose server moved and whose old copy is no longer wanted. `--allow-source-change` instead keeps both.
 
 ## Throughput
 

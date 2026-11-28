@@ -10,7 +10,7 @@ The importer handles files and directories only. Calendars and address books are
 
 ## Collection URL
 
-WebDAV has no discovery mechanism for file collections, so `--url` names the collection to import, usually the user's home folder or a shared folder. The importer reads that collection and every folder below it. When `--url` is not a collection, the run stops with `no DAV collections found under --url "<url>"` and exit code 1.
+WebDAV has no discovery mechanism for file collections, so `--url` names the collection to import, usually the user's home folder or a shared folder. The importer reads that collection and every folder below it. When `--url` is not a collection, the run stops with `no DAV collections found under --url "<url>"; check the URL and that the account has access` and exit code 1. When the request failed temporarily instead (a `5xx` answer other than `501`, a timeout, a reset or throttling that outlasted the retries), the run stops with that failure and exit code 2.
 
 The URL depends on the server.
 
@@ -76,7 +76,7 @@ WebDAV has no symbolic links and no folder roles, so neither is carried. The exp
 
 ## Change detection
 
-On each run, the importer reads the tree again. ETags decide what is downloaded: a file whose ETag changed is downloaded again, and a file whose ETag is unchanged is not. Renamed and moved folders are updated, and files and folders that disappeared are removed from the archive. A server that sends no ETags causes every file to be downloaded on every run.
+On each run, the importer reads the tree again. ETags decide what is downloaded: a file whose ETag changed is downloaded again, and a file whose ETag is unchanged is not. Renamed and moved folders are updated, and files and folders that disappeared are removed from the archive. A directory that fails to list keeps its files in the archive, with a warning, until a run lists it again. A server that sends no ETags causes every file to be downloaded on every run.
 
 The archive identifies a WebDAV source by the server (scheme, host and port) and the collection URL given in `--url`. A run against another server or collection is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection), even when the server and the account are the same. CalDAV and CardDAV sources, by contrast, do not conflict with it.
 
@@ -91,7 +91,7 @@ vandelay import webdav \
   alice-files.sqlite
 ```
 
-Change detection applies to each source separately. The files read from the old URL therefore stay in the archive, next to those read from the new one, and later runs against the new URL do not remove them. When only the share at its new URL is wanted, importing it into a new archive avoids carrying both trees.
+Change detection applies to each source separately. The files read from the old URL therefore stay in the archive, next to those read from the new one, and later runs against the new URL do not remove them. When only the share at its new URL is wanted, `--replace-source` in place of `--allow-source-change` removes the recorded WebDAV source and its files before the import, and importing into a new archive has the same effect.
 
 ## Throughput
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: "PostgreSQL"
-description: "Use PostgreSQL as the data store, blob store or search store: connection settings, database permissions, read replicas and full-text search limitations."
+description: "Use PostgreSQL as the data store, blob store or search store: connection settings, TLS and client certificates, database permissions, read replicas and full-text search limitations."
 ---
 
 [PostgreSQL](https://www.postgresql.org/) is a database server, so unlike the embedded databases it can be shared by several Stalwart nodes. It can serve as the data store of a single node, or of a cluster in which all nodes connect to the same database. The same database can also hold the blob store and the search store.
@@ -28,6 +28,40 @@ The following data store connects to a PostgreSQL server over TLS, with the pass
   "useTls": true
 }
 ```
+
+### TLS settings
+
+With TLS enabled, Stalwart verifies the database server's certificate against the operating system's trust store and the host name in `host`, and presents no client certificate. [`tlsSettings`](/docs/ref/object/data-store#tlssettings) changes this, with the settings described in [Outgoing connections](/docs/server/tls/outbound). They correspond to the libpq connection parameters that PostgreSQL clients use:
+
+| libpq parameter | Stalwart setting |
+|---|---|
+| `sslrootcert` | `caCertificates` |
+| `sslcrl` | `revocationLists` |
+| `sslcert` and `sslkey` | `certificate` and `privateKey` |
+
+The certificate check of `sslmode=verify-ca`, which accepts any certificate from the trusted CA whatever names it carries, is obtained by disabling `verifyHostname` with `caCertificates` set. With `verifyHostname` enabled, the certificate must also be valid for `host`, as with `verify-full`.
+
+The following data store trusts only the CA that issued the database server's certificate, does not compare the certificate with the host name, and authenticates with a client certificate, for a server whose `pg_hba.conf` requires one with the `clientcert` option:
+
+```json
+{
+  "@type": "PostgreSql",
+  "host": "10.0.0.5",
+  "database": "stalwart",
+  "authUsername": "stalwart",
+  "authSecret": {"@type": "File", "filePath": "/run/secrets/pg-password"},
+  "useTls": true,
+  "tlsSettings": {
+    "@type": "Custom",
+    "caCertificates": {"@type": "File", "filePath": "/etc/stalwart/tls/pg-ca.pem"},
+    "verifyHostname": false,
+    "certificate": {"@type": "File", "filePath": "/etc/stalwart/tls/pg-client.pem"},
+    "privateKey": {"@type": "File", "filePath": "/etc/stalwart/tls/pg-client.key"}
+  }
+}
+```
+
+The settings apply only when `useTls` is enabled, and the [read replicas](#read-replicas) use the same settings as the primary. `allowInvalidCerts` turns off the verification of the server's certificate but still presents the client certificate. Unlike the settings of relay routes and LDAP directories, the TLS settings of a store are not checked when it is saved: an error in them appears when the store is opened at the next start.
 
 ### Connection pool
 

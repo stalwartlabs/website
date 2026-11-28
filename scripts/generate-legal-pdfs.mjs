@@ -10,7 +10,7 @@
 //      navigation chrome, applies the print stylesheet, replaces runs of
 //      underscores with bordered placeholders for fillable fields, then prints
 //      to PDF.
-//   4) For documents that contain fillable fields (the reseller agreements),
+//   4) For documents that contain fillable fields (reseller and distributor agreements),
 //      the rendered PDF is post-processed with pdf-lib to overlay real AcroForm
 //      text fields on top of the visual placeholders, so the recipient can
 //      open the PDF in any reader and type their details.
@@ -368,7 +368,7 @@ async function renderOnePdf({ browser, baseUrl, doc, footerDate }) {
   if (captured.rects.length === 0) {
     return Buffer.from(pdfBytes);
   }
-  return overlayFormFields(Buffer.from(pdfBytes), captured.rects, captured.breaks || []);
+  return overlayFormFields(Buffer.from(pdfBytes), captured.rects, captured.breaks || [], captured.docHeight);
 }
 
 function escapeHtml(s) {
@@ -439,7 +439,7 @@ const PRINT_CSS = `
 // page blank and pushes subsequent content one page later. The math here
 // accounts for that: each fillable's effective page is computed relative
 // to the most recent forced break that precedes it.
-function toPdfCoords(rect, breaks) {
+function toPdfCoords(rect, breaks, pageCount, docHeight) {
   // Find the most recent forced break at or before rect.y. Anything
   // after that break is laid out as if its origin is the top of the
   // page that the break lands on.
@@ -450,7 +450,9 @@ function toPdfCoords(rect, breaks) {
       breakY = b;
       // Page that the break lands on: it's the page after the one the
       // break point would naturally fall into.
-      breakPage = Math.floor(b / PRINTABLE_HEIGHT_PX) + 1;
+      breakPage = b === breaks[breaks.length - 1] && pageCount && docHeight
+        ? Math.max(0, pageCount - Math.ceil((docHeight - b) / PRINTABLE_HEIGHT_PX))
+        : Math.floor(b / PRINTABLE_HEIGHT_PX) + 1;
     } else {
       break;
     }
@@ -478,13 +480,13 @@ function toPdfCoords(rect, breaks) {
   return { pageIndex, xPt, yPt, widthPt, heightPt };
 }
 
-async function overlayFormFields(pdfBytes, rects, breaks) {
+async function overlayFormFields(pdfBytes, rects, breaks, docHeight) {
   const pdf = await PDFDocument.load(pdfBytes);
   const form = pdf.getForm();
   const pages = pdf.getPages();
   let added = 0, skipped = 0;
   for (const rect of rects) {
-    const { pageIndex, xPt, yPt, widthPt, heightPt } = toPdfCoords(rect, breaks);
+    const { pageIndex, xPt, yPt, widthPt, heightPt } = toPdfCoords(rect, breaks, pages.length, docHeight);
     if (pageIndex < 0 || pageIndex >= pages.length) {
       skipped++;
       continue;

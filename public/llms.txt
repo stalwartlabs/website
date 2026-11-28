@@ -20,7 +20,8 @@ The documentation is versioned; links below point at the current release line. O
 - [Choose a directory](https://stalw.art/docs/install/directory): internal vs. external authentication directories.
 - [Troubleshooting installation](https://stalw.art/docs/install/troubleshooting): installation problems by symptom.
 - [Setting up clients](https://stalw.art/docs/server/clients): client settings, DAV and JMAP URLs, and automatic discovery.
-- [Upgrading](https://stalw.art/docs/install/upgrade): upgrading between Stalwart 1.x releases.
+- [Upgrading](https://stalw.art/docs/install/upgrade/): upgrading between Stalwart 1.x releases.
+- [Upgrading from Stalwart 0.16](https://stalw.art/docs/install/upgrade/from-0-16/): copying a 0.16 deployment into a new 1.x store with stalwart-migrate.
 
 ## Email and collaboration
 
@@ -114,6 +115,8 @@ The documentation is versioned; links below point at the current release line. O
 - [Form submission](https://stalw.art/docs/server/http/form-submission): contact-form / webhook email submission.
 - [TLS overview](https://stalw.art/docs/server/tls/): certificates, ACME, and TLS configuration.
 - [Domain certificates](https://stalw.art/docs/server/tls/domains): ACME and manual certificates.
+- [Client certificates](https://stalw.art/docs/server/tls/client-certificates): requiring clients to present a certificate from trusted CAs on a listener.
+- [Outgoing connections](https://stalw.art/docs/server/tls/outbound): trusted CAs, revocation lists and client certificates for SMTP relays, PostgreSQL, MySQL and LDAP.
 - [DNS overview](https://stalw.art/docs/server/dns/): DNS resolver and provider integration.
 - [DNS records](https://stalw.art/docs/server/dns/records): every record a mail domain needs, in the form Stalwart generates: SPF, DKIM, DMARC, MTA-STS, autoconfig and more.
 - [Automatic DNS records](https://stalw.art/docs/server/dns/automatic): per-domain DNS records.
@@ -176,11 +179,14 @@ The documentation is versioned; links below point at the current release line. O
 
 ## Migration
 
-- [Migration overview](https://stalw.art/docs/migration/): moving a populated mail system onto Stalwart with the migration proxy and Vandelay.
-- [Migration guide](https://stalw.art/docs/migration/guide/): side-by-side, account-by-account migration from a self-hosted server.
-- [Migrating from hosted services](https://stalw.art/docs/migration/guide/hosted): Google Workspace and Microsoft 365.
+- [Migration overview](https://stalw.art/docs/migration/): moving a populated mail system onto Stalwart with Vandelay, its strategies, front ends and supported sources.
+- [Installing Vandelay](https://stalw.art/docs/migration/installation): installers, container image, host requirements, web interface, terminal interface and command line.
+- [Zero-downtime migration](https://stalw.art/docs/migration/proxy-cutover): moving accounts one at a time behind the Stalwart proxy, with split delivery.
+- [One-shot migration](https://stalw.art/docs/migration/domain-cutover): moving whole domains at once by MX change, including hosted services.
+- [Server migration](https://stalw.art/docs/migration/server): the step-by-step procedure in the web interface, the TUI and the CLI.
+- [Migration sources](https://stalw.art/docs/migration/sources/): Dovecot, docker-mailserver, iRedMail, mailcow, Mailu, Mail-in-a-Box, Modoboa, Zimbra, Exchange Server, Microsoft 365, Google Workspace, other IMAP servers and earlier Stalwart versions.
 - [Proxy](https://stalw.art/docs/cluster/proxy/): routing connections between the old and new servers during a migration.
-- [Vandelay](https://stalw.art/docs/migration/import-export/): import and export of mailboxes, calendars and contacts.
+- [Vandelay import and export](https://stalw.art/docs/migration/import-export/): per-account import and export of mailboxes, calendars and contacts, and account backups.
 
 ## FAQ
 

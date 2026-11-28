@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: "MySQL / MariaDB"
-description: "Use MySQL or MariaDB as the data store, blob store or search store: connection settings, connection pool sizing, read replicas and full-text search limitations."
+description: "Use MySQL or MariaDB as the data store, blob store or search store: connection settings, TLS and client certificates, connection pool sizing, read replicas and full-text search limitations."
 ---
 
 [MySQL](https://www.mysql.com/) and [MariaDB](https://mariadb.org/) are database servers, so unlike the embedded databases they can be shared by several Stalwart nodes. They can serve as the data store of a single node, or of a cluster in which all nodes connect to the same database. They can also hold the blob store and the search store. Both databases are supported by the same variant.
@@ -29,6 +29,33 @@ The following data store connects to a MariaDB server, with the password read fr
   "authSecret": {"@type": "EnvironmentVariable", "variableName": "MYSQL_PASSWORD"}
 }
 ```
+
+### TLS settings
+
+With TLS enabled, Stalwart verifies the database server's certificate against the operating system's trust store and the host name in `host`, and presents no client certificate. [`tlsSettings`](/docs/ref/object/data-store#tlssettings-1) changes this, with the settings described in [Outgoing connections](/docs/server/tls/outbound): `caCertificates` replaces the trusted certificate authorities, as `ssl-ca` does for MySQL clients, and `certificate` and `privateKey` set a client certificate, as `ssl-cert` and `ssl-key` do. A client certificate lets the server enforce accounts created with `REQUIRE X509` or `REQUIRE SUBJECT`.
+
+Two of the settings are not available with MySQL. A store with `revocationLists` set fails to open with the error `Revocation lists are not supported for MySQL`, and one with `verifyHostname` disabled fails with `Disabling hostname verification is not supported for MySQL`. These errors appear when the store is opened at the next start, because the TLS settings of a store are not checked when it is saved.
+
+The following data store trusts only an internal CA and authenticates with a client certificate:
+
+```json
+{
+  "@type": "MySql",
+  "host": "db.example.com",
+  "database": "stalwart",
+  "authUsername": "stalwart",
+  "authSecret": {"@type": "EnvironmentVariable", "variableName": "MYSQL_PASSWORD"},
+  "useTls": true,
+  "tlsSettings": {
+    "@type": "Custom",
+    "caCertificates": {"@type": "File", "filePath": "/etc/stalwart/tls/mysql-ca.pem"},
+    "certificate": {"@type": "File", "filePath": "/etc/stalwart/tls/mysql-client.pem"},
+    "privateKey": {"@type": "File", "filePath": "/etc/stalwart/tls/mysql-client.key"}
+  }
+}
+```
+
+The settings apply only when `useTls` is enabled. `allowInvalidCerts` turns off the verification of the server's certificate but still presents the client certificate.
 
 ### Connection pool
 

@@ -1,77 +1,50 @@
 ---
 sidebar_position: 0
 title: "Overview"
-description: "How the migration proxy and Vandelay move a populated mail system onto Stalwart, and which procedure applies to each kind of source."
+description: "Moving a populated mail system to Stalwart with Vandelay: the two cutover strategies, the three front ends, and the page that applies to each source system."
 ---
 
-Moving a mail system that people already use onto Stalwart is more than copying files. Two separate problems have to be solved at the same time.
+Migrating a mail server that is in use to Stalwart involves two separate tasks. The first is copying the data: every account holds mail, folders, filters, calendars, contacts and files, and all of it must reach Stalwart without loss, together with the domains, aliases, groups, lists, passwords and signing keys around it. The second is moving the users: the copy takes time, users keep sending and receiving mail while it runs, and at some point their clients must stop using the old server and start using Stalwart, without losing what changed in the meantime.
 
-The first is the data. Every account holds mail, mailboxes, Sieve scripts, calendars, contacts and files, and all of it has to be copied from the existing system to the new one without loss.
+[Vandelay](https://github.com/stalwartlabs/vandelay) handles both. It discovers the accounts of the source, provisions them on Stalwart, copies their data, keeps the copy current until the cutover, switches users over, and verifies the result. It reads the source and never writes to it, so the old server stays intact throughout. Each migration is a project that can be driven from a web interface, a terminal interface or the command line, and the three show the same steps.
 
-The second is continuity. The copying takes time, and while it is in progress some accounts still live on the existing system and others have already moved. Users continue to send and receive mail throughout, so their clients must keep reaching whichever server holds their account at that moment.
+## Cutover strategies
 
-Stalwart provides one tool for each problem. The migration proxy keeps clients connected to the right server, and Vandelay copies the data. A Stalwart 0.16 deployment has a third option: it can be copied as a whole into a new 1.0 store, as described in [Upgrading a Stalwart 0.16 deployment](#upgrading-a-stalwart-016-deployment).
+The way users move to Stalwart is chosen per project, and it decides how much they notice:
 
-## Migration proxy
+- **[Zero-downtime migration](/docs/migration/proxy-cutover).** Accounts switch one at a time, while the source keeps serving the rest. The [Stalwart proxy](/docs/cluster/proxy/) sits in front of both servers and routes each login to the server that holds the account, so users keep their server name and see one brief disconnection at their switch. This needs a self-hosted source that the proxy can front.
+- **[One-shot migration](/docs/migration/domain-cutover).** Every account is copied while users keep working on the source, then each domain moves at once with a change of its MX records and client settings, and a final pass copies what arrived in between. This is the strategy for hosted services such as Microsoft 365 and Google Workspace, and for any source the proxy cannot front.
 
-The [migration proxy](/docs/cluster/proxy/) is a multi-protocol mail proxy that sits in front of both the existing server and the new Stalwart deployment. It accepts IMAP, POP3, ManageSieve, SMTP submission and HTTP connections on the public hostname, so users keep the same hostname and ports during the migration.
+[Planning](/docs/migration/planning) covers the decisions that come with either strategy, such as passwords, DKIM keys and how users are told.
 
-For each connection, the proxy identifies the account from the credentials the client presents, then forwards the session to the server that currently holds that account. Inbound SMTP on port 25 carries no login, so the proxy cannot tell which account it belongs to; that traffic is passed to one server.
+## Front ends
 
-The proxy decides where each account lives from a mapping table, which records one server per account. Moving an account between servers is therefore a change to a single mapping entry.
+The web interface (`vandelay serve`) suits an operator who prefers a browser, the terminal interface (`vandelay tui`) works over an SSH session without opening a port, and the command line (`vandelay migrate`) suits scripts and unattended runs. They all edit the same project, so a migration set up in one can be watched or continued in another, and the step-by-step pages show each task in all three. [Installation](/docs/migration/installation) describes how to install Vandelay and start each front end.
 
-## Vandelay
+## Sources
 
-[Vandelay](/docs/migration/import-export/) is a command-line tool that copies one account at a time, in two steps that meet at a local archive file.
+Vandelay has a connector for each of the following systems. A connector knows where the system keeps its accounts, aliases, groups, password hashes, DKIM keys, filters, calendars and contacts, and which of them cannot be migrated:
 
-Its import command reads an account from a source into the archive. The source can be a server reached over JMAP, IMAP, CalDAV, CardDAV, WebDAV or ManageSieve, a local Maildir tree, a Google Takeout export or Microsoft Exchange. Its export command then writes the archive to a JMAP server such as Stalwart.
+| Source | Strategies | Page |
+|---|---|---|
+| Dovecot and Postfix | Zero-downtime, one-shot | [Dovecot and Postfix](/docs/migration/sources/dovecot) |
+| docker-mailserver | Zero-downtime, one-shot | [docker-mailserver](/docs/migration/sources/docker-mailserver) |
+| iRedMail | Zero-downtime, one-shot | [iRedMail](/docs/migration/sources/iredmail) |
+| mailcow | Zero-downtime, one-shot | [mailcow](/docs/migration/sources/mailcow) |
+| Mailu | Zero-downtime, one-shot | [Mailu](/docs/migration/sources/mailu) |
+| Mail-in-a-Box | Zero-downtime, one-shot | [Mail-in-a-Box](/docs/migration/sources/mail-in-a-box) |
+| Modoboa | Zero-downtime, one-shot | [Modoboa](/docs/migration/sources/modoboa) |
+| Zimbra | Zero-downtime, one-shot | [Zimbra](/docs/migration/sources/zimbra) |
+| Exchange Server | One-shot | [Exchange Server](/docs/migration/sources/exchange) |
+| Microsoft 365 | One-shot | [Microsoft 365](/docs/migration/sources/microsoft-365) |
+| Google Workspace | One-shot | [Google Workspace](/docs/migration/sources/google-workspace) |
+| Any other IMAP server | Zero-downtime, one-shot | [Other IMAP servers](/docs/migration/sources/imap) |
+| Stalwart 0.15 and 0.16 | Zero-downtime | [Stalwart (older versions)](/docs/migration/sources/stalwart/) |
 
-Both commands can be run again against the same archive. A repeated import picks up only what changed on the source since the previous run. A repeated export adds what is missing on the target, without creating duplicates.
+Every source page describes what to prepare on the source, the settings Vandelay needs, and the data that does not carry over. [Sources](/docs/migration/sources/) introduces the settings they share.
 
-## Migrating account by account
+A Stalwart 0.16 deployment can also be upgraded as a whole into a new 1.x data store, settings included, with the tool described in [Upgrading from Stalwart 0.16](/docs/install/upgrade/from-0-16/). That upgrade keeps message identifiers and client state, which a migration with Vandelay does not, and it suits a deployment that is moving to a new release rather than to a new server.
 
-For a self-hosted source, the two tools work together. The proxy is placed in front of both servers, and at first every account resolves to the existing server, so nothing changes for users.
+## Per-account tools
 
-Each account is then moved in turn, in three steps:
-
-1. Vandelay copies the account's data to the new server, while the account remains in use on the existing one.
-2. The account's mapping is switched to the new server. The switch disconnects the account's open sessions, and they reconnect to the new server.
-3. A final incremental pass copies what changed on the existing server during the first copy.
-
-The existing server keeps a full copy of every account until it is decommissioned. Until then, a moved account can be routed back to it.
-
-A hosted service such as Google Workspace or Microsoft 365 cannot be placed behind the proxy, so this account-by-account switch is not available. For these sources, Vandelay copies the data, and the whole domain moves to Stalwart at once when its MX records and client settings change.
-
-## Choosing a procedure
-
-The procedure, and the tools it needs, depend on the source system:
-
-| Source | Procedure | Tools |
-| --- | --- | --- |
-| Stalwart 0.16 | [Upgrading from Stalwart 0.16](/docs/migration/upgrade-0-16/), or the [migration guide](/docs/migration/guide/) with the [Previous Stalwart versions](/docs/migration/guide/configure-source/previous-stalwart) source page, as described below; both require 0.16.27 | `stalwart-migrate`, or proxy and Vandelay |
-| Stalwart 0.15 | [Migration guide](/docs/migration/guide/), with the [Previous Stalwart versions](/docs/migration/guide/configure-source/previous-stalwart) source page | Proxy and Vandelay |
-| Stalwart 0.14 or earlier | [Migration guide](/docs/migration/guide/), meeting the [requirements for any source](/docs/migration/guide/configure-source/) as for another self-hosted server | Proxy and Vandelay |
-| Dovecot and Postfix, including Mail-in-a-Box and mailcow | [Migration guide](/docs/migration/guide/), with the [Dovecot and Postfix](/docs/migration/guide/configure-source/dovecot-postfix/) source page | Proxy and Vandelay |
-| Another self-hosted IMAP, POP3 and SMTP server, such as Cyrus or Courier | [Migration guide](/docs/migration/guide/), using the Dovecot and Postfix source page as the template | Proxy and Vandelay |
-| Google Workspace or Gmail | [Migrating from hosted services](/docs/migration/guide/hosted) | Vandelay |
-| Microsoft 365 or Exchange | [Migrating from hosted services](/docs/migration/guide/hosted) | Vandelay |
-| A Google Takeout export, mbox files or a Maildir tree | The [Takeout](/docs/migration/import-export/import/takeout) or [Maildir](/docs/migration/import-export/import/maildir) importer, followed by an [export](/docs/migration/import-export/export) | Vandelay |
-| A single account on another JMAP server | The [JMAP](/docs/migration/import-export/import/jmap) importer, followed by an [export](/docs/migration/import-export/export) | Vandelay |
-
-## Upgrading a Stalwart 0.16 deployment
-
-A Stalwart 0.16 deployment can be moved to 1.0 in two ways. The first is the account-by-account migration of the [migration guide](/docs/migration/guide/), which applies to every earlier release. The second applies only to 0.16.27: [`stalwart-migrate`](/docs/migration/upgrade-0-16/) copies the whole deployment into a new 1.0 store.
-
-The two procedures differ in what they require and in what users notice. The first difference is downtime. With the proxy, accounts move one at a time while both servers run, and users keep working throughout; moving an account only makes its clients reconnect. `stalwart-migrate` copies the bulk of the data while 0.16 serves users, but every 0.16 node is stopped for the final run, which copies the last changes. The downtime therefore lasts as long as that final run.
-
-The second difference is disk space. `stalwart-migrate` writes a complete second copy of the data store next to the original one. With an external blob store, 1.0 reuses the blobs, so only the data store is duplicated. The proxy procedure instead runs the new deployment on its own host and storage, and Vandelay needs disk space for the archives of the accounts being moved.
-
-The third difference is infrastructure. `stalwart-migrate` runs on a host that reaches both stores, and 1.0 then starts in place of 0.16. The proxy procedure needs a host for the new deployment, a host for the proxy, and access to the DNS records of the public hostname.
-
-The last difference is what each procedure carries over. `stalwart-migrate` converts the settings and copies every account with its credentials. It also keeps the identifiers that clients cache, so IMAP and JMAP clients continue without downloading their data again. The proxy procedure copies each account's data with Vandelay, while settings, accounts and their properties are recreated on the new deployment, as listed in [Items not carried over](/docs/migration/guide/#items-not-carried-over). The new deployment assigns new identifiers to the copied data, so clients download the data of a moved account again.
-
-In short, `stalwart-migrate` suits small and medium deployments that can hold a second copy of their data store and accept a short maintenance window. Large deployments, deployments that cannot hold a second copy, and deployments that must remain available throughout use the migration guide.
-
-## Other operations
-
-Moving a Stalwart server from one storage backend to another, for example from RocksDB to PostgreSQL, is a different operation that uses neither tool. It is described under [Database migration](/docs/storage/migration).
+Under the migration commands, Vandelay has per-account commands that read one account into an archive file and write an archive into one JMAP account. They serve sources without a connector, single mailboxes from files such as a Google Takeout export or a Maildir tree, and backups of individual accounts. [Import and export](/docs/migration/import-export/) describes them.

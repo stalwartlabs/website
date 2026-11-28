@@ -12,7 +12,7 @@ Most problems with the proxy fall into a few groups:
 - A backend that cannot be reached
 - A TLS negotiation that fails on one of the two connections
 
-The [web interface](/docs/cluster/proxy/management/web-interface), the [management API](/docs/cluster/proxy/management/api) and the logs described under [observability](/docs/cluster/proxy/management/observability) are the diagnostic tools. Problems specific to a migration, such as split delivery, are covered by the [migration guide's troubleshooting](/docs/migration/guide/troubleshooting/) page.
+The [web interface](/docs/cluster/proxy/management/web-interface), the [management API](/docs/cluster/proxy/management/api) and the logs described under [observability](/docs/cluster/proxy/management/observability) are the diagnostic tools. Problems specific to a migration, such as split delivery, are covered by the [migration troubleshooting](/docs/migration/troubleshooting) page.
 
 ## Proxy does not start
 

@@ -48,14 +48,16 @@ By default, every folder is imported. Two mutually exclusive forms narrow the se
 
 A folder that is excluded but has a selected subfolder is still created, without messages, so that the subfolder keeps its place in the tree.
 
-Folders with a special purpose (inbox, sent, drafts, trash, junk, archive) receive the matching JMAP role, so that the export binds them to the target's existing folders. The inbox always has the `inbox` role. For other folders, the role is taken from the folder's special-use attribute where the source has one. Otherwise, it is guessed from common folder names, such as `Sent Items`, `Deleted Messages`, `Junk E-mail` or `[Gmail]/Sent Mail`.
+With a selection, a repeated run removes from the archive only the folders that the selection includes and that disappeared from the source. Narrowing the selection between runs therefore keeps the folders already imported; a new archive is the way to drop them.
 
-`--noautomap` turns off the guessing, so that only special-use attributes assign roles. Each role is given to one folder per archive: the first that claims it.
+Folders with a special purpose (inbox, sent, drafts, trash, junk, archive) receive the matching JMAP role, so that the export binds them to the target's existing folders. The inbox always has the `inbox` role. For other folders, the role is taken from the folder's special-use attribute where the source has one. Otherwise, it is guessed from the folder's whole name, compared without regard to case with common names such as `Sent Items`, `Deleted Messages`, `Junk E-mail` or `[Gmail]/Sent Mail`. The guess therefore applies only to folders at the top level of the personal namespace, and `Projects/Trash` is an ordinary folder. On a server that lists every folder under `INBOX` and its delimiter, the top level is below that prefix, so `INBOX.Sent` is the sent folder.
+
+A role that a special-use attribute assigns is not guessed for any other folder. When several folders are named like the same role, the one with the plain name (`Sent`, `Drafts`, `Trash`, `Junk` or `Archive`) receives it if it is the only such folder. Otherwise none of them does, and the import warns `several folders are named like the <role> folder; none of them is given that role`. `--noautomap` turns off the guessing, so that only special-use attributes assign roles.
 
 Messages marked for deletion (with the IMAP `\Deleted` flag or the Maildir `T` flag) are skipped by default. With `--include-deleted`, they are imported with the `$deleted` keyword.
 <!-- /include:folder-selection -->
 
-A Maildir has no special-use attributes and no subscriptions, which affects roles and options. Roles are assigned only from folder names, by the last level of each name, and there are no `--subscribed-only` and `--exclude-special` options. With `--noautomap`, no folder except the inbox has a role. To skip a folder such as the trash, name it in an expression, for example `--exclude '^Trash$'`.
+A Maildir has no special-use attributes and no subscriptions, which affects roles and options. Roles are assigned only from folder names, and only to top-level folders: `.Sent` becomes the sent folder, while `.Archive.Sent` stays an ordinary folder. There are no `--subscribed-only` and `--exclude-special` options. With `--noautomap`, no folder except the inbox has a role. To skip a folder such as the trash, name it in an expression, for example `--exclude '^Trash$'`.
 
 ## Flags
 
@@ -67,7 +69,9 @@ The time a message was received is taken from the delivery time in its file name
 
 ## Change detection
 
-On each run, the importer compares the messages on disk with the archive. New messages are read, messages that disappeared are removed, and messages whose flags changed have their keywords updated, without being read again. The archive records the canonical path, so a run against another Maildir is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection).
+On each run, the importer compares the messages on disk with the archive. New messages are read, messages that disappeared are removed, and messages whose flags changed have their keywords updated, without being read again.
+
+The importer removes only what it saw disappear. When some entries of a folder cannot be read, new messages are still imported, but vanished ones are kept, with a warning that the entries could not be read and that vanished messages are kept until a complete listing. A folder directory, or its `cur/` or `new/`, that cannot be read or is a broken symbolic link fails that folder, instead of reading as empty. A dot-named directory that cannot be read therefore counts as a folder, and fails on every run until it is readable or removed. The archive records the canonical path, so a run against another Maildir is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection).
 
 The common options apply, but those that concern network sources have no effect: `--threads` and `--max-retries` are accepted and ignored, and so is `--allow-invalid-certs`. `--dry-run` prints, per folder, the new, vanished and present messages, and the new and vanished folders, without writing.
 

@@ -81,6 +81,13 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Establishes the maximum number of objects that can be modified in a single method call
 
 
+### `maxSignatureSize`
+
+> Type: <code>Size</code> · default: `102400` · min: 1
+>
+> Maximum size in bytes of the text and HTML signatures of a JMAP Identity
+
+
 ### `maxSnippetResults`
 
 > Type: <code>UnsignedInt</code> · default: `100` · min: 1

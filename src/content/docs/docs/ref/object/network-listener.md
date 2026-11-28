@@ -137,6 +137,13 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > TLS handshake timeout
 
 
+### `tlsClientAuth`
+
+> Type: [<code>TlsClientAuth</code>](#tlsclientauth) · default: `{"@type":"Disabled"}`
+>
+> Whether clients must present a TLS certificate issued by a trusted certificate authority before the connection is accepted
+
+
 ### `maxConnections`
 
 > Type: <code>UnsignedInt?</code> · min: 1
@@ -365,6 +372,116 @@ stalwart-cli update NetworkListener id1 --field bind='{}'
 ```sh
 stalwart-cli delete NetworkListener --ids id1
 ```
+
+
+
+## Nested types
+
+
+### TlsClientAuth
+
+Client certificate requirement for connections accepted by a listener.
+
+
+- **`Disabled`**: Not requested. No additional fields.
+- **`Required`**: Required. Carries the fields of [`TlsClientAuthRequired`](#tlsclientauthrequired).
+
+
+
+
+### TlsClientAuthRequired
+
+Clients must present a valid certificate issued by one of the trusted certificate authorities, otherwise the TLS handshake fails. Requires implicit TLS on the listener. The certificate only gates the connection: clients still authenticate as usual. Changes, including new revocation lists, take effect after a restart.
+
+
+
+#### `caCertificates`
+
+> Type: [<code>PublicText</code>](#publictext) · required
+>
+> Certificate authorities in PEM format that issue the client certificates accepted by the listener
+
+
+#### `revocationLists`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Certificate revocation lists in PEM format; client certificates revoked by any of them are rejected. Certificates issued by an authority without a matching list are accepted
+
+
+
+
+
+### PublicText
+
+A text value provided directly, from an environment variable, or from a file.
+
+
+- **`Text`**: Text value. Carries the fields of [`PublicTextValue`](#publictextvalue).
+- **`EnvironmentVariable`**: Text value read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Text value read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+### PublicTextValue
+
+A text value provided directly.
+
+
+
+#### `value`
+
+> Type: <code>Text</code> · required
+>
+> Text value
+
+
+
+
+
+### SecretKeyEnvironmentVariable
+
+A secret value read from an environment variable.
+
+
+
+#### `variableName`
+
+> Type: <code>String</code> · required
+>
+> Environment variable name to read the secret from
+
+
+
+
+
+### SecretKeyFile
+
+A secret value read from a file.
+
+
+
+#### `filePath`
+
+> Type: <code>String</code> · required
+>
+> File path to read the secret from
+
+
+
+
+
+### PublicTextOptional
+
+An optional text value provided directly, from an environment variable, or from a file, or none.
+
+
+- **`None`**: No value. No additional fields.
+- **`Text`**: Text value. Carries the fields of [`PublicTextValue`](#publictextvalue).
+- **`EnvironmentVariable`**: Text value read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Text value read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
 
 
 

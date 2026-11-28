@@ -68,7 +68,7 @@ A listener created with neither field set has TLS <!-- default:NetworkListener.u
 
 HTTP has no STARTTLS, so for HTTP only `implicitTls` matters. An HTTP listener with `implicitTls` set to `false` serves plain HTTP, whatever `useTls` is set to. HTTPS needs `implicitTls` set to `true`.
 
-[`tlsTimeout`](/docs/ref/object/network-listener#tlstimeout) limits the time a client has to complete the handshake. The protocol versions and cipher suites that a listener accepts are also set per listener, as described in [TLS](/docs/server/tls/). The certificate, on the other hand, is not a listener setting: it is chosen from the name the client requests, as described in [Certificates](/docs/server/tls/certificates).
+[`tlsTimeout`](/docs/ref/object/network-listener#tlstimeout) limits the time a client has to complete the handshake. The protocol versions and cipher suites that a listener accepts are also set per listener, as described in [TLS](/docs/server/tls/). The certificate, on the other hand, is not a listener setting: it is chosen from the name the client requests, as described in [Certificates](/docs/server/tls/certificates). A listener with implicit TLS can also require clients to present a certificate of their own, as described in [Client certificates](/docs/server/tls/client-certificates).
 
 ## Adding a listener
 
@@ -128,6 +128,8 @@ Listener changes, including new and deleted listeners, take effect only when the
 In a [cluster](/docs/cluster/), a node starts only the listeners enabled for its [role](/docs/cluster/configuration/roles) and skips those excluded by the role's `listeners` setting.
 
 A listener can fail to bind one of its addresses, because another process holds the port or because the server lacks the privilege to bind a port below 1024. The listener then skips that address, and the server continues to start. The failure is logged as a `registry.build-error` event for the listener, with the reason `Failed to bind to <address>: <error>`. [Troubleshooting installation](/docs/install/troubleshooting#a-port-fails-to-bind) lists the usual causes.
+
+A TLS listener whose TLS settings cannot be built, for example because its [client certificate](/docs/server/tls/client-certificates) settings are invalid, is not started at all, so its port stays closed rather than serving the protocol without TLS. The server logs a `registry.build-error` event for the listener with the reason, and the other listeners start normally.
 
 ## STARTTLS not offered or TLS handshake fails
 

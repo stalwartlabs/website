@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: "Routing"
-description: "Routes decide where a recipient's message is delivered: to a local mailbox, to the domain's MX hosts, or through a relay over SMTP or LMTP; with their settings, examples and the TLS policies that apply to relays."
+description: "Routes decide where a recipient's message is delivered: to a local mailbox, to the domain's MX hosts, or through a relay over SMTP or LMTP; with their settings, examples, the TLS policies that apply to relays and relay client certificates such as those for Microsoft 365 connectors."
 ---
 
 Every queued message has to be delivered somewhere, and the destination is not always the obvious one. Mail for the server's own domains goes into local mailboxes. Mail for other domains normally goes to the servers that those domains publish in DNS. Some deployments, however, must send their mail through a provider's smart host, a scanning appliance or a separate message store. Routes are the settings that express these choices.
@@ -51,6 +51,7 @@ The `Relay` variant delivers to one fixed host, whatever the recipient's domain.
 | [`protocol`](/docs/ref/object/mta-route#protocol) | <!-- default:MtaRoute.protocol -->`smtp`<!-- /default --> | `smtp` or `lmtp`. |
 | [`implicitTls`](/docs/ref/object/mta-route#implicittls) | <!-- default:MtaRoute.implicitTls as=enabled -->disabled<!-- /default --> | Start TLS on connection, as on port 465, instead of upgrading with `STARTTLS`. |
 | [`allowInvalidCerts`](/docs/ref/object/mta-route#allowinvalidcerts) | <!-- default:MtaRoute.allowInvalidCerts as=enabled -->disabled<!-- /default --> | Accept a certificate that does not validate, such as a self-signed one. |
+| [`tlsSettings`](/docs/ref/object/mta-route#tlssettings) | system trust store, no client certificate | Trusted certificate authorities and a client certificate for the relay, as described in [Outgoing connections](/docs/server/tls/outbound). |
 | [`authUsername`](/docs/ref/object/mta-route#authusername) | none | User name for SMTP authentication at the relay. |
 | [`authSecret`](/docs/ref/object/mta-route#authsecret) | no password | Password: `None`, `Value` (given directly), `EnvironmentVariable` or `File`. |
 
@@ -96,3 +97,28 @@ DANE and MTA-STS are different, because they publish the TLS policy of a recipie
 - Over LMTP, neither DANE nor MTA-STS applies.
 
 Certificate validation of the relay needs particular attention. The certificate is not validated when `allowInvalidCerts` is set, either on the route or on the TLS strategy in use. With the default `tls` expression, a relay delivery that failed with a TLS error is retried under the `invalid-tls` strategy, which does not validate. To keep validating the relay's certificate, select a strategy without `allowInvalidCerts` for it, for example with a branch on `rcpt_domain` or `retry_num` that does not return `'invalid-tls'`.
+
+### Client certificate for the relay
+
+Some relays identify the sending server by a TLS certificate instead of, or in addition to, a password or its IP address. The route's [`tlsSettings`](/docs/ref/object/mta-route#tlssettings) set the certificate that Stalwart presents, and can also replace the trusted certificate authorities for a relay with a certificate from a private CA. [Outgoing connections](/docs/server/tls/outbound) describes all the settings.
+
+Microsoft 365 is a common case. An inbound connector in Exchange Online can accept mail from an organisation's own server when the server's certificate names a domain configured on the connector: Microsoft checks that the certificate's common name or subject alternative names contain that domain, which must be an accepted domain of the tenant, and expects a certificate from a publicly trusted certificate authority. Stalwart then relays to the tenant's MX endpoint, in the form `example-com.mail.protection.outlook.com`. The following route presents the certificate and key read from files, while the relay's own certificate is still verified against the system trust store:
+
+```json
+{
+  "@type": "Relay",
+  "name": "m365",
+  "host": "example-com.mail.protection.outlook.com",
+  "port": 25,
+  "protocol": "smtp",
+  "tlsSettings": {
+    "@type": "Custom",
+    "certificate": {"@type": "File", "filePath": "/etc/stalwart/tls/relay-fullchain.pem"},
+    "privateKey": {"@type": "File", "filePath": "/etc/stalwart/tls/relay-key.pem"}
+  }
+}
+```
+
+The certificate is presented only over TLS. On port 25 the connection is upgraded with `STARTTLS`, so the [TLS strategy](/docs/mta/outbound/tls) selected for this route should set `startTls` to `require`: with `optional`, a session in which TLS cannot be negotiated would continue in plain text and without the certificate, and the connector would not recognise the server. `allowInvalidCerts`, on the route or in the strategy, stops Stalwart from verifying the relay's certificate but does not stop it from presenting its own.
+
+Invalid TLS settings are refused when the route is saved. A route whose settings cannot be loaded later, for example because a certificate file has been removed, defers its deliveries with a TLS error until the problem is fixed, rather than sending them without the certificate.

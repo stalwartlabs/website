@@ -238,6 +238,13 @@ PostgreSQL
 > Allow invalid TLS certificates when connecting to the store
 
 
+#### `tlsSettings`
+
+> Type: [<code>TlsClientSettings</code>](#tlsclientsettings) · default: `{"@type":"Default"}`
+>
+> Trusted certificate authorities, revocation lists and client certificate used when TLS is enabled
+
+
 #### `poolMaxConnections`
 
 > Type: <code>UnsignedInt?</code> · max: 8192 · min: 1
@@ -326,6 +333,13 @@ mySQL
 > Type: <code>Boolean</code> · default: `false`
 >
 > Allow invalid TLS certificates when connecting to the store
+
+
+#### `tlsSettings`
+
+> Type: [<code>TlsClientSettings</code>](#tlsclientsettings) · default: `{"@type":"Default"}`
+>
+> Trusted certificate authorities, revocation lists and client certificate used when TLS is enabled
 
 
 #### `maxAllowedPacket`
@@ -789,6 +803,61 @@ An optional secret value, or none.
 - **`Value`**: Secret value. Carries the fields of [`SecretKeyValue`](#secretkeyvalue).
 - **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
 - **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+### TlsClientSettings
+
+TLS settings for outgoing connections.
+
+
+- **`Default`**: Default trust store, no client certificate. No additional fields.
+- **`Custom`**: Custom. Carries the fields of [`TlsClientSettingsCustom`](#tlsclientsettingscustom).
+
+
+
+
+### TlsClientSettingsCustom
+
+Trusted certificate authorities and client certificate for outgoing TLS connections.
+
+
+
+#### `caCertificates`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Trusted certificate authorities in PEM format. When set, they replace the system trust store
+
+
+#### `revocationLists`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Certificate revocation lists in PEM format, checked against the trusted certificate authorities. Certificates issued by an authority without a matching list are accepted
+
+
+#### `verifyHostname`
+
+> Type: <code>Boolean</code> · default: `true`
+>
+> Whether the server certificate must be valid for the hostname. When disabled, the certificate only needs to chain to a trusted certificate authority
+
+
+#### `certificate`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Client certificate chain in PEM format, leaf certificate first, presented to the remote server
+
+
+#### `privateKey`
+
+> Type: [<code>SecretTextOptional</code>](#secrettextoptional) · default: `{"@type":"None"}`
+>
+> Private key of the client certificate in PEM format
+
 
 
 

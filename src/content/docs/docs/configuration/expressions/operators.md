@@ -16,8 +16,25 @@ The arithmetic operators work on numbers, and `+` also on strings and arrays:
 | `-` | Subtraction, or unary negation at the start of a subexpression. |
 | `*` | Multiplication. |
 | `/` | Division. |
+| `%` | Remainder (modulo). |
 
 Because `+` also concatenates, it is the common way to build identifiers and addresses from context variables. Examples are `'sql_' + listener` and `'postmaster@' + system('domain')`.
+
+The operators `-`, `*`, `/` and `%` parse a string operand as a number, and a string that is not a number counts as `0`. Division by zero produces `0` rather than an error, for both `/` and `%`.
+
+The remainder of two integers is an integer and never negative, so `-7 % 3` is `2`. When either operand is a decimal number, the remainder is one as well: `7.5 % 2` is `1.5`. A remainder selects every n-th case of a counter, which makes it useful for alternating between choices. The following [`route`](/docs/ref/object/mta-outbound-strategy#route) expression delivers local recipients locally and alternates the other delivery attempts between the recipients' MX hosts and a fallback route, so that every odd-numbered retry goes through the fallback:
+
+```json
+{
+  "route": {
+    "match": {
+      "0": {"if": "is_local_domain(rcpt_domain)", "then": "'local'"},
+      "1": {"if": "retry_num % 2 == 1", "then": "'fallback'"}
+    },
+    "else": "'mx'"
+  }
+}
+```
 
 ## Logical
 
@@ -52,7 +69,7 @@ Operands must be of compatible types, although a mismatch raises no error, and t
 When an expression contains several operators without parentheses, they are applied in the following order, from highest precedence to lowest:
 
 1. Unary `!` and unary `-`.
-2. `*`, `/`.
+2. `*`, `/`, `%`.
 3. `+`, `-`.
 4. `>`, `<`, `>=`, `<=`.
 5. `==`, `!=`.

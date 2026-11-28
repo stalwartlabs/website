@@ -108,6 +108,13 @@ Relay Host
 > Whether to use TLS encryption for all connections to the remote server
 
 
+#### `tlsSettings`
+
+> Type: [<code>TlsClientSettings</code>](#tlsclientsettings) · default: `{"@type":"Default"}`
+>
+> Trusted certificate authorities, revocation lists and client certificate used for TLS connections
+
+
 #### `name`
 
 > Type: <code>String</code> · read-only
@@ -419,6 +426,119 @@ A secret value read from a file.
 > Type: <code>String</code> · required
 >
 > File path to read the secret from
+
+
+
+
+
+### TlsClientSettings
+
+TLS settings for outgoing connections.
+
+
+- **`Default`**: Default trust store, no client certificate. No additional fields.
+- **`Custom`**: Custom. Carries the fields of [`TlsClientSettingsCustom`](#tlsclientsettingscustom).
+
+
+
+
+### TlsClientSettingsCustom
+
+Trusted certificate authorities and client certificate for outgoing TLS connections.
+
+
+
+#### `caCertificates`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Trusted certificate authorities in PEM format. When set, they replace the system trust store
+
+
+#### `revocationLists`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Certificate revocation lists in PEM format, checked against the trusted certificate authorities. Certificates issued by an authority without a matching list are accepted
+
+
+#### `verifyHostname`
+
+> Type: <code>Boolean</code> · default: `true`
+>
+> Whether the server certificate must be valid for the hostname. When disabled, the certificate only needs to chain to a trusted certificate authority
+
+
+#### `certificate`
+
+> Type: [<code>PublicTextOptional</code>](#publictextoptional) · default: `{"@type":"None"}`
+>
+> Client certificate chain in PEM format, leaf certificate first, presented to the remote server
+
+
+#### `privateKey`
+
+> Type: [<code>SecretTextOptional</code>](#secrettextoptional) · default: `{"@type":"None"}`
+>
+> Private key of the client certificate in PEM format
+
+
+
+
+
+### PublicTextOptional
+
+An optional text value provided directly, from an environment variable, or from a file, or none.
+
+
+- **`None`**: No value. No additional fields.
+- **`Text`**: Text value. Carries the fields of [`PublicTextValue`](#publictextvalue).
+- **`EnvironmentVariable`**: Text value read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Text value read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+### PublicTextValue
+
+A text value provided directly.
+
+
+
+#### `value`
+
+> Type: <code>Text</code> · required
+>
+> Text value
+
+
+
+
+
+### SecretTextOptional
+
+An optional secret text value, or none.
+
+
+- **`None`**: No secret. No additional fields.
+- **`Text`**: Secret value. Carries the fields of [`SecretTextValue`](#secrettextvalue).
+- **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+### SecretTextValue
+
+A secret text value provided directly.
+
+
+
+#### `secret`
+
+> Type: <code>Text</code> · required · secret
+>
+> Password or secret value
 
 
 

@@ -1279,6 +1279,7 @@ Encrypts each blob with a symmetric key.
 | `removeLockTask` | Delete all task manager locks |
 | `removeLockDav` | Delete all DAV locks |
 | `removeGreylist` | Delete all spam filter grey list entries |
+| `backup` | Back up the data store |
 
 
 ### TaskSpamFilterMaintenanceType

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: "LDAP Server"
-description: "Use an LDAP directory such as OpenLDAP or Active Directory for Stalwart accounts: connection, TLS, bind modes, lookup filters, attribute mapping and failover."
+description: "Use an LDAP directory such as OpenLDAP or Active Directory for Stalwart accounts: connection, TLS and client certificates, bind modes, lookup filters, attribute mapping and failover."
 ---
 
 Many organisations keep their users in an LDAP directory such as OpenLDAP or Microsoft Active Directory. Stalwart can use that directory as the source of its accounts and passwords. Users then sign in to mail with the credentials they already use elsewhere, and the server accepts mail for the addresses recorded in the directory. Stalwart works with directories that implement [RFC 4511](https://www.rfc-editor.org/rfc/rfc4511).
@@ -38,6 +38,25 @@ The server does not open a new connection for every request. It keeps a pool of 
 - [`poolTimeoutRecycle`](/docs/ref/object/directory#pooltimeoutrecycle) limits how long a used connection may take to be checked before reuse.
 
 Occasional reconnects by the directory do not cause failed sign-ins. When a login fails because a pooled connection was dropped or had gone stale, the server retries once on a fresh connection before reporting the failure.
+
+### TLS settings
+
+Over TLS, Stalwart verifies the directory's certificate against the operating system's trust store and the host name in the URL, and presents no client certificate. Directories commonly use certificates from an internal CA, such as Active Directory Certificate Services, and some require clients to authenticate with a certificate. [`tlsSettings`](/docs/ref/object/directory#tlssettings) covers both, with the settings described in [Outgoing connections](/docs/server/tls/outbound): `caCertificates` replaces the trusted certificate authorities, `revocationLists` adds revocation lists, `verifyHostname` controls the comparison of the certificate with the host name, and `certificate` and `privateKey` set a client certificate.
+
+The settings apply to `ldaps://` URLs and to connections upgraded with STARTTLS alike, including the [secondary servers](#secondary-servers), and have no effect on a plain `ldap://` connection without `useTls`. The client certificate only protects the connection: the server still authenticates to the directory with the service account or the user's credentials, as described below. The following settings trust only an internal CA for a directory reached over `ldaps://`:
+
+```json
+{
+  "@type": "Ldap",
+  "url": "ldaps://ldap.example.org",
+  "tlsSettings": {
+    "@type": "Custom",
+    "caCertificates": {"@type": "File", "filePath": "/etc/stalwart/tls/ldap-ca.pem"}
+  }
+}
+```
+
+Invalid TLS settings are refused when the directory is saved, with an error that names the problem.
 
 ### Secondary servers
 

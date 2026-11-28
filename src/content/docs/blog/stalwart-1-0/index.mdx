@@ -123,13 +123,13 @@ We know that some past upgrades were bumpy, and we took that seriously. This mig
 
 ### The migration tool
 
-For deployments running Stalwart v0.16, [stalwart-migrate](/docs/migration/upgrade-0-16/) is the easiest route. It requires v0.16.27, so earlier 0.16 releases should be updated to it first. The tool converts your settings to the v1.0 schema and copies all data into a new, empty v1.0 store. It only reads from the old store, so the original deployment stays intact and can be restarted at any point before the switch.
+For deployments running Stalwart v0.16, [stalwart-migrate](/docs/install/upgrade/from-0-16/) is the easiest route. It requires v0.16.27, so earlier 0.16 releases should be updated to it first. The tool converts your settings to the v1.0 schema and copies all data into a new, empty v1.0 store. It only reads from the old store, so the original deployment stays intact and can be restarted at any point before the switch.
 
 It also migrates incrementally. The first copy runs while v0.16 keeps serving users, however long it takes. Each later run copies only what changed since the previous one, and the only downtime is the short final run, after v0.16 is stopped. Account and message identifiers, IMAP UIDs and change history are preserved, so IMAP and JMAP clients carry on without downloading anything again. Users who sign in with OAuth will need to sign in again, and the full-text index is rebuilt in the background after the switch.
 
 ### The migration proxy and Vandelay
 
-For anyone running Stalwart v0.15 or earlier, or anyone who prefers to move users one at a time, the [migration guide](/docs/migration/guide/) describes the second route. The [migration proxy](/docs/cluster/proxy/) sits in front of both the old and the new server and sends each user to whichever one holds their account, and [Vandelay](/docs/migration/import-export/) copies accounts across one by one, incrementally. Each account is switched by flipping one entry in a mapping table, with no downtime for that user, and the old server keeps a full copy until you decide to retire it. The same procedure also works for moving from Dovecot and Postfix to Stalwart. The [migration overview](/docs/migration/#upgrading-a-stalwart-016-deployment) compares the two approaches.
+For anyone running Stalwart v0.15 or earlier, or anyone who prefers to move users one at a time, the [migration guide](/docs/migration/guide/) describes the second route. The [migration proxy](/docs/cluster/proxy/) sits in front of both the old and the new server and sends each user to whichever one holds their account, and [Vandelay](/docs/migration/import-export/) copies accounts across one by one, incrementally. Each account is switched by flipping one entry in a mapping table, with no downtime for that user, and the old server keeps a full copy until you decide to retire it. The same procedure also works for moving from Dovecot and Postfix to Stalwart. The [migration overview](/docs/install/upgrade/from-0-16/) compares the two approaches.
 
 ### What changed
 

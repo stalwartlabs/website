@@ -50,6 +50,7 @@ The following behaviours differ from an Exchange server:
 
 - **Out of office uses one reply.** The device can set separate replies for internal and external senders, but the server keeps one of them for every sender. A reply of 2 KiB or more is refused.
 - **Name lookups return names and addresses only.** Searches of the global address list return at most 100 entries, and carry no photos, telephone numbers, title or company. The office field carries a location only for rooms and equipment.
+- **Own folders only.** A device sees the mail, calendars, contacts and tasks of the account that signs in. Folders shared by other accounts and the calendars and address books of the groups the account belongs to are not synchronised; [CalDAV and CardDAV clients](/docs/collaboration/sharing) see the shared calendars and address books. Public folders are not available.
 - **No document access.** Shared document libraries (UNC paths and SharePoint) are not available.
 - **Notes and journal folders cannot be created.** Creating a mail, calendar, contacts or task folder works.
 - **Send failures with unknown local recipients.** A message to a recipient address on the server's own domains that does not exist fails as a whole, with status 116 or 183, and no delivery report is generated.

@@ -26,6 +26,8 @@ A disguised link shows the reader one destination and leads to another. The filt
 
 Two other parts of the filter also see the links. The URL and domain [DNS blocklists](/docs/spamfilter/dnsbl) check them, and add tags such as `DBL_PHISH` (7.5) and `SURBL_HASHBL_PHISH` (6.5). The [AI classifier](/docs/spamfilter/ai/), when enabled, is given the real destination of each link.
 
+A link does not have to be written in the message to be checked. The filter decodes the [QR codes](/docs/spamfilter/qr-codes) found in images and in codes drawn with HTML or text, and the links they contain go through all of the checks above.
+
 ## Phishing feeds
 
 Phishing sites are often short-lived, and feeds of active phishing sites track the ones in use at the moment. The rule set configures two of them as [HTTP lookups](/docs/configuration/expressions/lookup/remote), which Stalwart downloads and keeps in memory:

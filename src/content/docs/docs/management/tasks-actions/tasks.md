@@ -50,6 +50,7 @@ stalwart-cli create Task/AccountMaintenance \
 | `removeAuthTokens` | Delete the temporary ACME and OAuth data, such as pending authorization codes and cached client metadata documents |
 | `removeLockQueueMessage`, `removeLockTask`, `removeLockDav` | Delete stale locks of the outbound queue, the task manager or WebDAV |
 | `removeGreylist` | Delete every greylisting entry |
+| `backup` | Back up a RocksDB or SQLite data store to the configured directory or S3 bucket ([Built-in backups](/docs/management/backup#built-in-backups)) |
 
 `BlobRecode` rewrites the stored blobs with a chosen compression and encryption, for example after [blob encryption](/docs/encryption/blob-store) is enabled or a key is rotated. It takes `compression` and `encryption` instead of `maintenanceType`, and is described in [Re-encode stored blobs](/docs/encryption/blob-store#re-encode-stored-blobs).
 

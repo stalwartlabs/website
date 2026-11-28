@@ -19,17 +19,21 @@ The importer reads each data type whose capability the source advertises for the
 | `urn:ietf:params:jmap:calendars` | `calendar`, `calendarevent`, `participantidentity` |
 | `urn:ietf:params:jmap:filenode` | `filenode` |
 
-A type whose capability is missing is skipped with the warning `target account does not advertise <capability>; skipping type <type>`.
+The importer also reads the account's vacation response, when the source advertises `urn:ietf:params:jmap:vacationresponse` and the selection includes `sievescript` (or `--objects` is not given), and records it, updates it or clears it on each run. Mail rules are not imported over JMAP: the `mailrule` token is accepted and reads nothing.
 
-`--objects` restricts the import to a comma-separated list of the tokens above, in any case and order. A selection must include the containers of its objects. `email` without `mailbox`, `contactcard` without `addressbook`, or `calendarevent` without `calendar` fails for every object on a new archive, because the objects have no container to belong to.
+A type whose capability is missing is skipped with a warning such as `the target account does not advertise urn:ietf:params:jmap:sieve; skipping sieve scripts`. The message says "target" for the source account as well.
+
+`--objects` restricts the import to a comma-separated list of the tokens above, in any case and order. The option can be repeated, and the lists are merged in order. A selection must include the containers of its objects. `email` without `mailbox`, `contactcard` without `addressbook`, or `calendarevent` without `calendar` fails for every object on a new archive, because the objects have no container to belong to.
 
 ## Stalwart as a source
 
-Any Stalwart release that serves JMAP can be a source. Which data types come over JMAP depends on the capabilities in its session, and [Checking a Stalwart source](/docs/migration/guide/configure-source/#checking-a-stalwart-source) describes how to read them.
+Any Stalwart release that serves JMAP can be a source. `vandelay migrate` has no Stalwart connector, so an account moves between two Stalwart servers with this importer and the export, as the [Stalwart source](/docs/migration/sources/stalwart) page describes. Which data types come over JMAP depends on the capabilities in its session.
 
 A data type whose capability is missing is read with the importer for its protocol, into the same archive: files with [WebDAV](/docs/migration/import-export/import/webdav), contacts with [CardDAV](/docs/migration/import-export/import/carddav), calendars with [CalDAV](/docs/migration/import-export/import/caldav), and Sieve scripts with [ManageSieve](/docs/migration/import-export/import/managesieve). The DAV path of an account contains the account's name as that server knows it. On a server with bare login names, that is the bare name.
 
-An administrator's credentials read any account. The account is named with `--account-name`, which requires the `urn:ietf:params:jmap:principals` capability, or with `--account-id`.
+Files need WebDAV even where the capability is present. Stalwart 0.15 and 0.16 advertise `urn:ietf:params:jmap:filenode` but implement an earlier draft of JMAP file storage, so a JMAP import of their files fails with exit code 5. Such a source is imported with an `--objects` list without `filenode`, followed by a WebDAV import of `/dav/file/<account>/` into the same archive.
+
+An administrator's credentials read any account. The account is named with `--account-name`, which requires the `urn:ietf:params:jmap:principals` capability, or with `--account-id`. When the administrator holds Stalwart's `unlimitedRequests` and `unlimitedUploads` [permissions](/docs/ref/permissions), the import is not bound by the source's concurrency limits, as described under [Common options](/docs/migration/import-export/usage#common-options); `--threads` still bounds the load on the source.
 
 ## Connection and authentication
 
@@ -55,7 +59,7 @@ The fix is on the server: its public URL must be the full address that clients u
 
 A JMAP session can expose several accounts, so one account selector is required.
 
-`--account-id` names the account by its JMAP account identifier, and is used as given. When the identifier is not in the session, Vandelay warns, and tries every type.
+`--account-id` names the account by its JMAP account identifier, and is used as given. When the identifier is not in the session, Vandelay warns with `account id <id> is not enumerated in this session; capabilities cannot be gated and every type will be attempted`, and tries every type.
 
 `--account-name` names the account by name. Vandelay first looks for an account of exactly that name in the session. Otherwise, it queries the server's principals, which requires `urn:ietf:params:jmap:principals`. Without that capability, the run ends with exit code 3, and a message that suggests `--account-id`, authenticating as the user, or an IMAP import.
 
@@ -65,7 +69,7 @@ On each run, the importer compares the identifiers on the source with those in t
 
 Objects already in the archive are refreshed through the JMAP changes of each type since the previous run. When the server cannot report changes since then, all of them are read again. Sieve scripts are always read again, because JMAP reports no changes for them. For messages, only their mailboxes and keywords change after the first import.
 
-The archive records the source's URL and account, so a run against another account is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection). The URL is compared as given. The same server named once by its base URL and once by its session URL therefore counts as two sources.
+The archive records the source's URL and account, so a run against another account is refused, as described under [Source-change protection](/docs/migration/import-export/import/#source-change-protection). The URL is compared as given, after user information, query and fragment are stripped. The same server named once by its base URL and once by its session URL therefore counts as two sources.
 
 ## Examples
 

@@ -47,13 +47,17 @@ The server binary takes a small number of command-line options, because almost e
 | `-c <path>`, `--config <path>` | Starts the server with the given configuration file. |
 | `-e <path>`, `--export <path>` | Exports all data of the data store to a directory, then exits. See [Database migration](/docs/storage/migration). |
 | `-i <path>`, `--import <path>` | Imports data exported with `--export`, then exits. |
-| `-o`, `--console` | Opens the store console. It takes no value, so it must follow the other options: `stalwart --config <path> --console`. |
+| `-o`, `--console` | Opens the store console. |
+| `-r <path>`, `--restore-backup <path>` | Restores a [built-in backup](/docs/management/backup#restore-a-built-in-backup) of a RocksDB or SQLite data store from a local directory, then exits. |
+| `--backup-name <name>` | Selects the backup that `--restore-backup` restores, instead of the newest one. |
+| `--backup-key-file <path>` | Names the file that holds the key of an encrypted backup. |
+| `--force` | Lets `--restore-backup` replace an existing database. |
 | `-h`, `--help` | Prints the options. |
 | `-V`, `--version` | Prints the version. |
 
-The configuration file is required, so a server started without `--config` prints the options and exits. `--export`, `--import` and `--console` need the file too, because it is how they find the data store.
+The configuration file is required, so a server started without `--config` prints the options and exits. `--export`, `--import`, `--restore-backup` and `--console` need the file too, because it is how they find the data store.
 
-The environment variable `CONFIG_PATH` can name the file instead. When it is set, however, the command line is not read at all. `--export`, `--import` and `--console` are then ignored, and the server starts normally. [Environment variables](/docs/configuration/environment-variables) lists the other variables the server reads.
+The environment variable `CONFIG_PATH` can name the file instead. When it is set, however, the command line is not read at all. `--export`, `--import`, `--restore-backup` and `--console` are then ignored, and the server starts normally. [Environment variables](/docs/configuration/environment-variables) lists the other variables the server reads.
 
 ## Making a change
 

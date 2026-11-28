@@ -45,7 +45,7 @@ An OAuth login can carry an identity in two places, the frame and the token, and
 
 A user name that is a full address therefore takes precedence over the token, which matters for `XOAUTH2` clients whose tokens are opaque to the proxy (for example Google and Microsoft consumer tokens). A bare user name is used only when the token yields nothing. A candidate that is not a valid identifier is skipped, and the next one is tried.
 
-Logins that yield no identifier at all, such as a token without an account name and a frame without a user name, use the default destination for mail protocols, and the rule's fallback destination for HTTP. Older Stalwart servers issue such tokens, as described in the [migration troubleshooting](/docs/migration/guide/troubleshooting/#a-client-of-a-moved-account-still-reaches-the-source-over-http).
+Logins that yield no identifier at all, such as a token without an account name and a frame without a user name, use the default destination for mail protocols, and the rule's fallback destination for HTTP. Older Stalwart servers issue such tokens, as described in the [Stalwart source troubleshooting](/docs/migration/sources/stalwart/troubleshooting#http-clients-of-moved-accounts-still-reach-the-source).
 
 The identifier is then normalised as configured in the [mapping store](/docs/cluster/proxy/mappings/#identifier-normalisation), and a master user suffix is removed, as described under [Master users](/docs/cluster/proxy/mappings/#master-users).
 
