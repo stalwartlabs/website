@@ -38,4 +38,4 @@ Delivery to push services is paced and retried. [`pushThrottle`](/docs/ref/objec
 
 A new subscription must also be verified. The client verifies it with the code sent to it, within [`pushVerifyTimeout`](/docs/ref/object/jmap#pushverifytimeout).
 
-In a [cluster](/docs/cluster/), push subscriptions are divided among the nodes. [`pushShardsTotal`](/docs/ref/object/jmap#pushshardstotal) is the number of shards, and each node serves the shard set by its `STALWART_PUSH_SHARD` [environment variable](/docs/configuration/environment-variables#clustering).
+In a [cluster](/docs/cluster/), push subscriptions are served by the nodes with the `pushNotifications` [task](/docs/cluster/configuration/roles#push-notification-sharding), divided among them in shards. [`pushShardsTotal`](/docs/ref/object/jmap#pushshardstotal) is the number of shards, and each node serves the shard set by its `STALWART_PUSH_SHARD` [environment variable](/docs/configuration/environment-variables#clustering). Each shard should have exactly one node with the `pushNotifications` task, since every push node of a shard delivers every notification and subscribers would otherwise receive duplicates.

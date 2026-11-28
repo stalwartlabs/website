@@ -33,7 +33,7 @@ Each background task covers one kind of work. The following table also shows wha
 
 A task that no node runs is not reported as an error. The work simply waits, or never starts, so every task must be assigned to at least one node.
 
-Several nodes can run the same task without duplicating work, because queued tasks and index partitions are locked so that each item is processed by one node. Two tasks are the exception: they are best assigned to a single node, although nothing enforces it. Each node with `taskScheduler` queues its own copy of every periodic task, so purges and training runs are performed once per scheduler node. `spamClassifierTraining` belongs on one node so that two nodes do not train concurrently.
+Several nodes can run the same task without duplicating work, because queued tasks and index partitions are locked so that each item is processed by one node. Three tasks are the exception: they are best assigned to a single node (per push shard for `pushNotifications`), although nothing enforces it. Each node with `taskScheduler` queues its own copy of every periodic task, so purges and training runs are performed once per scheduler node. `spamClassifierTraining` belongs on one node so that two nodes do not train concurrently. Every node with `pushNotifications` delivers every notification of the accounts in its shard, so two push nodes in one shard send each notification twice.
 
 Roles are read at startup. A change to a role, or to `STALWART_ROLE`, therefore takes effect when the node restarts.
 
@@ -41,9 +41,9 @@ Roles are read at startup. A change to a role, or to `STALWART_ROLE`, therefore 
 
 Push notifications to JMAP and Web Push subscribers are sent by the nodes with the `pushNotifications` task. In a large cluster, this delivery can be divided among groups of such nodes, called shards. Each shard handles a fixed part of the accounts, and accounts are assigned to shards by their account identifier modulo the number of shards.
 
-Two settings are needed. The first is [`pushShardsTotal`](/docs/ref/object/jmap#pushshardstotal) on the [Jmap](/docs/ref/object/jmap) object, which sets the number of shards and is <!-- default:Jmap.pushShardsTotal -->1<!-- /default --> by default. With a single shard, every push node handles every account, and sharding is off. The second is the [`STALWART_PUSH_SHARD`](/docs/configuration/environment-variables#clustering) environment variable, which assigns a node to a shard, numbered from 1 to the number of shards. When it is unset, or set to `0` or `1`, the node belongs to the first shard.
+Two settings are needed. The first is [`pushShardsTotal`](/docs/ref/object/jmap#pushshardstotal) on the [Jmap](/docs/ref/object/jmap) object, which sets the number of shards and is <!-- default:Jmap.pushShardsTotal -->1<!-- /default --> by default. With a single shard, the push node handles every account, and sharding is off. The second is the [`STALWART_PUSH_SHARD`](/docs/configuration/environment-variables#clustering) environment variable, which assigns a node to a shard, numbered from 1 to the number of shards. When it is unset, or set to `0` or `1`, the node belongs to the first shard.
 
-For example, with `pushShardsTotal` set to 2, the push nodes started with `STALWART_PUSH_SHARD=1` handle the accounts with even identifiers, and the push nodes started with `STALWART_PUSH_SHARD=2` handle those with odd identifiers. Each shard needs at least one node, and more than one for redundancy. A node whose shard number is greater than `pushShardsTotal` handles no accounts.
+For example, with `pushShardsTotal` set to 2, the push nodes started with `STALWART_PUSH_SHARD=1` handle the accounts with even identifiers, and the push nodes started with `STALWART_PUSH_SHARD=2` handle those with odd identifiers. Each shard needs exactly one node with the `pushNotifications` task, because every push node of a shard delivers every notification for the shard's accounts, and subscribers would receive one copy per node. Redundancy comes from restarting or replacing that node when it fails, not from running several. A node whose shard number is greater than `pushShardsTotal` handles no accounts.
 
 ## Planning node roles
 
@@ -53,13 +53,13 @@ As a cluster grows, separating the client-facing services from mail transfer and
 
 | Group | Listeners | Tasks |
 |---|---|---|
-| Client access | IMAP, JMAP and WebDAV (HTTPS), submission, HTTP | `pushNotifications` |
+| Client access | IMAP, JMAP and WebDAV (HTTPS), submission, HTTP | `pushNotifications` on one node per push shard |
 | Mail transfer | SMTP, HTTP | `outboundMta`, `taskQueueProcessing` |
 | Background | HTTPS for administration, HTTP | `searchIndexing`, `storeMaintenance`, `accountMaintenance`, `taskScheduler`, `spamClassifierTraining`, `metricsCalculate`, `metricsPush` |
 
 Every group keeps the plain HTTP listener (port 8080 in the default configuration). The [health checks](/docs/cluster/configuration/load-balancing#health-checks) of load balancers and orchestrators use it, so a role that omits it makes every health check fail.
 
-The layout can be scaled down. For a cluster of three nodes, the background tasks can run on one of the client access nodes instead of a dedicated node. For redundancy, run the tasks on at least two nodes, except `taskScheduler` and `spamClassifierTraining`.
+The layout can be scaled down. For a cluster of three nodes, the background tasks can run on one of the client access nodes instead of a dedicated node. For redundancy, run the tasks on at least two nodes, except `taskScheduler`, `spamClassifierTraining` and `pushNotifications`.
 
 The following roles implement the three groups. The listener identifiers are those of the deployment's NetworkListener objects, which `stalwart-cli query NetworkListener` lists.
 
@@ -72,8 +72,7 @@ The following roles implement the three groups. The listener identifiers are tho
     "listenerIds": {"<imaps-listener-id>": true, "<https-listener-id>": true, "<submissions-listener-id>": true, "<http-listener-id>": true}
   },
   "tasks": {
-    "@type": "EnableSome",
-    "taskTypes": {"pushNotifications": true}
+    "@type": "DisableAll"
   }
 }
 ```
@@ -108,6 +107,6 @@ The following roles implement the three groups. The listener identifiers are tho
 }
 ```
 
-Each node is then started with `STALWART_ROLE=access`, `STALWART_ROLE=transfer` or `STALWART_ROLE=background`. The load balancer sends client traffic to the access nodes and SMTP traffic to the transfer nodes. In a multi-site deployment, the same groups are typically repeated in each site, and the shared stores are replicated between sites by their own mechanisms.
+A fourth role, `access-push`, is a copy of `access` whose tasks are `{"@type": "EnableSome", "taskTypes": {"pushNotifications": true}}`. Each node is then started with `STALWART_ROLE=access`, `STALWART_ROLE=access-push`, `STALWART_ROLE=transfer` or `STALWART_ROLE=background`, with exactly one `access-push` node per push shard. The load balancer sends client traffic to the access nodes and SMTP traffic to the transfer nodes. In a multi-site deployment, the same groups are typically repeated in each site, and the shared stores are replicated between sites by their own mechanisms.
 
 [Topologies](/docs/cluster/deployment/topology) describes this and other layouts, and [Tuning a cluster](/docs/performance/cluster) discusses resource planning for each group.
