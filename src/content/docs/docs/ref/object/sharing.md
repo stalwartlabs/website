@@ -25,6 +25,13 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Specifies the maximum number of sharees that can be added to a single shared item (calendar, address book or file)
 
 
+### `listMailingLists`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Whether JMAP principal queries also return mailing lists, so users can find them in directory searches. Requires directory queries to be allowed
+
+
 
 ## JMAP API
 

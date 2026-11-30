@@ -32,6 +32,61 @@ Sharded Blob Store
 
 
 
+### `@type: "Mirrored"`
+
+Mirrored Blob Store
+
+
+#### `primary`
+
+> Type: [<code>BlobStoreBase</code>](#blobstorebase) · required
+>
+> Store that receives every blob and serves reads while it is healthy
+
+
+#### `secondary`
+
+> Type: [<code>BlobStoreBase</code>](#blobstorebase) · required
+>
+> Store that holds a copy of every blob and serves reads when the primary is down or misses a blob
+
+
+#### `readTimeout`
+
+> Type: <code>Duration</code> · default: `30000` · min: 100
+>
+> Maximum time to wait for one side to return a whole blob before reading from the other side. It covers the full transfer, so set it above the time needed to read the largest blob from the slower store
+
+
+#### `writeTimeout`
+
+> Type: <code>Duration</code> · default: `10000` · min: 100
+>
+> Base time to wait for one side to store or delete a blob before recording it for repair. One second is added for every megabyte written, so large blobs are not cut off on slow links
+
+
+#### `failureThreshold`
+
+> Type: <code>UnsignedInt</code> · default: `3` · min: 1 · max: 1000
+>
+> Number of consecutive failures after which a side is considered down and skipped
+
+
+#### `downDuration`
+
+> Type: <code>Duration</code> · default: `30000` · min: 1000
+>
+> Time a side is skipped after reaching the failure threshold before it is tried again
+
+
+#### `repairInterval`
+
+> Type: <code>Duration</code> · default: `300000` · min: 60000
+>
+> How often blobs missed by one side are copied to it or removed from it
+
+
+
 ### `@type: "S3"`
 
 S3-compatible

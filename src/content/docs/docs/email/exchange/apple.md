@@ -36,7 +36,7 @@ Contacts creates new contacts in its default account, which is the local account
 
 ## Supported features
 
-Mail, Calendar and Contacts have been tested over the Exchange account. Mail receives, sends, replies to and forwards messages with attachments, and moves, copies, flags and deletes them. Calendar shows and creates events and recurring series, and answers meeting invitations. Contacts reads and creates contacts.
+Mail, Calendar and Contacts have been tested over the Exchange account. Mail receives, sends, replies to and forwards messages with attachments, and moves, copies, flags and deletes them. Calendar shows and creates events and recurring series, and answers meeting invitations. Contacts reads and creates contacts. The mailboxes of the groups the account belongs to appear in the same account, under Shared Folders, as described in [Group mailboxes](/docs/email/exchange/#group-mailboxes).
 
 ## Known behaviour
 

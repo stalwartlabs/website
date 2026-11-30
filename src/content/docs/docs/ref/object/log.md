@@ -115,6 +115,9 @@ The `x:Log/query` `filter` argument accepts the following conditions (combinable
 | Condition | Kind |
 |---|---|
 | `text` | text |
+| `level` | enum: TracingLevel |
+| `event` | text |
+| `timestamp` | date |
 
 ## CLI
 

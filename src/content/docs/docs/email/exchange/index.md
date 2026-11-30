@@ -14,6 +14,29 @@ The Exchange protocols are another way into the same accounts. They do not keep 
 
 Outlook and the other Exchange clients also store data that no standard protocol has a place for, such as extended properties, reminder state and client settings. Stalwart keeps these properties next to the item they belong to, and Exchange clients read them back. IMAP, JMAP and DAV clients do not see them. Rules created in Outlook are stored as account [mail rules](/docs/sieve/mail-rules), which the server runs as Sieve, so they apply whichever client is open.
 
+## Group mailboxes
+
+[Group accounts](/docs/auth/accounts/group) are Stalwart's shared mailboxes: every member has full access to the group's mail, calendars and contacts, and can send as the group. Exchange clients reach them in one of two ways, depending on the protocol.
+
+Outlook for Windows opens each group as an additional mailbox, from the list that Autodiscover returns, as described in [Shared mailboxes](/docs/email/exchange/outlook#shared-mailboxes). ActiveSync devices and EWS clients, such as Apple Mail, Calendar and Contacts on the Mac, have no such list, so the server adds the groups to the account's own folder tree instead. A folder named by the `shared` entry of the [default folders](/docs/email/mailboxes/folders#shared-folder), `Shared Folders` unless renamed, holds one folder per group, named after the group's description, or its name when it has none. Below each group folder come the group's mail folders, calendars, address books and task lists, with their own hierarchy:
+
+```text
+Inbox
+Sent Items
+Shared Folders
+  Sales
+    Inbox
+    Projects
+    Calendar
+    Contacts
+```
+
+The tree follows group membership, not folder sharing: mailboxes that other users share with the account through [sharing](/docs/collaboration/sharing) rights are not added. It holds at most 16 groups, the first 16 in order of display name, which are the same groups Outlook opens. A group without an email address is left out, and an account that belongs to no group gets no Shared Folders folder.
+
+The Shared Folders folder and the group folders below it are fixed. They cannot be renamed, moved or deleted, and no folder or item can be created directly in them. Inside a group, folders and items are created, changed and deleted as in the account's own folders, and the change applies to the group, so every member and every other protocol sees it. On ActiveSync devices, a group's Inbox, calendar, contacts and task list are announced as ordinary folders, so they never take the place of the account's own Inbox, calendar, contacts or tasks.
+
+Membership changes reach the clients at their next folder synchronisation: a new group appears with its folders, and the folder of a group the account has left is reported as deleted. An EWS client that also has a group open as an additional mailbox shows its folders twice.
+
 ## Protocols
 
 Stalwart implements the following Microsoft protocols, all served by the HTTP listener on the same port as JMAP and the WebUI:

@@ -38,7 +38,7 @@ A device stays registered after it stops connecting, so a user who replaces phon
 
 To learn of new mail without polling, the app sends a Ping request that the server holds open until something changes or the heartbeat interval ends, and then sends the next one. A longer interval means fewer requests and less battery use. [`maxHeartbeat`](/docs/ref/object/exchange#maxheartbeat) is the longest interval the server accepts, <!-- default:Exchange.maxHeartbeat -->59 minutes<!-- /default --> by default, and the shortest is one minute. A Ping or Sync that asks for an interval outside these bounds receives a status that gives the allowed value. Firewalls, mobile networks and reverse proxies that close idle connections sooner cut the requests short and make the app reconnect more often, so any proxy in front of Stalwart needs a read timeout longer than the heartbeat.
 
-Each waiting Ping or Sync counts towards the account's limit of concurrent HTTP requests until it answers, and a device does not end its previous wait when it sends a new one. An account with several devices can therefore reach the limit, as described in [Concurrent requests](/docs/email/exchange/configuration#concurrent-requests).
+Each waiting Ping or Sync counts towards the account's limit of concurrent HTTP requests until it answers. A new Ping from a device ends that device's previous Ping, which answers with no changes, so a device holds at most one waiting Ping; a waiting Sync is not ended this way. An account with several devices can still reach the limit, as described in [Concurrent requests](/docs/email/exchange/configuration#concurrent-requests).
 
 ## Policies and remote wipe
 
@@ -50,7 +50,7 @@ The following behaviours differ from an Exchange server:
 
 - **Out of office uses one reply.** The device can set separate replies for internal and external senders, but the server keeps one of them for every sender. A reply of 2 KiB or more is refused.
 - **Name lookups return names and addresses only.** Searches of the global address list return at most 100 entries, and carry no photos, telephone numbers, title or company. The office field carries a location only for rooms and equipment.
-- **Own folders only.** A device sees the mail, calendars, contacts and tasks of the account that signs in. Folders shared by other accounts and the calendars and address books of the groups the account belongs to are not synchronised; [CalDAV and CardDAV clients](/docs/collaboration/sharing) see the shared calendars and address books. Public folders are not available.
+- **Own folders and groups only.** A device sees the mail, calendars, contacts and tasks of the account that signs in, and those of the groups it belongs to under [Shared Folders](/docs/email/exchange/#group-mailboxes). Folders that other accounts share through sharing rights are not synchronised; [CalDAV and CardDAV clients](/docs/collaboration/sharing) see the shared calendars and address books. Public folders are not available.
 - **No document access.** Shared document libraries (UNC paths and SharePoint) are not available.
 - **Notes and journal folders cannot be created.** Creating a mail, calendar, contacts or task folder works.
 - **Send failures with unknown local recipients.** A message to a recipient address on the server's own domains that does not exist fails as a whole, with status 116 or 183, and no delivery report is generated.

@@ -13,9 +13,9 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 
 ### `defaultDisplayName`
 
-> Type: <code>String?</code> · default: `"Stalwart Address Book"`
+> Type: <code>String?</code> · default: `"Stalwart Address Book ({account})"`
 >
-> Specifies the default display name for a contact when it is created
+> Specifies the display name of the default address book created for a new account; {account} is replaced with the account name
 
 
 ### `defaultHrefName`

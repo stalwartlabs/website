@@ -13,9 +13,9 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 
 ### `defaultDisplayName`
 
-> Type: <code>String?</code> · default: `"Stalwart Calendar"`
+> Type: <code>String?</code> · default: `"Stalwart Calendar ({account})"`
 >
-> Specifies the default display name for a calendar when it is created
+> Specifies the display name of the default calendar created for a new account; {account} is replaced with the account name
 
 
 ### `defaultHrefName`

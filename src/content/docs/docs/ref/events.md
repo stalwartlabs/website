@@ -75,6 +75,7 @@ Metrics reported alongside events are listed on the [Metrics](/docs/ref/metrics)
 | `auth.error` | `error` | Authentication error | An internal error occurred while processing an authentication request; the login cannot proceed. |
 | `auth.warning` | `debug` | Authentication warning | A non-fatal issue was detected during authentication processing, such as an unexpected token format or directory lookup anomaly. |
 | `auth.credential-expired` | `debug` | Credential expired | The credential (password, token, or certificate) used for authentication has passed its expiry date. |
+| `auth.unavailable` | `warn` | Authentication backend unavailable | The directory or identity provider needed to verify the credentials could not be reached or answered with an error; the client is told to retry later and the attempt is not counted as a failed login. |
 
 
 ## Cache
@@ -316,6 +317,7 @@ Metrics reported alongside events are listed on the [Metrics](/docs/ref/metrics)
 | `imap.delete-mailbox` | `debug` | IMAP DELETE mailbox command | Client deleted a mailbox |
 | `imap.rename-mailbox` | `debug` | IMAP RENAME mailbox command | Client renamed a mailbox |
 | `imap.enable` | `debug` | IMAP ENABLE command | Client enabled an extension |
+| `imap.compress` | `debug` | IMAP COMPRESS command | Client enabled DEFLATE compression |
 | `imap.expunge` | `debug` | IMAP EXPUNGE command | Client expunged messages |
 | `imap.fetch` | `debug` | IMAP FETCH command | Client fetched messages |
 | `imap.idle-start` | `debug` | IMAP IDLE start | Client started IDLE |
@@ -892,6 +894,11 @@ Metrics reported alongside events are listed on the [Metrics](/docs/ref/metrics)
 | `store.blob-store-recoded` | `info` | Blob store shard recoded | A blob recode task finished one shard, rewriting blobs with the requested compression and encryption. |
 | `store.data-store-purged` | `info` | Data store purge completed | The scheduled data store purge finished, removing expired records and compacting the database. |
 | `store.data-store-backed-up` | `info` | Data store backup completed | A data store backup finished and, when verification is enabled, passed its integrity check. The server never deletes old backups, so check the destination has enough free space for the next one. |
+| `store.blob-mirror-down` | `warn` | Mirrored blob store side down | One side of the mirrored blob store reached the failure threshold and is skipped for the configured down duration; writes go to the other side and are recorded for repair. Check the health of the store named in the event. |
+| `store.blob-mirror-up` | `info` | Mirrored blob store side recovered | A side of the mirrored blob store that was down answered successfully again; blobs it missed are copied to it by the next repair run. |
+| `store.blob-mirror-timeout` | `warn` | Mirrored blob store side timed out | A read, write or delete on one side of the mirrored blob store did not complete within the configured timeout; the operation was served by or recorded for the other side. |
+| `store.blob-mirror-repair` | `info` | Mirrored blob store repaired | A repair batch copied blobs to, or removed blobs from, the side of the mirrored blob store that missed them. |
+| `store.blob-mirror-lost` | `error` | Blob missing from both mirror sides | A blob still referenced by the data store was found on neither side of the mirrored blob store during repair; restore it from a backup. |
 
 
 ## TaskManager

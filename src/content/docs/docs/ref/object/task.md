@@ -1165,6 +1165,13 @@ Contents of an iTIP message to be delivered.
 > Indicates whether the sender is the organizer of the calendar event
 
 
+#### `fromName`
+
+> Type: <code>String?</code> · server-set
+>
+> Display name of the sender, taken from the iTIP message
+
+
 #### `iCalendarData`
 
 > Type: <code>String</code> · server-set
@@ -1280,6 +1287,7 @@ Encrypts each blob with a symmetric key.
 | `removeLockDav` | Delete all DAV locks |
 | `removeGreylist` | Delete all spam filter grey list entries |
 | `backup` | Back up the data store |
+| `repairBlobMirror` | Repair the mirrored blob store |
 
 
 ### TaskSpamFilterMaintenanceType

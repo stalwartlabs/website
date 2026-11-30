@@ -60,4 +60,4 @@ The following object creates the shared mailbox `support@example.com`, with the 
 }
 ```
 
-Members then see the group's mailboxes in two ways, depending on the protocol: as shared folders in IMAP clients, and as a separate account in JMAP clients.
+Members then see the group's mailboxes in different ways, depending on the protocol: as shared folders in IMAP clients, as a separate account in JMAP clients, and in Exchange clients as described in [Group mailboxes](/docs/email/exchange/#group-mailboxes).

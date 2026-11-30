@@ -33,6 +33,7 @@ The backend is selected by the `@type` of the [BlobStore](/docs/ref/object/blob-
 | `FileSystem` | A [directory](/docs/storage/backends/filesystem) on the local file system | Only on a shared file system |
 | `PostgreSql`, `MySql`, `FoundationDb` | A database separate from the data store | Yes |
 | `Sharded` | Several of the above, with blobs distributed among them ([composite stores](/docs/storage/backends/composite#sharded-blob-store), Enterprise) | Yes |
+| `Mirrored` | Two of the above, each holding every blob ([composite stores](/docs/storage/backends/composite#mirrored-blob-store), Enterprise) | When both stores are shared |
 
 The `Default` variant is the simplest choice. Blobs then share the data store's backups, replication and scaling, and no other service is needed. A separate blob store becomes worthwhile in two situations. The first is when the volume of message contents makes the data store too large to back up or replicate within the available time. The second is when object storage costs less than database storage. The fields of each variant are described on its backend page and in the [BlobStore reference](/docs/ref/object/blob-store).
 

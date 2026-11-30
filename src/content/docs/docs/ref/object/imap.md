@@ -88,6 +88,20 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Maximum number of UID ranges returned by a single UIDBATCHES command; wider requests are rejected with a TOOMANY response code
 
 
+### `enableCompression`
+
+> Type: <code>Boolean</code> · default: `true`
+>
+> Whether to offer the COMPRESS=DEFLATE extension (RFC 4978) to authenticated clients. Each compressed session holds about 450 KB of compression state
+
+
+### `compressionLevel`
+
+> Type: <code>UnsignedInt</code> · default: `6` · min: 1 · max: 9
+>
+> DEFLATE compression level used for server responses on compressed sessions, from 1 (fastest) to 9 (smallest)
+
+
 ### `maxMessagesPerSave`
 
 > Type: <code>UnsignedInt</code> · default: `1000000` · min: 1000

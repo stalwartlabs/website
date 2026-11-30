@@ -19,7 +19,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 
 > Type: <code>String</code> · required
 >
-> Name of the tenant
+> Name of the tenant, unique across the server
 
 
 ### `createdAt`

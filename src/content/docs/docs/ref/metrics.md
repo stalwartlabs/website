@@ -648,6 +648,9 @@ A histogram appears in Prometheus as three series that start with the listed nam
 | `store.blob-read` | `count` | `stalwart.store.blob_read` (`{event}`) | `stalwart_store_blob_read_total` | Blob read operation |
 | `store.blob-write` | `count` | `stalwart.store.blob_write` (`{event}`) | `stalwart_store_blob_write_total` | Blob write operation |
 | `store.blob-delete` | `count` | `stalwart.store.blob_delete` (`{event}`) | `stalwart_store_blob_delete_total` | Blob delete operation |
+| `store.blob-mirror-down` | `count` | `stalwart.store.blob_mirror_down` (`{event}`) | `stalwart_store_blob_mirror_down_total` | Mirrored blob store side down |
+| `store.blob-mirror-timeout` | `count` | `stalwart.store.blob_mirror_timeout` (`{event}`) | `stalwart_store_blob_mirror_timeout_total` | Mirrored blob store side timed out |
+| `store.blob-mirror-lost` | `count` | `stalwart.store.blob_mirror_lost` (`{event}`) | `stalwart_store_blob_mirror_lost_total` | Blob missing from both mirror sides |
 
 
 ## TaskManager

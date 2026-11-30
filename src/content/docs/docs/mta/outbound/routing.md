@@ -52,10 +52,9 @@ The `Relay` variant delivers to one fixed host, whatever the recipient's domain.
 | [`implicitTls`](/docs/ref/object/mta-route#implicittls) | <!-- default:MtaRoute.implicitTls as=enabled -->disabled<!-- /default --> | Start TLS on connection, as on port 465, instead of upgrading with `STARTTLS`. |
 | [`allowInvalidCerts`](/docs/ref/object/mta-route#allowinvalidcerts) | <!-- default:MtaRoute.allowInvalidCerts as=enabled -->disabled<!-- /default --> | Accept a certificate that does not validate, such as a self-signed one. |
 | [`tlsSettings`](/docs/ref/object/mta-route#tlssettings) | system trust store, no client certificate | Trusted certificate authorities and a client certificate for the relay, as described in [Outgoing connections](/docs/server/tls/outbound). |
-| [`authUsername`](/docs/ref/object/mta-route#authusername) | none | User name for SMTP authentication at the relay. |
-| [`authSecret`](/docs/ref/object/mta-route#authsecret) | no password | Password: `None`, `Value` (given directly), `EnvironmentVariable` or `File`. |
+| [`auth`](/docs/ref/object/mta-route#auth) | no authentication | How Stalwart authenticates to the relay, described below. |
 
-Authentication needs both halves of the credentials. Stalwart authenticates to the relay only when both `authUsername` and a secret are set. The following route submits mail to a provider's smart host on port 587 with `STARTTLS`, and reads the password from an environment variable:
+The following route submits mail to a provider's smart host on port 587 with `STARTTLS`, and authenticates with a user name and a password read from an environment variable:
 
 ```json
 {
@@ -65,8 +64,11 @@ Authentication needs both halves of the credentials. Stalwart authenticates to t
   "port": 587,
   "protocol": "smtp",
   "implicitTls": false,
-  "authUsername": "relay@example.org",
-  "authSecret": {"@type": "EnvironmentVariable", "variableName": "SMARTHOST_PASSWORD"}
+  "auth": {
+    "@type": "Basic",
+    "username": "relay@example.org",
+    "secret": {"@type": "EnvironmentVariable", "variableName": "SMARTHOST_PASSWORD"}
+  }
 }
 ```
 
@@ -85,6 +87,43 @@ A relay route can also hand local mail to another message store. The following r
 ```
 
 The route expression then returns `'lmtp'` for local domains, in place of `'local'`.
+
+### Relay authentication
+
+The [`auth`](/docs/ref/object/mta-route#mtarelayauth) setting chooses one of four methods:
+
+- `None` sends mail without authenticating, which suits relays that accept mail by IP address or client certificate.
+- `Basic` authenticates with a user name and a password, using `AUTH PLAIN` or `AUTH LOGIN`, whichever the relay offers.
+- `OAuthToken` sends a fixed OAuth 2.0 access token with `XOAUTH2` or `OAUTHBEARER`. Stalwart reads the token when settings load and never renews it. Access tokens usually expire within hours, so this method mostly serves tests and long-lived tokens; a token file rewritten by an external tool is only picked up at the next settings reload.
+- `OAuthClient` obtains access tokens from the token endpoint of an authorization server and sends them with `XOAUTH2` or `OAUTHBEARER`.
+
+OAuth 2.0 matters because large providers are retiring password authentication for SMTP. Microsoft 365 is ending basic authentication for SMTP AUTH, and Google Workspace accounts without app passwords can only relay with a token.
+
+With `OAuthClient`, the grant that Stalwart requests depends on whether a refresh token is configured. With a [`refreshToken`](/docs/ref/object/mta-route#refreshtoken), Stalwart uses the `refresh_token` grant, which exchanges a long-lived refresh token, obtained once through an interactive sign-in, for access tokens. Without one, it uses the `client_credentials` grant, in which the application authenticates as itself with its client ID and secret; this is the method Microsoft Entra ID offers for unattended services. The `username` of [`OAuthClient`](/docs/ref/object/mta-route#mtarelayauthclient) is the mailbox the relay should send as, and goes into the `XOAUTH2` or `OAUTHBEARER` exchange together with the token.
+
+The following route relays through Microsoft 365 with an Entra ID application that has the `SMTP.SendAsApp` permission, authenticating as the application with the `client_credentials` grant:
+
+```json
+{
+  "@type": "Relay",
+  "name": "m365",
+  "host": "smtp.office365.com",
+  "port": 587,
+  "protocol": "smtp",
+  "auth": {
+    "@type": "OAuthClient",
+    "username": "relay@example.org",
+    "tokenUrl": "https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token",
+    "clientId": "<application-id>",
+    "clientSecret": {"@type": "EnvironmentVariable", "variableName": "M365_CLIENT_SECRET"},
+    "scope": "https://outlook.office365.com/.default"
+  }
+}
+```
+
+Stalwart requests a token on the first delivery through the route and keeps it in memory until one minute before it expires, so deliveries in between reuse it without contacting the token endpoint. A token that the relay rejects is replaced at the next delivery attempt, which picks up permissions granted to the application in the meantime; a token is replaced this way at most once every 30 seconds, so a relay that keeps rejecting the application does not cause a token request per message. When the token endpoint returns a new refresh token, Stalwart uses that one for the next request. The new refresh token is kept in memory only: after a restart or a settings reload, Stalwart starts again from the configured refresh token, which works with Google and Microsoft because both keep it valid. Providers that invalidate a refresh token as soon as it is used are not supported: every node of a cluster, and every settings reload, starts from the configured token, which such a provider treats as reuse and answers by revoking the grant. The `client_credentials` grant avoids the problem where the provider offers it.
+
+A failed token request defers delivery instead of bouncing it, because the cause is usually on the sending side (a wrong secret, an expired refresh token, an unreachable endpoint) and the messages can go out once it is fixed. The queue shows the HTTP status and the OAuth error code, and the delivery log records the error returned by the token endpoint. Stalwart waits 30 seconds after a failed request before contacting the token endpoint again, so a queue full of messages for the route does not flood it. When the request fails while the previous token is still valid, Stalwart keeps using that token until it expires. The token endpoint must be reached over HTTPS, because the request carries the client secret or the refresh token; plain HTTP is accepted only for a loopback address.
 
 ### TLS on relay hops
 

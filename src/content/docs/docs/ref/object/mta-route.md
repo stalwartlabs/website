@@ -66,18 +66,11 @@ Relay Host
 > Hostname or IP address of the remote SMTP server
 
 
-#### `authSecret`
+#### `auth`
 
-> Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
+> Type: [<code>MtaRelayAuth</code>](#mtarelayauth) · default: `{"@type":"None"}`
 >
-> The secret to use when authenticating with the remote server
-
-
-#### `authUsername`
-
-> Type: <code>String?</code>
->
-> The username to use when authenticating with the remote server
+> How to authenticate with the remote server
 
 
 #### `port`
@@ -370,12 +363,47 @@ stalwart-cli delete MtaRoute --ids id1
 ## Nested types
 
 
-### SecretKeyOptional
+### MtaRelayAuth
 
-An optional secret value, or none.
+Authentication used when delivering messages through a relay host.
 
 
-- **`None`**: No secret. No additional fields.
+- **`None`**: No authentication. No additional fields.
+- **`Basic`**: Username and password. Carries the fields of [`MtaRelayAuthBasic`](#mtarelayauthbasic).
+- **`OAuthToken`**: OAuth 2.0 access token. Carries the fields of [`MtaRelayAuthToken`](#mtarelayauthtoken).
+- **`OAuthClient`**: OAuth 2.0 token endpoint. Carries the fields of [`MtaRelayAuthClient`](#mtarelayauthclient).
+
+
+
+
+### MtaRelayAuthBasic
+
+Username and password authentication with a relay host.
+
+
+
+#### `username`
+
+> Type: <code>String</code> · required
+>
+> The username to use when authenticating with the remote server
+
+
+#### `secret`
+
+> Type: [<code>SecretKey</code>](#secretkey) · required
+>
+> The password to use when authenticating with the remote server
+
+
+
+
+
+### SecretKey
+
+A secret value provided directly, from an environment variable, or from a file.
+
+
 - **`Value`**: Secret value. Carries the fields of [`SecretKeyValue`](#secretkeyvalue).
 - **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
 - **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
@@ -427,6 +455,93 @@ A secret value read from a file.
 >
 > File path to read the secret from
 
+
+
+
+
+### MtaRelayAuthToken
+
+Authentication with a relay host using a fixed OAuth 2.0 access token.
+
+
+
+#### `username`
+
+> Type: <code>String?</code>
+>
+> The username sent with XOAUTH2 or OAUTHBEARER, usually the mailbox address
+
+
+#### `token`
+
+> Type: [<code>SecretKey</code>](#secretkey) · required
+>
+> The OAuth 2.0 access token
+
+
+
+
+
+### MtaRelayAuthClient
+
+Authentication with a relay host using access tokens obtained from an OAuth 2.0 token endpoint.
+
+
+
+#### `username`
+
+> Type: <code>String?</code>
+>
+> The username sent with XOAUTH2 or OAUTHBEARER, usually the mailbox address
+
+
+#### `tokenUrl`
+
+> Type: <code>Uri</code> · required
+>
+> The token endpoint of the authorization server
+
+
+#### `clientId`
+
+> Type: <code>String</code> · required
+>
+> The OAuth 2.0 client identifier
+
+
+#### `clientSecret`
+
+> Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
+>
+> The OAuth 2.0 client secret
+
+
+#### `refreshToken`
+
+> Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
+>
+> Refresh token used with the refresh_token grant; when none is set, the client_credentials grant is used
+
+
+#### `scope`
+
+> Type: <code>String?</code>
+>
+> Space separated scopes to request, for example https://outlook.office365.com/.default
+
+
+
+
+
+### SecretKeyOptional
+
+An optional secret value, or none.
+
+
+- **`None`**: No secret. No additional fields.
+- **`Value`**: Secret value. Carries the fields of [`SecretKeyValue`](#secretkeyvalue).
+- **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
 
 
 
