@@ -67,11 +67,39 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > How many changes to keep in the history for each account. This is used to determine the changes that have occurred since the last time the client requested changes.
 
 
-### `archiveDeletedItemsFor`
+### `archiveDeletedEmailsFor`
 
 > Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise)
 >
-> How long to keep deleted items in the archive before they are permanently deleted. If null, deleted items will not be archived and will be permanently deleted immediately.
+> How long to keep deleted email messages in the archive before they are permanently deleted. If null, deleted messages will not be archived and will be permanently deleted immediately.
+
+
+### `archiveDeletedEventsFor`
+
+> Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise)
+>
+> How long to keep deleted calendar events in the archive before they are permanently deleted. If null, deleted events will not be archived and will be permanently deleted immediately.
+
+
+### `archiveDeletedContactsFor`
+
+> Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise)
+>
+> How long to keep deleted contact cards in the archive before they are permanently deleted. If null, deleted contact cards will not be archived and will be permanently deleted immediately.
+
+
+### `archiveDeletedFilesFor`
+
+> Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise)
+>
+> How long to keep deleted files in the archive before they are permanently deleted. If null, deleted files will not be archived and will be permanently deleted immediately.
+
+
+### `archiveDeletedScriptsFor`
+
+> Type: <code>Duration?</code> · [enterprise](/docs/server/enterprise)
+>
+> How long to keep deleted Sieve scripts in the archive before they are permanently deleted. If null, deleted Sieve scripts will not be archived and will be permanently deleted immediately.
 
 
 ### `archiveDeletedAccountsFor`

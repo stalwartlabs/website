@@ -32,6 +32,8 @@ After analysis, a report can also be delivered to a mailbox, which [`inboundRepo
 
 Compressed reports have a size limit of their own. [`maxInboundReportSize`](/docs/ref/object/report-settings#maxinboundreportsize) limits the decompressed size of a compressed report. A report that exceeds it, or that cannot be decompressed, is skipped and logged as `incoming-report.decompress-error`.
 
+A report also has a limit on the number of entries it may hold. [`maxInboundReportEntries`](/docs/ref/object/report-settings#maxinboundreportentries), <!-- default:ReportSettings.maxInboundReportEntries -->100000<!-- /default --> by default, counts the records, extensions, errors, override reasons and DKIM and SPF results of a DMARC report, and the policies, failure details, policy strings and MX hosts of a TLS report. Since a few bytes of XML or JSON can become a much larger structure in memory, this limit, rather than the size limit, is what bounds the memory a single report takes while it is analysed. A report that exceeds it is skipped and logged as `incoming-report.dmarc-parse-failed` or `incoming-report.tls-rpc-parse-failed`. The default leaves room for the largest aggregate reports sent by high-volume receivers; the limit only needs raising when such reports are being skipped.
+
 ## Events
 
 The results of the analysis reach the administrator through events. Each analysed report is logged at the `info` level as an event of the `incoming-report` group: `incoming-report.dmarc-report`, `incoming-report.tls-report`, `incoming-report.abuse-report`, `incoming-report.auth-failure-report` and the other feedback types.

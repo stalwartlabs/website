@@ -66,7 +66,7 @@ Each key is a [DkimSignature](/docs/ref/object/dkim-signature) (found in the Web
 | `Dkim2RsaSha256` | DKIM2 | RSA with SHA-256 |
 | `Dkim2MlDsa44` | DKIM2 | ML-DSA-44 (post-quantum) |
 
-RSA-SHA1 is not available for signing, because [RFC 8301](https://www.rfc-editor.org/rfc/rfc8301) prohibits it. Use RSA keys of at least 2048 bits. Receivers ignore RSA signatures made with keys shorter than 1024 bits, as RFC 8301 requires. Signing with both Ed25519 and RSA lets receivers that do not support Ed25519 verify the RSA signature. The DKIM2 variants, their fields and the choice between their algorithms are described in [DKIM2](/docs/mta/authentication/dkim/dkim2).
+RSA-SHA1 is not available for signing, because [RFC 8301](https://www.rfc-editor.org/rfc/rfc8301) prohibits it. Use RSA keys of at least 2048 bits and at most 4096 bits, since RFC 8301 only requires verifiers to accept keys up to 4096 bits. Receivers ignore RSA signatures made with keys shorter than 1024 bits, as RFC 8301 requires. Signing with both Ed25519 and RSA lets receivers that do not support Ed25519 verify the RSA signature. The DKIM2 variants, their fields and the choice between their algorithms are described in [DKIM2](/docs/mta/authentication/dkim/dkim2).
 
 ### Automatic key management
 
@@ -108,7 +108,7 @@ The public key is not supplied. The server derives it from the private key and s
 
 ### Generating keys with OpenSSL
 
-The following commands generate an RSA key of 2048 bits and an Ed25519 key, in PEM:
+The following commands generate an RSA key of 2048 bits and an Ed25519 key, in PEM (replace `2048` with `3072` or `4096` for a larger RSA key):
 
 ```bash
 openssl genrsa -out rsa.key 2048

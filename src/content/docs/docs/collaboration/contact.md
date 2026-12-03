@@ -62,7 +62,7 @@ The default match type is `contains`, as [RFC 6352](https://www.rfc-editor.org/r
 
 ## Default address book
 
-To improve client compatibility, Stalwart creates a default address book when an account is accessed and has none, so contact operations proceed without manual setup. The address book is created under the account's address book home, with the name set in [`defaultHrefName`](/docs/ref/object/address-book#defaulthrefname) on the AddressBook singleton, <!-- default:AddressBook.defaultHrefName -->`default`<!-- /default --> by default. Clients show it under the display name in [`defaultDisplayName`](/docs/ref/object/address-book#defaultdisplayname), <!-- default:AddressBook.defaultDisplayName -->`Stalwart Address Book`<!-- /default --> by default, which can be changed to match the organisation's branding or language.
+To improve client compatibility, Stalwart creates a default address book when an account is accessed and has none, so contact operations proceed without manual setup. The address book is created under the account's address book home, with the name set in [`defaultHrefName`](/docs/ref/object/address-book#defaulthrefname) on the AddressBook singleton, <!-- default:AddressBook.defaultHrefName -->`default`<!-- /default --> by default. Clients show it under the display name in [`defaultDisplayName`](/docs/ref/object/address-book#defaultdisplayname), <!-- default:AddressBook.defaultDisplayName -->`Stalwart Address Book ({account})`<!-- /default --> by default, which can be changed to match the organisation's branding or language.
 
 ### Choosing the default address book
 

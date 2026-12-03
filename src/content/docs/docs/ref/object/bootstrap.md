@@ -97,6 +97,14 @@ Initial setup shown the first time Stalwart starts. Configures the server's iden
 > Leave as manual unless your DNS is hosted by a supported provider; this can always be enabled later.
 
 
+### `publishMx`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> With automatic DNS management, also publish the MX record, which directs all incoming mail for the default domain to this server and replaces any MX records at the domain. Enable it when this server is to receive the domain's mail from now on.
+> When left off, the SPF, DMARC and MTA-STS records are held back as well, because they describe the server that receives the domain's mail; add them to the domain's published records once the MX record points to this server. Has no effect with manual DNS management.
+
+
 
 ## JMAP API
 

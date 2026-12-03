@@ -341,6 +341,13 @@ Restore archived item
 > Identifier of the account to which the archived item belongs
 
 
+#### `name`
+
+> Type: <code>String?</code> · server-set
+>
+> Name under which the archived file or Sieve script is restored
+
+
 #### `status`
 
 > Type: [<code>TaskStatus</code>](#taskstatus) · required

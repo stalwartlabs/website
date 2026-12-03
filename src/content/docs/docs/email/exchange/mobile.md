@@ -34,6 +34,12 @@ Each installation of an app that connects to an account registers itself as a de
 
 A device stays registered after it stops connecting, so a user who replaces phones or reinstalls apps can reach the limit with devices no longer in use. The server frees room for a new device on its own. When an unknown device connects to an account that is already at the limit, the server removes the device that has gone longest without connecting, provided it has not connected for at least seven days, and deletes its synchronisation state. A device removed this way has to set up the account again if it comes back. When no device has been idle that long, the new device is refused as before, and the remedy is a higher `maxDevices`.
 
+## Devices from another server
+
+When the host name of an existing ActiveSync server, such as Exchange, Z-Push or grommunio-sync, is moved to Stalwart, the devices set up against that server keep connecting with the folder identifiers and synchronisation keys it issued. Stalwart assigns its own identifiers and does not know the old ones, so it answers the device's first folder synchronisation with status 9 (invalid synchronisation key), and the device downloads the folder list again with Stalwart's identifiers.
+
+Not every app discards its old folders at that point. iOS Mail keeps the Inbox and the folders below it that the old server announced, next to the new ones, and goes on opening the old Inbox, which stays empty. A device in this state recovers only when the account is removed from it and added again. Users of iOS devices should therefore set up the account again after the change, and the same is advisable for any app that shows duplicated or empty folders afterwards.
+
 ## Heartbeat
 
 To learn of new mail without polling, the app sends a Ping request that the server holds open until something changes or the heartbeat interval ends, and then sends the next one. A longer interval means fewer requests and less battery use. [`maxHeartbeat`](/docs/ref/object/exchange#maxheartbeat) is the longest interval the server accepts, <!-- default:Exchange.maxHeartbeat -->59 minutes<!-- /default --> by default, and the shortest is one minute. A Ping or Sync that asks for an interval outside these bounds receives a status that gives the allowed value. Firewalls, mobile networks and reverse proxies that close idle connections sooner cut the requests short and make the app reconnect more often, so any proxy in front of Stalwart needs a read timeout longer than the heartbeat.

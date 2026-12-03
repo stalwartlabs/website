@@ -46,7 +46,7 @@ Mail that reaches the source after the final pass, from senders whose resolvers 
 
 ## Downtime
 
-Users are not cut off at any point, but they work on two servers for a while. Until their client follows the new records, it keeps using the source, and changes made there after the final pass are carried only by the catch-up passes. Clients that follow the change see their mailbox as new data: Stalwart assigns its own identifiers, so IMAP clients download the folders again, CalDAV, CardDAV and WebDAV clients synchronise their collections again, and every message carries one of the keywords `$hasattachment` and `$hasnoattachment`, which Stalwart sets from the message's content.
+Users are not cut off at any point, but they work on two servers for a while. Until their client follows the new records, it keeps using the source, and changes made there after the final pass are carried only by the catch-up passes. Clients that follow the change see their mailbox as new data: Stalwart assigns its own identifiers, so IMAP clients download the folders again, CalDAV, CardDAV and WebDAV clients synchronise their collections again, ActiveSync devices download their folder list again (iOS Mail needs the account set up again, as described in [Devices from another server](/docs/email/exchange/mobile#devices-from-another-server)), and every message carries one of the keywords `$hasattachment` and `$hasnoattachment`, which Stalwart sets from the message's content.
 
 A short window, in which users are asked not to work and the old server's client access is closed right after the MX change, keeps the gap small. The source stays readable for the catch-up passes until it is decommissioned.
 

@@ -57,12 +57,28 @@ The import needs a configuration that describes the new stores. Prepare a `confi
 $ /opt/stalwart/bin/stalwart --config /opt/stalwart/etc/config-new.json --import /var/tmp/stalwart-export
 ```
 
-The import writes every file of the dump, so the only way to import less is to export less. It enforces two rules:
+The import writes every file it is given, so importing less means exporting less or naming a single dump file. It enforces two rules:
 
 - The dump must have been written by a server with the same database schema version as the binary that imports it. Otherwise, the import stops with `Invalid database schema version in "<file>": Expected <N>, found <M>`. Export formats are compatible across 1.x releases.
 - The target must be empty in every range being imported. Otherwise, the import stops with `Cannot import: the target database already contains data in the key ranges being imported.`, followed by the conflicting files. This happens most often when the new server was started before the import. Import into a freshly created database, and start the server only afterwards.
 
 The `--config`, `--export` and `--import` options must be given on the command line. When the `CONFIG_PATH` environment variable is set, the binary ignores its command-line options and starts the server normally instead.
+
+## Changing only the blob store
+
+A server that keeps its data store and moves only to another blob store, for example from `FileSystem` to `S3`, needs no full migration. The `blob` family consists of two dump files: `subspace_k` holds the links between objects and their blobs, which live in the data store, and `subspace_t` holds the blobs themselves. The data store already contains the links, so importing `subspace_k` again fails the empty-target rule above. Only `subspace_t` has to be imported:
+
+1. Stop the server and export the `blob` family, as shown in [Export](#export).
+2. Start the server in [recovery mode](/docs/configuration/recovery-mode), which accepts no mail, change the BlobStore object to the new backend, and stop the server again. The import writes to the blob store that is configured when it runs.
+3. Import the single file `subspace_t` from the dump. Each blob is written to the new blob store under the same hash, so the existing links find it there:
+
+   ```bash
+   $ /opt/stalwart/bin/stalwart --config /opt/stalwart/etc/config.json --import /var/tmp/stalwart-blobs/subspace_t
+   ```
+
+4. Start the server and retrain the spam classifier, as described in [After the import](#after-the-import).
+
+This procedure applies when the old blob store is a separate backend. When the blobs were kept in the data store itself (the `Default` variant), they are still there at import time, and the import of `subspace_t` fails the empty-target rule as well.
 
 ## After the import
 

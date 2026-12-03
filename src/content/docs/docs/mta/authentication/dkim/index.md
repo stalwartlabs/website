@@ -24,7 +24,7 @@ A valid signature does not by itself establish that the From address is authenti
 
 ## Algorithms
 
-Stalwart signs with Ed25519 ([RFC 8463](https://www.rfc-editor.org/rfc/rfc8463)) and with RSA, both combined with SHA-256. Ed25519 keys are short and fast to verify, but not every receiving server supports them. For this reason, automatic key management creates one key of each type by default, <!-- default:Domain.algorithms -->`Dkim1Ed25519Sha256` and `Dkim1RsaSha256`<!-- /default -->, and each outgoing message carries two signatures. A receiver that does not support Ed25519 ignores that signature and verifies the RSA signature instead. Generated RSA keys are 2048 bits long. RSA-SHA1 is not available for signing, because [RFC 8301](https://www.rfc-editor.org/rfc/rfc8301) declares it obsolete.
+Stalwart signs with Ed25519 ([RFC 8463](https://www.rfc-editor.org/rfc/rfc8463)) and with RSA, both combined with SHA-256. Ed25519 keys are short and fast to verify, but not every receiving server supports them. For this reason, automatic key management creates one key of each type by default, <!-- default:Domain.algorithms -->`Dkim1Ed25519Sha256` and `Dkim1RsaSha256`<!-- /default -->, and each outgoing message carries two signatures. A receiver that does not support Ed25519 ignores that signature and verifies the RSA signature instead. Generated RSA keys are 2048 bits long by default, and the domain's [`rsaKeySize`](/docs/ref/object/domain#rsakeysize) setting raises this to 3072 or 4096 bits. RSA-SHA1 is not available for signing, because [RFC 8301](https://www.rfc-editor.org/rfc/rfc8301) declares it obsolete.
 
 ## Signing outgoing mail
 

@@ -17,7 +17,7 @@ Each kind of mail data has its own retention setting, and each removes something
 | [`expungeTrashAfter`](/docs/ref/object/data-retention#expungetrashafter) | <!-- default:DataRetention.expungeTrashAfter -->30 days<!-- /default --> | Messages in the Trash and Junk folders, once they have been there for longer than this period. |
 | [`expungeSubmissionsAfter`](/docs/ref/object/data-retention#expungesubmissionsafter) | <!-- default:DataRetention.expungeSubmissionsAfter -->3 days<!-- /default --> | JMAP email submission records, which track the delivery of messages sent through JMAP. The sent messages themselves are not affected. |
 | [`maxChangesHistory`](/docs/ref/object/data-retention#maxchangeshistory) | <!-- default:DataRetention.maxChangesHistory -->10000<!-- /default --> | Entries of the change history beyond this number, per account. |
-| [`archiveDeletedItemsFor`](/docs/ref/object/data-retention#archivedeleteditemsfor) | unset | When set, expunged messages are kept in an archive for this period and can be recovered (Enterprise edition). |
+| [`archiveDeletedEmailsFor`](/docs/ref/object/data-retention#archivedeletedemailsfor) | unset | When set, expunged messages are kept in an archive for this period and can be recovered (Enterprise edition). |
 
 Durations are given in milliseconds. Each setting can also be turned off. Setting `expungeTrashAfter` or `expungeSubmissionsAfter` to `null` disables that expiry, and setting `maxChangesHistory` to `null` keeps the full history.
 
@@ -36,7 +36,7 @@ Deleting a message and removing it from the server are different steps, and clie
 
 The protocols also allow more direct removal. An IMAP client can mark a message with the `\Deleted` flag, in which case the message remains in its folder until the client issues `EXPUNGE` or `CLOSE`. A JMAP client destroys a message directly with `Email/set`, and a POP3 client with `DELE` followed by `QUIT`. In each case, the message is removed from the account as soon as it is expunged, and its size is credited to the account's [quota](/docs/auth/authorization/quotas) at once.
 
-Expunging is final unless the deleted-item archive is enabled. When [`archiveDeletedItemsFor`](/docs/ref/object/data-retention#archivedeleteditemsfor) is set, expunged messages are kept for that period and can be restored, as described in [Recovering deleted items](/docs/storage/deleted-items).
+Expunging is final unless the deleted-item archive is enabled. When [`archiveDeletedEmailsFor`](/docs/ref/object/data-retention#archivedeletedemailsfor) is set, expunged messages are kept for that period and can be restored, as described in [Recovering deleted items](/docs/storage/deleted-items).
 
 :::tip[Enterprise feature]
 The deleted-item archive is available in the [Enterprise edition](/docs/server/enterprise) of Stalwart.

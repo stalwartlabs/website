@@ -48,6 +48,13 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Maximum size of inbound reports to be intercepted and analyzed, in bytes. Reports larger than this size will be ignored
 
 
+### `maxInboundReportEntries`
+
+> Type: <code>UnsignedInt</code> · default: `100000` · min: 100 · max: 10000000
+>
+> Maximum number of entries in an inbound report: records, extensions and results in a DMARC report, or policies, failure details, policy strings and MX hosts in a TLS report. Reports with more entries are rejected
+
+
 
 ## JMAP API
 

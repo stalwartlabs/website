@@ -61,7 +61,7 @@ The JMAP `CalendarEvent/parse` method is bounded by [`parseLimitEvent`](/docs/re
 
 To improve client compatibility, Stalwart creates a default calendar when an account is accessed and has none. CalDAV clients therefore always see a calendar on their first connection, and calendar operations proceed without manual setup.
 
-The calendar is created under the account's calendar home, with the name set in [`defaultHrefName`](/docs/ref/object/calendar#defaulthrefname) on the Calendar singleton, <!-- default:Calendar.defaultHrefName -->`default`<!-- /default --> by default. Clients show it under the display name in [`defaultDisplayName`](/docs/ref/object/calendar#defaultdisplayname), <!-- default:Calendar.defaultDisplayName -->`Stalwart Calendar`<!-- /default --> by default, which can be changed to match the organisation's branding or language.
+The calendar is created under the account's calendar home, with the name set in [`defaultHrefName`](/docs/ref/object/calendar#defaulthrefname) on the Calendar singleton, <!-- default:Calendar.defaultHrefName -->`default`<!-- /default --> by default. Clients show it under the display name in [`defaultDisplayName`](/docs/ref/object/calendar#defaultdisplayname), <!-- default:Calendar.defaultDisplayName -->`Stalwart Calendar ({account})`<!-- /default --> by default, which can be changed to match the organisation's branding or language.
 
 ### Choosing the default calendar
 
@@ -112,7 +112,7 @@ Alerts, both default and explicit, fire only for users who are subscribed to at 
 
 ## Hidden attendees
 
-Some events should not reveal who else is invited. An event with `hideAttendees` set in JMAP shows each attendee only the organiser and themselves. JMAP sharees without write access to all of the event's calendars see the same restricted list. Invitations, the [HTTP RSVP](/docs/collaboration/scheduling#http-rsvp) page and alarm emails sent for the event also leave out the other attendees. When a sharee changes the event, the hidden attendees are kept.
+Some events should not reveal who else is invited. An event with `hideAttendees` set in JMAP shows each attendee only the organiser and themselves. Sharees without write access to all of the event's calendars see the same restricted list, whether they read it through JMAP, CalDAV or the Exchange protocols. Invitations, the [HTTP RSVP](/docs/collaboration/scheduling#http-rsvp) page and alarm emails sent for the event also leave out the other attendees. When a sharee changes the event through JMAP, the hidden attendees are kept. CalDAV and Exchange clients have no way to keep attendees they cannot see, so a sharee with only the right to answer invitations cannot answer or change such an event through them, and the server refuses the change.
 
 ## Sharing rights
 

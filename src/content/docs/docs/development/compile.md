@@ -62,6 +62,8 @@ The following command builds with the FoundationDB data store instead:
 $ cargo build --release -p stalwart --no-default-features --features "foundationdb redis enterprise exchange"
 ```
 
+The commands above pass `-p stalwart`, which applies the features to the `stalwart` package only. A build of the whole workspace without `-p stalwart`, as some packaging systems run it, must write the FoundationDB feature as `stalwart/foundationdb`; Cargo rejects a plain `foundationdb` there, reporting that package `store` does not have that feature.
+
 Without `--no-default-features` and `--features`, the build includes `rocks`, `keep`, `enterprise` and `exchange`. In every case, the resulting binary is written to `target/release/stalwart`.
 
 The `enterprise` feature includes the features of the [Enterprise edition](/docs/server/enterprise). These features are activated by a subscription rather than by a separate build, so the Community and Enterprise editions are the same binary.

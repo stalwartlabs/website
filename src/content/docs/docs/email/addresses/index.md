@@ -33,7 +33,7 @@ Aliases also determine the addresses an account can send from. With the default 
 
 ## Sub-addressing
 
-Sub-addressing lets users hand out variants of their address, such as `jane+shopping@example.com`, that are delivered to `jane@example.com`. A user can give each correspondent a different variant, and later filter mail by the variant it arrived at. Sub-addressing is configured per domain with [`subAddressing`](/docs/ref/object/domain#subaddressing), which takes one of three values:
+Sub-addressing lets users hand out variants of their address, such as `jane+shopping@example.com`, that are delivered to `jane@example.com`. A user can give each correspondent a different variant, and later filter mail by the variant it arrived at. The variants also work as senders: a user can write to a correspondent from the same variant, over SMTP or through a JMAP identity, as described in [Sender verification](/docs/mta/inbound/auth#sender-verification). Sub-addressing is configured per domain with [`subAddressing`](/docs/ref/object/domain#subaddressing), which takes one of three values:
 
 - `Enabled`: everything from the first `+` is removed from the local part.
 - `Custom`: the expression in `customRule` computes the base local part. It receives the local part in the `rcpt` variable, and its result replaces the local part, so the `+` rule does not apply in addition. When the expression returns no value, the local part is used unchanged. When the expression fails to compile, the error is logged, and the `+` rule is used instead.

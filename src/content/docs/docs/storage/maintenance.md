@@ -18,7 +18,7 @@ The same process expires a few other kinds of data, each after its own period. S
 
 Expunging a message, whether by this process or by the user, has two effects at different times. Its record is removed from the data store, and the space it used is credited to the account's [quota](/docs/auth/authorization/quotas) at once. Its contents, however, stay in the blob store until no message, in any account, references them.
 
-The deleted-item archive adds a further delay, in exchange for the ability to undo a deletion. With the archive enabled through [`archiveDeletedItemsFor`](/docs/ref/object/data-retention#archivedeleteditemsfor), expunged messages, files, calendar events, contacts and Sieve scripts are kept for that period before they are deleted. During that time they can be restored as described in [Recovering deleted items](/docs/storage/deleted-items), and they keep using disk space until the period ends.
+The deleted-item archive adds a further delay, in exchange for the ability to undo a deletion. With the archive enabled ([Enable the archive](/docs/storage/deleted-items#enable-the-archive)), expunged messages, files, calendar events, contacts and Sieve scripts are kept for the retention period set for their kind before they are deleted. During that time they can be restored as described in [Recovering deleted items](/docs/storage/deleted-items), and they keep using disk space until the period ends.
 
 :::tip[Enterprise feature]
 The deleted-item and deleted-account archives are available in the [Enterprise edition](/docs/server/enterprise) of Stalwart.
@@ -85,7 +85,7 @@ A task runs once its `due` time has been reached. In a cluster, a task runs only
 When disk usage stays high after mail has been deleted, one of the steps above has not happened yet. Check them in the order in which they happen:
 
 1. The messages were moved to Trash, not expunged. They are expunged after `expungeTrashAfter`, or when the user empties the folder.
-2. The deleted-item archive is enabled. Archived items occupy space until `archiveDeletedItemsFor` has passed.
+2. The deleted-item archive is enabled. Archived items occupy space until the retention period for their kind has passed.
 3. The blob purge has not run since the deletion. It runs at `blobCleanupSchedule`, and a `purgeBlob` task runs it at once.
 4. Other messages still reference the same contents. Identical messages delivered to several accounts share one blob, which is deleted only with the last reference.
 5. The backend has not returned the space. Follow the backend's row in the table above, since on SQLite, PostgreSQL and MySQL the files do not shrink without operator action.

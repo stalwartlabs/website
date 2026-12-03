@@ -14,6 +14,8 @@ The host must meet the [system requirements](/docs/install/requirements): a stat
 
 The Windows release is a single executable for x86_64, and no ARM build is published. The steps below need an elevated PowerShell session (**Run as administrator**), because they create directories under `C:\Program Files`, install a service and change the firewall. They also need outbound HTTPS access to download the release.
 
+The executable links to the Microsoft Visual C++ runtime, which comes with the [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) for x64. The release needs version 14.40 or later of this runtime; Windows Server installations often carry an older copy, installed by other software, and on such a host the server crashes when the setup wizard creates the data store. Install the latest x64 redistributable from that page before starting the server.
+
 ## Step 1: Install the service
 
 This step puts the server on the host, turns it into a Windows service and opens the firewall for it. The executable has no Windows service mode of its own: it does not register with the Service Control Manager and stops only on Ctrl+C. A service wrapper therefore starts it at boot, stops it cleanly and captures its output. The steps below use [NSSM](https://nssm.cc/download), which provides all three.
@@ -148,6 +150,8 @@ A mail domain needs a set of DNS records, and several of them change while the s
 
 A provider also simplifies the certificate. With a provider, the server proves to Let's Encrypt that it controls the domain with the DNS-01 challenge, which publishes a temporary TXT record in the zone, so the validation needs no inbound connection. The server requests the certificate after the restart, as soon as it has published the DNS records.
 
+With a provider selected, **Publish MX record and receive mail here** decides whether the server also takes over the domain's incoming mail. The MX record directs all mail for the domain to the server, and publishing it replaces every MX record at the domain, so mail stops reaching any previous mail host at once. Enable the option on a new domain, or when the server is to receive the domain's mail from now on. Leave it disabled while the domain still receives mail elsewhere, for example during a migration. The server then also holds back the SPF, DMARC and MTA-STS records, because these describe the host that receives and sends the domain's mail: an SPF record that authorises only the MX hosts, published while the MX still points at the previous host, would make mail sent through this server fail SPF, and with DMARC published at the same time receivers would reject it. The server publishes only the records that do not affect delivery: DKIM, SRV, TLS reporting and autoconfiguration. Step 6 explains how to publish the remaining records once the domain's mail is moved. With *Manual DNS server management* the option has no effect.
+
 Keep *Manual DNS server management* only when the zone's provider is not supported, or when the zone must stay under manual control. The server then computes the records and lists them in a zone file, and the administrator copies them to the provider in Step 6. This choice has two consequences. First, the DKIM keys are never rotated, because the server cannot publish the record of a new key. Second, Let's Encrypt validates the certificate with the TLS-ALPN-01 challenge, for which it connects to the server on port 443 under every name in the certificate: the `mta-sts`, `autoconfig`, `autodiscover` and `ua-auto-config` names under the domain, and the server hostname when it lies within the domain. Before the restart in Step 4, therefore, create a CNAME record for each of these four names that points at the server hostname, for example `mta-sts.example.com. CNAME mail.example.com.`, and make sure that port 443 is reachable from the internet. Otherwise the first certificate order fails, and the server retries it only later.
 
 The choice can be changed after the setup, as described in [Automatic DNS records](/docs/server/dns/automatic).
@@ -208,13 +212,9 @@ So far the server works, but the rest of the internet does not know about it. Ot
 
 ### Automatic DNS management
 
-When a DNS provider was selected on Screen 5 of the wizard, the server published the DKIM, SPF, DMARC, SRV, MTA-STS, TLS reporting and autoconfiguration records through the provider's API shortly after the restart, and it keeps them current from then on. The wizard leaves two record types out of this set. The CAA record is optional and can be added later, as described in [DNS records](/docs/server/dns/records). The MX record, however, is what directs the domain's mail to the server, so create it in the provider's control panel: an MX record at the domain that points at the server hostname, such as:
+When a DNS provider was selected on Screen 5 of the wizard, the server published its records through the provider's API shortly after the restart, and it keeps them current from then on. Which records it published depends on the **Publish MX record and receive mail here** option. With the option enabled, the server published the MX, DKIM, SPF, DMARC, SRV, MTA-STS, TLS reporting and autoconfiguration records, and the domain's mail now goes to the server. With the option disabled, it published only the DKIM, SRV, TLS reporting and autoconfiguration records, and left the MX, SPF, DMARC and MTA-STS records to the previous mail host. The CAA record is left out in both cases; it is optional and can be added later, as described in [DNS records](/docs/server/dns/records).
 
-```
-example.com.	MX	10 mail.example.com.
-```
-
-The domain's zone file, described below, lists the same MX record with the values for this server.
+When the option was disabled, publish the remaining records once the domain's mail is to move to the server. Open the domain in the WebUI and add `mx`, `spf`, `dmarc` and `mtaSts` to [`publishRecords`](/docs/ref/object/domain#publishrecords) under DNS management. Saving the domain publishes the added types, which replace the previous host's MX records and SPF record, as described in [Automatic DNS records](/docs/server/dns/automatic). Publish them together: the SPF record authorises the hosts named by the MX records, so publishing SPF without MX would make the server's own mail fail SPF.
 
 ### Manual DNS management
 
@@ -321,6 +321,10 @@ A service that does not stop cleanly is described in [Windows: the service does 
 
 - **The password is rejected.** The server generates a new password at every start in bootstrap mode, so only the most recent block in the file is valid. To use a known password, open the service in NSSM (`nssm.exe edit Stalwart`), add `STALWART_RECOVERY_ADMIN=admin:<password>` on the **Environment** tab and restart the service with `Restart-Service Stalwart`. The server then generates no temporary password. Remove the variable once the setup is complete, as described in [Securing the server](/docs/install/security#retire-the-recovery-administrator).
 - **The page does not load.** Use `http://`, not `https://`, and check that the firewall rule for port 8080 names the address the browser connects from.
+
+### Step 3: Setup wizard
+
+- **The server exits when the setup is finished.** The wizard stops responding after **Finish setup**, no `config.json` is written and the log shows no error. The Windows event log then records an application error in `stalwart.exe` with exception code `0xc0000005` in the module `MSVCP140.dll`. The Visual C++ runtime on the host is older than 14.40; install the latest x64 Visual C++ Redistributable, as described in [Prerequisites](#prerequisites), and run the wizard again.
 
 <!-- include:common-problems -->
 ### Step 4: Restart

@@ -4,13 +4,9 @@ So far the server works, but the rest of the internet does not know about it. Ot
 
 ### Automatic DNS management
 
-When a DNS provider was selected on Screen 5 of the wizard, the server published the DKIM, SPF, DMARC, SRV, MTA-STS, TLS reporting and autoconfiguration records through the provider's API shortly after the restart, and it keeps them current from then on. The wizard leaves two record types out of this set. The CAA record is optional and can be added later, as described in [DNS records](/docs/server/dns/records). The MX record, however, is what directs the domain's mail to the server, so create it in the provider's control panel: an MX record at the domain that points at the server hostname, such as:
+When a DNS provider was selected on Screen 5 of the wizard, the server published its records through the provider's API shortly after the restart, and it keeps them current from then on. Which records it published depends on the **Publish MX record and receive mail here** option. With the option enabled, the server published the MX, DKIM, SPF, DMARC, SRV, MTA-STS, TLS reporting and autoconfiguration records, and the domain's mail now goes to the server. With the option disabled, it published only the DKIM, SRV, TLS reporting and autoconfiguration records, and left the MX, SPF, DMARC and MTA-STS records to the previous mail host. The CAA record is left out in both cases; it is optional and can be added later, as described in [DNS records](/docs/server/dns/records).
 
-```
-example.com.	MX	10 mail.example.com.
-```
-
-The domain's zone file, described below, lists the same MX record with the values for this server.
+When the option was disabled, publish the remaining records once the domain's mail is to move to the server. Open the domain in the WebUI and add `mx`, `spf`, `dmarc` and `mtaSts` to [`publishRecords`](/docs/ref/object/domain#publishrecords) under DNS management. Saving the domain publishes the added types, which replace the previous host's MX records and SPF record, as described in [Automatic DNS records](/docs/server/dns/automatic). Publish them together: the SPF record authorises the hosts named by the MX records, so publishing SPF without MX would make the server's own mail fail SPF.
 
 ### Manual DNS management
 

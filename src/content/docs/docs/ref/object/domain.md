@@ -442,6 +442,13 @@ Automatic DKIM key generation and rotation settings.
 > - `{random}`: random 8-character alphanumeric string
 
 
+#### `rsaKeySize`
+
+> Type: [<code>DkimRsaKeySize</code>](#dkimrsakeysize) · default: `"rsa2048"`
+>
+> Size of the RSA keys generated for the RSA signing algorithms. New sizes apply to keys created from then on, at the next rotation or when an RSA algorithm is added
+
+
 #### `rotateAfter`
 
 > Type: <code>Duration</code> · default: `7776000000`
@@ -604,6 +611,17 @@ A single condition-result pair in an expression.
 | `Dkim2Ed25519Sha256` | DKIM2 (Ed25519 SHA-256) |
 | `Dkim2RsaSha256` | DKIM2 (RSA SHA-256) |
 | `Dkim2MlDsa44` | DKIM2 (ML-DSA-44) |
+
+
+### DkimRsaKeySize
+
+
+
+| Value | Label |
+|---|---|
+| `rsa2048` | 2048 bits |
+| `rsa3072` | 3072 bits |
+| `rsa4096` | 4096 bits |
 
 
 ### DnsRecordType

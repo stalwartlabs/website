@@ -274,14 +274,7 @@ Archived Sieve Script
 
 > Type: <code>UTCDateTime</code> · server-set
 >
-> Creation date of the archived sieve script
-
-
-#### `contents`
-
-> Type: <code>String</code> · required
->
-> Content of the archived sieve script
+> Time the Sieve script was archived, as the server does not record when a script was created
 
 
 #### `accountId`

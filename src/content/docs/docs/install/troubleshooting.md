@@ -94,6 +94,23 @@ The binary carries the `cap_net_bind_service` file capability, which lets it bin
 
 The image declares them, but no listener uses them by default. Publish them only after creating the corresponding listeners, as described in [Listeners](/docs/server/listener).
 
+## Linux: the server cannot write outside its directories
+
+The systemd unit written by the installation script runs the server in a sandbox that makes most of the file system read-only to it. Its `ProtectSystem=strict` setting leaves only the paths listed in `ReadWritePaths=` writable: the configuration, data and log directories of the installation, and the directory of a RocksDB or SQLite data store named in `config.json` when it lies elsewhere. `ProtectHome=true` also hides `/home`, `/root` and `/run/user` unless one of these paths lies there. A file system blob store, a backup directory or any other directory the server writes to outside these paths fails with `Read-only file system` or `Permission denied`.
+
+The script reads the data store path only when `config.json` exists, which on a new installation happens after the setup wizard, and it cannot read the paths of the blob store or the backups, which are kept in the data store. Such paths are added with a drop-in file, which the script never touches:
+
+```bash
+$ sudo systemctl edit stalwart.service
+```
+
+```ini
+[Service]
+ReadWritePaths=/srv/stalwart/blobs
+```
+
+For a path under `/home`, add `ProtectHome=false` to the same section. Then restart the service with `sudo systemctl restart stalwart`. Each run of the script rewrites the unit file itself; it carries over `ReadWritePaths=` lines added to it, but every other change made directly to the unit is lost, so changes belong in the drop-in.
+
 ## Windows: the service does not start or stop cleanly
 
 The Windows binary has no service mode of its own and must run under a service wrapper such as NSSM, which stops it by sending Ctrl+C (the **Generate Control-C** option). Start-up errors appear in the file to which the wrapper writes standard error. A service that does not stop cleanly has a stop method other than **Generate Control-C** selected on the **Shutdown** tab. The other methods end the process without a clean shutdown. See [Install the service with NSSM](/docs/install/platform/windows#install-the-service-with-nssm).

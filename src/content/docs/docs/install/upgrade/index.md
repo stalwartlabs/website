@@ -12,11 +12,13 @@ Stalwart releases follow [semantic versioning](https://semver.org/), which makes
 
 | Release type | Example | Contents |
 |---|---|---|
-| Patch | `1.0.1`, `1.0.2` | Fixes only |
-| Minor | `1.1.0` | New features, possibly new settings or changed defaults |
+| Patch | `1.0.1`, `1.0.2` | Fixes, and occasionally new options for existing features |
+| Minor | `1.1.0` | New features and larger internal changes, possibly new settings or changed defaults |
 | Major | `2.0.0` | Possible changes to the data format or removed settings |
 
-A patch release contains only fixes and needs no further review. A minor release can change how an existing installation behaves, so read its release notes first: they state any change that requires action, such as a default that behaves differently. A major release may change the data format, and its release notes give an upgrade procedure that may differ from the steps below, which then takes precedence.
+No 1.x release, patch or minor, changes the format of the stored data or requires a data migration, so any 1.x release can be installed over an earlier one. Settings are a different matter. The configuration is additive, and when a setting is replaced the release converts the existing configuration automatically. A few changes cannot be converted, because they depend on information the server does not have: an external service retires the API that a setting refers to, such as a DNS provider moving to a new API, or a protocol still in development at the IETF changes. In those cases, the release notes describe the action required, whether the release is a patch or a minor one. Read the release notes of every release before installing it.
+
+A major release may change the data format, and its release notes give an upgrade procedure that may differ from the steps below, which then takes precedence.
 
 Stalwart publishes release notes with each release on the [releases page](https://github.com/stalwartlabs/stalwart/releases) and in the `CHANGELOG.md` file of the repository.
 

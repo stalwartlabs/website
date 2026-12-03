@@ -12,15 +12,27 @@ Users delete things by mistake, and often notice only after the item has gone fr
 
 The archive holds messages, files, calendar events, contact cards and Sieve scripts. It is kept on the server's own stores, so it is lost together with them, and it is not a substitute for a [backup](/docs/management/backup).
 
+An item is archived whichever protocol or client deleted it. Deleting a folder, calendar or address book archives the items it contained, while the container itself is not archived and does not come back on restore. Two kinds of removal leave nothing in the archive. Moving an item with WebDAV `MOVE` into a collection of another account is not archived, because the item still exists in the destination; a JMAP copy to another account with `onSuccessDestroyOriginal` is different, since it destroys the original like any other delete, and the original is archived. Replacing the content of an existing file, by uploading a new version over it or by copying or moving another file onto it, is not archived either: the file is updated in place rather than deleted.
+
 ## Enable the archive
 
-The archive is off until a retention period is set. The period is set by [`archiveDeletedItemsFor`](/docs/ref/object/data-retention#archivedeleteditemsfor) on the [DataRetention](/docs/ref/object/data-retention) singleton, in the WebUI under Settings › Storage › Data Retention › Archiving, and is given in milliseconds. When the field is empty, which is the default, deleted items are removed at once and nothing is archived. Setting a duration is therefore what enables the archive.
+The archive is off until a retention period is set, and each kind of item has its own period on the [DataRetention](/docs/ref/object/data-retention) singleton, in the WebUI under Settings › Storage › Data Retention › Archiving. The periods are given in milliseconds:
 
-The choice of period is a balance: a longer period gives users more time to notice a mistake, and keeps deleted items on the stores for longer. The following value keeps deleted items for 30 days:
+- [`archiveDeletedEmailsFor`](/docs/ref/object/data-retention#archivedeletedemailsfor) for email messages
+- [`archiveDeletedEventsFor`](/docs/ref/object/data-retention#archivedeletedeventsfor) for calendar events
+- [`archiveDeletedContactsFor`](/docs/ref/object/data-retention#archivedeletedcontactsfor) for contact cards
+- [`archiveDeletedFilesFor`](/docs/ref/object/data-retention#archivedeletedfilesfor) for files
+- [`archiveDeletedScriptsFor`](/docs/ref/object/data-retention#archivedeletedscriptsfor) for Sieve scripts
+
+When a field is empty, which is the default, deleted items of that kind are removed at once and nothing is archived. Setting a duration is therefore what enables the archive for that kind of item, so that, for example, messages and calendar events can be archived while files are not.
+
+The choice of period is a balance: a longer period gives users more time to notice a mistake, and keeps deleted items on the stores for longer. The following values keep deleted messages, calendar events and contact cards for 30 days:
 
 ```json
 {
-  "archiveDeletedItemsFor": 2592000000
+  "archiveDeletedEmailsFor": 2592000000,
+  "archiveDeletedEventsFor": 2592000000,
+  "archiveDeletedContactsFor": 2592000000
 }
 ```
 
@@ -51,6 +63,22 @@ To restore an item, set its `status` to `requestRestore`, either in the WebUI or
 ```
 
 Deleting an ArchivedItem works differently: it removes the item from the archive permanently.
+
+### Restored items
+
+The server records only the content of an archived item, not the folder or collection it was deleted from. A restored item therefore goes to a fixed place in the account:
+
+- Messages are delivered to the Inbox.
+- Calendar events go to the account's default calendar, or to its first calendar when no default is set. When the account has no calendar left, the server creates a default calendar first. No scheduling messages are sent, so attendees are not notified again.
+- Contact cards go to the default address book, chosen and created the same way.
+- Files go to the root folder of the account's file storage, under their original name.
+- Sieve scripts are restored inactive, under their original name, so that a restored script never changes how incoming mail is filtered until the user activates it.
+
+A file or Sieve script whose name is already taken is restored under a numbered name instead: a deleted `report.txt` comes back as `report (1).txt` when a new `report.txt` exists. Restored items count against the account's quota like any new item.
+
+A restoration that cannot complete fails its task, and the reason appears as the task's `failureReason` among the failed tasks. Calendar events and contact cards are identified by their UID, and two items with the same UID cannot coexist, so restoring an event or card fails when the account has received a new one with the same UID in the meantime. The task then fails with `An event with the same UID already exists in the calendar` or `A contact with the same UID already exists in the address book`. Other reasons are `Quota exceeded`, `Too many Sieve scripts`, and `Archived Sieve script does not compile: <error>` when the server's Sieve settings no longer accept a script. The item has already left the list of archived items at this point, but its content stays on the stores until `archivedUntil`. After removing the cause, for example the conflicting event, an administrator sets the status of the failed task back to `Pending` to run the restoration again ([Tasks](/docs/management/tasks-actions/tasks)).
+
+The `createdAt` time of an archived Sieve script is the time it was archived, because the server does not record when a script was created. The script itself is downloaded through the item's `blobId`.
 
 Reading, changing and deleting archived items require the `sysArchivedItemGet`, `sysArchivedItemQuery`, `sysArchivedItemUpdate` and `sysArchivedItemDestroy` permissions. The default User role holds them for the user's own items, which is what lets users recover their own mail.
 
