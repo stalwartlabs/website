@@ -70,11 +70,11 @@ sections:
   - kind: prose
     band: alt
     eyebrow: Team
-    title: Distributed team.
+    title: European company.
     body: >-
-      Stalwart Labs is incorporated in both the United States and the
-      United Kingdom. The team works remotely, distributed across
-      multiple time zones, so support and development cover the hours
+      Stalwart Labs is incorporated in the Basque Country, in Spain.
+      The team is distributed and works remotely across multiple
+      time zones, so support and development cover the hours
       our customers operate in. The combined experience behind the
       product spans email, security, large-scale storage and
       compliance, accumulated across decades of building enterprise
@@ -84,14 +84,12 @@ sections:
     eyebrow: Get in touch
     title: Contact details.
     items:
-      - label: US Address
+      - label: Address
         lines:
-          - 1309 Coffeen Avenue Ste. 1200
-          - "Sheridan, WY 82801"
-      - label: UK Address
-        lines:
-          - 128 City Road
-          - "London, EC1V 2NX"
+          - Pedro Asua Kalea 69
+          - "Vitoria-Gasteiz, 01008"
+          - Spain
+          - "NIF: B05835616"
       - label: Email
         email: hello@stalw.art
 

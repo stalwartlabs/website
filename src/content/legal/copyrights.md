@@ -16,25 +16,25 @@ All other product, company, and service names referenced on this website may be 
 
 ## Copyright
 
-All content on this website, including text, graphics, logos, software, audio, and video, is the property of Stalwart Labs Ltd, Stalwart Labs LLC, or their respective licensors, and is protected by international copyright and trademark laws. Unauthorised use, reproduction, or distribution of any materials is strictly prohibited.
+All content on this website, including text, graphics, logos, software, audio, and video, is the property of Stalwart Labs S.L., Stalwart Labs Ltd, Stalwart Labs LLC, or their respective licensors, and is protected by international copyright and trademark laws. Unauthorised use, reproduction, or distribution of any materials is strictly prohibited.
 
-User-submitted contributions on the Support Portal at **support.stalw.art** remain the property of their respective authors and are licensed to Stalwart Labs Ltd under the terms of Section 12 of the [Terms and Conditions](/legal/terms).
+User-submitted contributions on the Support Portal at **support.stalw.art** remain the property of their respective authors and are licensed to Stalwart Labs S.L. under the terms of Section 12 of the [Terms and Conditions](/legal/terms).
 
 ## Notice and Takedown Procedure
 
-Stalwart Labs Ltd respects the intellectual property rights of others. If you are a rightsholder (or an agent authorised to act on a rightsholder's behalf) and you believe that content on the Support Portal at **support.stalw.art**, on the documentation or blog at **stalw.art**, or on any other surface operated by Stalwart Labs Ltd infringes your copyright, trademark, or other intellectual property right, you may submit a notice using the procedure below. We aim to respond to valid notices promptly.
+Stalwart Labs S.L. respects the intellectual property rights of others. If you are a rightsholder (or an agent authorised to act on a rightsholder's behalf) and you believe that content on the Support Portal at **support.stalw.art**, on the documentation or blog at **stalw.art**, or on any other surface operated by Stalwart Labs S.L. infringes your copyright, trademark, or other intellectual property right, you may submit a notice using the procedure below. We aim to respond to valid notices promptly.
 
 ### Where to send your notice
 
 Send your notice by email to **abuse@stalw.art** with the subject line **"IP Notice"**. Notices may also be sent by post to:
 
-**Stalwart Labs Ltd**
+**Stalwart Labs S.L.**
 **Attn: IP Notices**
-**128 City Road**
-**London EC1V 2NX**
-**United Kingdom**
+**Pedro Asua Kalea 39**
+**Vitoria-Gasteiz 01007**
+**Spain**
 
-For complaints concerning content hosted on infrastructure operated by Stalwart Labs LLC in the United States, you may, in addition or instead, submit a notice to the same address marked for the attention of Stalwart Labs LLC. Stalwart Labs Ltd has not designated a separate Digital Millennium Copyright Act (DMCA) agent with the U.S. Copyright Office at this time; the procedure set out below applies in either case.
+Stalwart Labs S.L. has not designated a separate Digital Millennium Copyright Act (DMCA) agent with the U.S. Copyright Office at this time; the procedure set out below applies in either case.
 
 ### What your notice must include
 

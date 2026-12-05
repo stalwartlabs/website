@@ -1,270 +1,240 @@
 ---
 title: Privacy Policy
-description: How Stalwart Labs Ltd accesses, collects, stores, uses, and shares your personal information.
+description: How Stalwart Labs S.L. collects, uses, shares and protects your personal data, and the rights you have over it.
 order: 4
-lastUpdated: May 3, 2026
+lastUpdated: December 5, 2026
 ---
 
-This Privacy Notice for **Stalwart Labs Ltd** ('**we**', '**us**', or '**our**'), describes how and why we might access, collect, store, use, and/or share ('**process**') your personal information when you use our services ('**Services**'), including when you:
+This Privacy Policy explains how **Stalwart Labs S.L.** ('Stalwart Labs', '**we**', '**us**' or '**our**') collects, uses, shares and protects ('**processes**') personal data when you:
 
-- Visit our website at [https://stalw.art](https://stalw.art), or any website of ours that links to this Privacy Notice.
-- Register for, manage, or renew a Stalwart Enterprise License at **account.stalw.art** (the 'Licensing Portal').
-- Create an account on, or post questions or issues to, our community support forum at **support.stalw.art** (the 'Support Portal'), or open a private support ticket through the priority support area within the Support Portal.
-- Use **Stalwart Mail and Collaboration Server**. Stalwart is an open-source mail and collaboration server with JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange support. It is written in Rust and designed to be secure, fast, and scalable. The server is self-hosted by you on your own infrastructure; for the open-source self-hosted server we do not act as a controller or processor of any data stored within your deployment.
-- Engage with us in other related ways, including any sales, marketing, or events.
+- visit our website at [https://stalw.art](https://stalw.art), including the documentation and the blog (the '**Site**');
+- create an account on, purchase or manage a Stalwart Enterprise subscription through, or obtain License Keys from, the Licensing Portal at **account.stalw.art**;
+- run Stalwart Enterprise, which contacts our licensing service to renew its License Key;
+- create an account on, or post to, the community forum or the private priority-support area of the Support Portal at **support.stalw.art**;
+- report a security vulnerability or abuse, or otherwise contact us, including for sales; or
+- interact with us in other ways that link to this Privacy Policy (together, the '**Services**').
 
-**Questions or concerns?** Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at **privacy@stalw.art**.
+**What this policy does not cover.** Stalwart is self-hosted: it runs on infrastructure that you or your organisation operates. We have no access to the email, calendars, contacts, files or other data stored in your Stalwart deployment, and we are neither controller nor processor of that data. Its operator is responsible for it. If we process such data on a customer's behalf, for example during a support investigation, we do so as a processor under a data processing agreement (see our [DPA page](/legal/dpa)).
 
 ## Summary of key points
 
-This summary provides key points from our Privacy Notice. Each topic has a fuller treatment further down the page.
+- **Who is responsible?** Stalwart Labs S.L., a Spanish company, is the controller of the personal data described in this policy. Contact us at **privacy@stalw.art**.
+- **What do we collect?** Account and billing details when you buy a subscription, the domain name, API key and IP address that Stalwart Enterprise sends when it renews its License Key, what you choose to post on the Support Portal, the content of your messages to us, and limited technical data needed to run and secure the Services. See Section 2.
+- **Do we process sensitive data?** No. We do not ask for or process special categories of personal data (such as health data or data revealing racial or ethnic origin, political opinions, religious beliefs or trade-union membership).
+- **Do we use tracking or advertising?** No. We do not use analytics, advertising or social-media trackers, we do not sell personal data, and we do not use it for profiling or automated decision-making.
+- **Who do we share it with?** Our payment service providers (Stripe and Mollie), the providers that host and deliver the Services, our professional advisers, and authorities where the law requires it. See Section 4.
+- **Where is it stored?** In the European Union. The Licensing Portal and the Support Portal are hosted in Germany and Finland. Some service providers may process limited data outside the EU, under the safeguards described in Section 5.
+- **What are your rights?** You can access, correct, delete, export and restrict the use of your data, and object to its processing. You can do much of this yourself in your account settings, or by emailing **privacy@stalw.art**. You can also complain to a data protection authority. See Section 8.
 
-**What personal information do we process?** When you visit, use, or navigate our Services, we may process personal information depending on how you interact with us and the Services, the choices you make, and the products and features you use. The categories we collect are listed in Section 1.
+## 1. Who we are and how to contact us
 
-**Do we process any sensitive personal information?** No. We do not request or process special-category personal data (racial or ethnic origin, political opinions, religious beliefs, trade-union membership, genetic data, biometric data, health data, or data concerning sexual orientation).
+The controller of your personal data is:
 
-**Do we collect any information from third parties?** No. We do not buy, rent, or otherwise obtain personal information about you from data brokers or other third parties.
+**Stalwart Labs S.L.**
+Pedro Asua Kalea 69
+01008 Vitoria-Gasteiz
+Spain
+NIF B05835616
 
-**How do we process your information?** We process your information to provide and administer the Services, to manage your subscription and invoice you, to respond to support requests, to operate the Support Portal, for security and fraud prevention, and to comply with law. We process your information only when we have a valid legal basis to do so.
+Email: **privacy@stalw.art**
 
-**In what situations and with which parties do we share personal information?** We share personal information with our payment processor (Stripe, Inc.) to take payment, with our professional advisers and authorities where required by law, and with a successor entity in the event of a corporate transaction. We do not sell personal information. The current list of sub-processors is published at [Sub-processor list](/legal/subprocessors).
+We process personal data in accordance with the EU General Data Protection Regulation (Regulation (EU) 2016/679, '**GDPR**') and Spanish Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights ('**LOPDGDD**'). Because the Services are offered worldwide, Sections 9 to 11 explain the additional rights you may have under the law of your country.
 
-**Are personal data transferred outside the UK or EEA?** Yes, in limited cases. Stripe processes payment data in the United States under the EU-US Data Privacy Framework, the UK Extension to that Framework, and the UK International Data Transfer Addendum. See Section 5.
+## 2. What personal data do we collect?
 
-**How do we keep your information safe?** We use organisational and technical measures appropriate to the risk. No system is 100% secure, but we work to reduce the likelihood and impact of any incident.
-
-**What are your rights?** Depending on where you are located, applicable privacy law may give you rights of access, rectification, erasure, restriction, portability, and objection. You can exercise rights of access, correction, data export, and account deletion directly from your account settings on **account.stalw.art** and on **support.stalw.art**, or by emailing **privacy@stalw.art**.
-
-## 1. What information do we collect?
-
-### Personal information you provide to us
-
-We collect personal information that you voluntarily provide to us when you create a Licensing Portal account, register for the Support Portal, contact us, or otherwise interact with the Services.
-
-The personal information we collect, and the surface that collects it, are limited to the following:
+### Data you provide to us
 
 **Licensing Portal (account.stalw.art):**
 
-- name
-- company name
-- email address
-- account password (stored only as a salted hash)
-- billing address
-- phone number
-- tax identification number (such as VAT or equivalent), where required for invoicing
+- name and company name;
+- email address;
+- account password (stored only as a salted hash);
+- billing address and phone number;
+- tax identification number (such as a VAT number), where required for invoicing;
+- details of your subscriptions, orders, invoices, payments, License Keys and the domain names you license.
 
 **Support Portal (support.stalw.art):**
 
-- email address
-- display name (optional)
-- the questions, issues, replies, and other content you choose to post
+- email address;
+- display name (optional);
+- the questions, replies, configuration snippets, logs and other content you choose to post, in the public forum or in private priority-support tickets.
 
-**Sales and general correspondence:**
+**Sales, security reports and general correspondence:**
 
-- the contact details you choose to share with us (typically name, organisation, email address)
-- the content of your message
+- the contact details you choose to share with us (typically name, organisation and email address);
+- the content of your message and of our replies.
 
-**Sensitive Information.** We do not request or process sensitive information.
+**Payment data.** We do not receive or store full card numbers, card security codes or online banking credentials. Payment instruments are collected and processed directly by our payment service providers, Stripe and Mollie (see Section 4). We receive from them only the information needed to issue receipts and reconcile payments, such as the payment method type, the card brand and last four digits, the country of issue and the transaction status. For payments by bank transfer, we receive the payer's name and account details as they appear on our bank statement.
 
-**Payment Data.** We do not receive or store debit or credit card numbers, card security codes, or bank account numbers. All payment instrument data is collected and stored directly by **Stripe, Inc.**, our payment processor. You may find Stripe's privacy notice at [https://stripe.com/privacy](https://stripe.com/privacy). We receive from Stripe only the limited information necessary to issue receipts and reconcile payments (such as the last four digits of the card, the card brand, and the transaction status).
+You must provide the data marked as required when you create an account or place an order: without it we cannot create your account, conclude the contract, issue invoices or comply with our tax obligations. Other data is optional.
 
-All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.
+### Data we receive from the Stalwart software
 
-### Personal information automatically collected
+License Keys are validated offline by the Stalwart software, without contacting us. Automatic renewal is optional: only if you have configured a subscription API key in Stalwart Enterprise does the server contact our licensing service at license.stalw.art, when its License Key is about to expire or when it has no valid License Key, to obtain a renewed one. The request contains the licensed domain name and the API key. We also receive the IP address from which the request is made. We use this data only to validate and renew License Keys, to detect License Key misuse, and to keep the licensing service secure. Stalwart does not send us any mailbox content, account or user lists, usage statistics or other telemetry.
 
-When you access the Services, we automatically receive limited technical information that your browser or client sends to any server, such as IP address, user-agent string, request path and timestamp. We use this information solely to operate, secure, and troubleshoot the Services (for example, to mitigate abuse and to investigate errors). We do not use it for behavioural profiling or cross-site tracking.
+With its default configuration, Stalwart also downloads its web administration interface and its spam-filter rules from GitHub, which receives the IP address of your server under its own privacy policy. We do not receive any data from those downloads.
 
-The Support Portal sets a small number of first-party session cookies that are strictly necessary to keep you signed in and to protect against cross-site request forgery. See our [Cookies Policy](/legal/cookies) for the full list.
+### Data collected automatically
 
-We do not use Google Analytics or any other third-party analytics service on stalw.art, account.stalw.art, or support.stalw.art.
+When you use the Services, your browser or client sends technical information to our servers and to the network that delivers the Site, such as IP address, user-agent string, requested URL and timestamp. We use it only to deliver, operate, secure and troubleshoot the Services (for example, to mitigate abuse and investigate errors), and not for profiling or cross-site tracking.
 
-## 2. How do we process your information?
+The Licensing Portal and the Support Portal use a small number of strictly necessary first-party cookies, and the Site stores your theme and currency preferences in your browser. See our [Cookies Policy](/legal/cookies). We do not use Google Analytics or any other third-party analytics service on stalw.art, account.stalw.art or support.stalw.art.
 
-We process your information for the following purposes, in each case only where we have a valid legal basis (see Section 3):
+### Data from third parties
 
-- **To provide and administer the Services.** Creating and maintaining your Licensing Portal and Support Portal accounts, issuing and renewing licence keys, and operating the community forum and the priority ticket area.
-- **To take and reconcile payments.** Forwarding the necessary details to Stripe and matching incoming payments to your invoice.
-- **To respond to enquiries and provide support.** Answering questions you post to the Support Portal or send to us by email, and routing them to the right team.
-- **To send service communications.** Notifying you of renewals, scheduled maintenance, security advisories, and material changes to our terms or this Privacy Notice.
-- **To prevent and investigate abuse and fraud.** Including detection of bots and credential-stuffing attempts on the Licensing Portal and the Support Portal.
-- **To comply with legal obligations.** Including tax, accounting, and lawful requests from competent authorities.
+We do not buy personal data or obtain it from data brokers. We receive limited information from our payment service providers (see above) and, where you pay through a reseller, the details the reseller gives us to issue your License Key (typically your organisation's name, a contact name and email address, and the licensed domain).
 
-We do not use your information for behavioural advertising, automated decision-making with legal or similarly significant effects, or profiling.
+## 3. Why do we process your data, and on what legal basis?
 
-## 3. What legal bases do we rely on to process your information?
+| Purpose | Data | Legal basis (Article 6(1) GDPR) |
+| --- | --- | --- |
+| Creating and managing your Licensing Portal account, processing orders, issuing and renewing License Keys, invoicing and collecting payment | Licensing Portal data, payment data, License Key renewal data | (b) performance of the contract (our [Terms and Conditions](/legal/terms) and the [Stalwart Enterprise License Agreement](/legal/license)), or of steps you request before entering into it |
+| Operating the Support Portal and answering support requests, including priority support under your subscription | Support Portal data, correspondence | (b) performance of the contract |
+| Publishing your public forum posts so that they help other users | Display name and public posts | (f) our legitimate interest, and that of the community, in maintaining a public knowledge base, which you can limit by deleting your posts or account |
+| Sending service communications (renewals, invoices, security advisories, material changes to our terms) | Name, email address | (b) performance of the contract; (f) our legitimate interest in informing users of security issues and changes that affect them |
+| Responding to sales enquiries and other messages | Correspondence | (b) steps at your request before entering into a contract; (f) our legitimate interest in replying to messages we receive |
+| Keeping the Services secure, preventing fraud, abuse and License Key misuse, and handling vulnerability and abuse reports | Technical data, License Key renewal data, account data, reports | (f) our legitimate interest in protecting the Services, our users and our business |
+| Content moderation and handling notices of illegal content | Posts, reports, account data | (c) legal obligation (Regulation (EU) 2022/2065, the Digital Services Act); (f) our legitimate interest in enforcing our terms |
+| Keeping accounting and tax records, and responding to lawful requests from authorities | Invoicing and payment data | (c) legal obligation (Spanish commercial and tax law) |
+| Establishing, exercising or defending legal claims | Any relevant data | (f) our legitimate interest in protecting our rights |
+| Any other purpose for which we ask for your consent | As described when we ask | (a) consent, which you can withdraw at any time |
 
-**If you are located in the EU or UK,** the General Data Protection Regulation (GDPR) and the UK GDPR require us to identify our legal basis. We rely on the following:
+Where we rely on legitimate interests, we have balanced them against your interests and fundamental rights; you can ask us for more information about that assessment, and you can object to the processing (see Section 8).
 
-- **Performance of a contract** (Article 6(1)(b)): processing necessary to provide the Services to you under our [Terms and Conditions](/legal/terms) and the applicable [Stalwart Enterprise License Agreement](/legal/license-europe).
-- **Legitimate interests** (Article 6(1)(f)): operating, securing, and improving the Services, preventing abuse and fraud, and operating a public community forum where you have chosen to post.
-- **Legal obligation** (Article 6(1)(c)): compliance with tax, accounting, and statutory record-keeping requirements; responding to lawful requests from competent authorities.
-- **Consent** (Article 6(1)(a)): processing for any purpose for which we ask you, separately and freely, to opt in. You may withdraw consent at any time without affecting the lawfulness of processing before withdrawal.
+We do not make decisions about you based solely on automated processing, including profiling, that produce legal effects or similarly significantly affect you.
 
-**If you are located in Canada,** we may process your information where you have given us express consent, where consent can be inferred from the context, or in the limited cases where applicable law permits processing without consent (such as fraud prevention, compliance with subpoenas, or where the information is publicly available).
+## 4. Who do we share your data with?
 
-## 4. Who do we share your personal information with?
+We share personal data only with the following recipients, and only to the extent necessary:
 
-We share personal information only with the following categories of recipient, and only to the extent necessary:
+- **Payment service providers.** **Stripe** (Stripe Payments Europe, Limited, Ireland, and its affiliate Stripe, LLC, United States) and **Mollie B.V.** (Netherlands) process online payments for us. Depending on the payment method you choose, the provider receives your name, email address, billing details, payment instrument and the amount and description of the payment. As regulated payment institutions, they also process that data as independent controllers for their own legal obligations, such as fraud prevention and anti-money laundering checks, under their own privacy policies: [stripe.com/privacy](https://stripe.com/privacy) and [mollie.com/privacy](https://www.mollie.com/privacy).
+- **Hosting and delivery providers.** The Licensing Portal and the Support Portal run on servers provided by **Hetzner Online GmbH** (Germany) in its data centres in Germany and Finland. The Site (including the documentation and blog) is delivered through the global content delivery network of **Cloudflare, Inc.**, which processes visitors' IP addresses and request data to deliver and protect it.
+- **Banks.** Our bank, for payments by bank transfer and refunds.
+- **Resellers.** If you buy through an authorised reseller, we share with that reseller the information needed to issue and manage your subscription.
+- **Professional advisers and auditors.** Lawyers, accountants, tax advisers and auditors, who are bound by professional confidentiality.
+- **Authorities.** Tax authorities, courts, law enforcement agencies and other public authorities, where we are required to do so by law or by a binding order. Where we report a security vulnerability or incident under the EU Cyber Resilience Act, we share only what is necessary, as described in our [Vulnerability Disclosure Policy](/legal/security).
+- **Corporate transactions.** A successor in connection with a merger, acquisition, reorganisation or sale of all or substantially all of our assets, subject to confidentiality protections at least as protective as those in this Privacy Policy. We will inform you before your data becomes subject to a different privacy policy.
 
-- **Sub-processors and service providers.** We use a small number of vendors to deliver the Services, listed in our [Sub-processor list](/legal/subprocessors). The principal sub-processor is Stripe, Inc. (payment processing). The Licensing Portal and the Support Portal are operated by Stalwart Labs Ltd from infrastructure located in the United Kingdom; we do not use a third-party hosting partner for either portal.
-- **Professional advisers and auditors.** Lawyers, accountants, and tax advisers, bound by professional confidentiality.
-- **Authorities.** Where we are required by applicable law, court order, or other binding regulatory request to disclose information.
-- **In a corporate transaction.** A successor entity in connection with a merger, acquisition, reorganisation, or sale of all or substantially all of our assets, subject to confidentiality protections at least as protective as those in this Privacy Notice.
+Our service providers that act as processors may use your data only on our instructions and under a data processing agreement. The current list is published on our [Sub-processor list](/legal/subprocessors).
 
-**We do not sell personal information**, and we do not share personal information for cross-context behavioural advertising.
+**We do not sell personal data**, and we do not share it for cross-context behavioural advertising.
 
-**Public posts on the Support Portal are public.** Any question, reply, or other content you post to the public area of support.stalw.art is visible to anyone on the internet and may be indexed by search engines. Do not include personal data, credentials, configuration secrets, or confidential business information in public posts. The priority support ticket area is private and is visible only to you and to Stalwart staff.
+**Public posts on the Support Portal are public.** Anything you post in the public area of support.stalw.art is visible to anyone on the internet and may be indexed by search engines. Do not include personal data, credentials, configuration secrets or confidential business information in public posts. The priority-support ticket area is private and visible only to you and to authorised Stalwart Labs staff.
 
-## 5. International transfers of personal data
+## 5. International transfers
 
-Where personal data is transferred from the United Kingdom or the European Economic Area (EEA) to a country that has not been the subject of a UK or European Commission adequacy decision, we put appropriate safeguards in place under Chapter V of the UK GDPR and Chapter V of the EU GDPR.
+We store the personal data described in this policy in the European Union. Mollie is established in the Netherlands, within the European Economic Area (EEA).
 
-Our principal cross-border transfer is to **Stripe, Inc.** in the United States for payment processing. This transfer is covered by:
+Some of our providers, or their affiliates and sub-processors, may process limited personal data outside the EEA, in particular **Stripe, LLC** and **Cloudflare, Inc.** in the United States. Where personal data is transferred to a country that does not benefit from an adequacy decision of the European Commission, we ensure that it is protected by appropriate safeguards under Chapter V of the GDPR:
 
-- the European Commission's adequacy decision in respect of the EU-US Data Privacy Framework, in which Stripe participates;
-- the UK Extension to the EU-US Data Privacy Framework; and
-- where required, the European Commission's Standard Contractual Clauses (Decision 2021/914) and the UK International Data Transfer Addendum issued by the Information Commissioner's Office.
+- for recipients certified under the EU-U.S. Data Privacy Framework, the European Commission's adequacy decision of 10 July 2023 on that framework;
+- otherwise, the European Commission's Standard Contractual Clauses (Implementing Decision (EU) 2021/914), together with any supplementary measures that are needed.
 
-A copy of the relevant transfer safeguard is available on request to **privacy@stalw.art**.
+If you are located in the United Kingdom or Switzerland, transfers of your data to us in the EU are covered by the adequacy findings of those countries for the EU, and onward transfers are covered by the UK Extension to the EU-U.S. Data Privacy Framework, the Swiss-U.S. Data Privacy Framework, or the Standard Contractual Clauses with the UK International Data Transfer Addendum or the amendments required by Swiss law, as applicable.
 
-## 6. How long do we keep your information?
+You can request a copy of the relevant safeguards by emailing **privacy@stalw.art**.
 
-We retain personal information only for as long as necessary for the purposes set out in this Privacy Notice, unless a longer retention period is required or permitted by law.
+## 6. How long do we keep your data?
 
-The retention periods we apply are as follows:
+We keep personal data only for as long as necessary for the purposes for which we collected it:
 
-- **Licensing Portal account data:** for the duration of your active subscription and for six (6) years after your last invoice, to satisfy UK statutory limitation periods (Limitation Act 1980) and HMRC record-keeping requirements (six years from the end of the accounting period).
-- **Invoices and tax records:** six (6) years from the end of the relevant accounting period.
-- **Support Portal account profile (email, display name):** for as long as the account exists. You may delete your account at any time from your Support Portal account settings.
-- **Support Portal posts (questions, replies, content):** by default, posts you make on the public forum remain published after account deletion in pseudonymised form (your display name is replaced and your email is removed) so that the technical answer remains useful to the community. You may request full deletion of any individual post or of all your posts by emailing **privacy@stalw.art**.
-- **Priority support tickets (private):** for the duration of your subscription and for two (2) years thereafter, for warranty, audit, and dispute-resolution purposes.
-- **Server logs (request, security, error):** thirty (30) days, then deleted or aggregated.
-- **General sales and marketing correspondence:** twenty-four (24) months from the last interaction, unless a longer period is necessary for an active negotiation or contract.
+| Data | Retention period |
+| --- | --- |
+| Licensing Portal account data | For as long as your account exists. After you delete it, or after your last subscription ends, we keep the data needed for the purposes below. |
+| Invoices, orders, payment records and related correspondence | Six (6) years from the date of the last entry in the relevant accounting records, as required by Article 30 of the Spanish Commercial Code, or longer if needed for a tax audit or legal proceedings that are under way. |
+| Contract data needed to deal with claims | Five (5) years after the end of the contract, the general limitation period for contractual claims under Article 1964 of the Spanish Civil Code. |
+| License Key renewal data (domain name, IP address) | Twelve (12) months from the request, except where needed to investigate License Key misuse. |
+| Support Portal profile (email address, display name) | For as long as your account exists. You can delete your account at any time. |
+| Public forum posts | Until you delete them. If you delete your account, your public posts remain in pseudonymised form (your display name is replaced and your email address removed) so that the technical answers remain useful to others, unless you ask us to delete them. |
+| Private priority-support tickets | For the duration of your subscription and two (2) years afterwards, for warranty, audit and dispute-resolution purposes. |
+| Vulnerability and abuse reports | For as long as needed to handle the report and five (5) years after it is closed, to keep a record of how we handled it. |
+| Server logs (requests, security, errors) | Thirty (30) days, then deleted or aggregated. |
+| Sales and general correspondence | Twenty-four (24) months from the last interaction, unless it leads to a contract. |
 
-When the applicable retention period expires, we delete or anonymise the data, or, if this is not possible (for example, because it has been written to a backup), we securely isolate it from active use and delete it on the next backup-rotation cycle.
+Where we keep data only to meet legal obligations or to deal with possible claims, we block it in accordance with Article 32 of the LOPDGDD: we restrict it so that it is no longer used for any other purpose and is made available only to courts, public authorities and the competent data protection authority while those obligations or claims last. At the end of the applicable period we delete or anonymise the data. Data in backups is deleted when the backup is rotated.
 
-## 7. How do we keep your information safe?
+## 7. How do we keep your data safe?
 
-We have implemented organisational and technical security measures appropriate to the risk, including encryption of data in transit (TLS), salted password hashing, principle-of-least-privilege access controls for staff, regular dependency and vulnerability scanning, and monitoring of administrative actions on the Licensing Portal and Support Portal. No system is 100% secure, and transmission of personal information to and from the Services is at your own risk.
+We apply technical and organisational measures appropriate to the risk, including encryption of data in transit (TLS), salted password hashing, least-privilege access controls for staff, regular dependency and vulnerability scanning, and monitoring of administrative actions on the Licensing Portal and the Support Portal. Our staff are bound by confidentiality obligations. No system is completely secure, but we work to reduce the likelihood and impact of any incident. If a personal data breach is likely to result in a high risk to your rights and freedoms, we will inform you without undue delay.
 
-If you discover a security vulnerability that affects personal information, please report it under our [Vulnerability Disclosure Policy](/legal/security).
+If you discover a security vulnerability that affects personal data, please report it under our [Vulnerability Disclosure Policy](/legal/security).
 
-## 8. Do we collect information from minors?
+## 8. Your rights
 
-The Services are intended for business users and are not directed at children. We do not knowingly collect or solicit personal information from children under the age of sixteen (16), or under any higher age of digital consent set by the law of your country of residence. By using the Services, you confirm that you are at least sixteen years old (or the equivalent age set by your law), or that you are the parent or guardian of such a minor and consent to that minor's use. If we learn that we have collected personal information from a child under the applicable age, we will deactivate the account and delete the information without undue delay. If you believe we have collected information from a child, please contact **privacy@stalw.art**.
+Under the GDPR you have the right to:
 
-## 9. What are your privacy rights?
-
-If you are located in the United Kingdom, the European Economic Area, Switzerland, or any other jurisdiction whose law provides equivalent rights, you may have the following rights in respect of your personal information:
-
-- the right of access, and to receive a copy of the personal information we hold about you;
-- the right to have inaccurate personal information rectified;
-- the right to have personal information erased, in the circumstances permitted by law;
-- the right to restrict processing, in the circumstances permitted by law;
-- the right to data portability, where processing is based on consent or on the performance of a contract and is carried out by automated means;
-- the right to object to processing carried out on the basis of our legitimate interests;
-- the right not to be subject to a decision based solely on automated processing that produces legal or similarly significant effects (we do not engage in such processing); and
-- the right to withdraw consent at any time, where processing is based on consent.
-
-We will respond to a verified rights request within one (1) month of receipt, extendable by a further two months for complex or numerous requests in accordance with Article 12(3) of the UK GDPR / EU GDPR.
-
-If you are located in the EEA or UK and you believe we are unlawfully processing your personal information, you have the right to complain to your supervisory authority, in particular the [Member State data protection authority](https://ec.europa.eu/justice/data-protection/bodies/authorities/index_en.htm) or the [UK Information Commissioner's Office](https://ico.org.uk/make-a-complaint/data-protection-complaints/).
-
-If you are located in Switzerland, you may contact the [Federal Data Protection and Information Commissioner](https://www.edoeb.admin.ch/edoeb/en/home.html).
-
-### Withdrawing your consent
-
-Where we rely on your consent to process your personal information, you have the right to withdraw your consent at any time by contacting us at **privacy@stalw.art**, or where applicable through the relevant setting in your account. Withdrawal does not affect the lawfulness of processing carried out before withdrawal.
-
-### Account information and deletion
-
-You can review, correct, export, or delete most of your personal information directly:
-
-- **Licensing Portal**: log in at **account.stalw.art** and use the account-management area to update your details, download an export, or delete your account.
-- **Support Portal**: log in at **support.stalw.art** and use the account-management area to update your details, download an export, or delete your account.
-
-If you prefer, you can ask us to do this for you by emailing **privacy@stalw.art**. When you ask us to delete your account, we will deactivate or delete it from our active systems. We may retain a limited subset of information where required to prevent fraud, comply with legal obligations (such as tax records), enforce our terms, or defend legal claims.
-
-If you have questions or comments about your privacy rights, you may email us at **privacy@stalw.art**.
-
-## 10. Controls for Do-Not-Track features
-
-Most web browsers and some mobile operating systems include a Do-Not-Track ('DNT') feature that you can activate to signal your privacy preference not to have data about your online browsing activities monitored and collected. No uniform technology standard for recognising and implementing DNT signals has been finalised. Because we do not engage in cross-site tracking and do not load third-party analytics or advertising trackers, there is currently nothing for us to act on in response to a DNT signal.
-
-We honour the Global Privacy Control (GPC) signal where applicable: because we do not sell or share personal information for cross-context behavioural advertising, no opt-out action is necessary.
-
-## 11. Do United States residents have specific privacy rights?
-
-If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah, or Virginia, you may have the right to request access to and receive details about the personal information we maintain about you and how we have processed it, correct inaccuracies, get a copy of, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law.
-
-### Categories of personal information we collect
-
-The categories of personal information we have collected in the past twelve (12) months include identifiers (real name, postal address, telephone number, unique personal identifier, online identifier, Internet Protocol address, email address, and account name) and commercial information (records of subscriptions purchased). We have not collected personal information in the other categories typically enumerated by US state law (Customer Records statute information, protected classification characteristics, biometric information, internet activity beyond what is required to operate the Services, geolocation, audio/electronic/sensory information, professional or employment-related information, education information, inferences, or sensitive personal information).
-
-We will use and retain identifiers as long as the user has an account with us, plus the period required by tax and accounting law.
-
-### Your rights
-
-You have rights under certain US state data protection laws. However, these rights are not absolute, and in certain cases, we may decline your request as permitted by law. These rights include:
-
-- **Right to know** whether we are processing your personal data.
-- **Right to access** your personal data.
-- **Right to correct** inaccuracies in your personal data.
-- **Right to request the deletion** of your personal data.
-- **Right to obtain a copy** of the personal data you previously shared with us.
-- **Right to non-discrimination** for exercising your rights.
-- **Right to opt out** of the processing of your personal data if it is used for targeted advertising (or sharing as defined under California's privacy law), the sale of personal data, or profiling in furtherance of decisions that produce legal or similarly significant effects.
-
-We do not sell personal information, do not share personal information for cross-context behavioural advertising, and do not use personal information for profiling that produces legal or similarly significant effects. As a result, no opt-out action is necessary for those purposes.
-
-Depending on the state where you live, you may also have the right to access the categories of personal data being processed, to obtain a list of categories of third parties to which we have disclosed personal data, and to limit use and disclosure of sensitive personal data.
+- **access** your personal data and receive a copy of it;
+- have inaccurate data **rectified** and incomplete data completed;
+- have your data **erased**, in the circumstances provided by law;
+- **restrict** the processing of your data, in the circumstances provided by law;
+- **data portability**: receive the data you provided to us in a structured, commonly used and machine-readable format, and have it transmitted to another controller, where the processing is based on consent or contract and carried out by automated means;
+- **object** at any time to processing based on our legitimate interests, on grounds relating to your particular situation, and to direct marketing at any time without giving reasons;
+- **withdraw your consent** at any time, where processing is based on consent, without affecting the lawfulness of processing before withdrawal; and
+- not be subject to a decision based solely on automated processing that produces legal or similarly significant effects (we make no such decisions).
 
 ### How to exercise your rights
 
-To exercise these rights, log in to your account at **account.stalw.art** or **support.stalw.art** and use the in-product controls, email us at **privacy@stalw.art**, or contact us via [stalw.art/contact](/contact).
+You can review, correct, export and delete most of your data yourself:
 
-Under certain US state data protection laws, you can designate an authorised agent to make a request on your behalf. We may deny a request from an authorised agent that does not provide proof of authorisation.
+- **Licensing Portal:** log in at **account.stalw.art** and use the account settings.
+- **Support Portal:** log in at **support.stalw.art** and use the account settings.
 
-### Request verification
+You can also email **privacy@stalw.art**. We may ask you for information to confirm your identity, and we will use it only for that purpose. We respond within one (1) month of receiving your request; this can be extended by two (2) further months for complex or numerous requests, in which case we will tell you within the first month. Exercising your rights is free of charge, unless requests are manifestly unfounded or excessive. When you ask us to delete your account, we keep only the data we need for the purposes described in Section 6, in blocked form.
 
-Upon receiving your request, we will need to verify your identity to confirm that you are the person about whom we hold the information. We will only use personal information provided in your request to verify your identity or authority to make the request.
+### Complaints
 
-### Appeals
+If you believe that we are processing your data unlawfully, you can lodge a complaint with a data protection authority. Our lead supervisory authority is the Spanish Data Protection Agency (*Agencia Española de Protección de Datos*, AEPD), [www.aepd.es](https://www.aepd.es), C/ Jorge Juan 6, 28001 Madrid, Spain, which accepts complaints through its [electronic office](https://sedeaepd.gob.es/sede-electronica/home). You can also complain to the authority of the EU or EEA country where you live or work or where the alleged infringement took place; the list of authorities is available from the [European Data Protection Board](https://www.edpb.europa.eu/about-edpb/about-edpb/members_en). We would appreciate the chance to address your concerns first, so please consider contacting us at **privacy@stalw.art** before you complain.
 
-Under certain US state data protection laws, if we decline to take action on your request, you may appeal our decision by emailing **privacy@stalw.art**. We will inform you in writing of the action taken or not taken in response to the appeal, including a written explanation of the reasons for the decision. If your appeal is denied, you may submit a complaint to your state attorney general.
+## 9. Minors
 
-### California 'Shine The Light' law
+The Services are intended for adults and professionals, and you must be at least eighteen (18) years old to use them, as stated in our [Terms and Conditions](/legal/terms). We do not knowingly collect personal data from anyone under that age. If we learn that we have, we will delete the data and close the account without undue delay. If you believe that a minor has given us personal data, please contact **privacy@stalw.art**.
 
-California Civil Code Section 1798.83 permits California residents to request and obtain from us, once a year and free of charge, information about categories of personal information (if any) we disclosed to third parties for direct marketing purposes and the names and addresses of all third parties with which we shared personal information in the immediately preceding calendar year. We do not share personal information for third-party direct marketing.
+## 10. Do-Not-Track and Global Privacy Control
 
-## 12. Do other regions have specific privacy rights?
+Because we do not track you across websites and do not load third-party analytics or advertising trackers, there is nothing for us to act on in response to a Do-Not-Track signal. We honour the Global Privacy Control (GPC) signal: because we do not sell or share personal data for cross-context behavioural advertising, no further opt-out action is needed.
 
-You may have additional rights based on the country you reside in.
+## 11. Additional information for specific countries
+
+### United Kingdom
+
+If you are in the United Kingdom, the UK GDPR and the Data Protection Act 2018 give you the rights described in Section 8. You can lodge a complaint with the [Information Commissioner's Office](https://ico.org.uk/make-a-complaint/data-protection-complaints/).
+
+### Switzerland
+
+If you are in Switzerland, you have the rights provided by the Federal Act on Data Protection, and you can contact the [Federal Data Protection and Information Commissioner](https://www.edoeb.admin.ch/en).
+
+### United States
+
+If you are a resident of a U.S. state with a comprehensive consumer privacy law (such as California, Colorado, Connecticut, Virginia or Texas), you may have the right to know what personal data we process and how, to access, correct and delete it, to obtain a copy of it, and not to be discriminated against for exercising these rights. You may also have the right to opt out of the sale of personal data, its sharing for cross-context behavioural advertising (or targeted advertising), and profiling in furtherance of decisions that produce legal or similarly significant effects. We do none of these, so no opt-out is needed.
+
+In the past twelve (12) months we have collected the following categories of personal information: identifiers (such as name, postal address, email address, IP address, account name and online identifiers), commercial information (records of subscriptions purchased), and, for Support Portal users, the content of the posts and messages you submit. The sources, purposes, recipients and retention periods are described in Sections 2 to 6. We do not collect sensitive personal information as defined by those laws.
+
+To exercise these rights, use your account settings or email **privacy@stalw.art**. You may designate an authorised agent to make a request on your behalf; we may ask for proof of the agent's authority and verify your identity directly. If we decline your request, you may appeal by emailing **privacy@stalw.art**; we will respond in writing with the reasons for our decision, and if your appeal is denied you may contact your state attorney general.
+
+California residents may also request, once a year and free of charge, information about any personal information we disclosed to third parties for their direct marketing purposes (California Civil Code Section 1798.83). We do not disclose personal information for that purpose.
+
+### Canada
+
+We process your personal data with your consent, which may be express or implied from the context, or where the law permits processing without consent (for example, to prevent fraud or to comply with a legal obligation). You may request access to and correction of your personal data, and you can withdraw your consent subject to legal and contractual restrictions. If you are not satisfied with our response, you can contact the [Office of the Privacy Commissioner of Canada](https://www.priv.gc.ca/).
+
+### Brazil
+
+If you are in Brazil, the Lei Geral de Proteção de Dados (Law 13,709/2018, 'LGPD') gives you rights similar to those described in Section 8, including confirmation of processing, access, correction, anonymisation, blocking or deletion, portability, information about the entities with which we share your data, and withdrawal of consent. You can exercise them by emailing **privacy@stalw.art**, and you can complain to the [Autoridade Nacional de Proteção de Dados](https://www.gov.br/anpd/).
 
 ### Australia and New Zealand
 
-We collect and process your personal information under the obligations and conditions set by Australia's Privacy Act 1988 and New Zealand's Privacy Act 2020. This Privacy Notice satisfies the notice requirements defined in both Privacy Acts, in particular: what personal information we collect from you, from which sources, for which purposes, and other recipients of your personal information.
+We handle your personal information in accordance with Australia's Privacy Act 1988 and New Zealand's Privacy Act 2020. This policy explains what personal information we collect, from which sources, for which purposes and to whom we disclose it, including recipients outside your country (see Sections 4 and 5). If you do not provide the information we need, we may be unable to provide the Services, respond to your requests or manage your account. You may request access to or correction of your personal information at any time. You can complain about a breach of the Australian Privacy Principles to the [Office of the Australian Information Commissioner](https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us), and about a breach of New Zealand's Information Privacy Principles to the [Office of the Privacy Commissioner](https://www.privacy.org.nz/your-rights/making-a-complaint/).
 
-If you do not wish to provide the personal information necessary to fulfil their applicable purpose, it may affect our ability to provide our services, in particular to offer you the products or services that you want, respond to your requests, manage your account with us, or confirm your identity and protect your account. At any time, you have the right to request access to or correction of your personal information.
+### South Africa
 
-If you believe we are unlawfully processing your personal information, you have the right to submit a complaint about a breach of the Australian Privacy Principles to the [Office of the Australian Information Commissioner](https://www.oaic.gov.au/privacy/privacy-complaints/lodge-a-privacy-complaint-with-us) and a breach of New Zealand's Privacy Principles to the [Office of New Zealand Privacy Commissioner](https://www.privacy.org.nz/your-rights/making-a-complaint/).
+You may request access to or correction of your personal information at any time. If you are not satisfied with how we handle a complaint, you can contact the [Information Regulator (South Africa)](https://inforegulator.org.za/).
 
-### Republic of South Africa
+## 12. Changes to this policy
 
-At any time, you have the right to request access to or correction of your personal information. If you are unsatisfied with the manner in which we address any complaint about our processing of personal information, you can contact [The Information Regulator (South Africa)](https://inforegulator.org.za/), general enquiries at enquiries@inforegulator.org.za.
+We may update this Privacy Policy to reflect changes to the Services, to the law or to our practices. The date of the current version is shown at the top of this page. If we make material changes, we will notify account holders by email or by a prominent notice on the Services before the changes take effect.
 
-## 13. Do we make updates to this notice?
+## 13. Contact us
 
-We may update this Privacy Notice from time to time. The updated version will be indicated by an updated 'Last Updated' date at the top of this Privacy Notice. If we make material changes, we will notify you by prominently posting a notice or, where appropriate, by sending you a direct notification. We encourage you to review this Privacy Notice periodically.
-
-## 14. How can you contact us about this notice?
-
-For questions about this Privacy Notice or to exercise your privacy rights, email us at **privacy@stalw.art** or contact us by post at:
-
-**Stalwart Labs Ltd**, 128 City Road, London EC1V 2NX, United Kingdom.
+For questions about this Privacy Policy or to exercise your rights, email **privacy@stalw.art** or write to Stalwart Labs S.L., Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain.
 
 For abuse reports, contact **abuse@stalw.art**. For security vulnerability reports, contact **security@stalw.art** under our [Vulnerability Disclosure Policy](/legal/security).
-
-## 15. How can you review, update, or delete the data we collect from you?
-
-You can review, update, export, or delete most of the personal information we hold about you directly from your account settings on **account.stalw.art** and on **support.stalw.art**, or by emailing **privacy@stalw.art**. We will respond to verified requests within one month of receipt.

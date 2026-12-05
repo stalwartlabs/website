@@ -65,13 +65,13 @@ sections:
     title: Free software, designed to be deployed.
     body: >-
       Stalwart is dual-licensed under the GNU Affero General Public
-      License v3.0 and the Stalwart Enterprise License v1.
+      License v3.0 and the Stalwart Enterprise License 3.0 (SELv3).
       The AGPL-3.0 obligations apply only when modified versions
       of the server are themselves redistributed or offered as a
       network service; running unmodified Stalwart, or using it
       internally, does not trigger any source-disclosure requirement.
       Operators that prefer not to comply with AGPL-3.0 on their own
-      modifications can purchase the proprietary SELv1 license through
+      modifications can purchase the proprietary SELv3 license through
       the Enterprise Edition.
     learnMore:
       - label: Compare editions

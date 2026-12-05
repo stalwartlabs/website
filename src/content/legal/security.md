@@ -2,10 +2,10 @@
 title: Vulnerability Disclosure Policy
 description: How to report security vulnerabilities in Stalwart software and services, our response commitments, and the legal safe harbour for good-faith research.
 order: 13
-lastUpdated: November 28, 2026
+lastUpdated: December 5, 2026
 ---
 
-Stalwart Labs takes the security of its software and services seriously. This Vulnerability Disclosure Policy sets out how to report a vulnerability, what you can expect from us, and the safe-harbour protections we provide to good-faith security researchers. The corresponding machine-readable file is published at [/.well-known/security.txt](/.well-known/security.txt) in accordance with [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116).
+Stalwart Labs S.L. ('Stalwart Labs', 'we', 'us' or 'our') takes the security of its software and services seriously. This Vulnerability Disclosure Policy sets out how to report a vulnerability, what you can expect from us, and the safe-harbour protections we provide to good-faith security researchers. The corresponding machine-readable file is published at [/.well-known/security.txt](/.well-known/security.txt) in accordance with [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116).
 
 ## Scope
 
@@ -15,7 +15,7 @@ This policy applies to:
 
 - the Stalwart Mail and Collaboration Server, all currently supported versions (see [Supported versions](#supported-versions) below);
 - the official Docker images published by Stalwart Labs;
-- the websites operated by Stalwart Labs Ltd: **stalw.art**, **account.stalw.art**, and **support.stalw.art**;
+- the websites operated by Stalwart Labs S.L.: **stalw.art**, **account.stalw.art**, and **support.stalw.art**;
 - documentation that, if followed, would lead to an insecure deployment.
 
 **Out of scope:**
@@ -100,13 +100,14 @@ We follow coordinated disclosure principles:
 
 ## Legal safe harbour
 
-If you act in good faith and comply with this policy, Stalwart Labs Ltd and Stalwart Labs LLC will:
+If you act in good faith and comply with this policy, Stalwart Labs S.L. will:
 
 - **Not** initiate or support legal action against you in connection with your research;
 - **Not** report your activity to law enforcement;
 - **Not** suspend or terminate your access to the Services in connection with your research;
-- consider your activity to be authorised conduct for the purposes of the UK Computer Misuse Act 1990, the U.S. Computer Fraud and Abuse Act (where applicable), and analogous laws of the country in which we operate the affected service;
-- consider your activity to be authorised use for the purposes of any anti-circumvention provisions (such as section 1201 of the U.S. Digital Millennium Copyright Act).
+- consider your activity to be authorised by us, as the owner of the systems concerned, for the purposes of laws on unauthorised access to information systems, such as Article 197 bis of the Spanish Criminal Code and the other national laws implementing Directive 2013/40/EU, the UK Computer Misuse Act 1990 and the U.S. Computer Fraud and Abuse Act;
+- consider your activity to be authorised use for the purposes of any anti-circumvention provisions, such as those implementing Article 6 of Directive 2001/29/EC and Article 7 of Directive 2009/24/EC, and section 1201 of the U.S. Digital Millennium Copyright Act;
+- waive any claim against you under our [Terms and Conditions](/legal/terms) or [Acceptable Use Policy](/legal/aup) for activity that complies with this policy.
 
 To benefit from this safe harbour, you must:
 
@@ -118,7 +119,7 @@ To benefit from this safe harbour, you must:
 
 If you are unsure whether a given activity falls within this safe harbour, ask us at **security@stalw.art** before you proceed. We would rather have the conversation than read about it later.
 
-This safe harbour does not authorise activity that violates the rights of third parties, even where it would otherwise be permitted under this policy.
+This safe harbour does not authorise activity that violates the rights of third parties, even where it would otherwise be permitted under this policy, and we cannot bind third parties or public prosecutors. If a third party brings legal action against you for activity that complied with this policy, we will make it known that your activity was authorised by us.
 
 ## Recognition
 
@@ -130,6 +131,16 @@ We believe in recognising security researchers who help keep Stalwart users safe
 
 We do not currently operate a paid bug bounty programme, and we are not affiliated with any third-party bounty platform. Beware of any communication that claims otherwise.
 
+## Regulatory reporting
+
+Stalwart Labs S.L. is the manufacturer of the Stalwart software for the purposes of Regulation (EU) 2024/2847 (the Cyber Resilience Act). Where the Cyber Resilience Act requires it, we notify actively exploited vulnerabilities and severe incidents affecting the security of Stalwart to the competent computer security incident response team (CSIRT) and to ENISA through the single reporting platform, and we inform affected users of the measures they can take. Reports you send us under this policy may therefore be shared with those authorities in confidence; we will tell you if this happens. We will not share your identity with them without your consent unless the law requires it.
+
+If you have found a vulnerability in a component that Stalwart depends on, please also report it to the maintainers of that component. We will coordinate with them where the issue affects Stalwart.
+
+## Personal data
+
+We use the contact details and other personal data in your report only to handle it, to communicate with you, to credit you if you wish, and to meet our legal obligations, as described in our [Privacy Policy](/legal/privacy).
+
 ## Security updates
 
 **Stay informed:**
@@ -140,7 +151,7 @@ We do not currently operate a paid bug bounty programme, and we are not affiliat
 
 **Update process:**
 
-- Security updates are normally released as patch versions (for example, 0.15.1 → 0.15.2).
+- Security updates are normally released as patch versions (for example, 1.2.2 → 1.2.3).
 - Critical vulnerabilities may receive out-of-band releases.
 - Docker images are updated at the same time as the source release.
 
@@ -149,7 +160,7 @@ We do not currently operate a paid bug bounty programme, and we are not affiliat
 - **Vulnerability reports:** **security@stalw.art**
 - **General security questions:** **hello@stalw.art**
 - **PGP key:** available on request to **security@stalw.art**.
-- **Postal address:** Stalwart Labs Ltd, Attn: Security, 128 City Road, London EC1V 2NX, United Kingdom.
+- **Postal address:** Stalwart Labs S.L., Attn: Security, Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain.
 
 ## Changes to this policy
 

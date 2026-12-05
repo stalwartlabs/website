@@ -1,31 +1,51 @@
 ---
 title: Refund Policy
-description: Order cancellation and refund terms for Stalwart subscriptions.
+description: Cancellation and refund terms for Stalwart Enterprise subscriptions and support plans.
 order: 6
-lastUpdated: May 3, 2026
+lastUpdated: December 5, 2026
 ---
 
-Thank you for interest in purchasing a Stalwart subscription.
+This Refund Policy explains when and how **Stalwart Labs S.L.** ('we', 'us' or 'our'), Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain, refunds fees paid for Stalwart Enterprise subscriptions and related support plans. It summarises the refund provisions of the [Stalwart Enterprise License Agreement](/legal/license) (the 'License Agreement'), which governs every subscription. If this policy and the License Agreement differ, the License Agreement prevails.
 
-If, for any reason, you are not completely satisfied with a purchase, we invite you to review our policy on refunds and returns. The following terms apply to any products you purchased with us.
+## Who this policy applies to
 
-## Definitions
+Subscriptions are sold only to businesses, organisations, public bodies and professionals for purposes relating to their trade, business, craft or profession, and not to consumers (see the [Terms and Conditions](/legal/terms)). The statutory right of withdrawal that consumers have for distance contracts therefore does not apply to subscriptions. This does not affect any right that a purchaser has under mandatory law.
 
-- **Company** ('the Company', 'we', 'us', 'our') refers to Stalwart Labs Ltd, 128 City Road, London EC1V 2NX, UK.
-- **Products** refer to the items offered for sale on the Service, such as the Stalwart Enterprise License subscription.
-- **Orders** mean a request by you to purchase Products from us.
-- **Service** refers to the Website.
-- **Website** refers to Stalwart Labs, accessible from [https://stalw.art](https://stalw.art).
-- **You** means the individual accessing or using the Service, or the company or other legal entity on behalf of which such individual is accessing or using the Service.
+## Cancelling a subscription
 
-## Your order cancellation rights
+You can cancel a subscription at any time, without giving a reason and without any notice period:
 
-You are entitled to cancel your Order within 30 days without giving any reason for doing so. The deadline for cancelling an Order is 30 days from the date on which you received the Products.
+- from the Licensing Portal at **account.stalw.art**, by removing the payment method on file; or
+- by emailing **hello@stalw.art** from the address associated with your account.
 
-In order to exercise your right of cancellation, you must inform us of your decision by means of a clear statement, by email to **hello@stalw.art**.
+When you cancel before the end of a paid billing cycle, you receive a **prorated refund** of the unused part of that billing cycle, calculated from the effective date of cancellation to the end of the cycle. This applies to both monthly and annual subscriptions.
 
-We will reimburse you no later than 14 days from the day on which we receive the refund request. We will use the same means of payment as you used for the Order, and you will not incur any fees for such reimbursement.
+Your License Keys remain valid for fifteen (15) days after the cancellation date. After that, Stalwart reverts to Community Edition functionality, as described in the License Agreement.
+
+Subscriptions paid by bank transfer do not renew automatically: if you do not pay a renewal invoice, the subscription simply expires at the end of the billing cycle, and nothing is refunded or owed for the following cycle.
+
+## Other refunds
+
+You also receive a refund in the following cases, as provided in the License Agreement:
+
+- **Price changes.** If you do not accept a price change notified to you for the next billing cycle, you can cancel before that cycle starts and you will not be charged the new price.
+- **Termination by us for convenience, or by you for our uncured material breach.** You receive a prorated refund of any prepaid fees for the unused period.
+- **Warranty.** If a version of the software does not perform substantially in accordance with its documentation within the warranty period and we choose to refund rather than repair or replace it, we refund the fees paid for the period during which it was non-conforming.
+- **Intellectual property claims.** If we terminate the subscription because the software is, or is likely to become, the subject of an infringement claim, you receive a prorated refund of any prepaid fees.
+- **Sanctions and force majeure.** If the subscription is terminated because of export control or sanctions law (unless the refund itself is prohibited), or because a force majeure event lasts more than ninety (90) days, you receive a prorated refund of any prepaid fees.
+- **SLA Plans.** If we miss the initial response time of a Severity 1 or Severity 2 request under an SLA Plan, you receive a service credit on your next invoice. If we miss three (3) or more such response times within twelve (12) consecutive months, you may terminate the SLA Plan and receive a prorated refund of the unused part of its fee.
+- **Order errors.** If we refuse or cancel an order after taking payment, for example because of a pricing error, we refund it in full.
+
+Trial License Keys are free of charge, so no refund applies to them.
+
+## How refunds are paid
+
+- Refunds are issued within thirty (30) days of the cancellation or of the event giving rise to the refund.
+- We refund to the payment method used for the original payment. Payments made by bank transfer are refunded by bank transfer to the account you indicate.
+- Refunds are made in the currency of the original payment. We do not charge any fee for issuing a refund. We are not responsible for currency conversion differences or charges applied by your bank or card issuer.
+- Where the original invoice included VAT, we issue a corrective invoice (*factura rectificativa*) and refund the corresponding VAT.
+- Service credits are applied to your next invoice and are not paid out in cash, except where the License Agreement provides otherwise.
 
 ## Contact us
 
-If you have any questions about our Returns and Refunds Policy, please contact us by email at **hello@stalw.art**.
+If you have any questions about this Refund Policy or about a refund, please contact us at **hello@stalw.art**.

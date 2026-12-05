@@ -1,68 +1,89 @@
 ---
 title: Cookies Policy
-description: What cookies are, which cookies the Stalwart Labs websites set, and how to control them.
+description: What cookies are, which cookies the Stalwart Labs websites use, and how to control them.
 order: 5
-lastUpdated: May 3, 2026
+lastUpdated: December 5, 2026
 ---
 
-This Cookies Policy explains what cookies are and which cookies are set by the websites operated by Stalwart Labs Ltd. It complements our [Privacy Policy](/legal/privacy).
+This Cookies Policy explains what cookies and similar technologies are, which of them are used on the websites operated by **Stalwart Labs S.L.**, and how you can control them. It complements our [Privacy Policy](/legal/privacy), which explains how we process personal data.
 
-We do not use Google Analytics, and we do not load any third-party analytics, advertising, or social-media tracking scripts on stalw.art, account.stalw.art, or support.stalw.art.
+We do not use Google Analytics, and we do not load any third-party analytics, advertising or social-media tracking scripts on stalw.art, account.stalw.art or support.stalw.art.
 
 ## Definitions
 
-- **Company** ('the Company', 'we', 'us', 'our') refers to Stalwart Labs Ltd, 128 City Road, London EC1V 2NX, United Kingdom.
-- **Cookies** are small files placed on your device by a website. They typically contain a short string used to identify a session, store a preference, or remember a setting between visits.
+- **We** ('Stalwart Labs', 'us', 'our') means Stalwart Labs S.L., Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain, NIF B05835616.
+- **Cookies** are small text files that a website stores on your device. They typically contain a short string used to identify a session, store a preference, or remember a setting between visits. In this policy, 'cookies' also covers similar technologies, such as the browser's local storage, that store or read information on your device.
 - **First-party cookies** are set by the domain you are visiting (for example, a cookie set by `support.stalw.art` while you are on `support.stalw.art`).
-- **Third-party cookies** are set by a domain other than the one you are visiting (for example, a cookie set by an advertising network embedded in a page). **The Stalwart Labs websites do not set any third-party cookies.**
-- **Websites** refers, collectively, to:
-  - **stalw.art** — the marketing site, documentation, and blog;
-  - **account.stalw.art** — the Licensing Portal, where you create an account, purchase a Stalwart Enterprise License subscription, and manage your invoices;
-  - **support.stalw.art** — the Support Portal, the public community forum and the private priority support area.
-- **You** means the individual accessing or using the Websites, or a company or other legal entity on behalf of which such individual is accessing or using the Websites.
+- **Third-party cookies** are set by a domain other than the one you are visiting (for example, a cookie set by an advertising network embedded in a page).
+- **Session cookies** are deleted when you close your browser. **Persistent cookies** remain on your device until they expire or you delete them.
+- **Websites** means, collectively:
+  - **stalw.art**: the marketing site, documentation and blog;
+  - **account.stalw.art**: the Licensing Portal, where you create an account, purchase a Stalwart Enterprise subscription and manage your License Keys and invoices;
+  - **support.stalw.art**: the Support Portal, with the public community forum and the private priority-support area.
+- **You** means the individual accessing or using the Websites.
+
+## The legal framework
+
+Under Article 22.2 of Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI), which implements Article 5(3) of the EU ePrivacy Directive (2002/58/EC), storing or accessing information on your device requires your informed consent, unless it is strictly necessary to provide a service you have expressly requested or solely for transmitting a communication. The UK Privacy and Electronic Communications Regulations 2003 (Regulation 6) and the laws of other countries contain similar rules.
+
+**All the cookies we set fall within that exemption.** They are needed to keep you signed in, to protect your account and your forms, and to remember choices you have made yourself, such as your theme or display currency. For that reason we do not ask for consent and the Websites do not display a cookie banner. We still tell you about every cookie we use, in this policy.
 
 ## Cookies we set
 
-All cookies described below are **first-party** cookies set by Stalwart Labs Ltd. They are **strictly necessary** for the operation of the Websites under Regulation 6(4) of the UK Privacy and Electronic Communications (EC Directive) Regulations 2003 (PECR) and Article 5(3) of the EU ePrivacy Directive, which means that no prior consent is required for them under UK or EU law.
+All cookies described below are first-party cookies set by Stalwart Labs S.L. None of them is used for analytics, advertising, profiling or tracking you across websites.
 
-### stalw.art (marketing, documentation, blog)
+### stalw.art (marketing site, documentation, blog)
 
-| Cookie | Purpose | Type | Lifetime |
+| Name | Purpose | Type | Lifetime |
 | --- | --- | --- | --- |
-| `stalwart-theme` | Stores your light/dark theme preference so the site does not flash the wrong theme on the next page load. Set in `localStorage`, not as an HTTP cookie, but listed here for completeness. | First-party, functional | Persistent (until you clear it) |
+| `stalwart-theme` | Stores the light or dark theme you have chosen, so the site does not flash the wrong theme on the next page load. | Local storage, user preference | Persistent, until you clear it |
+| `starlight-theme` | Keeps the documentation and blog pages on the same theme as the rest of the site. | Local storage, user preference | Persistent, until you clear it |
+| `stalwart-currency` | Remembers whether you chose to see prices in euros or US dollars on the pricing page. Set only when you use the currency switch. | Local storage, user preference | Persistent, until you clear it |
 
-The marketing site, documentation, and blog do not set any HTTP cookies and do not load any third-party tracker.
+These items are stored in your browser's local storage, not as HTTP cookies, and are never sent to our servers. The marketing site, documentation and blog do not set any HTTP cookies.
 
 ### account.stalw.art (Licensing Portal)
 
-The Licensing Portal sets a small number of strictly necessary first-party cookies to keep you signed in and to protect against cross-site request forgery while you manage your account. These are session cookies (cleared when you close your browser) or short-lived persistent cookies, set with the `Secure`, `HttpOnly`, and `SameSite=Lax` (or `SameSite=Strict`) attributes as appropriate.
+The Licensing Portal uses a small number of first-party cookies to:
+
+- keep you signed in while you manage your account, subscriptions, License Keys and invoices;
+- protect against cross-site request forgery on form submissions.
+
+These are session cookies or short-lived persistent cookies, set with the `Secure`, `HttpOnly` and `SameSite` attributes as appropriate.
 
 ### support.stalw.art (Support Portal)
 
-The Support Portal sets a small number of strictly necessary first-party cookies to:
+The Support Portal uses a small number of first-party cookies to:
 
-- keep you signed in to your account on the public forum and on the private priority support area;
+- keep you signed in to your account on the public forum and in the private priority-support area;
 - protect against cross-site request forgery on form submissions and ticket actions;
-- remember your in-portal preferences (for example, sort order or theme) where you have chosen to set them.
+- remember the in-portal preferences you have chosen to set (for example, sort order or theme).
 
-These are session cookies (cleared when you close your browser) or short-lived persistent cookies, set with the `Secure`, `HttpOnly`, and `SameSite=Lax` (or `SameSite=Strict`) attributes as appropriate. The Support Portal does not load third-party trackers.
+These are session cookies or short-lived persistent cookies, set with the `Secure`, `HttpOnly` and `SameSite` attributes as appropriate.
 
-## Your choices regarding cookies
+### Payments
 
-Because all the cookies we set are strictly necessary, the Websites do not display a cookie banner. If you reject or block these cookies in your browser, the marketing site and documentation will continue to work, but you will not be able to remain signed in to the Licensing Portal or the Support Portal.
+When you pay for a subscription, the payment form or page is provided by our payment service provider, Stripe or Mollie. That provider may store or read information on your device where this is necessary to process the payment securely and to prevent fraud. The provider is responsible for those technologies, which are described in its own policies:
 
-If you would like to delete cookies or instruct your web browser to delete or refuse cookies, please visit the help pages of your browser:
+- Stripe: [https://stripe.com/cookie-settings](https://stripe.com/cookie-settings) and [https://stripe.com/privacy](https://stripe.com/privacy)
+- Mollie: [https://www.mollie.com/privacy](https://www.mollie.com/privacy)
+
+## Your choices
+
+You can block or delete cookies and local storage at any time through your browser settings. If you do, the marketing site and documentation will continue to work (the theme and display currency will reset to their defaults), but you will not be able to remain signed in to the Licensing Portal or the Support Portal, and payments may fail.
+
+To find out how to manage cookies, see the help pages of your browser:
 
 - Chrome: [https://support.google.com/accounts/answer/32050](https://support.google.com/accounts/answer/32050)
 - Microsoft Edge: [https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09](https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09)
 - Firefox: [https://support.mozilla.org/en-US/kb/delete-cookies-remove-info-websites-stored](https://support.mozilla.org/en-US/kb/delete-cookies-remove-info-websites-stored)
 - Safari: [https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac](https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac)
-- For any other web browser, please visit your web browser's official help pages.
+- For any other browser, see its official help pages.
 
 ## Changes to this policy
 
-If we ever introduce non-essential cookies or any third-party tracking technology, we will update this policy and present a consent mechanism before any such cookie is set, in accordance with PECR and the EU ePrivacy Directive.
+We update this policy whenever we change the cookies we use. If we ever introduce cookies that are not strictly necessary, such as analytics cookies, we will update this policy first and will not set them until you have given your consent through a consent mechanism that allows you to accept or reject them as easily as each other, and to withdraw your consent at any time.
 
 ## Contact us
 
-If you have any questions about this Cookies Policy, you can contact us by email at **privacy@stalw.art**.
+If you have any questions about this Cookies Policy, please contact us at **privacy@stalw.art**.

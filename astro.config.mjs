@@ -165,6 +165,10 @@ export default defineConfig({
     "/docs/migration/proxy/examples/cluster": "/docs/cluster/proxy/examples/cluster",
     "/docs/migration/proxy/examples/dovecot": "/docs/cluster/proxy/examples/dovecot",
     "/docs/migration/proxy/examples/stalwart": "/docs/cluster/proxy/examples/stalwart",
+    "/legal/license-world": "/legal/license",
+    "/legal/license-europe": "/legal/license",
+    "/legal/reseller-world": "/legal/reseller",
+    "/legal/reseller-europe": "/legal/reseller",
   },
   server: {
     host: "127.0.0.1",

@@ -6,7 +6,7 @@ favicon: "./favicon.svg"
 info: |
   Stalwart presentation: an open-source mail and collaboration server
   written in Rust. Source at github.com/stalwartlabs/stalwart.
-author: "Stalwart Labs LLC"
+author: "Stalwart Labs S.L."
 keywords: stalwart, email, jmap, imap, smtp, caldav, carddav, webdav
 class: text-left
 highlighter: shiki

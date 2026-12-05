@@ -1,255 +1,237 @@
 ---
 title: Terms and Conditions
-description: Stalwart Labs Ltd terms of service governing access to and use of the Stalwart website and Services.
+description: Stalwart Labs S.L. terms of service governing access to and use of the Stalwart websites, portals and related Services.
 order: 3
-lastUpdated: May 3, 2026
+lastUpdated: December 5, 2026
 ---
 
-We are Stalwart Labs Ltd ('Company', 'we', 'us', or 'our'), a company registered in England and Wales at 128 City Road, London EC1V 2NX, United Kingdom.
+These Terms and Conditions (the 'Terms') govern your access to and use of the Services described below. Please read them carefully. By accessing or using the Services you agree to these Terms. If you do not agree, do not use the Services.
 
-We operate the website [https://stalw.art](https://stalw.art) (the 'Site'), the Licensing Portal at **account.stalw.art**, and the Support Portal at **support.stalw.art** (which provides a public community forum and a private priority-support area for eligible subscribers), as well as any other related products and services that refer or link to these legal terms (the 'Legal Terms') (collectively, the 'Services').
+## 1. Who we are
 
-Stalwart is a mail and collaboration server.
+The Services are provided by **Stalwart Labs S.L.** ('Stalwart Labs', 'we', 'us' or 'our'), a Spanish limited liability company (*sociedad limitada*) with its registered office at Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain, tax identification number (NIF) B05835616, registered in the Commercial Registry (*Registro Mercantil*) on sheet VI-00023353, electronic folio (IRUS) 1000481890164.
 
-You can contact us by email at hello@stalw.art (general enquiries and sales), privacy@stalw.art (privacy and data-subject requests), abuse@stalw.art (reports of abuse of the Services), or security@stalw.art (security vulnerability reports), or by post to 128 City Road, London EC1V 2NX, United Kingdom.
+You can contact us:
 
-These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ('you'), and Stalwart Labs Ltd, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
+- by email at **hello@stalw.art** (general enquiries and sales), **privacy@stalw.art** (privacy and data-subject requests), **abuse@stalw.art** (reports of abuse or illegal content) or **security@stalw.art** (security vulnerability reports);
+- through the form at [stalw.art/contact](/contact); or
+- by post to Stalwart Labs S.L., Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain.
 
-We will provide you with prior notice of any scheduled changes to the Services you are using. The modified Legal Terms will become effective upon posting on the Site or by direct notification to the email address associated with your account. By continuing to use the Services after the effective date of any changes, you agree to be bound by the modified terms.
+## 2. The Services
 
-The Services are intended for users who are at least 18 years old. Persons under the age of 18 are not permitted to use or register for the Services.
+2.1. The 'Services' are:
 
-We recommend that you print a copy of these Legal Terms for your records.
+- the website at [https://stalw.art](https://stalw.art), including the documentation and the blog (the 'Site');
+- the Licensing Portal at **account.stalw.art**, where you create an account, purchase and manage subscriptions, obtain License Keys and download invoices;
+- the Support Portal at **support.stalw.art**, which provides a public community forum and, for eligible subscribers, a private priority-support area; and
+- any other website, portal or online service operated by us that links to these Terms.
 
-## 1. Our Services
+2.2. Stalwart is a mail and collaboration server that you install and operate on your own infrastructure. The Stalwart software itself is not part of the Services: it is licensed under the terms described in Section 10.
 
-The information provided when using the Services is not intended for distribution to or use by any person or entity in any jurisdiction or country where such distribution or use would be contrary to law or regulation or which would subject us to any registration requirement within such jurisdiction or country. Accordingly, those persons who choose to access the Services from other locations do so on their own initiative and are solely responsible for compliance with local laws, if and to the extent local laws are applicable.
+2.3. The Services are made available worldwide. You are responsible for complying with the laws that apply to you where you access them. We do not offer the Services where doing so would breach the export control and sanctions laws referred to in Section 9.7.
 
-The Services are not tailored to comply with industry-specific regulations (Health Insurance Portability and Accountability Act (HIPAA), Federal Information Security Management Act (FISMA), etc.), so if your interactions would be subjected to such laws, you may not use the Services. You may not use the Services in a way that would violate the Gramm-Leach-Bliley Act (GLBA).
+2.4. The Services are not designed to meet sector-specific regulatory requirements (for example, the U.S. Health Insurance Portability and Accountability Act or Gramm-Leach-Bliley Act). If your use is subject to such requirements, it is your responsibility to assess whether the Services meet them.
 
-## 2. Intellectual Property Rights
+## 3. Eligibility and accounts
 
-### Our intellectual property
+3.1. You must be at least eighteen (18) years old to use the Services or to register an account.
 
-We are the owner or the licensee of all intellectual property rights in our Services, including all source code, databases, functionality, software, website designs, audio, video, text, photographs, and graphics in the Services (collectively, the 'Content'), as well as the trademarks, service marks, and logos contained therein (the 'Marks').
+3.2. If you use the Services on behalf of a company or other organisation, you confirm that you are authorised to accept these Terms on its behalf, and 'you' refers to that organisation as well as to you.
 
-Our Content and Marks are protected by copyright and trademark laws (and various other intellectual property rights and unfair competition laws) and treaties in the United States and around the world.
+3.3. Purchases made through the Licensing Portal are available only to businesses, organisations, public bodies and individuals acting for purposes relating to their trade, business, craft or profession, and not to consumers (see Section 9.1). Anyone, including consumers, may browse the Site and take part in the community forum on the Support Portal.
 
-The Content and Marks are provided in or through the Services 'AS IS' for your personal, non-commercial use or internal business purpose only.
+3.4. You agree to provide accurate and complete registration information and to keep it up to date. You are responsible for keeping your password and other credentials confidential, for enabling the additional security features we offer where appropriate, and for all activity under your account. Tell us promptly at **security@stalw.art** if you suspect unauthorised use of your account.
 
-### Your use of our Services
+3.5. We may refuse, reclaim or change a username that impersonates another person, infringes the rights of a third party, or is otherwise offensive or misleading.
 
-Subject to your compliance with these Legal Terms, including the 'Prohibited Activities' section below, we grant you a non-exclusive, non-transferable, revocable licence to access the Services and to download or print a copy of any portion of the Content to which you have properly gained access, solely for your personal, non-commercial use or internal business purpose.
+## 4. Intellectual property
 
-Except as set out in this section or elsewhere in our Legal Terms, no part of the Services and no Content or Marks may be copied, reproduced, aggregated, republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, distributed, sold, licensed, or otherwise exploited for any commercial purpose whatsoever, without our express prior written permission.
+4.1. We, or our licensors, own all intellectual property rights in the Services and in their content, including text, documentation, software, designs, graphics, logos and the 'Stalwart' name and marks (the 'Content'). Nothing in these Terms transfers any of those rights to you.
 
-If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: hello@stalw.art. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.
+4.2. Subject to these Terms, we grant you a non-exclusive, non-transferable, revocable licence to access the Services and to view, download and print Content to which you have lawfully gained access, for your personal use or for the internal purposes of your business, including the installation, operation and administration of Stalwart.
 
-We reserve all rights not expressly granted to you in and to the Services, Content, and Marks.
+4.3. Any other reproduction, distribution, public communication or transformation of the Content requires our prior written permission, unless the Content is published under an open licence that permits it or the use is allowed by mandatory law (for example, quotation for the purposes of criticism or review). Requests can be sent to **hello@stalw.art**. Information about our trademarks and how to report infringements is available on our [Copyrights and Trademarks](/legal/copyrights) page.
 
-Any breach of these Intellectual Property Rights will constitute a material breach of our Legal Terms and your right to use our Services will terminate immediately.
+4.4. You must not remove or alter any copyright, trademark or other proprietary notice on the Content.
 
-### Your submissions
+## 5. Feedback
 
-By directly sending us any question, comment, suggestion, idea, feedback, or other information about the Services ('Submissions'), you agree to assign to us all intellectual property rights in such Submission. You agree that we shall own this Submission and be entitled to its unrestricted use and dissemination for any lawful purpose, commercial or otherwise, without acknowledgment or compensation to you.
+5.1. If you send us suggestions, ideas, bug reports or other feedback about the Services or about Stalwart ('Feedback'), you grant us a non-exclusive, worldwide, royalty-free, irrevocable licence, for the full term of protection of the rights concerned, to reproduce, modify, transform, distribute, publicly communicate and otherwise exploit that Feedback in any form and medium, including by incorporating it into our products, services and documentation, without any obligation or compensation to you.
 
-You are solely responsible for your Submissions and you expressly agree to reimburse us for any and all losses that we may suffer because of your breach of (a) this section, (b) any third party's intellectual property rights, or (c) applicable law.
+5.2. You confirm that you are entitled to grant this licence, and that your Feedback does not contain information that you are obliged to keep confidential.
 
-## 3. User Representations
+## 6. Acceptable use
 
-By using the Services, you represent and warrant that: (1) all registration information you submit will be true, accurate, current, and complete; (2) you will maintain the accuracy of such information and promptly update such registration information as necessary; (3) you have the legal capacity and you agree to comply with these Legal Terms; (4) you are not a minor in the jurisdiction in which you reside; (5) you will not access the Services through automated or non-human means, whether through a bot, script or otherwise; (6) you will not use the Services for any illegal or unauthorised purpose; and (7) your use of the Services will not violate any applicable law or regulation.
+6.1. You must use the Services lawfully and in accordance with these Terms and our [Acceptable Use Policy](/legal/aup), which forms part of these Terms.
 
-If you provide any information that is untrue, inaccurate, not current, or incomplete, we have the right to suspend or terminate your account and refuse any and all current or future use of the Services (or any portion thereof).
+6.2. In particular, you must not:
 
-## 4. User Registration
+- access the Services by automated means (for example, scrapers, crawlers or bots) in a way that places an undue burden on them, or systematically extract content from them to build a database or a competing service, except for search-engine indexing that respects our robots directives;
+- attempt to obtain unauthorised access to the Services, to other users' accounts or to the systems and networks connected to them, or circumvent any security, rate-limiting or access-control measure, except for good-faith security research under our [Vulnerability Disclosure Policy](/legal/security);
+- upload or transmit viruses, malware or any other code designed to disrupt, damage or gain unauthorised access to any system;
+- interfere with or disrupt the Services, including by denial-of-service attacks or by sending excessive volumes of requests;
+- impersonate any person or organisation, including our staff, or misrepresent your affiliation with any person or organisation;
+- create accounts by automated means or under false pretences, or create a new account after we have suspended or terminated your account under Section 14, without our permission;
+- harvest usernames, email addresses or other personal data of other users, or use information obtained from the Services to harass, abuse or harm any person;
+- harass, threaten or abuse our staff or other users;
+- submit false or abusive reports through our support or notice mechanisms;
+- use the Services to advertise or sell goods or services without our permission;
+- decompile, disassemble or reverse engineer the software that runs the Services, except to the extent permitted by mandatory law; or
+- use the Services in breach of any applicable law, or of the rights of any third party.
 
-You may be required to register to use the Services. You agree to keep your password confidential and will be responsible for all use of your account and password. We reserve the right to remove, reclaim, or change a username you select if we determine, in our sole discretion, that such username is inappropriate, obscene, or otherwise objectionable.
+## 7. Support Portal and Contributions
 
-## 5. Products
+7.1. The Support Portal allows registered users to post questions, replies, suggestions, comments, code samples, configuration snippets and other content ('Contributions'). Contributions in the public area of the Support Portal are visible to anyone on the internet and may be indexed by search engines. Contributions in the private priority-support area are visible only to you and to authorised Stalwart Labs staff.
 
-All products are subject to availability. We reserve the right to discontinue any products at any time for any reason. Prices for all products are subject to change.
+7.2. When you make a Contribution, you confirm that:
 
-## 6. Purchases and Payment
+- you have all the rights needed to make it and to grant the licence in Section 7.4;
+- it does not infringe any third party's intellectual property, privacy, image or other rights;
+- it does not contain personal data of any other identifiable person who has not agreed to its publication;
+- it does not contain credentials, private keys, security tokens or other secrets, or confidential information of your employer or of any third party; and
+- it is not unlawful, misleading, harassing, defamatory, obscene or threatening, and does not breach the [Acceptable Use Policy](/legal/aup).
 
-We accept the following forms of payment:
+7.3. You remain responsible for your Contributions, and you retain all intellectual property rights you hold in them.
 
-- Visa
-- Mastercard
-- American Express
-- Discover
-- Bank transfer
+7.4. By making a Contribution, you grant Stalwart Labs S.L. a worldwide, non-exclusive, royalty-free, transferable licence, with the right to sublicense to the service providers that help us operate the Services, to host, store, reproduce, publicly communicate, display, distribute and adapt the Contribution (for example, to format, translate, excerpt or correct it), for the purpose of operating, providing, promoting and improving the Services and our products, including by displaying public Contributions on the Support Portal and making them available to search engines. This licence lasts for the full term of protection of the rights concerned, except that it ends for a Contribution when that Contribution is deleted under Section 7.5, subject to copies retained in backups for the periods set out in our [Privacy Policy](/legal/privacy).
 
-You agree to provide current, complete, and accurate purchase and account information for all purchases made via the Services. You further agree to promptly update account and payment information, including email address, payment method, and payment card expiration date, so that we can complete your transactions and contact you as needed. Value Added Tax (VAT) and any other applicable taxes will be added to the price of purchases as required by law. We may change prices at any time. All payments shall be in Euros.
+7.5. You may delete an individual Contribution at any time using the in-product controls. You may also delete your Support Portal account from your account settings. When you do so, your profile is removed and your public Contributions are pseudonymised by default (your display name is replaced and your email address is removed) so that the technical information remains useful to the community. You may ask for full deletion of any or all of your Contributions by emailing **privacy@stalw.art**, as described in our Privacy Policy.
 
-You agree to pay all charges at the prices then in effect for your purchases, and you authorise us to charge your chosen payment provider for any such amounts upon placing your order. We reserve the right to correct any errors or mistakes in pricing, even if we have already requested or received payment.
+7.6. We do not monitor Contributions generally, and we are not under a general obligation to do so. We do not endorse Contributions made by users, and Contributions do not represent our views. Answers given by other community members are not professional advice: test any configuration in a non-production environment before relying on it.
 
-We reserve the right to refuse any order placed through the Services. We may, in our sole discretion, limit or cancel quantities purchased per person, per household, or per order. These restrictions may include orders placed by or under the same customer account, the same payment method, and/or orders that use the same billing or shipping address.
+## 8. Content moderation and reports of illegal content
 
-## 7. Subscriptions
+8.1. This section describes how we moderate content on the Support Portal and how you can report content, including as required by Regulation (EU) 2022/2065 (the 'Digital Services Act').
 
-### Billing and renewal
+8.2. **Reporting content.** Anyone can report content on the Services that they consider illegal or in breach of these Terms, by emailing **abuse@stalw.art** or, where available, by using the reporting function of the Support Portal. To help us act quickly, please include: the exact URL of the content; an explanation of why you consider it illegal or in breach of these Terms; your name and email address (except for reports concerning child sexual abuse material, which may be anonymous); and a statement that you believe in good faith that the information in your report is accurate and complete. Reports concerning intellectual property rights may also follow our [Notice and Takedown Procedure](/legal/copyrights#notice-and-takedown-procedure). We confirm receipt of reports that include contact details and tell you what we decided.
 
-Your subscription will continue and automatically renew unless cancelled. You consent to our charging your payment method on a recurring basis without requiring your prior approval for each recurring charge, until such time as you cancel the applicable order. The length of your billing cycle will depend on the type of subscription plan you choose when you subscribed to the Services.
+8.3. **What we may do.** Where we consider in good faith that content is illegal or breaches these Terms or the Acceptable Use Policy, we may remove it, disable access to it, restrict its visibility, redact parts of it (for example, accidentally posted secrets or personal data), or suspend or terminate the account involved, in proportion to the seriousness, nature and frequency of the breach. Our moderation is carried out by our staff, who may be assisted by automated tools for detecting spam and abuse. We act diligently, objectively and proportionately, with due regard to the rights and legitimate interests of all parties involved, including freedom of expression.
 
-### Free trial
+8.4. **Statement of reasons.** If we remove or restrict your content or suspend your account, we will tell you, unless the content is deceptive high-volume commercial content (spam) or we are prevented from doing so by law or by an order of a competent authority. We will explain what we did, why we did it, whether automated means were used, and how you can contest it.
 
-We offer a 30-day free trial to new users who register with the Services. The account will not be charged and the subscription will be suspended until upgraded to a paid version at the end of the free trial.
+8.5. **Contesting a decision.** If you disagree with a moderation decision, whether you reported the content or posted it, you can ask us to review it by replying to our notification or by emailing **abuse@stalw.art** within six (6) months of the decision. Your request will be reviewed by a member of staff not involved in the original decision where possible. You may also bring the matter before the competent courts.
 
-### Cancellation
+8.6. **Repeated misuse.** We may suspend, for a reasonable period and after a prior warning, accounts that frequently post manifestly illegal content, and the processing of reports from persons who frequently submit manifestly unfounded reports.
 
-You can cancel your subscription at any time by logging into your account. Your cancellation will take effect at the end of the current paid term. If you have any questions or are unsatisfied with our Services, please email us at hello@stalw.art.
+8.7. **Points of contact.** Our single point of contact for users and for the authorities of the Member States, the European Commission and the European Board for Digital Services under Articles 11 and 12 of the Digital Services Act is **abuse@stalw.art**. Communications may be sent in English or Spanish.
 
-### Fee changes
+8.8. If we become aware of information giving rise to a suspicion that a criminal offence involving a threat to the life or safety of a person has taken place, is taking place or is likely to take place, we will inform the competent law enforcement or judicial authorities.
 
-We may, from time to time, make changes to the subscription fee and will communicate any price changes to you in accordance with applicable law.
+## 9. Purchases, subscriptions and payment
 
-## 8. Refunds Policy
+9.1. **Business customers only.** Subscriptions to Stalwart Enterprise and related support plans are sold only to the persons described in Section 3.3. By placing an order you confirm that you are acquiring it for such purposes and not as a consumer. We may ask you for a VAT number or other business tax identification number.
 
-Please review our refund policy: [/legal/refunds](/legal/refunds).
+9.2. **Licence terms.** Your use of the software you subscribe to is governed by the [Stalwart Enterprise License Agreement](/legal/license) (the 'License Agreement'), which you accept when you place your order. In the event of any conflict between these Terms and the License Agreement regarding a subscription, the License Agreement prevails.
 
-## 9. Software
+9.3. **Ordering.** You can place an order through the Licensing Portal, or by signing an order form or quote with us. Before you place an order, the Licensing Portal shows you the plan, the number of mailboxes, the billing cycle, the price and the applicable taxes, and lets you identify and correct input errors. The contract is concluded when we confirm your order by email. The contract is concluded in English. We keep a record of your order and of the version of the License Agreement you accepted, and you can access your orders and invoices from your account at any time.
 
-We may include software for use in connection with our Services. If such software is accompanied by an end user licence agreement ('EULA'), the terms of the EULA will govern your use of the software. If such software is not accompanied by a EULA, then we grant to you a non-exclusive, revocable, personal, and non-transferable licence to use such software solely in connection with our services and in accordance with these Legal Terms. Any software and any related documentation is provided 'AS IS' without warranty of any kind, either express or implied, including, without limitation, the implied warranties of merchantability, fitness for a particular purpose, or non-infringement. You accept any and all risk arising out of use or performance of any software. You may not reproduce or redistribute any software except in accordance with the EULA or these Legal Terms.
+9.4. **Prices and taxes.** Prices are stated and charged in euros or in US dollars, as shown at checkout, exclusive of value added tax (VAT) and other applicable taxes, which are added where required by law. Where the reverse charge mechanism applies, the invoice will say so. We may correct obvious errors in published prices before we confirm an order; if we discover such an error after confirming it, we will contact you and you may cancel the order with a full refund.
 
-## 10. Prohibited Activities
+9.5. **Payment.** We accept payment by credit or debit card, by bank transfer, and by the other payment methods shown at checkout. Online payments are processed by our payment service providers Stripe and Mollie; we do not receive or store your full card details. You authorise us, and our payment service providers on our behalf, to charge your chosen payment method for the fees due. Invoices are issued electronically and are available in your Licensing Portal account.
 
-You may not access or use the Services for any purpose other than that for which we make the Services available. The Services may not be used in connection with any commercial endeavours except those that are specifically endorsed or approved by us.
+9.6. **Renewal, trials and cancellation.** Subscriptions paid by card or another stored payment method renew automatically at the end of each billing cycle until cancelled; subscriptions paid by bank transfer renew only on payment of the renewal invoice. You can cancel at any time from the Licensing Portal or by emailing **hello@stalw.art**, without any notice period. On cancellation, you receive a prorated refund of the unused part of the billing cycle, as described in our [Refund Policy](/legal/refunds). Trial License Keys are free of charge, are issued for evaluation only, and do not convert into a paid subscription unless you place an order. Price changes for subscriptions are notified at least thirty (30) days before the billing cycle they apply to, as described in the License Agreement.
 
-As a user of the Services, you agree not to:
+9.7. **Export control and sanctions.** We do not sell to persons, or to countries or territories, subject to restrictive measures adopted by the European Union that prohibit the supply concerned. We may refuse or cancel an order, with a refund of any amount paid unless the refund itself is prohibited, where this is necessary to comply with those measures.
 
-- Systematically retrieve data or other content from the Services to create or compile, directly or indirectly, a collection, compilation, database, or directory without written permission from us.
-- Trick, defraud, or mislead us and other users, especially in any attempt to learn sensitive account information such as user passwords.
-- Circumvent, disable, or otherwise interfere with security-related features of the Services, including features that prevent or restrict the use or copying of any Content or enforce limitations on the use of the Services and/or the Content contained therein.
-- Disparage, tarnish, or otherwise harm, in our opinion, us and/or the Services.
-- Use any information obtained from the Services in order to harass, abuse, or harm another person.
-- Make improper use of our support services or submit false reports of abuse or misconduct.
-- Use the Services in a manner inconsistent with any applicable laws or regulations.
-- Engage in unauthorised framing of or linking to the Services.
-- Upload or transmit (or attempt to upload or to transmit) viruses, Trojan horses, or other material that interferes with any party's uninterrupted use and enjoyment of the Services or modifies, impairs, disrupts, alters, or interferes with the use, features, functions, operation, or maintenance of the Services.
-- Engage in any automated use of the system, such as using scripts to send comments or messages, or using any data mining, robots, or similar data gathering and extraction tools.
-- Delete the copyright or other proprietary rights notice from any Content.
-- Attempt to impersonate another user or person or use the username of another user.
-- Interfere with, disrupt, or create an undue burden on the Services or the networks or services connected to the Services.
-- Harass, annoy, intimidate, or threaten any of our employees or agents engaged in providing any portion of the Services to you.
-- Attempt to bypass any measures of the Services designed to prevent or restrict access to the Services, or any portion of the Services.
-- Copy or adapt the Services' software, including but not limited to Flash, PHP, HTML, JavaScript, or other code.
-- Except as permitted by applicable law, decipher, decompile, disassemble, or reverse engineer any of the software comprising or in any way making up a part of the Services.
-- Make any unauthorised use of the Services, including collecting usernames and/or email addresses of users by electronic or other means for the purpose of sending unsolicited email, or creating user accounts by automated means or under false pretences.
-- Use the Services as part of any effort to compete with us or otherwise use the Services and/or the Content for any revenue-generating endeavour or commercial enterprise.
-- Use the Services to advertise or offer to sell goods and services.
+9.8. **Refusing orders.** We may refuse an order for a legitimate reason, such as suspected fraud, incomplete or inaccurate information, or a previous serious breach of these Terms or of the License Agreement. If we refuse an order after taking payment, we will refund it in full.
 
-## 11. User Generated Contributions
+## 10. Software
 
-The Support Portal at **support.stalw.art** allows registered users to post questions, replies, suggestions, comments, code samples, configuration snippets, and other content (collectively, 'Contributions'). Contributions posted in the public area of the Support Portal are visible to anyone on the internet and may be indexed by search engines. Contributions submitted through the private priority-support ticket area are visible only to you and to authorised Stalwart Labs Ltd staff.
+10.1. **Stalwart Enterprise** is licensed under the [Stalwart Enterprise License Agreement](/legal/license).
 
-When you make any Contribution, you represent and warrant that:
+10.2. **Stalwart Community Edition** is licensed under the open source licence stated in its source code repository. Nothing in these Terms restricts the rights you have under that licence.
 
-- you have all necessary rights and permissions to make the Contribution and to grant the licence in Section 12;
-- the Contribution does not infringe any third party's intellectual property, privacy, publicity, contractual, or other rights;
-- the Contribution does not contain personal data of any other identifiable person who has not consented to its publication;
-- the Contribution does not contain credentials, private keys, security tokens, or other secrets, or any confidential information of your employer or any third party; and
-- the Contribution is not unlawful, false, misleading, harassing, defamatory, obscene, threatening, or otherwise objectionable, and does not violate the [Acceptable Use Policy](/legal/aup).
+10.3. Other software we make available through the Services (for example, command-line tools or client libraries) is licensed under the licence that accompanies it. If no licence accompanies it, we grant you a non-exclusive, non-transferable, revocable licence to use it solely in connection with the Services and Stalwart, in accordance with these Terms.
 
-You are solely responsible for your Contributions. We may, in our sole discretion and without prior notice, edit, refuse to publish, suspend, redact, or delete any Contribution that we believe in good faith violates these Legal Terms, the Acceptable Use Policy, or applicable law, or that we receive a valid notice and takedown request about under our [Notice and Takedown Procedure](/legal/copyrights). We are under no obligation to monitor Contributions, but we reserve the right to do so.
+## 11. Third-party websites and services
 
-You may delete an individual Contribution at any time using the in-product controls. You may also delete your Support Portal account at any time from your account settings; on account deletion, your profile is removed and your prior Contributions in the public forum are pseudonymised by default (your display name is replaced and your email is removed) so that the technical information remains useful to the community. You may request full deletion of any individual Contribution, or of all your Contributions, by emailing **privacy@stalw.art**, subject to the limits set out in our [Privacy Policy](/legal/privacy) and to any legal-hold obligations.
+The Services may contain links to, or integrations with, websites and services operated by third parties, including our payment service providers. We do not control them and are not responsible for their content, availability or practices. Their own terms and privacy policies apply to your use of them.
 
-## 12. Contribution Licence
+## 12. Availability and changes to the Services
 
-You retain ownership of any intellectual property rights in your Contributions. By making a Contribution, you grant Stalwart Labs Ltd a worldwide, non-exclusive, royalty-free, sublicensable, and transferable licence to host, store, reproduce, display, distribute, modify (for example, to translate, format, or excerpt), adapt, and otherwise use the Contribution for the purpose of operating, providing, promoting, and improving the Services, including by displaying public Contributions on the Support Portal and indexing them in search engines.
+12.1. We work to keep the Services available and secure, but we do not guarantee that they will be available at all times or free of errors. We may need to interrupt them for maintenance, security or reasons beyond our control. Where we can, we announce planned maintenance of the Licensing Portal and the Support Portal in advance.
 
-For clarity, where you submit suggestions, feedback, bug reports, or other ideas about the Services or about the Stalwart Mail and Collaboration Server itself, you agree that we may use, implement, and incorporate such feedback into our products and documentation without obligation, attribution, or compensation to you.
+12.2. We may change, improve or discontinue any part of the Services. If a change materially reduces the functionality of a Service you pay for, the License Agreement applies and you may cancel with a prorated refund. The availability of License Keys you are entitled to under the License Agreement is not affected by changes to the Site or the Support Portal.
 
-We may access, store, process, and use any personal data that you provide in accordance with our [Privacy Policy](/legal/privacy).
+## 13. Privacy
 
-## 13. Third-Party Websites and Content
+We process personal data in accordance with our [Privacy Policy](/legal/privacy) and our [Cookies Policy](/legal/cookies). The Licensing Portal and the Support Portal are hosted on servers located in the European Union (Germany and Finland). Where personal data is transferred outside the European Economic Area, we put in place the safeguards described in the Privacy Policy.
 
-The Services may contain (or you may be sent via the Site) links to other websites ('Third-Party Websites') as well as articles, photographs, text, graphics, pictures, designs, music, sound, video, information, applications, software, and other content or items belonging to or originating from third parties ('Third-Party Content'). Such Third-Party Websites and Third-Party Content are not investigated, monitored, or checked for accuracy, appropriateness, or completeness by us, and we are not responsible for any Third-Party Websites accessed through the Services or any Third-Party Content posted on, available through, or installed from the Services.
+## 14. Suspension and termination
 
-## 14. Services Management
+14.1. You may stop using the Services at any time and delete your accounts from your account settings. Deleting your Licensing Portal account does not by itself cancel an active subscription; please cancel it first.
 
-We reserve the right, but not the obligation, to: (1) monitor the Services for violations of these Legal Terms; (2) take appropriate legal action against anyone who, in our sole discretion, violates the law or these Legal Terms, including without limitation, reporting such user to law enforcement authorities; (3) in our sole discretion and without limitation, refuse, restrict access to, limit the availability of, or disable any of your Contributions or any portion thereof; (4) in our sole discretion and without limitation, notice, or liability, to remove from the Services or otherwise disable all files and content that are excessive in size or are in any way burdensome to our systems; and (5) otherwise manage the Services in a manner designed to protect our rights and property.
+14.2. We may suspend or terminate your access to all or part of the Services, or delete your account, if you seriously or repeatedly breach these Terms or the Acceptable Use Policy, if required by law or by an order of a competent authority, or if necessary to protect the security of the Services or of other users. Unless the breach is serious, the law prevents it or there is an urgent security reason, we will first give you notice and, where the breach can be remedied, a reasonable opportunity to remedy it. Section 8 applies to suspensions related to content.
 
-## 15. Privacy Policy
+14.3. Suspension or termination of a subscription is governed by the License Agreement. Sections 4, 5, 7.4, 15, 16, 17, 19 and 21 survive termination of these Terms.
 
-We care about data privacy and security. Please review our [Privacy Policy](/legal/privacy). By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. The Licensing Portal and the Support Portal are operated from infrastructure in the United Kingdom. The Site (including documentation and the blog) is served from a global content delivery network. Where personal data is transferred outside the United Kingdom or the European Economic Area (for example, to our payment processor in the United States), we put appropriate safeguards in place under Chapter V of the UK GDPR and the EU GDPR; see Section 5 of the [Privacy Policy](/legal/privacy) for details. If you access the Services from a region whose laws differ from those of the United Kingdom, then through your continued use of the Services, you accept the transfer of your data to the United Kingdom.
+## 15. Disclaimer
 
-## 16. Term and Termination
+15.1. The Services, including the documentation, the blog and the Contributions of other users, are provided 'as is' and 'as available'. To the maximum extent permitted by applicable law, we exclude all warranties and conditions not expressly set out in these Terms, whether express, implied or statutory, including warranties of quality, fitness for a particular purpose and non-infringement.
 
-These Legal Terms shall remain in full force and effect while you use the Services. WITHOUT LIMITING ANY OTHER PROVISION OF THESE LEGAL TERMS, WE RESERVE THE RIGHT TO, IN OUR SOLE DISCRETION AND WITHOUT NOTICE OR LIABILITY, DENY ACCESS TO AND USE OF THE SERVICES (INCLUDING BLOCKING CERTAIN IP ADDRESSES), TO ANY PERSON FOR ANY REASON OR FOR NO REASON, INCLUDING WITHOUT LIMITATION FOR BREACH OF ANY REPRESENTATION, WARRANTY, OR COVENANT CONTAINED IN THESE LEGAL TERMS OR OF ANY APPLICABLE LAW OR REGULATION.
+15.2. The warranties that apply to Stalwart Enterprise are set out in the License Agreement. Nothing in these Terms limits the rights that consumers have under mandatory law.
 
-If we terminate or suspend your account for any reason, you are prohibited from registering and creating a new account under your name, a fake or borrowed name, or the name of any third party.
+## 16. Limitation of liability
 
-## 17. Modifications and Interruptions
+16.1. We are not liable for any loss of profits (*lucro cesante*), revenue, business or goodwill, for business interruption, for loss or corruption of data, or for any damage that was not reasonably foreseeable when you started using the Services. You are responsible for keeping backups of the data you store in your own deployments and of information that matters to you.
 
-We reserve the right to change, modify, or remove the contents of the Services at any time or for any reason at our sole discretion without notice. We will not be liable to you or any third party for any modification, price change, suspension, or discontinuance of the Services.
+16.2. Our total aggregate liability arising out of or in connection with these Terms and the Services, whether in contract, in tort or otherwise, is limited to the amounts you paid us for the Services in the twelve (12) months before the event giving rise to the claim. Liability in connection with a subscription is governed by the License Agreement and not by this Section 16.2.
 
-We cannot guarantee the Services will be available at all times. We may experience hardware, software, or other problems or need to perform maintenance related to the Services, resulting in interruptions, delays, or errors. You agree that we have no liability whatsoever for any loss, damage, or inconvenience caused by your inability to access or use the Services during any downtime or discontinuance of the Services.
+16.3. The limitations and exclusions in these Terms do not apply to liability for (a) intentional misconduct (*dolo*) or fraud; (b) gross negligence (*culpa grave*); (c) death or personal injury; or (d) any other liability that cannot be limited or excluded under applicable law. If you are a consumer, Sections 16.1 and 16.2 apply only to the extent permitted by the mandatory consumer protection law that applies to you.
 
-## 18. Governing Law
+## 17. Indemnification
 
-These Legal Terms are governed by and interpreted following the laws of England and Wales, and the use of the United Nations Convention of Contracts for the International Sales of Goods is expressly excluded. If your habitual residence is in the EU, and you are a consumer, you additionally possess the protection provided to you by obligatory provisions of the law in your country to residence. Stalwart Labs Ltd and yourself both agree to submit to the non-exclusive jurisdiction of the courts of London.
+If you use the Services for purposes relating to your trade, business, craft or profession, you shall compensate us for the damages and losses we actually suffer, including reasonable and documented legal costs, as a result of any third-party claim arising from your breach of these Terms or of the Acceptable Use Policy, or from your Contributions, except to the extent the claim is caused by our intentional misconduct, fraud or gross negligence. We will notify you of such a claim promptly and allow you to take part in its defence. This section does not apply to consumers.
 
-## 19. Dispute Resolution
+## 18. Electronic communications
 
-### Informal negotiations
+You agree that we may communicate with you electronically, including by email and through notices on the Services, and that agreements, notices and other communications we provide electronically satisfy any legal requirement that they be in writing. We send service communications (for example, about renewals, invoices, security advisories and changes to these Terms) to the email address associated with your account; please keep it up to date.
 
-To expedite resolution and control the cost of any dispute, controversy, or claim related to these Legal Terms, the Parties agree to first attempt to negotiate any Dispute informally for at least thirty (30) days before initiating arbitration. Such informal negotiations commence upon written notice from one Party to the other Party.
+## 19. Governing law and disputes
 
-### Binding arbitration
+19.1. These Terms, and any dispute or claim (including any non-contractual dispute or claim) arising out of or in connection with them or with the Services, are governed by the laws of Spain, excluding its conflict of laws rules. The United Nations Convention on Contracts for the International Sale of Goods does not apply.
 
-Any dispute arising out of or in connection with these Legal Terms, including any question regarding their existence, validity, or termination, shall be referred to and finally resolved by binding arbitration under the Rules of the London Court of International Arbitration ('LCIA'), which Rules are deemed to be incorporated by reference into this Section. The number of arbitrators shall be one. The seat, or legal place, of arbitration shall be London, England. The language of the arbitral proceedings shall be English. The governing law of these Legal Terms shall be the substantive law of England and Wales.
+19.2. **Business users.** If you use the Services for purposes relating to your trade, business, craft or profession:
 
-### Restrictions
+- before starting arbitration, the party raising a dispute shall give the other party written notice describing it, and the parties shall attempt to resolve it through good faith negotiation for thirty (30) days following receipt of that notice;
+- if the dispute is not resolved within that period, it shall be finally settled by arbitration administered by the Centro Internacional e Iberoamericano de Arbitraje de Madrid (CIIAM) in accordance with its Arbitration Rules in force on the date the request for arbitration is filed, or, if the dispute is not international within the meaning of the CIIAM Bylaws, by the Madrid Court of Arbitration (*Corte de Arbitraje de Madrid*) in accordance with its Arbitration Rules in force on that date;
+- the seat of the arbitration shall be Madrid, Spain, the tribunal shall consist of a sole arbitrator, and the language of the arbitration shall be English; and
+- nothing in this Section prevents either party from applying to any competent court for interim or protective measures, including to protect its intellectual property rights or confidential information.
 
-The Parties agree that any arbitration shall be limited to the Dispute between the Parties individually. To the full extent permitted by law, no arbitration shall be joined with any other proceeding, there is no right or authority for any Dispute to be arbitrated on a class-action basis, and there is no right or authority for any Dispute to be brought in a purported representative capacity on behalf of the general public or any other persons.
+Disputes relating to a subscription are resolved as provided in the License Agreement. This Section 19.2 does not apply to public sector entities that the law applicable to them prevents from agreeing to arbitration; their disputes shall be resolved by the competent courts.
 
-### Exceptions
+19.3. **Consumers.** If you are a consumer, Section 19.2 does not apply to you. You may bring proceedings before the courts of your place of residence or before the courts of Vitoria-Gasteiz, Spain, and we may bring proceedings against you only before the courts of your place of residence. The choice of Spanish law does not deprive you of the protection afforded by the provisions of the law of your country of residence that cannot be derogated from by agreement. We would always like to hear from you first: please write to **hello@stalw.art** and we will try to resolve the matter amicably.
 
-The following Disputes are not subject to the above provisions concerning informal negotiations and binding arbitration: (a) any Disputes seeking to enforce or protect, or concerning the validity of, any of the intellectual property rights of a Party; (b) any Dispute related to, or arising from, allegations of theft, piracy, invasion of privacy, or unauthorised use; and (c) any claim for injunctive relief.
+## 20. Changes to these Terms
 
-## 20. Corrections
+20.1. We may update these Terms to reflect changes to the Services, to the law or to our business. The date of the current version is shown at the top of this page.
 
-There may be information on the Services that contains typographical errors, inaccuracies, or omissions. We reserve the right to correct any errors, inaccuracies, or omissions and to change or update the information on the Services at any time, without prior notice.
+20.2. If a change materially affects your rights or obligations, we will notify account holders by email at least thirty (30) days before it takes effect, unless the change is required sooner by law or is needed to address an unforeseen security risk. If you do not agree with the change, you may stop using the Services and delete your account before it takes effect. Changes to the terms of a subscription follow the procedure in the License Agreement.
 
-## 21. Disclaimer
+## 21. General
 
-THE SERVICES ARE PROVIDED ON AN AS-IS AND AS-AVAILABLE BASIS. YOU AGREE THAT YOUR USE OF THE SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, IN CONNECTION WITH THE SERVICES AND YOUR USE THEREOF, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+21.1. **Entire agreement.** These Terms, together with the policies they refer to and, for subscriptions, the License Agreement, are the entire agreement between you and us regarding the Services.
 
-## 22. Limitations of Liability
+21.2. **Severability.** If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions remain in full force and effect, and these Terms shall be integrated in accordance with Article 1258 of the Spanish Civil Code.
 
-IN NO EVENT WILL WE OR OUR DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE TO YOU OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFIT, LOST REVENUE, LOSS OF DATA, OR OTHER DAMAGES ARISING FROM YOUR USE OF THE SERVICES, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. OUR LIABILITY TO YOU FOR ANY CAUSE WHATSOEVER AND REGARDLESS OF THE FORM OF THE ACTION, WILL AT ALL TIMES BE LIMITED TO THE AMOUNT PAID, IF ANY, BY YOU TO US DURING THE SIX (6) MONTH PERIOD PRIOR TO ANY CAUSE OF ACTION ARISING.
+21.3. **No waiver.** Our failure or delay in enforcing any provision of these Terms is not a waiver of our right to enforce it later.
 
-## 23. Indemnification
+21.4. **Assignment.** You may not transfer your rights or obligations under these Terms without our prior written consent. We may transfer these Terms to an affiliate or to a successor in connection with a merger, acquisition, corporate reorganisation or transfer of all or substantially all of the business concerned, provided that your rights are not reduced as a result.
 
-You agree to defend, indemnify, and hold us harmless, including our subsidiaries, affiliates, and all of our respective officers, agents, partners, and employees, from and against any loss, damage, liability, claim, or demand, including reasonable legal fees and expenses, made by any third party due to or arising out of: (1) use of the Services; (2) breach of these Legal Terms; (3) any breach of your representations and warranties set forth in these Legal Terms; (4) your violation of the rights of a third party, including but not limited to intellectual property rights; or (5) any overt harmful act toward any other user of the Services.
+21.5. **Force majeure.** Neither party is liable for any delay or failure in performance caused by an event beyond its reasonable control that could not have been foreseen or that, if foreseen, was unavoidable.
 
-## 24. User Data
+21.6. **Language.** These Terms are drawn up in English. Any translation is provided for convenience only, and the English version prevails in the event of any inconsistency, except where mandatory law requires otherwise.
 
-We will maintain certain data that you transmit to the Services for the purpose of managing the performance of the Services, as well as data relating to your use of the Services. Although we perform regular routine backups of data, you are solely responsible for all data that you transmit or that relates to any activity you have undertaken using the Services.
+## 22. Contact us
 
-## 25. Electronic Communications, Transactions, and Signatures
+If you have a question or a complaint about the Services, please contact us at:
 
-Visiting the Services, sending us emails, and completing online forms constitute electronic communications. You consent to receive electronic communications, and you agree that all agreements, notices, disclosures, and other communications we provide to you electronically, via email and on the Services, satisfy any legal requirement that such communication be in writing. YOU HEREBY AGREE TO THE USE OF ELECTRONIC SIGNATURES, CONTRACTS, ORDERS, AND OTHER RECORDS, AND TO ELECTRONIC DELIVERY OF NOTICES, POLICIES, AND RECORDS OF TRANSACTIONS INITIATED OR COMPLETED BY US OR VIA THE SERVICES.
+**Stalwart Labs S.L.**
+Pedro Asua Kalea 69
+01008 Vitoria-Gasteiz
+Spain
 
-## 26. California Users and Residents
-
-If any complaint with us is not satisfactorily resolved, you can contact the Complaint Assistance Unit of the Division of Consumer Services of the California Department of Consumer Affairs in writing at 1625 North Market Blvd., Suite N 112, Sacramento, California 95834 or by telephone at (800) 952-5210 or (916) 445-1254.
-
-## 27. Miscellaneous
-
-These Legal Terms and any policies or operating rules posted by us on the Services or in respect to the Services constitute the entire agreement and understanding between you and us. Our failure to exercise or enforce any right or provision of these Legal Terms shall not operate as a waiver of such right or provision. These Legal Terms operate to the fullest extent permissible by law.
-
-## 28. Contact us
-
-In order to resolve a complaint regarding the Services or to receive further information regarding use of the Services, please contact us at:
-
-**Stalwart Labs Ltd**
-**128 City Road**
-**London EC1V 2NX**
-**United Kingdom**
-
-- General enquiries and sales: **hello@stalw.art**
+- General enquiries, sales and complaints: **hello@stalw.art**
 - Privacy and data-subject requests: **privacy@stalw.art**
-- Reports of abuse of the Services: **abuse@stalw.art**
-- Security vulnerability reports: **security@stalw.art** (see [Vulnerability Disclosure Policy](/legal/security))
+- Abuse and illegal content reports: **abuse@stalw.art**
+- Security vulnerability reports: **security@stalw.art** (see our [Vulnerability Disclosure Policy](/legal/security))

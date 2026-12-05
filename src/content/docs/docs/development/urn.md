@@ -52,7 +52,7 @@ For example, `urn:stalwart:davlock:9F3C2A71B04E5D68` and `urn:stalwart:davlock:9
 
 ## Assignment
 
-URNs in the `stalwart` namespace are assigned by Stalwart Labs LLC, and each resource type follows its own rules.
+URNs in the `stalwart` namespace are assigned by Stalwart Labs S.L., and each resource type follows its own rules.
 
 JMAP extension names are assigned according to the functionality that the extension provides. They follow a convention similar to that of the standard JMAP capabilities: a name should be concise and descriptive, and use lowercase letters and hyphens.
 
@@ -76,7 +76,7 @@ Use of the `stalwart` URN namespace within projects related to or derived from t
 
 ## Contact Information
 
-Questions or concerns regarding the `stalwart` URN namespace can be sent to Stalwart Labs LLC:
+Questions or concerns regarding the `stalwart` URN namespace can be sent to Stalwart Labs S.L.:
 
 - Email: hello@stalw.art
 - Website: https://github.com/stalwartlabs/stalwart

@@ -1,0 +1,283 @@
+---
+title: License Agreement
+description: Stalwart Enterprise License 3.0 (SELv3) Agreement.
+order: 1
+lastUpdated: December 5, 2026
+---
+
+# Stalwart Enterprise License 3.0 (SELv3) Agreement
+
+*Last Update: December 5, 2026*
+
+**Please read this Stalwart Enterprise License Agreement ("Agreement") carefully. It is a legally binding agreement between Stalwart Labs S.L. and the business, organization or professional that purchases a Subscription, and it governs the use of the Software (defined below). The Software is licensed only for business and professional purposes and is not offered to consumers. If you accept this Agreement on behalf of a legal entity, you represent that you have authority to bind that entity. If you do not agree with this Agreement, or do not have such authority, do not use the Software.**
+
+This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limited liability company (*sociedad limitada*) with its registered office at Pedro Asua Kalea 69, 01008 Vitoria-Gasteiz, Spain, tax identification number (NIF) B05835616, registered in the Commercial Registry (*Registro Mercantil*) on sheet VI-00023353, electronic folio (IRUS) 1000481890164, and the Licensee.
+
+---
+
+## 1. DEFINITIONS
+
+1.1. "Software" refers to the Stalwart Server Enterprise Edition software, including all its versions, updates and modifications made by or for Licensor, accompanying documentation, and related materials. The Software is self-hosted by Licensee on infrastructure that Licensee operates or controls.
+
+1.2. "Subscription" refers to the paid access to the Software provided by Licensor to Licensee, billed on a monthly or annual basis.
+
+1.3. "Licensor" refers to Stalwart Labs S.L., the entity providing the Software.
+
+1.4. "Licensee" refers to the legal entity, public body or individual acting for purposes relating to its trade, business, craft or profession that accepts this Agreement and holds a valid Subscription or a trial License Key, or that copies or modifies the Source Code under Section 5.5.
+
+1.5. "End User" refers to any individual who uses or accesses the Software through Licensee's deployment, including Licensee's employees, contractors and administrators, and the users of Mailboxes provisioned by Licensee for itself or for its tenants.
+
+1.6. "License Key" refers to the unique code provided by Licensor upon purchasing a Subscription which activates the full features of the Software. Each License Key is bound to the domain name (including all subdomains) designated by Licensee at the time of purchase. A "trial License Key" is a License Key that Licensor issues, without a Subscription, for a limited period to evaluate the Software.
+
+1.7. "Source Code" refers to the human-readable version of the Software's code, as opposed to the compiled machine-readable version.
+
+1.8. "Mailbox" refers to each individual user account or group account provisioned within the Software. The total number of Mailboxes across all domains and tenants hosted by Licensee determines the applicable Subscription tier.
+
+1.9. "Confidential Information" refers to any non-public information disclosed by either party to the other in connection with this Agreement, whether in written, oral, electronic, or other form, that is designated as confidential or that a reasonable person would understand to be confidential given the nature of the information and circumstances of disclosure.
+
+1.10. "Open Source Components" refers to software components included in or distributed with the Software that are licensed under an open source license.
+
+1.11. "Business Day" refers to any day other than a Saturday, a Sunday or a public holiday in Vitoria-Gasteiz, Spain.
+
+1.12. "Community Edition" refers to the edition of Stalwart Server that Licensor makes available under an open source license and that does not require a License Key.
+
+## 2. ELIGIBILITY AND END USERS
+
+2.1. The Software is licensed under this Agreement only to persons acting for purposes relating to their trade, business, craft or profession, and to public bodies. By accepting this Agreement, Licensee confirms that it is acquiring the Subscription for such purposes and not as a consumer. Licensor may require Licensee to provide its VAT number or another business tax identification number when purchasing a Subscription.
+
+2.2. Licensee may permit End Users to use the Software within the scope of the license granted in this Agreement. Licensee shall ensure that its End Users comply with the terms of this Agreement that apply to the use of the Software, including Sections 3, 4, 5, 6 and 15, and is responsible for the acts and omissions of its End Users as for its own.
+
+2.3. Any person who installs, operates or administers the Software on Licensee's behalf, including Licensee's contractors and service providers, does so on behalf of Licensee and subject to this Agreement.
+
+2.4. End Users acquire no license or other rights from Licensor under this Agreement beyond the use of the Software as made available to them by Licensee. Licensor's warranties, support and other obligations under this Agreement are owed to Licensee only.
+
+## 3. GRANT OF LICENSE
+
+3.1. Licensor grants Licensee a non-exclusive, non-transferable (except as permitted under Section 19), non-sublicensable, worldwide, limited license, for the duration of the Subscription term and the period set forth in Section 4.4, to download, install, reproduce, run and, as provided in Section 5, modify the Software for Licensee's business purposes, subject to the terms and conditions of this Agreement.
+
+3.2. The use of the Software is conditioned upon Licensee maintaining an active and valid paid Subscription with Licensor. The paid Subscription covers all versions of the Software and all updates and modifications released during the Subscription term.
+
+3.3. Licensee may install and operate the Software on an unlimited number of servers within its organization, host an unlimited number of domains, and host data for an unlimited number of external organizations (tenants) using the Software's multi-tenancy features. The Subscription tier is determined solely by the total number of Mailboxes provisioned. However, Licensee is expressly prohibited from reselling, leasing, sublicensing, or otherwise redistributing the Software itself.
+
+3.4. This license is further governed by the terms and conditions set forth in any licensing agreements separately executed between Licensor and Licensee. In the event of any conflict between the terms of this Agreement and the terms of a signed licensing agreement, the terms of the signed licensing agreement shall control.
+
+3.5. Licensee is not granted any other rights beyond what is expressly stated herein.
+
+## 4. LICENSE KEYS
+
+4.1. The Software shall not be used without a valid License Key issued by Licensor.
+
+4.2. Licensee is required to use valid License Keys issued by Licensor to run the Software, including any modified versions. Any attempt to bypass the License Key requirement is a violation of this Agreement.
+
+4.3. Distribution or sharing of License Keys to third parties, not associated with Licensee, is strictly prohibited.
+
+4.4. License Keys are bound to the Subscription period. A License Key remains valid until five (5) days after the end of the paid Subscription term. If a renewal payment has not been received by the end of the term, the Subscription enters a grace period, the end date of which Licensor communicates to Licensee, and the License Key remains valid until five (5) days after the end of that grace period; a renewal paid during the grace period starts at the end of the previous term. Where Licensor has agreed that Licensee may pay within thirty (30) days under Section 7.6, the Subscription renews at the end of the term and payment is due as set forth in that Section. If payment is not received by the end of the grace period, the Subscription expires.
+
+4.5. Any instance of the Software using a License Key that is no longer valid will revert to the Community Edition functionality.
+
+4.6. The Software validates License Keys without connecting to Licensor. Licensee may optionally enable the automatic retrieval of renewed License Keys, in which case the Software connects to Licensor's licensing service and sends the licensed domain name and the credentials needed for that purpose. Licensee may instead obtain renewed License Keys from Licensor and install them manually.
+
+## 5. SOURCE CODE USAGE
+
+5.1. Licensee is permitted to view, copy, and modify the Software's Source Code, as made available by Licensor, solely for Licensee's own use of the Software under this Agreement and in compliance with its terms.
+
+5.2. Modifications to the Source Code do not grant Licensee any ownership rights in the Software. All rights, title, and interest in the Software and its Source Code remain exclusively with Licensor. Licensee retains its rights in the modifications it creates, subject to Licensor's rights in the underlying Software, and may use those modifications only together with the Software and in accordance with this Agreement.
+
+5.3. Licensee is strictly prohibited from altering, removing, or in any way tampering with the License Key validation system within the Software. Any such unauthorized modification is a material breach of this Agreement that is not capable of remedy for the purposes of Section 9.2.
+
+5.4. Notwithstanding the availability of the Software's Source Code for review and limited modification, the Software and its Source Code are not open source and remain proprietary to Licensor. The provision of access to the Source Code does not confer any rights typically associated with open source software, including but not limited to the right to freely sublicense, or create derivative works for public distribution. All rights not expressly granted herein are reserved by Licensor.
+
+5.5. Notwithstanding Section 3.2, Licensee may, worldwide and for as long as it complies with this Agreement, copy and modify the Source Code for development and testing purposes without requiring a Subscription. Running the Software, including for development, testing or evaluation, requires a valid License Key, which may be a trial License Key. Use of the Software under a trial License Key is limited to evaluation during the trial period.
+
+5.6. Nothing in this Agreement restricts the rights that a lawful user of the Software has under mandatory law, including the rights to make a back-up copy, to observe, study or test the functioning of the Software, and to decompile it to achieve interoperability, under Article 100 of the Spanish Intellectual Property Law (Royal Legislative Decree 1/1996) and Articles 5 and 6 of Directive 2009/24/EC.
+
+5.7. Open Source Components are licensed under the terms of their respective open source licenses, which prevail over this Agreement with respect to those components to the extent required by those licenses. Nothing in this Agreement limits the rights that Licensee has under those licenses.
+
+## 6. INTELLECTUAL PROPERTY RIGHTS
+
+6.1. Licensor retains all rights, title, and interest in and to the Software, including all intellectual property rights therein. This Agreement does not transfer any ownership rights to Licensee.
+
+6.2. Licensee must not remove, alter, or obscure any proprietary notices (including copyright and trademark notices) on the Software.
+
+6.3. If Licensee provides Licensor with suggestions, feedback, or code, patches or modifications that it chooses to submit to Licensor, Licensee grants Licensor, to the extent Licensee holds or can grant those rights, a non-exclusive, worldwide, royalty-free, irrevocable license, for the full term of protection of the rights concerned, to reproduce, modify, transform, distribute, publicly communicate and otherwise exploit them in any form and medium, including by incorporating them into Licensor's products and services and by sublicensing them to Licensor's customers, without any obligation to Licensee.
+
+## 7. SUBSCRIPTION, FEES AND PAYMENT
+
+7.1. Subscriptions are available on a monthly or annual basis. The applicable fees, Mailbox tier, and billing cycle will be as set forth at the time of purchase or as subsequently agreed in writing between the parties. The fees for a billing cycle are fixed at the start of that billing cycle.
+
+7.2. Where Licensee has saved a valid payment method (such as a credit card or a direct debit mandate) for automatic renewal, the Subscription will automatically renew at the end of each billing cycle at the then-current rate, and the renewal fee will be charged to that payment method. No advance cancellation notice period is required; Licensee may cancel the Subscription at any time through Licensor's customer portal or by notifying Licensor, and the cancellation takes effect at the end of the current billing cycle.
+
+7.3. Where Licensee pays by bank transfer or has not saved a payment method for automatic renewal, Licensor will send Licensee a payment request, together with a pro-forma invoice, before the end of the billing cycle, and the Subscription will renew only upon receipt of payment. If payment is not received by the end of the billing cycle, Section 4.4 applies.
+
+7.4. Upon cancellation of a Subscription by Licensee, the Subscription and its License Keys remain active until the end of the paid billing cycle, and no further fees are charged. Fees already paid are not refunded, except as expressly provided in this Agreement.
+
+7.5. Licensor may modify Subscription fees upon renewal. Any fee change will be communicated to Licensee at least thirty (30) days prior to the start of the next billing cycle, and Licensee may cancel the Subscription under Section 7.2 before that billing cycle starts without being charged the new fee.
+
+7.6. Fees are payable in advance, before the start of each billing cycle, unless Licensor has agreed in writing that Licensee may pay within thirty (30) days, in which case payment is due thirty (30) days from the date of the payment request. Licensor issues the tax invoice upon receipt of payment. Fees are exclusive of value added tax (VAT) and other applicable taxes. Licensor charges Spanish VAT to Licensees established in the Spanish VAT territory. Licensees established in another Member State of the European Union that provide a VAT identification number validated through the European Commission's VIES system at the time of the sale are invoiced without VAT under the reverse charge mechanism; where no such validated number is available, Licensor charges the VAT of Licensee's Member State under the One-Stop-Shop scheme where applicable. Licensees established outside the European Union, or in the Canary Islands, Ceuta or Melilla, are invoiced without Spanish VAT where the supply is not subject to it, and are responsible for any taxes due in their own jurisdiction. Late payments accrue the interest and the compensation for recovery costs provided for in the Spanish Late Payment Law (Law 3/2004 of 29 December).
+
+7.7. Licensee shall keep accurate records of the number of Mailboxes provisioned and, upon Licensor's written request made no more than once in any twelve (12) month period, shall certify that number in writing. Where Licensor has reasonable grounds to believe that the certified number is inaccurate, Licensor may, on at least thirty (30) days' written notice, have an independent auditor bound by confidentiality obligations verify the number of Mailboxes, during normal business hours and without unreasonably disrupting Licensee's operations. Licensee shall pay any shortfall in fees revealed by the verification at Licensor's then-current rates, and shall bear the reasonable costs of the verification only if the shortfall exceeds five percent (5%) of the fees paid for the period verified.
+
+7.8. Where Licensee purchases a Subscription through a reseller authorized by Licensor, Sections 7.2 to 7.6 do not apply to that Subscription: the fees, invoicing and payment terms are agreed between Licensee and the reseller, and the Subscription renews when Licensor receives the reseller's payment for the renewal. Any refund or service credit owed under this Agreement in respect of that Subscription is paid or applied by Licensor to the reseller, for the account of Licensee, based on the fees the reseller paid to Licensor for that Subscription.
+
+## 8. SUPPORT AND SERVICE LEVELS
+
+8.1. All Licensees with an active Subscription have access to standard community support resources, including documentation and community forums, as made available by Licensor.
+
+8.2. Every Licensee with an active Subscription is entitled to Premium Support, which consists of (a) email support at the address designated by Licensor, and (b) access to the priority support area of Licensor's support portal, where requests are answered ahead of community requests. Premium Support is provided in English during Licensor's business hours (09:00 to 18:00 CET/CEST, Monday to Friday, excluding public holidays) and does not include any guaranteed response time.
+
+8.3. Licensee may purchase, with a yearly Subscription, an incident pack ("Incident Pack") or a service-level agreement plan ("SLA Plan") that provides guaranteed initial response times. The scope, response times, severity definitions and hours of each Incident Pack and SLA Plan are those published on Licensor's support plans page at https://stalw.art/support on the date of purchase, which form part of this Agreement for the term of that purchase. Licensor will provide Licensee with a copy of those terms, in a form that Licensee can store and reproduce, at the time of purchase.
+
+8.4. If Licensor fails to meet the initial response time of a Severity 1 or Severity 2 request under an SLA Plan, Licensee shall be entitled to a service credit equal to five percent (5%) of the annual fee of that SLA Plan for each such failure, up to a maximum of twenty-five percent (25%) of that fee per subscription year, applied to Licensee's next invoice. If Licensor fails to meet three (3) or more such response times within any period of twelve (12) consecutive months, Licensee may terminate the SLA Plan and receive a prorated refund of the unused portion of its fee. Without prejudice to Section 12.3, the service credits and the termination right set forth in this Section 8.4 are Licensee's sole and exclusive remedies for any failure to meet a response time.
+
+8.5. Where Licensee purchased its Subscription through an authorized reseller that provides first-line support, Licensee shall direct its support requests to that reseller, and Licensor provides Premium Support and any Incident Pack or SLA Plan through that reseller.
+
+8.6. The Software is self-hosted by Licensee. Licensor does not provide hosting services and makes no guarantees regarding uptime, availability, or performance of Licensee's self-hosted deployment.
+
+## 9. SUSPENSION AND TERMINATION
+
+9.1. If any amount due under this Agreement remains unpaid fifteen (15) days after Licensor has sent Licensee a written payment reminder, or where suspension is required to comply with Section 15, Licensor may suspend support services and the issuance and renewal of License Keys (with the effect described in Section 4.5) until the situation is remedied.
+
+9.2. Licensor may terminate this Agreement by written notice if Licensee commits a material breach of this Agreement and fails to remedy the breach within thirty (30) days of receiving written notice specifying it. Where the breach is not capable of remedy, including a breach of Section 5.3 or Section 15, Licensor may terminate this Agreement with immediate effect by written notice.
+
+9.3. Licensee may terminate this Agreement by written notice if Licensor commits a material breach of this Agreement and fails to remedy the breach within thirty (30) days of receiving written notice specifying it. In such event, Licensee shall receive a prorated refund for the unused portion of any prepaid Subscription fees.
+
+9.4. Licensor may terminate this Agreement for convenience upon thirty (30) days' written notice to Licensee. In such event, Licensee shall receive a prorated refund for the unused portion of any prepaid Subscription fees.
+
+9.5. Notices of termination to Licensee shall be sent to the email address used during Subscription registration. A notice of termination for breach under Section 9.2 or 9.3 shall describe the breach.
+
+9.6. Upon termination, all rights granted to Licensee under this Agreement will cease, and Licensee must promptly cease all use of the Software and destroy or delete all copies in its possession, except that Licensee may retain copies of the Source Code obtained prior to termination solely for archival purposes, subject to the continuing obligations of confidentiality and intellectual property protection set forth herein. Nothing in this Section restricts Licensee's use of the Community Edition under the open source license that governs it.
+
+9.7. This Agreement remains in force for as long as Licensee holds an active Subscription or a valid trial License Key, or copies or modifies the Source Code under Section 5.5, and expires when the Subscription expires or is cancelled without renewal, subject to Section 4.4 and Section 21.
+
+## 10. CONFIDENTIALITY
+
+10.1. Each party agrees to hold the other party's Confidential Information in strict confidence and not to disclose such information to any third party, except to employees, contractors, or agents who have a need to know and are bound by confidentiality obligations no less protective than those contained herein.
+
+10.2. Confidential Information does not include information that: (a) is or becomes publicly available through no fault of the receiving party; (b) was rightfully in the receiving party's possession prior to disclosure; (c) is independently developed by the receiving party without use of the disclosing party's Confidential Information; or (d) is rightfully obtained from a third party without restriction on disclosure.
+
+10.3. A receiving party may disclose Confidential Information to the extent required by applicable law, regulation, or court order, provided that the receiving party gives the disclosing party prompt written notice (where legally permissible) and cooperates with the disclosing party's efforts to seek protective treatment of such information.
+
+10.4. The obligations of confidentiality set forth in this Section shall survive the termination or expiration of this Agreement for a period of three (3) years, except that obligations relating to Confidential Information that constitutes a trade secret, including the non-public parts of the Source Code, shall continue for as long as that information remains a trade secret under applicable law.
+
+## 11. WARRANTIES AND DISCLAIMERS
+
+11.1. Licensor warrants that it has the right to grant the licenses set forth in this Agreement.
+
+11.2. Licensor warrants that each version of the Software will perform substantially in accordance with the accompanying documentation for ninety (90) days from the date on which that version is first made available to Licensee. Without prejudice to Section 12.3, Licensee's sole remedy for breach of this warranty shall be, at Licensor's option, repair or replacement of the non-conforming Software, or a refund of the Subscription fees paid for the period during which the Software was non-conforming. This warranty does not apply to use of the Software under a trial License Key or under Section 5.5.
+
+11.3. Except as expressly set forth in this Agreement, and to the maximum extent permitted by applicable law, the Software is provided "as is" and "as available", and Licensor excludes all other warranties and conditions, whether express, implied or statutory, including the statutory warranty against hidden defects (*saneamiento por vicios ocultos*) and any warranty of quality or fitness for a particular purpose. Third-party intellectual property claims are governed exclusively by Sections 11.1 and 13.2 to 13.5.
+
+11.4. Licensor does not warrant that the Software will be error-free, that access thereto will be uninterrupted, or that defects will be corrected.
+
+## 12. LIMITATION OF LIABILITY
+
+12.1. Licensor shall not be liable for any loss of profits (*lucro cesante*), loss of revenue, business or goodwill, business interruption, loss or corruption of data, or cost of substitute goods or services, nor for any damage that was not foreseeable when this Agreement was entered into, in each case whether arising directly or indirectly, or for any damage resulting from any unauthorized access to or use of Licensee's servers or of any personal information stored therein. Licensee is responsible for maintaining adequate back-ups of the data processed with the Software.
+
+12.2. Licensor's total aggregate liability arising out of or in connection with this Agreement, whether in contract, in tort or otherwise, and including amounts payable to Licensee or to third parties under Section 13.2 (but excluding Licensor's own costs of conducting the defense), shall be limited to the total Subscription fees paid by or on behalf of Licensee to Licensor, including fees paid by an authorized reseller for Licensee's Subscription, in the twelve (12) months immediately preceding the event giving rise to the claim.
+
+12.3. The limitations and exclusions in this Agreement do not apply to liability for (a) intentional misconduct (*dolo*) or fraud; (b) gross negligence (*culpa grave*); (c) death or personal injury; or (d) any other liability that cannot be limited or excluded under applicable law, including liability towards natural persons under Directive (EU) 2024/2853 on liability for defective products and the laws implementing it.
+
+## 13. INDEMNIFICATION
+
+13.1. Licensee shall compensate Licensor for the damages and losses that Licensor actually suffers, including reasonable and documented legal costs and any amounts that Licensor is ordered to pay or pays under a settlement approved by Licensee, as a result of any third-party claim arising from (a) a breach of this Agreement by Licensee or its End Users, (b) the use of the Software by Licensee or its End Users in breach of applicable law or of the rights of third parties, or (c) any claim by an End User or tenant relating to the Software as deployed or made available by Licensee, except, in each case, to the extent the claim is covered by Section 13.2 or is caused by Licensor's intentional misconduct (*dolo*), fraud or gross negligence (*culpa grave*). Licensor shall notify Licensee of any such claim promptly. Licensee may assume the defense of the claim with counsel reasonably acceptable to Licensor, and may not settle it in a manner that imposes any obligation or admission on Licensor without Licensor's prior written consent.
+
+13.2. Licensor shall defend Licensee against any claim brought by a third party alleging that the Software, as provided by Licensor, infringes that third party's patent, copyright, trademark or trade secret, and shall compensate Licensee for the damages and costs finally awarded against Licensee in respect of such claim, or agreed in a settlement approved in writing by Licensor, provided that Licensee: (a) notifies Licensor in writing of the claim promptly after becoming aware of it; (b) gives Licensor sole control of the defense and settlement of the claim, except that Licensor shall not agree to any settlement that imposes an obligation or admission on Licensee without Licensee's consent; and (c) provides reasonable cooperation, at Licensor's expense.
+
+13.3. If the Software becomes, or in Licensor's opinion is likely to become, the subject of a claim described in Section 13.2, Licensor may at its option and expense: (a) procure for Licensee the right to continue using the Software; (b) modify or replace the Software to make it non-infringing while maintaining substantially equivalent functionality; or (c) if neither (a) nor (b) is commercially practicable, terminate this Agreement and provide Licensee with a prorated refund of any prepaid Subscription fees.
+
+13.4. Licensor shall have no obligation under Sections 13.2 and 13.3 for any claim arising from: (a) modifications to the Software not made by Licensor; (b) use of the Software in combination with products, services, or technologies not provided by Licensor, where the infringement would not have occurred but for such combination; (c) Licensee's continued use of a version of the Software after being notified of the availability, at no additional charge, of an update that would have avoided the infringement; (d) Open Source Components or other third-party software; (e) use of the Software in breach of this Agreement; or (f) use of the Software under a trial License Key or without a Subscription under Section 5.5.
+
+13.5. Licensor's obligations under Sections 13.2 and 13.3 are subject to Sections 12.2 and 12.3; Section 12.1 does not limit the amounts finally awarded or agreed in settlement under Section 13.2. Without prejudice to Section 12.3, Sections 11.1, 13.2 and 13.3 state Licensor's entire liability and Licensee's sole and exclusive remedy for any third-party claim that the Software infringes intellectual property rights.
+
+## 14. DATA PROTECTION AND PRIVACY
+
+14.1. The Software is self-hosted by Licensee. As between the parties, Licensee, acting as controller or as processor on behalf of its tenants, is solely responsible for all data stored and processed within its deployment of the Software, including any personal data of its End Users or tenants. Licensor has no access to that data unless Licensee grants it.
+
+14.2. Licensor acts as controller of the personal data it collects to manage Subscriptions, License Keys, billing and support accounts, including the domain name, License Key credentials and IP address that the Software sends when Licensee enables the automatic retrieval of renewed License Keys. That processing is described in Licensor's Privacy Policy, available at https://stalw.art/legal/privacy.
+
+14.3. If Licensor processes personal data on behalf of Licensee, for example where Licensee grants Licensor access to its deployment for support purposes, Licensor acts as processor and the parties shall enter into a data processing agreement that meets the requirements of Article 28(3) of the General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR") before that processing begins. Licensee shall not give Licensor access to personal data in its deployment until such an agreement is in place.
+
+14.4. In the event of a personal data breach affecting personal data that Licensor processes on behalf of Licensee, Licensor shall notify Licensee without undue delay after becoming aware of the breach, and shall cooperate with Licensee in investigating and remediating the breach.
+
+14.5. Each party shall comply with the data protection laws that apply to it in connection with this Agreement, including the GDPR and the Spanish Organic Law 3/2018 on the Protection of Personal Data and Guarantee of Digital Rights.
+
+## 15. EXPORT CONTROL AND SANCTIONS
+
+15.1. Each party shall comply with the export control and sanctions laws of the European Union and of Spain that apply to the Software and to this Agreement, including Regulation (EU) 2021/821 (the EU Dual-Use Regulation), the restrictive measures adopted by the European Union (such as Council Regulations (EU) No 833/2014 and No 269/2014), and Spanish Law 53/2007 on the control of foreign trade in defense and dual-use material.
+
+15.2. Licensee represents and warrants that: (a) neither Licensee nor any person that owns or controls it is designated under, or subject to an asset freeze or a prohibition on making funds or economic resources available under, any restrictive measures adopted by the European Union; (b) Licensee is not established or resident in a country or territory to which the supply of the Software is prohibited by such restrictive measures; and (c) Licensee will not export, re-export, transfer or make the Software available to any person, entity, country or territory in breach of the laws referred to in Section 15.1.
+
+15.3. Licensor may suspend its performance, or terminate this Agreement with immediate effect, where this is necessary to comply with the laws referred to in Section 15.1. In such event, Licensee shall receive a prorated refund for the unused portion of any prepaid Subscription fees, unless the refund itself is prohibited by those laws.
+
+## 16. ANTI-CORRUPTION
+
+16.1. Each party represents and warrants that it has not and will not, in connection with this Agreement, directly or indirectly offer, pay, promise, request or accept any money or anything of value, whether to or from a public official, a political party, a candidate for political office or any person in the private sector, for the purpose of improperly influencing any act or decision or securing any improper advantage.
+
+16.2. Each party shall comply with all anti-corruption and anti-bribery laws that apply to it, including the Spanish Criminal Code.
+
+## 17. GOVERNING LAW AND DISPUTE RESOLUTION
+
+17.1. This Agreement, and any dispute or claim (including any non-contractual dispute or claim) arising out of or in connection with it, its subject matter or its formation, is governed by the laws of Spain, excluding its conflict of laws rules. The United Nations Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+
+17.2. Except for applications under Section 17.6, before starting arbitration the party raising a dispute shall give the other party written notice describing the dispute, and the parties shall attempt to resolve it through good faith negotiation for a period of thirty (30) days following receipt of that notice.
+
+17.3. If the dispute is not resolved within that period, any dispute, controversy or claim arising out of or in connection with this Agreement, including any question regarding its existence, validity, interpretation, performance or termination, shall be finally settled by arbitration administered by the Centro Internacional e Iberoamericano de Arbitraje de Madrid (CIIAM) in accordance with its Arbitration Rules in force on the date the request for arbitration is filed.
+
+17.4. The seat of the arbitration shall be Madrid, Spain. The arbitral tribunal shall consist of a sole arbitrator, who shall decide in accordance with the law set forth in Section 17.1. The language of the arbitration shall be English. The parties do not exclude the abbreviated procedure (*procedimiento abreviado*) provided for in the applicable Arbitration Rules, which shall apply where its conditions are met.
+
+17.5. If the dispute is not international within the meaning of the CIIAM Bylaws, the parties agree, including for the purposes of Additional Provision I of those Bylaws, that the arbitration shall be administered by the Madrid Court of Arbitration (Corte de Arbitraje de Madrid) of the Official Chamber of Commerce, Industry and Services of Madrid, in accordance with its Arbitration Rules in force on the date the request for arbitration is filed, with the seat, number of arbitrators and language set forth in Section 17.4. Either party may file the request for arbitration of such a dispute directly with the Madrid Court of Arbitration.
+
+17.6. Nothing in this Section prevents either party from applying to any court of competent jurisdiction for interim or protective measures, including injunctive relief to protect its intellectual property rights or Confidential Information, before or during the arbitration.
+
+17.7. If, notwithstanding Section 2.1, Licensee is considered a consumer under the mandatory law that applies to it, Sections 17.3 to 17.5 do not apply to Licensee, and nothing in this Agreement deprives Licensee of the protection afforded by the provisions of that law that cannot be derogated from by agreement.
+
+17.8. Sections 17.3 to 17.5 do not apply where Licensee is a public sector entity that the law applicable to it prevents from agreeing to arbitration. In that case, disputes shall be resolved by the competent courts.
+
+## 18. NOTICES
+
+18.1. All notices required or permitted under this Agreement shall be in writing and shall be deemed effectively given: (a) upon personal delivery; (b) upon delivery by courier or *burofax* with proof of delivery; or (c) when sent by email to the address set forth in Section 18.2, unless the sender receives a notification that the email was not delivered. A notice received after 18:00 (Vitoria-Gasteiz time) or on a day that is not a Business Day is deemed given on the next Business Day.
+
+18.2. Notices to Licensor shall be sent to the address and email set forth in Section 25 (Contact Information) of this Agreement. Notices to Licensee shall be sent to the email address provided during Subscription registration or as subsequently updated by Licensee in writing.
+
+## 19. ASSIGNMENT
+
+19.1. Licensee may not transfer or assign this Agreement or any rights or obligations hereunder without the prior written consent of Licensor, except that Licensee may assign this Agreement without consent in connection with a merger, acquisition, corporate reorganization, or sale of all or substantially all of its assets, provided that the assignee agrees in writing to be bound by the terms of this Agreement.
+
+19.2. Licensor may assign this Agreement, by written notice to Licensee, to an affiliate or to a successor in connection with a merger, acquisition, corporate reorganization, or transfer of all or substantially all of the business to which this Agreement relates, provided that the assignee assumes all of Licensor's obligations under this Agreement. Any other assignment by Licensor requires Licensee's prior written consent. Any assignment in violation of this Section shall be null and void.
+
+## 20. FORCE MAJEURE
+
+Neither party shall be in default or otherwise liable for any delay in or failure of its performance under this Agreement, other than an obligation to pay money, to the extent the delay or failure is caused by an event beyond its reasonable control that could not have been foreseen or that, if foreseen, was unavoidable, such as natural disasters, fires, floods, epidemics, war, terrorism, riots, government action, or failures of public utilities, transportation or communications networks. The affected party shall give prompt notice to the other party and shall use commercially reasonable efforts to mitigate the effects of the force majeure event. If a force majeure event continues for more than ninety (90) days, either party may terminate this Agreement upon written notice, and Licensee shall receive a prorated refund of any prepaid Subscription fees.
+
+## 21. SURVIVAL
+
+The following Sections shall survive the termination or expiration of this Agreement: Section 1, Section 2.2, Section 5.2, Section 5.4, Section 6, Sections 7.4, 7.6 and 8.4 and any other refund or credit obligation, as to amounts accrued, Section 7.7 for twelve (12) months, Section 9.6, Section 10 for the periods set forth in Section 10.4, Sections 11.3 and 11.4, Section 12, Section 13, Section 14, Section 15, Section 17, Section 18, Section 21, Section 22 and Section 23.
+
+## 22. SEVERABILITY
+
+If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall remain in full force and effect, and this Agreement shall be integrated in accordance with Article 1258 of the Spanish Civil Code.
+
+## 23. ENTIRE AGREEMENT, AMENDMENTS AND LANGUAGE
+
+23.1. This Agreement constitutes the entire agreement between Licensor and Licensee with respect to the subject matter hereof and supersedes all prior or contemporaneous understandings regarding such subject matter. Except as provided in Section 23.2, no amendment to or modification of this Agreement will be binding unless made in writing and signed or electronically accepted by both parties.
+
+23.2. Licensor may amend this Agreement with effect from the start of a billing cycle by giving Licensee at least thirty (30) days' notice. If Licensee does not accept the amendment, it may cancel the Subscription under Section 7.2 before that billing cycle starts, and the amendment will not apply to it.
+
+23.3. This Agreement is concluded in English. Any translation is provided for convenience only, and the English version prevails in the event of any inconsistency.
+
+## 24. ACCEPTANCE
+
+24.1. Licensee accepts this Agreement by expressly accepting it when purchasing a Subscription, for example by ticking the acceptance box at checkout or by signing an order form. Before the purchase, Licensor makes this Agreement available for review and download. Licensor keeps a record of the acceptance and of the version of this Agreement accepted, and sends Licensee a copy of this Agreement, in a form that Licensee can store and reproduce, after the purchase.
+
+24.2. A person requesting a trial License Key accepts this Agreement expressly when making the request. The copying and modification of the Source Code without a Subscription under Section 5.5 is also subject to this Agreement.
+
+## 25. CONTACT INFORMATION
+
+If you have any questions about this Agreement, please contact Stalwart Labs S.L. at:
+
+Stalwart Labs S.L.
+Pedro Asua Kalea 69
+01008 Vitoria-Gasteiz
+Spain
+hello@stalw.art
+https://stalw.art/contact

@@ -161,3 +161,13 @@
 /docs/auth/backend/oidc                  /docs/auth/directories/oidc         301
 /docs/auth/backend/sql                   /docs/auth/directories/sql          301
 /docs/mta/management                     /docs/mta/outbound/queue/management 301
+
+# The world and Europe license and reseller agreements were merged into single agreements.
+/legal/license-world                     /legal/license                      301
+/legal/license-europe                    /legal/license                      301
+/legal/license-world.pdf                 /legal/license.pdf                  301
+/legal/license-europe.pdf                /legal/license.pdf                  301
+/legal/reseller-world                    /legal/reseller                     301
+/legal/reseller-europe                   /legal/reseller                     301
+/legal/reseller-world.pdf                /legal/reseller.pdf                 301
+/legal/reseller-europe.pdf               /legal/reseller.pdf                 301

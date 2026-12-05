@@ -23,7 +23,7 @@ sections:
         body: Conduct expected of customers and users of the Services, including the Support Portal.
         href: /legal/aup
       - title: Refund Policy
-        body: Order cancellation rights and refund process for Stalwart subscriptions.
+        body: Cancellation and prorated refund terms for Stalwart Enterprise subscriptions.
         href: /legal/refunds
       - title: Copyrights and Trademarks
         body: Trademark and copyright notices, and the Notice and Takedown Procedure for IP complaints.
@@ -32,23 +32,17 @@ sections:
         body: How to report security vulnerabilities, our response commitments, and the safe harbour for good-faith research.
         href: /legal/security
       - title: Data Processing Addendum (DPA)
-        body: Data-processing terms for Enterprise customers and Stalwart Enterprise Cloud subscribers.
+        body: When Stalwart Labs S.L. acts as a processor, and how to obtain its Data Processing Addendum.
         href: /legal/dpa
       - title: Sub-processor list
-        body: Sub-processors engaged by Stalwart Labs Ltd to deliver paid services.
+        body: Third-party service providers that process personal data on behalf of Stalwart Labs S.L.
         href: /legal/subprocessors
-      - title: License Agreement (World)
-        body: Stalwart Enterprise License 2.0 (SELv2) Agreement (Stalwart Labs LLC, rest of world).
-        href: /legal/license-world
-      - title: License Agreement (Europe)
-        body: Stalwart Enterprise License 2.0 (SELv2) Agreement (Stalwart Labs Ltd, UK / EU / EEA / Switzerland).
-        href: /legal/license-europe
-      - title: Reseller Agreement (World)
-        body: Software Reseller Agreement for resellers contracting with Stalwart Labs LLC.
-        href: /legal/reseller-world
-      - title: Reseller Agreement (Europe)
-        body: Software Reseller Agreement for resellers contracting with Stalwart Labs Ltd in UK / EU / EEA / Switzerland.
-        href: /legal/reseller-europe
+      - title: License Agreement
+        body: Stalwart Enterprise License 3.0 (SELv3) Agreement.
+        href: /legal/license
+      - title: Reseller Agreement
+        body: Software Reseller Agreement for resellers contracting with Stalwart Labs S.L.
+        href: /legal/reseller
 
 footerCta:
   cta: Have a legal or compliance question?

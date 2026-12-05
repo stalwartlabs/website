@@ -1,43 +1,57 @@
 ---
 title: Acceptable Use Policy
-description: Conduct expected of customers and users of the Services.
+description: Conduct expected of customers and users of the Stalwart Labs Services.
 order: 10
-lastUpdated: May 3, 2026
+lastUpdated: December 5, 2026
 ---
 
-This Acceptable Use Policy summarises the conduct expected of customers and users of the Services. It is contractually enforced through the [Terms and Conditions](/legal/terms) (in particular sections 10, 11, and 16).
+This Acceptable Use Policy sets out the conduct expected of everyone who uses the Services operated by **Stalwart Labs S.L.** ('Stalwart Labs', 'we', 'us' or 'our'): the website at **stalw.art**, the Licensing Portal at **account.stalw.art**, the Support Portal at **support.stalw.art**, and any hosted service we offer, such as the forthcoming Stalwart Enterprise Cloud. It forms part of, and is enforced through, our [Terms and Conditions](/legal/terms) (in particular Sections 6, 7, 8 and 14). Capitalised terms not defined here have the meaning given in the Terms.
+
+This policy does not govern how you operate Stalwart on your own infrastructure: as the operator of a self-hosted deployment, you are responsible for the use made of it and for complying with the law that applies to you. The [Stalwart Enterprise License Agreement](/legal/license) sets out the conditions for using Stalwart Enterprise.
 
 ## Prohibited uses
 
-The following uses of the Services are prohibited:
+You must not use the Services, or allow anyone else to use them, to:
 
-- Sending unsolicited commercial email (UCE) or unsolicited bulk email (UBE), commonly referred to as spam.
-- Phishing, credential harvesting, or any attempt to deceive recipients into disclosing sensitive information.
-- Distributing malware, ransomware, or any code intended to disrupt, damage, or gain unauthorised access to systems.
-- Conducting mass-marketing campaigns that violate the US CAN-SPAM Act, the EU GDPR and ePrivacy Directive, the UK Privacy and Electronic Communications Regulations (PECR), or equivalent legislation in the recipient's jurisdiction.
-- Sending traffic that infringes the intellectual property, privacy, or other rights of any third party.
-- Attempting to bypass, disable, or interfere with the security controls, rate limits, abuse-prevention mechanisms, or quotas of the Services.
-- Hosting, transmitting, or distributing content that is illegal in the operator's jurisdiction or in the recipient's jurisdiction, including but not limited to child sexual abuse material, content inciting violence, and content that violates export-control or sanctions law.
-- Using the Services to attack, probe, or scan systems that the customer is not authorised to test.
+- send unsolicited commercial or bulk email (spam), or send commercial communications without the recipient's prior consent where the law requires it, including in breach of Spanish Law 34/2002 on Information Society Services and Electronic Commerce, the EU GDPR and ePrivacy Directive, the UK Privacy and Electronic Communications Regulations, the U.S. CAN-SPAM Act, Canada's Anti-Spam Legislation, or equivalent legislation in the recipient's jurisdiction;
+- engage in phishing, credential harvesting, or any other attempt to deceive recipients into disclosing sensitive information;
+- distribute malware, ransomware, or any code intended to disrupt, damage or gain unauthorised access to systems;
+- attack, probe or scan systems that you are not authorised to test, except for good-faith security research on our own systems under our [Vulnerability Disclosure Policy](/legal/security);
+- bypass, disable or interfere with the security controls, rate limits, abuse-prevention mechanisms, quotas or License Key validation of the Services;
+- host, transmit or distribute content that is illegal under the law of Spain, of the European Union, or of the jurisdiction of the sender or the recipient, including child sexual abuse material, terrorist content, content inciting violence or hatred, and content that breaches export control or sanctions law;
+- infringe the intellectual property, privacy, image or other rights of any third party;
+- process personal data in breach of applicable data protection law; or
+- impersonate any person or organisation, or misrepresent the origin of a message.
 
 ## Conduct on the Support Portal
 
-The Support Portal at **support.stalw.art** is a community forum (and, for eligible subscribers, a private priority-support area) operated by Stalwart Labs Ltd. In addition to the prohibitions above, the following conduct is prohibited on the Support Portal:
+The Support Portal at **support.stalw.art** is a community forum (and, for eligible subscribers, a private priority-support area) operated by Stalwart Labs S.L. Its purpose is to help people use Stalwart. In addition to the prohibitions above, you must not:
 
-- Posting content that is harassing, abusive, defamatory, threatening, obscene, or that targets individuals or groups on the basis of any protected characteristic.
-- Posting personal data of any other identifiable person without that person's consent.
-- Posting credentials, private keys, security tokens, or other secrets, whether your own or those of a third party.
-- Posting confidential information of your employer or any third party without authorisation.
-- Spamming the forum, mass-cross-posting, advertising unrelated products or services, or attempting to manipulate ranking, voting, or visibility.
-- Impersonating any other person or entity, including Stalwart Labs Ltd staff.
-- Posting content that infringes the intellectual property, privacy, or other rights of any third party.
+- post content that is harassing, abusive, defamatory, threatening or obscene, or that targets individuals or groups on the basis of any characteristic protected by law;
+- post personal data of any other identifiable person without that person's consent;
+- post credentials, private keys, security tokens or other secrets, whether your own or those of a third party;
+- post confidential information of your employer or any third party without authorisation;
+- spam the forum, cross-post the same content repeatedly, advertise unrelated products or services, or attempt to manipulate ranking, voting or visibility;
+- impersonate any other person or organisation, including Stalwart Labs staff; or
+- publicly disclose a security vulnerability that has not yet been fixed. Report it privately under our [Vulnerability Disclosure Policy](/legal/security) instead.
 
-We may, at our sole discretion and without prior notice, edit, redact, hide, or remove any post that we believe in good faith violates this policy or applicable law, and we may suspend or terminate accounts associated with repeated or serious violations. Reports of valid notice and takedown requests are handled under our [Notice and Takedown Procedure](/legal/copyrights).
+Please be respectful and constructive. Before posting, search for existing answers and remove any secrets, personal data and identifying details (such as hostnames and IP addresses you do not want to make public) from configuration files and logs.
 
 ## Enforcement
 
-Stalwart Labs Ltd may, at its sole discretion, suspend or terminate access to the Services and report violations to the relevant authorities. The contractual basis for this enforcement is set out in the Terms and Conditions; this AUP is a non-exhaustive summary and does not limit those terms.
+When we become aware of a breach of this policy, we may, depending on its seriousness, nature and frequency:
+
+- edit, redact, hide or remove the content concerned;
+- issue a warning;
+- suspend or terminate the account concerned, or access to all or part of the Services; and
+- report the matter to the competent authorities where the law requires it or where there is a threat to the life or safety of any person.
+
+We apply these measures diligently, objectively and proportionately. If we act against your content or account, we will tell you why and how you can contest the decision, as described in Section 8 of the Terms. This policy is not exhaustive: conduct that is not listed here may still breach the Terms or the law.
 
 ## Reporting abuse
 
-To report suspected abuse of the Services, contact **abuse@stalw.art**. To report a security vulnerability, contact **security@stalw.art** under our [Vulnerability Disclosure Policy](/legal/security). For intellectual property complaints, see the [Notice and Takedown Procedure](/legal/copyrights).
+- To report suspected abuse of the Services, or content you consider illegal, contact **abuse@stalw.art**. Section 8 of the Terms explains what to include and how we handle reports.
+- To report a security vulnerability, contact **security@stalw.art** under our [Vulnerability Disclosure Policy](/legal/security).
+- For intellectual property complaints, see our [Notice and Takedown Procedure](/legal/copyrights).
+
+Abuse originating from a self-hosted Stalwart deployment that we do not operate should be reported to the operator of that deployment or to its network provider, as we have no access to or control over it.
