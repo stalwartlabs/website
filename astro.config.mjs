@@ -63,6 +63,7 @@ export default defineConfig({
     "/docs/domains/tls-certificates": "/docs/server/tls/domains",
     "/docs/install/dns": "/docs/server/dns/records",
     "/docs/configuration/variables": "/docs/configuration/expressions/variables",
+    "/docs/management/webui/branding": "/docs/server/branding",
     "/docs/management/maintenance": "/docs/management/backup",
     "/docs/management/maintenance/backup": "/docs/management/backup",
     "/docs/management/maintenance/migration": "/docs/storage/migration",

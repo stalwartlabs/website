@@ -46,13 +46,6 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Specifies the minimum interval for calendar alarms, ensuring that alarms are not triggered too frequently
 
 
-### `template`
-
-> Type: <code>Html?</code> · [enterprise](/docs/server/enterprise)
->
-> Specifies the HTML template used for rendering calendar alarm e-mails, allowing customization of the alarm notification format
-
-
 
 ## JMAP API
 

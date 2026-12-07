@@ -22,11 +22,11 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > The condition that triggers the alert.
 
 
-### `emailAlert`
+### `channel`
 
-> Type: [<code>AlertEmail</code>](#alertemail) · default: `{"@type":"Disabled"}`
+> Type: [<code>AlertChannel</code>](#alertchannel) · default: `{"@type":"Disabled"}`
 >
-> Email notification settings
+> Where the alert notification is sent. Create several alerts with the same condition to notify more than one channel.
 
 
 ### `eventAlert`
@@ -107,9 +107,6 @@ curl -X POST https://mail.example.com/jmap/ \
                 "condition": {
                   "else": "Example",
                   "match": {}
-                },
-                "emailAlert": {
-                  "@type": "Disabled"
                 },
                 "eventAlert": {
                   "@type": "Disabled"
@@ -239,7 +236,6 @@ stalwart-cli get Alert id1
 ```sh
 stalwart-cli create Alert \
   --field 'condition={"else":"Example","match":{}}' \
-  --field 'emailAlert={"@type":"Disabled"}' \
   --field 'eventAlert={"@type":"Disabled"}'
 ```
 
@@ -315,13 +311,22 @@ A single condition-result pair in an expression.
 
 
 
-### AlertEmail
+### AlertChannel
 
-Defines email notification settings for alerts.
+Defines where an alert notification is sent.
 
 
 - **`Disabled`**: Disabled. No additional fields.
-- **`Enabled`**: Enabled. Carries the fields of [`AlertEmailProperties`](#alertemailproperties).
+- **`Email`**: Email. Carries the fields of [`AlertEmailProperties`](#alertemailproperties).
+- **`Sms`**: Text message. Carries the fields of [`AlertSmsProperties`](#alertsmsproperties).
+- **`Telegram`**: Telegram. Carries the fields of [`AlertTelegramProperties`](#alerttelegramproperties).
+- **`Matrix`**: Matrix. Carries the fields of [`AlertMatrixProperties`](#alertmatrixproperties).
+- **`Webhook`**: Webhook (Slack, Discord, Teams and others). Carries the fields of [`AlertWebhookProperties`](#alertwebhookproperties).
+- **`Ntfy`**: ntfy. Carries the fields of [`AlertNtfyProperties`](#alertntfyproperties).
+- **`Gotify`**: Gotify. Carries the fields of [`AlertGotifyProperties`](#alertgotifyproperties).
+- **`PagerDuty`**: PagerDuty. Carries the fields of [`AlertPagerDutyProperties`](#alertpagerdutyproperties).
+- **`WhatsApp`**: WhatsApp. Carries the fields of [`AlertWhatsAppProperties`](#alertwhatsappproperties).
+- **`Slack`**: Slack app. Carries the fields of [`AlertSlackProperties`](#alertslackproperties).
 
 
 
@@ -370,6 +375,533 @@ Alert email notification settings.
 
 
 
+### AlertSmsProperties
+
+Alert text message notification settings.
+
+
+
+#### `gatewayId`
+
+> Type: <code>Id&lt;</code>[<code>MessagingGateway</code>](/docs/ref/object/messaging-gateway)<code>&gt;</code> · required
+>
+> Gateway that sends the message; a Twilio gateway with an SMS sender, or an HTTP SMS gateway
+
+
+#### `to`
+
+> Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 20
+>
+> Phone numbers in E.164 format
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 480
+>
+> Text of the message
+
+
+
+
+
+### AlertTelegramProperties
+
+Alert Telegram notification settings.
+
+
+
+#### `gatewayId`
+
+> Type: <code>Id&lt;</code>[<code>MessagingGateway</code>](/docs/ref/object/messaging-gateway)<code>&gt;</code> · required
+>
+> Telegram bot gateway that sends the message
+
+
+#### `chatIds`
+
+> Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 20
+>
+> Chat IDs, or @username of public channels, the bot posts to
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 4096
+>
+> Text of the message
+
+
+
+
+
+### AlertMatrixProperties
+
+Alert Matrix notification settings.
+
+
+
+#### `gatewayId`
+
+> Type: <code>Id&lt;</code>[<code>MessagingGateway</code>](/docs/ref/object/messaging-gateway)<code>&gt;</code> · required
+>
+> Matrix gateway that sends the message
+
+
+#### `roomIds`
+
+> Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 20
+>
+> Room IDs or aliases the account has joined
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 4000
+>
+> Text of the message
+
+
+
+
+
+### AlertWebhookProperties
+
+Alert webhook notification settings.
+
+
+
+#### `url`
+
+> Type: <code>Uri</code> · required
+>
+> Incoming webhook address
+
+
+#### `format`
+
+> Type: [<code>AlertWebhookFormat</code>](#alertwebhookformat) · default: `"slack"`
+>
+> Payload format expected by the receiving service
+
+
+#### `signatureKey`
+
+> Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
+>
+> Key that signs the request body with HMAC-SHA256 in the X-Signature header. When empty, requests are not signed.
+
+
+#### `title`
+
+> Type: <code>String?</code> · max length: 200
+>
+> Title of the notification
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 4000
+>
+> Text of the notification
+
+
+#### `timeout`
+
+> Type: <code>Duration</code> · default: `30000`
+>
+> Timeout for HTTP requests
+
+
+#### `allowInvalidCerts`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Whether to allow invalid SSL certificates
+
+
+#### `httpAuth`
+
+> Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
+>
+> The type of HTTP authentication to use
+
+
+#### `httpHeaders`
+
+> Type: <code>Map&lt;String, String&gt;</code>
+>
+> Additional headers to include in HTTP requests
+
+
+
+
+
+### SecretKeyOptional
+
+An optional secret value, or none.
+
+
+- **`None`**: No secret. No additional fields.
+- **`Value`**: Secret value. Carries the fields of [`SecretKeyValue`](#secretkeyvalue).
+- **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+### SecretKeyValue
+
+A secret value provided directly.
+
+
+
+#### `secret`
+
+> Type: <code>String</code> · required · secret
+>
+> Password or secret value
+
+
+
+
+
+### SecretKeyEnvironmentVariable
+
+A secret value read from an environment variable.
+
+
+
+#### `variableName`
+
+> Type: <code>String</code> · required
+>
+> Environment variable name to read the secret from
+
+
+
+
+
+### SecretKeyFile
+
+A secret value read from a file.
+
+
+
+#### `filePath`
+
+> Type: <code>String</code> · required
+>
+> File path to read the secret from
+
+
+
+
+
+### HttpAuth
+
+Defines the HTTP authentication method to use for HTTP requests.
+
+
+- **`Unauthenticated`**: Anonymous. No additional fields.
+- **`Basic`**: Basic Authentication. Carries the fields of [`HttpAuthBasic`](#httpauthbasic).
+- **`Bearer`**: Bearer Token. Carries the fields of [`HttpAuthBearer`](#httpauthbearer).
+
+
+
+
+### HttpAuthBasic
+
+HTTP Basic authentication credentials.
+
+
+
+#### `username`
+
+> Type: <code>String</code> · required
+>
+> Username for HTTP Basic Authentication
+
+
+#### `secret`
+
+> Type: [<code>SecretKey</code>](#secretkey) · required
+>
+> Password for HTTP Basic Authentication
+
+
+
+
+
+### SecretKey
+
+A secret value provided directly, from an environment variable, or from a file.
+
+
+- **`Value`**: Secret value. Carries the fields of [`SecretKeyValue`](#secretkeyvalue).
+- **`EnvironmentVariable`**: Secret read from environment variable. Carries the fields of [`SecretKeyEnvironmentVariable`](#secretkeyenvironmentvariable).
+- **`File`**: Secret read from file. Carries the fields of [`SecretKeyFile`](#secretkeyfile).
+
+
+
+
+### HttpAuthBearer
+
+HTTP Bearer token authentication.
+
+
+
+#### `bearerToken`
+
+> Type: [<code>SecretKey</code>](#secretkey) · required
+>
+> Bearer token for HTTP Bearer Authentication
+
+
+
+
+
+### AlertNtfyProperties
+
+Alert ntfy notification settings.
+
+
+
+#### `url`
+
+> Type: <code>Uri</code> · default: `"https://ntfy.sh"`
+>
+> Address of the ntfy server
+
+
+#### `topic`
+
+> Type: <code>String</code> · required · max length: 64
+>
+> Topic the notification is published to
+
+
+#### `severity`
+
+> Type: [<code>AlertSeverity</code>](#alertseverity) · default: `"warning"`
+>
+> Severity, mapped to the ntfy priority
+
+
+#### `title`
+
+> Type: <code>String?</code> · max length: 200
+>
+> Title of the notification
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 4096
+>
+> Text of the notification
+
+
+#### `timeout`
+
+> Type: <code>Duration</code> · default: `30000`
+>
+> Timeout for HTTP requests
+
+
+#### `allowInvalidCerts`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Whether to allow invalid SSL certificates
+
+
+#### `httpAuth`
+
+> Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
+>
+> The type of HTTP authentication to use
+
+
+#### `httpHeaders`
+
+> Type: <code>Map&lt;String, String&gt;</code>
+>
+> Additional headers to include in HTTP requests
+
+
+
+
+
+### AlertGotifyProperties
+
+Alert Gotify notification settings.
+
+
+
+#### `url`
+
+> Type: <code>Uri</code> · required
+>
+> Address of the Gotify server
+
+
+#### `appToken`
+
+> Type: [<code>SecretKey</code>](#secretkey) · required
+>
+> Token of the Gotify application that posts the message
+
+
+#### `severity`
+
+> Type: [<code>AlertSeverity</code>](#alertseverity) · default: `"warning"`
+>
+> Severity, mapped to the Gotify priority
+
+
+#### `title`
+
+> Type: <code>String?</code> · max length: 200
+>
+> Title of the notification
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 4096
+>
+> Text of the notification
+
+
+#### `timeout`
+
+> Type: <code>Duration</code> · default: `30000`
+>
+> Timeout for HTTP requests
+
+
+#### `allowInvalidCerts`
+
+> Type: <code>Boolean</code> · default: `false`
+>
+> Whether to allow invalid SSL certificates
+
+
+#### `httpAuth`
+
+> Type: [<code>HttpAuth</code>](#httpauth) · default: `{"@type":"Unauthenticated"}`
+>
+> The type of HTTP authentication to use
+
+
+#### `httpHeaders`
+
+> Type: <code>Map&lt;String, String&gt;</code>
+>
+> Additional headers to include in HTTP requests
+
+
+
+
+
+### AlertPagerDutyProperties
+
+Alert PagerDuty notification settings. Each alert opens one incident, and repeated triggers of the same alert are grouped into it.
+
+
+
+#### `routingKey`
+
+> Type: [<code>SecretKey</code>](#secretkey) · required
+>
+> Integration key of an Events API v2 integration
+
+
+#### `region`
+
+> Type: [<code>PagerDutyRegion</code>](#pagerdutyregion) · default: `"us"`
+>
+> Region of the PagerDuty account
+
+
+#### `severity`
+
+> Type: [<code>AlertSeverity</code>](#alertseverity) · default: `"warning"`
+>
+> Severity of the incident
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 1024
+>
+> Summary of the incident
+
+
+
+
+
+### AlertWhatsAppProperties
+
+Alert WhatsApp notification settings. The text is sent as the single parameter of the template approved for the gateway; recipients must have opted in to WhatsApp messages from the sending number, as Meta's policy requires.
+
+
+
+#### `gatewayId`
+
+> Type: <code>Id&lt;</code>[<code>MessagingGateway</code>](/docs/ref/object/messaging-gateway)<code>&gt;</code> · required
+>
+> Gateway that sends the message: a Twilio gateway with WhatsApp enabled, or a WhatsApp Cloud API gateway
+
+
+#### `to`
+
+> Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 20
+>
+> Phone numbers in E.164 format of recipients who opted in
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 1024
+>
+> Text put into the template parameter. Line breaks, tabs and runs of spaces are replaced by a single space, as WhatsApp rejects them in template parameters.
+
+
+
+
+
+### AlertSlackProperties
+
+Alert Slack notification settings, posted by a Slack app gateway.
+
+
+
+#### `gatewayId`
+
+> Type: <code>Id&lt;</code>[<code>MessagingGateway</code>](/docs/ref/object/messaging-gateway)<code>&gt;</code> · required
+>
+> Slack app gateway that posts the message
+
+
+#### `channelIds`
+
+> Type: <code>Set&lt;String&gt;</code> · min items: 1 · max items: 20
+>
+> IDs of the channels the bot was invited to, such as C0123456789
+
+
+#### `message`
+
+> Type: <code>Text</code> · required · max length: 4000
+>
+> Text of the message
+
+
+
+
+
 ### AlertEvent
 
 Defines event notification settings for alerts.
@@ -395,5 +927,43 @@ Alert event notification settings.
 
 
 
+
+
+## Enums
+
+
+### AlertWebhookFormat
+
+
+
+| Value | Label |
+|---|---|
+| `slack` | Slack, Mattermost or Rocket.Chat |
+| `discord` | Discord |
+| `teams` | Microsoft Teams (Workflows) |
+| `googleChat` | Google Chat |
+| `json` | Generic JSON |
+
+
+### AlertSeverity
+
+
+
+| Value | Label |
+|---|---|
+| `info` | Information |
+| `warning` | Warning |
+| `error` | Error |
+| `critical` | Critical |
+
+
+### PagerDutyRegion
+
+
+
+| Value | Label |
+|---|---|
+| `us` | United States |
+| `eu` | European Union |
 
 

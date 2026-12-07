@@ -35,6 +35,9 @@
 /docs/management/tasks                    /docs/management/tasks-actions/tasks     301
 /docs/management/actions                  /docs/management/tasks-actions/actions   301
 
+# Branding moved under Server settings.
+/docs/management/webui/branding          /docs/server/branding                    301
+
 # Applications moved under Management.
 /docs/applications                        /docs/management/applications/           301
 /docs/applications/update                 /docs/management/applications/update     301

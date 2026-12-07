@@ -73,4 +73,6 @@ The certificates are reloaded with the `ReloadTlsCertificates` [action](/docs/ma
 stalwart-cli create Action/ReloadTlsCertificates
 ```
 
+On Linux and other Unix systems, the server also reloads its certificates when it receives the `SIGHUP` signal. A signal needs no administrator credentials and no connection to the server, which makes it the natural choice for the deploy hook of an ACME client such as Certbot that writes the certificate files. The systemd unit created by the installation script maps `systemctl reload stalwart` to this signal, and `docker kill -s HUP stalwart` sends it to a container named `stalwart`. The signal reloads the certificates of the node that receives it only, so in a cluster each node must be signalled.
+
 A reload does not interrupt existing connections, and new connections use the reloaded certificates. In a cluster, changes and the reload reach the other nodes only when a [coordinator](/docs/cluster/coordination/) is configured.

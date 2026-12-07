@@ -217,7 +217,8 @@ Besides `/api` and `/jmap`, the server answers the following routes:
 | `/dav/*` | WebDAV, CalDAV and CardDAV; see [WebDAV](/docs/collaboration/webdav/). |
 | `/scim/*` | SCIM provisioning (Enterprise); see [SCIM](/docs/auth/scim/configuration). |
 | `POST /form` | Contact form submission; see [Form submission](/docs/server/http/form-submission). |
-| `GET /logo` | The branding logo, while an Enterprise license is active; see [Branding](/docs/management/webui/branding). |
+| `GET /branding` | The resolved [brand](/docs/server/branding) of the request's hostname as JSON, for the sign-in and RSVP pages. The `domain` query parameter selects a domain instead of the hostname, and `lang` a language instead of the `Accept-Language` header. Anonymous, and cacheable for five minutes. |
+| `GET /logo` | The light logo of the brand of the request's hostname, or of the domain in the `domain` query parameter, while an Enterprise license is active; `404` when the brand has no logo. See [Branding](/docs/server/branding). |
 | `GET /robots.txt` | Disallows all crawling. |
 
 ## Error responses

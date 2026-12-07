@@ -29,13 +29,6 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Creation date of the tenant
 
 
-### `logo`
-
-> Type: <code>String?</code>
->
-> URL or base64-encoded image representing the tenant
-
-
 ### `roles`
 
 > Type: [<code>Roles</code>](#roles) · default: `{"@type":"Default"}`
@@ -48,6 +41,13 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Type: [<code>Permissions</code>](#permissions) · default: `{"@type":"Inherit"}`
 >
 > Permissions assigned to this tenant
+
+
+### `branding`
+
+> Type: [<code>ManagedBrand</code>](#managedbrand) · default: `{}`
+>
+> Branding of the tenant's login and public pages and of its emails; empty fields use the server branding
 
 
 ### `quotas`
@@ -357,7 +357,306 @@ Explicit permission grants and denials.
 
 
 
+### ManagedBrand
+
+Branding of a level that has levels below it (server or tenant), with the fields those levels may change.
+
+
+
+#### `fieldAccess`
+
+> Type: <code>Map&lt;</code>[<code>BrandField</code>](#brandfield)<code>, </code>[<code>BrandFieldAccess</code>](#brandfieldaccess)<code>&gt;</code> · [enterprise](/docs/server/enterprise)
+>
+> Who below this level may change each field. A field without an entry keeps the access set above, or at server level can be changed by tenant and domain administrators. A level cannot change the access of a field locked above it.
+
+
+#### `displayName`
+
+> Type: <code>String?</code> · [enterprise](/docs/server/enterprise) · max length: 64
+>
+> Name shown in the brand bar, page titles and as the sender name of system emails
+
+
+#### `logo`
+
+> Type: <code>String? (image: URL or data URI)</code> · [enterprise](/docs/server/enterprise) · max length: 350000
+>
+> URL or base64-encoded logo for light backgrounds (PNG, JPEG, WebP or SVG, up to 256 KB)
+
+
+#### `logoDark`
+
+> Type: <code>String? (image: URL or data URI)</code> · [enterprise](/docs/server/enterprise) · max length: 350000
+>
+> URL or base64-encoded logo for dark backgrounds. When empty, the light logo is used.
+
+
+#### `icon`
+
+> Type: <code>String? (image: URL or data URI)</code> · [enterprise](/docs/server/enterprise) · max length: 90000
+>
+> URL or base64-encoded square PNG used as the favicon and as the logo in emails, at least 128x128 pixels and up to 64 KB. When empty, it is derived from the logo on pages and the built-in icon is used in emails.
+
+
+#### `accentColor`
+
+> Type: <code>Color?</code> · [enterprise](/docs/server/enterprise)
+>
+> Accent colour of buttons, links and highlights in light mode and in emails. Text on it is black or white, whichever has the higher contrast.
+
+
+#### `accentColorDark`
+
+> Type: <code>Color?</code> · [enterprise](/docs/server/enterprise)
+>
+> Accent colour in dark mode. When empty, a lighter shade of the light accent is used.
+
+
+#### `font`
+
+> Type: [<code>BrandFont</code>](#brandfont)<code>?</code> · [enterprise](/docs/server/enterprise)
+>
+> Typeface of the public pages. Emails always use the system typeface.
+
+
+#### `corners`
+
+> Type: [<code>BrandCorners</code>](#brandcorners)<code>?</code> · [enterprise](/docs/server/enterprise)
+>
+> Corner style of buttons, inputs and cards
+
+
+#### `colorScheme`
+
+> Type: [<code>BrandColorScheme</code>](#brandcolorscheme)<code>?</code> · [enterprise](/docs/server/enterprise)
+>
+> Colour scheme of the public pages before the visitor picks one
+
+
+#### `footerText`
+
+> Type: <code>String?</code> · max length: 280
+>
+> Short text shown in the footer of public pages and emails, such as the company name and registration number
+
+
+#### `links`
+
+> Type: <code>List&lt;</code>[<code>PublicLink</code>](#publiclink)<code>&gt;</code> · max items: 20
+>
+> Links shown in the footer and about page of public pages and in email footers, such as the privacy notice, imprint, terms or support. When empty, the links of the level above are used.
+
+
+#### `cookieNotice`
+
+> Type: <code>Text?</code> · max length: 2000
+>
+> Cookie notice shown on the first visit to a public page
+
+
+#### `hidePoweredBy`
+
+> Type: <code>Boolean?</code> · [enterprise](/docs/server/enterprise)
+>
+> Hide the Powered by Stalwart footer
+
+
+#### `translations`
+
+> Type: <code>Map&lt;</code>[<code>Locale</code>](/docs/ref/enum/locale)<code>, </code>[<code>BrandText</code>](#brandtext)<code>&gt;</code> · max items: 20
+>
+> Display name, footer text and cookie notice in other languages. Visitors and email recipients get the translation of their language, then of another region of it, then the fields above. Each translated field follows the access of its field.
+
+
+
+
+
+### PublicLink
+
+A link shown in the footer and about page of public pages and in email footers, such as the privacy notice, the imprint or support.
+
+
+
+#### `kind`
+
+> Type: [<code>PublicLinkKind</code>](#publiclinkkind) · default: `"other"`
+>
+> What the link points to; decides its default label and where it is shown
+
+
+#### `label`
+
+> Type: <code>String?</code> · max length: 64
+>
+> Label shown to visitors. When empty, the default label of the kind is used.
+
+
+#### `url`
+
+> Type: <code>Uri?</code>
+>
+> Address of the page. Use mailto: for contact addresses. A link needs an address, a text or both.
+
+
+#### `text`
+
+> Type: <code>Text?</code> · max length: 20000
+>
+> Text shown on the public about page instead of, or in addition to, the link
+
+
+#### `translations`
+
+> Type: <code>Map&lt;</code>[<code>Locale</code>](/docs/ref/enum/locale)<code>, </code>[<code>PublicLinkText</code>](#publiclinktext)<code>&gt;</code> · max items: 20
+>
+> Label, address and text in other languages, chosen like the brand translations; empty fields use the values above
+
+
+
+
+
+### PublicLinkText
+
+Label, address and text of a link in one language.
+
+
+
+#### `label`
+
+> Type: <code>String?</code> · max length: 64
+>
+> Label shown to visitors
+
+
+#### `url`
+
+> Type: <code>Uri?</code>
+>
+> Address of the page in this language
+
+
+#### `text`
+
+> Type: <code>Text?</code> · max length: 20000
+>
+> Text shown on the public about page
+
+
+
+
+
+### BrandText
+
+Brand texts in one language; empty fields use the untranslated value.
+
+
+
+#### `displayName`
+
+> Type: <code>String?</code> · [enterprise](/docs/server/enterprise) · max length: 64
+>
+> Display name
+
+
+#### `footerText`
+
+> Type: <code>String?</code> · max length: 280
+>
+> Footer text
+
+
+#### `cookieNotice`
+
+> Type: <code>Text?</code> · max length: 2000
+>
+> Cookie notice
+
+
+
+
+
 ## Enums
+
+
+### BrandField
+
+
+
+| Value | Label |
+|---|---|
+| `displayName` | Display name |
+| `logo` | Logo |
+| `logoDark` | Logo (dark) |
+| `icon` | Icon |
+| `accentColor` | Accent colour |
+| `accentColorDark` | Accent colour (dark) |
+| `font` | Font |
+| `corners` | Corners |
+| `colorScheme` | Colour scheme |
+| `footerText` | Footer text |
+| `links` | Links |
+| `cookieNotice` | Cookie notice |
+| `hidePoweredBy` | Hide Powered by Stalwart |
+
+
+### BrandFieldAccess
+
+
+
+| Value | Label |
+|---|---|
+| `admins` | Tenant and domain administrators |
+| `locked` | Nobody |
+
+
+### BrandFont
+
+
+
+| Value | Label |
+|---|---|
+| `system` | System typeface |
+| `inter` | Inter |
+| `plusJakartaSans` | Plus Jakarta Sans |
+
+
+### BrandCorners
+
+
+
+| Value | Label |
+|---|---|
+| `rounded` | Rounded |
+| `sharp` | Sharp |
+| `pill` | Pill |
+
+
+### BrandColorScheme
+
+
+
+| Value | Label |
+|---|---|
+| `auto` | Follow the device |
+| `light` | Light |
+| `dark` | Dark |
+
+
+### PublicLinkKind
+
+
+
+| Value | Label |
+|---|---|
+| `privacy` | Privacy notice |
+| `imprint` | Imprint |
+| `terms` | Terms of service |
+| `accessibility` | Accessibility statement |
+| `cookies` | Cookie policy |
+| `support` | Support |
+| `contact` | Contact |
+| `abuse` | Abuse contact |
+| `other` | Other |
 
 
 ### TenantStorageQuota

@@ -24,21 +24,21 @@ Archived Email message
 
 #### `from`
 
-> Type: <code>String</code> · required
+> Type: <code>String</code> · read-only
 >
 > Sender of the archived email message
 
 
 #### `subject`
 
-> Type: <code>String</code> · required
+> Type: <code>String</code> · read-only
 >
 > Subject of the archived email message
 
 
 #### `receivedAt`
 
-> Type: <code>UTCDateTime</code> · required
+> Type: <code>UTCDateTime</code> · read-only
 >
 > Received date of the archived email message
 
@@ -52,14 +52,14 @@ Archived Email message
 
 #### `accountId`
 
-> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
+> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > The account to which the archived item belongs
 
 
 #### `archivedAt`
 
-> Type: <code>UTCDateTime</code> · required
+> Type: <code>UTCDateTime</code> · read-only
 >
 > Timestamp when the item was archived
 
@@ -73,7 +73,7 @@ Archived Email message
 
 #### `blobId`
 
-> Type: <code>BlobId</code> · required
+> Type: <code>BlobId</code> · read-only
 >
 > Identifier of the archived blob
 
@@ -93,7 +93,7 @@ Archived File
 
 #### `name`
 
-> Type: <code>String</code> · required
+> Type: <code>String</code> · read-only
 >
 > Name of the archived file
 
@@ -107,14 +107,14 @@ Archived File
 
 #### `accountId`
 
-> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
+> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > The account to which the archived item belongs
 
 
 #### `archivedAt`
 
-> Type: <code>UTCDateTime</code> · required
+> Type: <code>UTCDateTime</code> · read-only
 >
 > Timestamp when the item was archived
 
@@ -128,7 +128,7 @@ Archived File
 
 #### `blobId`
 
-> Type: <code>BlobId</code> · required
+> Type: <code>BlobId</code> · read-only
 >
 > Identifier of the archived blob
 
@@ -148,14 +148,14 @@ Archived Calendar Event
 
 #### `title`
 
-> Type: <code>String</code> · required
+> Type: <code>String</code> · read-only
 >
 > Title of the archived calendar event
 
 
 #### `startTime`
 
-> Type: <code>UTCDateTime?</code>
+> Type: <code>UTCDateTime?</code> · read-only
 >
 > Start time of the archived calendar event
 
@@ -169,14 +169,14 @@ Archived Calendar Event
 
 #### `accountId`
 
-> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
+> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > The account to which the archived item belongs
 
 
 #### `archivedAt`
 
-> Type: <code>UTCDateTime</code> · required
+> Type: <code>UTCDateTime</code> · read-only
 >
 > Timestamp when the item was archived
 
@@ -190,7 +190,7 @@ Archived Calendar Event
 
 #### `blobId`
 
-> Type: <code>BlobId</code> · required
+> Type: <code>BlobId</code> · read-only
 >
 > Identifier of the archived blob
 
@@ -210,7 +210,7 @@ Archived Contact Card
 
 #### `name`
 
-> Type: <code>String?</code>
+> Type: <code>String?</code> · read-only
 >
 > Full name of the archived contact card
 
@@ -224,14 +224,14 @@ Archived Contact Card
 
 #### `accountId`
 
-> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
+> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > The account to which the archived item belongs
 
 
 #### `archivedAt`
 
-> Type: <code>UTCDateTime</code> · required
+> Type: <code>UTCDateTime</code> · read-only
 >
 > Timestamp when the item was archived
 
@@ -245,7 +245,7 @@ Archived Contact Card
 
 #### `blobId`
 
-> Type: <code>BlobId</code> · required
+> Type: <code>BlobId</code> · read-only
 >
 > Identifier of the archived blob
 
@@ -265,7 +265,7 @@ Archived Sieve Script
 
 #### `name`
 
-> Type: <code>String</code> · required
+> Type: <code>String</code> · read-only
 >
 > Name of the archived sieve script
 
@@ -279,14 +279,14 @@ Archived Sieve Script
 
 #### `accountId`
 
-> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · required
+> Type: <code>Id&lt;</code>[<code>Account</code>](/docs/ref/object/account)<code>&gt;</code> · read-only
 >
 > The account to which the archived item belongs
 
 
 #### `archivedAt`
 
-> Type: <code>UTCDateTime</code> · required
+> Type: <code>UTCDateTime</code> · read-only
 >
 > Timestamp when the item was archived
 
@@ -300,7 +300,7 @@ Archived Sieve Script
 
 #### `blobId`
 
-> Type: <code>BlobId</code> · required
+> Type: <code>BlobId</code> · read-only
 >
 > Identifier of the archived blob
 
@@ -374,7 +374,7 @@ curl -X POST https://mail.example.com/jmap/ \
           {
             "update": {
               "id1": {
-                "from": "updated value"
+                "archivedUntil": "2026-01-01T00:00:00Z"
               }
             }
           },
@@ -481,7 +481,7 @@ stalwart-cli query ArchivedItem --where accountId=id1
 ### Update
 
 ```sh
-stalwart-cli update ArchivedItem id1 --field from='updated value'
+stalwart-cli update ArchivedItem id1 --field archivedUntil=2026-01-01T00:00:00Z
 ```
 
 

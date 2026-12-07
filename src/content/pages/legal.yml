@@ -43,6 +43,9 @@ sections:
       - title: Reseller Agreement
         body: Software Reseller Agreement for resellers contracting with Stalwart Labs S.L.
         href: /legal/reseller
+      - title: Distributor Agreement
+        body: Software Distributor Agreement for distributors that appoint their own resellers, contracting with Stalwart Labs S.L.
+        href: /legal/distributor
 
 footerCta:
   cta: Have a legal or compliance question?

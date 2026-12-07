@@ -77,7 +77,7 @@ sections:
       White-label hosting becomes a configuration choice, not a fork.
     learnMore:
       - label: Branding reference
-        href: /docs/management/webui/branding
+        href: /docs/server/branding
     visual:
       kind: diagram
       id: branding

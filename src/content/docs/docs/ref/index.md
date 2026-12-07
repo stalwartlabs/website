@@ -35,6 +35,7 @@ For telemetry data and permission identifiers referenced from this documentation
 | [BlockedIp](/docs/ref/object/blocked-ip) | Object | Defines a blocked IP address or network range. |
 | [BlockedSender](/docs/ref/object/blocked-sender) | Object | A sender whose mail goes to the Junk folder. |
 | [Bootstrap](/docs/ref/object/bootstrap) | Singleton | Initial setup shown the first time Stalwart starts. |
+| [Branding](/docs/ref/object/branding) | Singleton | Server-wide branding of the login, RSVP and other public pages and of the emails the server sends. |
 | [Cache](/docs/ref/object/cache) | Singleton | Configures in-memory cache sizes for data, DNS records, and authorization tokens. |
 | [Calendar](/docs/ref/object/calendar) | Singleton | Configures calendar settings including iCalendar limits and default names. |
 | [CalendarAlarm](/docs/ref/object/calendar-alarm) | Singleton | Configures calendar alarm email notifications. |
@@ -58,7 +59,7 @@ For telemetry data and permission identifiers referenced from this documentation
 | [DsnReportSettings](/docs/ref/object/dsn-report-settings) | Singleton | Configures Delivery Status Notification (DSN) report generation. |
 | [Email](/docs/ref/object/email) | Singleton | Configures email message limits, compression, and default folder settings. |
 | [Encryption](/docs/ref/object/encryption) | Singleton | Configures encryption at rest and the encryption gateway. |
-| [Enterprise](/docs/ref/object/enterprise) | Singleton | Configures enterprise licensing and branding settings. |
+| [Enterprise](/docs/ref/object/enterprise) | Singleton | Configures enterprise licensing. |
 | [EventTracingLevel](/docs/ref/object/event-tracing-level) | Object | Defines a custom logging level override for a specific event type. |
 | [Exchange](/docs/ref/object/exchange) | Singleton | Configures the Exchange protocols: Exchange Web Services (EWS), Exchange ActiveSync (EAS), MAPI over HTTP and Exchange Autodiscover. |
 | [ExternalPublicKey](/docs/ref/object/external-public-key) | Object | Public key of a remote recipient used by the encryption gateway, entered manually, kept up to date from a discovery method or learned from received mail. |
@@ -76,6 +77,7 @@ For telemetry data and permission identifiers referenced from this documentation
 | [MaskedEmail](/docs/ref/object/masked-email) | Object | Defines a masked email address for privacy protection. |
 | [MemoryLookupKey](/docs/ref/object/memory-lookup-key) | Object | Defines an in-memory lookup key for fast data access. |
 | [MemoryLookupKeyValue](/docs/ref/object/memory-lookup-key-value) | Object | Defines an in-memory lookup key-value pair. |
+| [MessagingGateway](/docs/ref/object/messaging-gateway) | Object <sup>\*</sup> | Defines an account that sends text and chat messages, used by alert channels. |
 | [Metadata](/docs/ref/object/metadata) | Singleton | Configures object metadata: JMAP metadata, WebDAV dead properties and IMAP annotations. |
 | [Metric](/docs/ref/object/metric) | Object <sup>\*</sup> | Stores a collected server metric data point. |
 | [Metrics](/docs/ref/object/metrics) | Singleton | Configures metrics collection and export via OpenTelemetry and Prometheus. |

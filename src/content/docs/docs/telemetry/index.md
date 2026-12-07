@@ -13,7 +13,7 @@ The telemetry facilities decide where events and metrics go, and each serves a d
 - [Tracers](/docs/telemetry/tracing/) write events to a log file, the console, the systemd journal or an OpenTelemetry collector. Each tracer has its own level and event filter. The events and their levels are described in [Events](/docs/telemetry/events).
 - [Metrics](/docs/telemetry/metrics/) are exported to Prometheus or an OpenTelemetry collector, for an existing monitoring system.
 - [Webhooks](/docs/telemetry/webhooks) post selected events to an HTTP endpoint, so that other systems can react to them.
-- [Alerts](/docs/telemetry/alerts) evaluate conditions on metrics and send an email or emit an event when they hold (Enterprise).
+- [Alerts](/docs/telemetry/alerts) evaluate conditions on metrics and, when one starts to hold, notify by email, text or chat message, webhook, ntfy, Gotify or PagerDuty, or emit an event (Enterprise).
 - [Live telemetry](/docs/telemetry/live) streams events and metrics to the WebUI or another HTTP client in real time (Enterprise).
 - [History](/docs/telemetry/history) stores message delivery traces and metrics in a database, for the WebUI's delivery history and dashboard (Enterprise).
 

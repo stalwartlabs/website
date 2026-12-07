@@ -453,6 +453,27 @@ Returns `true` when the domain is registered in the server's directory.
 - **Arguments**: 1 (Domain)
 - **Example**: `if eval "is_local_domain(email_part(envelope.to, 'domain'))" { ... }`.
 
+### `is_local_account`
+
+Returns `true` when the address belongs to a local account. Sub-addresses, masked addresses and the domain's catch-all address are resolved first, as at the RCPT TO stage. Mailing lists and addresses unknown to the server return `false`.
+
+- **Arguments**: 1 (Address)
+- **Example**: `if eval "is_local_account(envelope.to)" { ... }`.
+
+### `account_id`
+
+Returns the ID of the local account the address belongs to, or `-1` when it belongs to none. The address is resolved as by `is_local_account`. The ID is the argument that `has_permission` expects.
+
+- **Arguments**: 1 (Address)
+- **Example**: `let "account" "account_id(envelope.to)";`.
+
+### `has_permission`
+
+Returns `true` when the account holds the [permission](/docs/auth/authorization/permissions), after its roles, tenant and disabled permissions are applied. The account is given by the ID that `account_id` returns; `-1`, or any value that is not a non-negative integer, returns `false`. The permission is given by its name, such as `emailReceive`. An unknown permission name, or an ID that matches no account, is logged as a script error and returns an empty value.
+
+- **Arguments**: 2 (Account ID, Permission name)
+- **Example**: `if eval "account >= 0 && !has_permission(account, 'emailReceive')" { ... }`.
+
 ## Key-value store functions *(trusted only)*
 
 Key-value functions let a script check a value against a list, or remember something between messages, such as a temporary block on a client address. The first argument of each function, the store ID, names the lookup list to use. It is the `namespace` of a [lookup](/docs/configuration/expressions/lookup/) defined as a StoreLookup, HttpLookup or MemoryLookupKey. An empty string or `*` selects the default [in-memory store](/docs/storage/in-memory).

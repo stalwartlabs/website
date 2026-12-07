@@ -925,7 +925,8 @@ Metrics reported alongside events are listed on the [Metrics](/docs/ref/metrics)
 | Event | Level | Short | Long |
 |---|---|---|---|
 | `telemetry.alert-event` | `warn` | Alert event triggered | A configured metric alert threshold was crossed; an alert notification will be sent to the configured recipients. |
-| `telemetry.alert-message` | `info` | Alert message sent | An alert notification email was dispatched to the configured recipients for a triggered metric alert. |
+| `telemetry.alert-message` | `info` | Alert message sent | An alert notification was sent to the configured channel for a triggered metric alert. |
+| `telemetry.alert-error` | `warn` | Alert notification failed | An alert notification could not be delivered to its channel (messaging gateway, webhook, ntfy, Gotify or PagerDuty) or was held back by the gateway rate limit; check the channel settings and credentials. The details hold the reason. |
 | `telemetry.log-error` | `warn` | Log collector error | The log collector encountered an error writing to the configured log target; log entries may be lost. |
 | `telemetry.webhook-error` | `warn` | Webhook collector error | An event could not be delivered to the configured webhook endpoint; the event may be dropped or retried. |
 | `telemetry.otel-exporter-error` | `warn` | OpenTelemetry exporter error | An error occurred while exporting traces or spans to the configured OpenTelemetry collector endpoint. |

@@ -76,7 +76,7 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 
 ### `logo`
 
-> Type: <code>String?</code>
+> Type: <code>String? (image: URL or data URI)</code>
 >
 > URL or base64-encoded image representing the OAuth client
 

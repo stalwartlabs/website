@@ -123,24 +123,6 @@ The following configuration enables HTTP RSVP behind a proxy at `calendar.exampl
 }
 ```
 
-## Branding and templating
+## Branding
 
-:::tip[Enterprise feature]
-This feature is available in the [Enterprise edition](/docs/server/enterprise) of Stalwart.
-:::
-
-Outbound invitations and the RSVP page can be given custom templates and logos, so that they match the organisation's branding. Stalwart ships with a built-in default for both the scheduling email and the RSVP web page, and both are replaced on the CalendarScheduling singleton.
-
-### iMIP email template
-
-The iMIP template renders outbound scheduling messages, such as invitations, updates and cancellations. Each message contains an HTML MIME part rendered from the template, with the event details, the sender information and, when HTTP RSVP is enabled, the RSVP link. A custom template is supplied through [`emailTemplate`](/docs/ref/object/calendar-scheduling#emailtemplate).
-
-### HTTP RSVP web page
-
-The RSVP page is a static HTML document, served as it is, without template variables. A replacement page supplied through [`httpRsvpTemplate`](/docs/ref/object/calendar-scheduling#httprsvptemplate) is returned verbatim in place of the built-in one.
-
-A custom page is therefore responsible for the whole flow. It reads the `i` query parameter, calls `POST /api/calendar/rsvp` with the token to load the invitation, renders it, and posts the chosen participation status back. The endpoint returns localised labels alongside the event data, so a custom page does not need to ship its own translations.
-
-### Logo
-
-Both default templates include a logo. It is the system-wide branding logo, unless it is overridden for a tenant or a domain, so that different business units or hosted domains display their own branding. [Branding](/docs/management/webui/branding) describes the overrides.
+Invitations, updates and cancellations sent by email are rendered from built-in templates, and the RSVP page is built in as well. The emails carry the [brand](/docs/server/branding) of the account that sends them, and the RSVP page that of the organiser's account, that is, of the account's domain, its tenant or the server: its logo, accent colour, footer text and links, and the "Powered by Stalwart" mark unless the brand hides it. The RSVP page also takes the brand's display name, typeface and colour scheme, so that an external attendee sees the organiser's organisation rather than Stalwart.

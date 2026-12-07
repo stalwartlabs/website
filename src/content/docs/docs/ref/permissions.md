@@ -600,6 +600,13 @@ The first section lists the baseline permissions declared in the permission sche
 - **`sysBootstrapUpdate`**: Update Bootstrap settings
 
 
+### sysBranding
+
+
+- **`sysBrandingGet`**: Get Branding settings
+- **`sysBrandingUpdate`**: Update Branding settings
+
+
 ### sysCache
 
 
@@ -931,6 +938,16 @@ The first section lists the baseline permissions declared in the permission sche
 - **`sysMemoryLookupKeyValueUpdate`**: Update keys
 - **`sysMemoryLookupKeyValueDestroy`**: Destroy keys
 - **`sysMemoryLookupKeyValueQuery`**: Query keys
+
+
+### sysMessagingGateway
+
+
+- **`sysMessagingGatewayGet`**: Get messaging gateways
+- **`sysMessagingGatewayCreate`**: Create messaging gateways
+- **`sysMessagingGatewayUpdate`**: Update messaging gateways
+- **`sysMessagingGatewayDestroy`**: Destroy messaging gateways
+- **`sysMessagingGatewayQuery`**: Query messaging gateways
 
 
 ### sysMetadata

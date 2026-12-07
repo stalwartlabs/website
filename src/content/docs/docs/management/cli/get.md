@@ -67,8 +67,10 @@ Reports
 
 Details
   Description: Northwind Traders
-  Logo:        <none>
   Created At:  2026-11-16T17:02:39Z
+
+Branding
+  ...
 
 Zone File
   DNS Zone File:
@@ -120,7 +122,7 @@ stalwart-cli get domain c --json
 ```
 
 ```json
-{"name":"northwind.test","aliases":{"northwind-traders.test":true},"enable":true,"createdAt":"2026-11-16T17:02:39Z","description":"Northwind Traders","logo":null,"certificateManagement":{"@type":"Manual"},...,"id":"c"}
+{"name":"northwind.test","aliases":{"northwind-traders.test":true},"enable":true,"createdAt":"2026-11-16T17:02:39Z","description":"Northwind Traders","branding":{},"certificateManagement":{"@type":"Manual"},...,"id":"c"}
 ```
 
 The JSON is compact, without pretty printing. It can therefore be stored verbatim, or piped into `jq` to extract or reshape the fields:

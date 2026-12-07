@@ -104,6 +104,23 @@ AAAA
 <p><a href="https://sievepad.com/#w=bVJBbtswEPzKgsfAkuOD0YJuiwZtCqRALk3QS5jDml7bNERSJVeODcNA39Xn9CVdRlZiFCEEidSQO7MzPKit0pORCuhJaXXH2DxhYlhEmzVc79C3DWX4-_sP_KANWQZPOeNK_j05XgMGoB3ZjnHeECAz2rWnwGqksk2u5az0w2Eo79GFgsQu2bJO9KtzieDBKO88GTUCo5Yx0ZbSvhUd_Z_0zGzU48wEE85xOJgAMtwS1oQLSqBLIdACoi_FXEOF3ChBkO1ahBv1JQYWkdVXl9uYHbsYZIOouKilm570opYGhukmC_tAVkYvSbDp9BKm9bt6Ima94UMGlP5CZEBrqWVa1EbNXutkju1peTRBHnV8HKnB43PvXNhGZ6km35xb-C1Fr-GqEQg-YPl8pj612kb_yYT7qOE7BkE38n4BY1oJeNfNSx8abvrqJtze3F5XPyll8UTDpL40YXDrft-SBt817Ir3Y-92tJjBPHZhgWn_sYS4M6pkVFVl-t9Jph2P20buwAzsGlMmljMdL6v3_amTiJN9xaq3C2HbSqNYYhtHy8RV5kToX_edBavP0pjBcB-E-MXQknihv5JxYqyqUxKikV1YSRKH4_Ef" target="_blank" rel="noopener">Try this script in Sievepad</a></p>
 <!-- /sievepad -->
 
+### Refuse mail for send-only accounts
+
+An account whose `emailReceive` [permission](/docs/auth/authorization/permissions) is disabled can still be addressed. Its address passes the RCPT TO stage, and the message bounces only at delivery, with a delivery status notification to the envelope sender. When that sender is forged, the notification goes to an uninvolved third party. The following script refuses such recipients during the SMTP session instead. Install it as a system script named `send-only`, and select it from the [`script`](/docs/ref/object/mta-stage-rcpt#script) field of [MtaStageRcpt](/docs/ref/object/mta-stage-rcpt):
+
+```sieve
+require ["variables", "envelope", "reject", "vnd.stalwart.expressions"];
+
+let "account" "account_id(envelope.to)";
+
+if eval "account >= 0 && !has_permission(account, 'emailReceive')" {
+    reject "550 5.7.1 Mailbox does not accept mail.";
+    stop;
+}
+```
+
+`account_id` returns `-1` for an address that is not a local account, so mailing lists and relayed recipients pass. `reject` does not end the script, so `stop` keeps a later `reject` in the same script from replacing the reply. Looking up the permissions of an account costs more than resolving its address, which is why the server does not perform this check for every recipient by default.
+
 Two common tasks need no example here. Adding a disclaimer, or otherwise changing the content of outgoing messages, is described in [Content rewriting](/docs/mta/rewrite/content). Greylisting needs no script, because it is built into the SMTP server, as described in [Greylisting](/docs/spamfilter/greylist).
 
 ## User scripts

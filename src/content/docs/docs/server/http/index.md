@@ -75,7 +75,9 @@ All of these endpoints are public, except `/autodiscover/autodiscover.xml` while
 | `/scim/v2/...` | [SCIM provisioning](/docs/auth/scim/) (Enterprise) | Required |
 | `/form/...` | [Form submission](/docs/server/http/form-submission), when enabled | None |
 | `/calendar/rsvp` | The [RSVP page](/docs/collaboration/scheduling#http-rsvp) for calendar invitations, when enabled | None (signed link) |
-| `/logo` | The logo of the domain or tenant (Enterprise) | None |
+| `/branding` | The [brand](/docs/server/branding) of a hostname or domain, read by the sign-in and RSVP pages | None |
+| `/branding/image/...` | The logos and icon of a brand, at the paths that `/branding` returns (Enterprise) | None |
+| `/logo` | The logo of the brand of a hostname or domain (Enterprise) | None |
 | `/robots.txt` | A file that asks crawlers to index nothing | None |
 
 ## Web applications

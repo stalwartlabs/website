@@ -23,7 +23,7 @@ An order that fails for a network, DNS or validation error is retried according 
 
 ### How do I load a certificate renewed by certbot or acme.sh?
 
-Run the `ReloadTlsCertificates` [action](/docs/management/tasks-actions/actions) after the file is replaced. The server reads a certificate file only when it loads certificates, so a new file on disk goes unnoticed until then. The action is available in the WebUI under Management › Actions, or as `stalwart-cli create Action/ReloadTlsCertificates`.
+Run the `ReloadTlsCertificates` [action](/docs/management/tasks-actions/actions) after the file is replaced. The server reads a certificate file only when it loads certificates, so a new file on disk goes unnoticed until then. The action is available in the WebUI under Management › Actions, or as `stalwart-cli create Action/ReloadTlsCertificates`. On Linux and other Unix systems, sending the server the `SIGHUP` signal (`systemctl reload stalwart`) reloads the certificates as well, without administrator credentials, which suits a certbot or acme.sh deploy hook.
 
 The same applies to changes made to a Certificate object: they take effect only after this action or a restart. Certificates renewed by ACME, however, are loaded automatically. See [Reloading certificates](/docs/server/tls/certificates#reloading-certificates).
 

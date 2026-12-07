@@ -19,7 +19,7 @@ The Enterprise edition adds the following features to the Community edition:
 - Restoration of [deleted items](/docs/storage/deleted-items) and of [deleted accounts](/docs/auth/accounts/manage)
 - [Stored metrics and traces](/docs/telemetry/history), the metrics dashboard, [live telemetry](/docs/telemetry/live) and [alerts](/docs/telemetry/alerts)
 - [Sharded blob and in-memory stores](/docs/storage/backends/composite), the sharded lookup store, and read replicas for PostgreSQL and MySQL data stores
-- [Logos](/docs/management/webui/branding) for the WebUI, per tenant and per domain, and custom templates for calendar alarm, scheduling and RSVP messages
+- [Branding](/docs/server/branding) of the sign-in and RSVP pages and of calendar emails with a display name, logos, colours and typeface, per tenant and per domain, locking of brand fields for the levels below, and hiding the "Powered by Stalwart" mark
 
 The [comparison page](https://stalw.art/compare/) lists the differences between the editions.
 
@@ -88,7 +88,7 @@ When the license expires, the Enterprise features stop at one of two moments, de
 - The licensed account limit is no longer enforced.
 - Access to archived items and their restoration, and restoring deleted accounts, stop.
 - Access to stored metrics and traces and live telemetry stops. Logging to files, the console, the journal and OpenTelemetry, webhooks and the basic Prometheus metrics keep working.
-- Logos are no longer shown.
+- Brands lose their Enterprise fields: the pages and emails return to Stalwart's name, logo and colours and show the "Powered by Stalwart" mark, and field locks no longer apply. The footer text, links and cookie notice remain.
 
 The other features are set up when the configuration is loaded, so they stop when the configuration is next loaded after expiry. During the license's last day, the server checks the license every hour and reloads it. In practice these features therefore stop within an hour of expiry, or at the next restart:
 
@@ -97,7 +97,6 @@ The other features are set up when the configuration is loaded, so they stop whe
 - Metrics and trace storage and the collection of history stop, and metric alerts are no longer evaluated.
 - The AI spam classifier adds no tags and `llm_prompt` returns `false`. The rest of the spam filter keeps working.
 - Deleted items are no longer archived.
-- Custom alarm, scheduling and RSVP templates are replaced by the built-in ones.
 - The retention purge of traces and metrics stops.
 
 Sharded blob and in-memory stores are the exception. They remain in use without a license, because no other store holds their data, and switching them off would make that data unreachable. Each time the configuration is loaded without a license, at startup or at a reload, the server logs a warning, and the reload still succeeds. For blob stores the warning reads `Sharded blob stores require an Enterprise licence, the configured store remains in use.`, and the in-memory store has an equivalent message.

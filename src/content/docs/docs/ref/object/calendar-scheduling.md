@@ -60,20 +60,6 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Sets the maximum number of recipients for outbound iTIP messages.
 
 
-### `emailTemplate`
-
-> Type: <code>Html?</code> · [enterprise](/docs/server/enterprise)
->
-> Specifies the HTML template used for rendering iMIP invitations.
-
-
-### `httpRsvpTemplate`
-
-> Type: <code>Html?</code> · [enterprise](/docs/server/enterprise)
->
-> Replaces the built-in HTTP RSVP page. The document is served verbatim and is responsible for calling the /api/calendar/rsvp endpoint itself.
-
-
 
 ## JMAP API
 

@@ -11,9 +11,11 @@
 //      underscores with bordered placeholders for fillable fields, then prints
 //      to PDF.
 //   4) For documents that contain fillable fields (reseller and distributor agreements),
-//      the rendered PDF is post-processed with pdf-lib to overlay real AcroForm
-//      text fields on top of the visual placeholders, so the recipient can
-//      open the PDF in any reader and type their details.
+//      each placeholder is printed as a link to a marker URL. Chromium writes a
+//      link annotation with the exact page and rectangle of every link, so the
+//      rendered PDF is post-processed with pdf-lib to replace those marker
+//      annotations with real AcroForm text fields, so the recipient can open
+//      the PDF in any reader and type their details.
 //
 // Run as `npm run pdfs` (which runs `node scripts/generate-legal-pdfs.mjs`).
 // Pass --skip-build to skip the rebuild step (useful when iterating on this
@@ -26,7 +28,7 @@ import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import puppeteer from "puppeteer";
-import { PDFDocument } from "pdf-lib";
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFHexString, PDFString } from "pdf-lib";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "..", "..");
 const DIST = join(ROOT, "dist");
@@ -56,6 +58,10 @@ const MARGIN = {
 // Puppeteer renders at 96 CSS px per inch. 1 CSS px = 0.75 pt.
 const PX_TO_PT = 72 / 96;
 const PT_TO_PX = 96 / 72;
+
+// Placeholders are printed as links to this prefix followed by their id, so the
+// link annotations Chromium emits give each placeholder's page and rectangle.
+const FILLABLE_URL_PREFIX = "https://pdf-fillable.invalid/";
 
 // Origin used in PDFs for any link rewritten away from localhost.
 const SITE_ORIGIN = process.env.SITE_ORIGIN || "https://stalw.art";
@@ -160,15 +166,15 @@ function startServer() {
 // ---- 4. Per-page render + PDF generation -------------------------------------
 
 // Runs in the browser. Hides the marketing chrome, then walks all text nodes
-// inside the article body looking for runs of >= 4 underscores. Each run is
-// replaced by a span the same visual width as the original underscores, with a
-// bottom border so it still reads as "fill in here". The span's bounding rect
-// is captured (in CSS px, relative to the document top) so we can later overlay
-// an AcroForm text field on it.
+// inside the article body looking for runs of >= 3 underscores. Each run is
+// replaced by an inline-block span with a bottom border, so it still reads as
+// "fill in here", holding a block link to FILLABLE_URL_PREFIX + id that fills
+// the span. Chromium turns each link into a link annotation on the page
+// where the placeholder is printed, which overlayFormFields replaces with an
+// AcroForm text field.
 //
-// Returns the captured rects and the document scroll height (CSS px) so the
-// caller can compute which PDF page each rect lands on.
-const PREP_PAGE_FN = `(printableHeightPx, siteOrigin) => {
+// Returns the number of placeholders.
+const PREP_PAGE_FN = `(siteOrigin, fillablePrefix) => {
   // Hide the marketing chrome so the PDF only contains the legal document.
   const chrome = [
     'header', 'footer',
@@ -212,10 +218,7 @@ const PREP_PAGE_FN = `(printableHeightPx, siteOrigin) => {
   });
 
   // Force a page break before any <h2> whose text starts with one of the
-  // markers below. Captured y-positions of these breaks are returned so
-  // toPdfCoords can attribute fillables on or after each marker to the
-  // correct PDF page (the naive Math.floor(y / pageHeight) misattributes
-  // them because the forced break shifts everything onto the next page).
+  // markers below.
   const PAGEBREAK_HEADINGS = ['SIGNATURES'];
   const breakStyle = document.createElement('style');
   breakStyle.textContent = '.pdf-pagebreak-before { break-before: page !important; page-break-before: always !important; }';
@@ -244,10 +247,15 @@ const PREP_PAGE_FN = `(printableHeightPx, siteOrigin) => {
       if (/^_{3,}$/.test(part)) {
         const span = document.createElement('span');
         span.className = 'pdf-fillable';
-        span.dataset.id = String(counter++);
+        // The link fills the placeholder box, so its annotation rectangle
+        // is exactly where the field must go.
+        const link = document.createElement('a');
+        link.href = fillablePrefix + String(counter++);
+        link.style.cssText = 'display:block;width:100%;color:inherit;text-decoration:none;border:0;padding:0;margin:0;';
         // Approximate width: each underscore ~0.55em in body font.
         // Use a non-breaking line so it stays inline at consistent height.
-        span.textContent = ' '.repeat(part.length);
+        link.textContent = ' '.repeat(part.length);
+        span.appendChild(link);
         // Visual style: bottom border like the original underscore run.
         span.style.display = 'inline-block';
         span.style.borderBottom = '1px solid #111';
@@ -262,46 +270,8 @@ const PREP_PAGE_FN = `(printableHeightPx, siteOrigin) => {
     node.parentNode.replaceChild(frag, node);
   }
 
-  // Force layout so getBoundingClientRect is fresh.
-  document.body.offsetHeight;
-
-  const rects = [...document.querySelectorAll('.pdf-fillable')].map((el) => {
-    const r = el.getBoundingClientRect();
-    return {
-      id: el.dataset.id,
-      x: r.left + window.scrollX,
-      y: r.top + window.scrollY,
-      width: r.width,
-      height: r.height,
-    };
-  });
-  // Capture the y-position (document coords) of every forced page break
-  // so toPdfCoords can shift fillables onto the right PDF page.
-  //
-  // Subtracting the element's top margin gives the "outer" top edge.
-  // Chromium preserves the heading's top margin even when the heading
-  // is the first element on a new page, so the printable area on the
-  // new page starts at the outer-top in document coords (NOT the
-  // border-box top that getBoundingClientRect() returns). Without this
-  // adjustment, fillables below the heading land too high on the page
-  // by exactly margin-top px.
-  const breaks = [...document.querySelectorAll('.pdf-pagebreak-before')]
-    .map((el) => {
-      const rect = el.getBoundingClientRect();
-      const cs = getComputedStyle(el);
-      const marginTop = parseFloat(cs.marginTop) || 0;
-      return rect.top + window.scrollY - marginTop;
-    })
-    .sort((a, b) => a - b);
-  return {
-    rects,
-    breaks,
-    docHeight: document.documentElement.scrollHeight,
-    docWidth: document.documentElement.scrollWidth,
-    printableHeightPx,
-  };
+  return counter;
 }`;
-
 async function renderOnePdf({ browser, baseUrl, doc, footerDate }) {
   const url = `${baseUrl}/legal/${doc.slug}`;
   const page = await browser.newPage();
@@ -332,18 +302,18 @@ async function renderOnePdf({ browser, baseUrl, doc, footerDate }) {
   // greys via CSS variables, because we re-define those variables here.
   await page.addStyleTag({ content: PRINT_CSS });
 
-  const captured = await page.evaluate(
-    `(${PREP_PAGE_FN})(${PRINTABLE_HEIGHT_PX}, ${JSON.stringify(SITE_ORIGIN)})`,
+  const fillables = await page.evaluate(
+    `(${PREP_PAGE_FN})(${JSON.stringify(SITE_ORIGIN)}, ${JSON.stringify(FILLABLE_URL_PREFIX)})`,
   );
-  if (captured.rects.length > 0) {
-    log(`   captured ${captured.rects.length} fillable region(s)`);
+  if (fillables > 0) {
+    log(`   found ${fillables} fillable region(s)`);
   }
 
   // Print footer template uses Puppeteer's substitution placeholders.
   const headerTemplate = `<div></div>`;
   const footerTemplate = `
     <div style="font-size:8pt;color:#666;width:100%;padding:0 ${MARGIN.leftPt}pt;display:flex;justify-content:space-between;font-family:Helvetica,Arial,sans-serif;">
-      <span>${escapeHtml(doc.title)} &middot; Stalwart Labs Ltd${footerDate ? " &middot; " + escapeHtml(footerDate) : ""}</span>
+      <span>${escapeHtml(doc.title)} &middot; Stalwart Labs S.L.${footerDate ? " &middot; " + escapeHtml(footerDate) : ""}</span>
       <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
     </div>
   `;
@@ -365,10 +335,10 @@ async function renderOnePdf({ browser, baseUrl, doc, footerDate }) {
   await page.close();
 
   // Post-process to add AcroForm fields if there were any fillables captured.
-  if (captured.rects.length === 0) {
+  if (fillables === 0) {
     return Buffer.from(pdfBytes);
   }
-  return overlayFormFields(Buffer.from(pdfBytes), captured.rects, captured.breaks || [], captured.docHeight);
+  return overlayFormFields(Buffer.from(pdfBytes), fillables);
 }
 
 function escapeHtml(s) {
@@ -428,81 +398,56 @@ const PRINT_CSS = `
 
 // ---- 5. AcroForm overlay -----------------------------------------------------
 
-// Convert a fillable rect captured in CSS px (relative to the rendered
-// document at PRINTABLE_WIDTH_PX width) to a PDF-page coordinate triple
-// (page index, x in pt from left, y in pt from bottom, width/height in pt).
-//
-// Without forced page breaks Chromium roughly slices the document at
-// multiples of PRINTABLE_HEIGHT_PX (with small adjustments for inline
-// elements that would straddle a boundary). With forced page breaks
-// (`break-before: page`), each break leaves the rest of the previous
-// page blank and pushes subsequent content one page later. The math here
-// accounts for that: each fillable's effective page is computed relative
-// to the most recent forced break that precedes it.
-function toPdfCoords(rect, breaks, pageCount, docHeight) {
-  // Find the most recent forced break at or before rect.y. Anything
-  // after that break is laid out as if its origin is the top of the
-  // page that the break lands on.
-  let breakY = 0;
-  let breakPage = 0;
-  for (const b of breaks) {
-    if (b <= rect.y) {
-      breakY = b;
-      // Page that the break lands on: it's the page after the one the
-      // break point would naturally fall into.
-      breakPage = b === breaks[breaks.length - 1] && pageCount && docHeight
-        ? Math.max(0, pageCount - Math.ceil((docHeight - b) / PRINTABLE_HEIGHT_PX))
-        : Math.floor(b / PRINTABLE_HEIGHT_PX) + 1;
-    } else {
-      break;
+// Collects the link annotations that point to FILLABLE_URL_PREFIX, removes
+// them from their page, and returns their page index and rectangle (PDF
+// points, origin at the bottom left of the page) keyed by placeholder id.
+function takeFillableAnnotations(pdf) {
+  const found = new Map();
+  pdf.getPages().forEach((page, pageIndex) => {
+    const annots = page.node.Annots();
+    if (!annots) return;
+    for (let i = annots.size() - 1; i >= 0; i--) {
+      const annot = annots.lookupMaybe(i, PDFDict);
+      const action = annot?.lookupMaybe(PDFName.of("A"), PDFDict);
+      const uri = action?.lookupMaybe(PDFName.of("URI"), PDFString, PDFHexString)?.decodeText();
+      if (!uri || !uri.startsWith(FILLABLE_URL_PREFIX)) continue;
+      const id = uri.slice(FILLABLE_URL_PREFIX.length);
+      const rect = annot.lookup(PDFName.of("Rect"), PDFArray).asRectangle();
+      annots.remove(i);
+      const prev = found.get(id);
+      if (!prev || rect.width * rect.height > prev.rect.width * prev.rect.height) {
+        found.set(id, { pageIndex, rect });
+      }
     }
-  }
-  // Distance from the break (or doc top, if no break) to the rect.
-  let dy = rect.y - breakY;
-  const bottomPx = dy + rect.height;
-  // If the rect straddles a page boundary within the post-break flow,
-  // snap to the next page (mirrors Chromium's "avoid breaking inline
-  // elements across pages" behaviour).
-  let extraPages = Math.floor(dy / PRINTABLE_HEIGHT_PX);
-  const pageOfBottomWithinFlow = Math.floor((bottomPx - 0.01) / PRINTABLE_HEIGHT_PX);
-  if (extraPages !== pageOfBottomWithinFlow) {
-    extraPages = pageOfBottomWithinFlow;
-    dy = extraPages * PRINTABLE_HEIGHT_PX;
-  }
-  const pageIndex = breakPage + extraPages;
-  const yWithinPagePx = dy - extraPages * PRINTABLE_HEIGHT_PX;
-  const xPt = MARGIN.leftPt + rect.x * PX_TO_PT;
-  const widthPt = rect.width * PX_TO_PT;
-  const heightPt = Math.max(12, rect.height * PX_TO_PT);
-  // PDF y is measured from the bottom of the page.
-  const yPtFromBottomOfPrintable = PRINTABLE_HEIGHT_PT - (yWithinPagePx * PX_TO_PT) - heightPt;
-  const yPt = MARGIN.bottomPt + yPtFromBottomOfPrintable;
-  return { pageIndex, xPt, yPt, widthPt, heightPt };
+  });
+  return found;
 }
 
-async function overlayFormFields(pdfBytes, rects, breaks, docHeight) {
+async function overlayFormFields(pdfBytes, fillables) {
   const pdf = await PDFDocument.load(pdfBytes);
   const form = pdf.getForm();
   const pages = pdf.getPages();
+  const annotations = takeFillableAnnotations(pdf);
   let added = 0, skipped = 0;
-  for (const rect of rects) {
-    const { pageIndex, xPt, yPt, widthPt, heightPt } = toPdfCoords(rect, breaks, pages.length, docHeight);
-    if (pageIndex < 0 || pageIndex >= pages.length) {
+  for (let id = 0; id < fillables; id++) {
+    const fieldName = `field_${id}`;
+    const found = annotations.get(String(id));
+    if (!found) {
+      warn(`field ${fieldName} skipped: no link annotation found`);
       skipped++;
       continue;
     }
-    const page = pages[pageIndex];
-    const fieldName = `field_${rect.id}`;
+    const { pageIndex, rect } = found;
     try {
       const field = form.createTextField(fieldName);
       // addToPage MUST come before setFontSize / setText: pdf-lib only
       // creates the default-appearance dictionary at addToPage time, and
       // anything that touches /DA before that throws "No /DA entry".
-      field.addToPage(page, {
-        x: xPt,
-        y: yPt,
-        width: widthPt,
-        height: heightPt,
+      field.addToPage(pages[pageIndex], {
+        x: rect.x,
+        y: rect.y,
+        width: rect.width,
+        height: Math.max(12, rect.height),
         borderWidth: 0,
       });
       field.setText("");

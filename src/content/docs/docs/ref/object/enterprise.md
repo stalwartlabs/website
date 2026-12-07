@@ -1,10 +1,10 @@
 ---
 title: "Enterprise"
-description: "Configures enterprise licensing and branding settings."
+description: "Configures enterprise licensing."
 custom_edit_url: null
 ---
 
-Configures enterprise licensing and branding settings.
+Configures enterprise licensing.
 
 This object can be configured from the [WebUI](/docs/management/webui/) under <span data-target="Enterprise"><svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg> Settings › <svg class="lucide-icon" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg> Enterprise</span>
 
@@ -23,13 +23,6 @@ This object can be configured from the [WebUI](/docs/management/webui/) under <s
 > Type: [<code>SecretKeyOptional</code>](#secretkeyoptional) · default: `{"@type":"None"}`
 >
 > Upgrade to the enterprise version of Stalwart by entering your license key here. Obtain your license at https://license.stalw.art/buy
-
-
-### `logo`
-
-> Type: <code>String?</code> · [enterprise](/docs/server/enterprise)
->
-> URL or base64-encoded image used as the default logo in the Webadmin interface
 
 
 
@@ -92,7 +85,9 @@ curl -X POST https://mail.example.com/jmap/ \
           {
             "update": {
               "singleton": {
-                "logo": "updated value"
+                "apiKey": {
+                  "@type": "None"
+                }
               }
             }
           },
@@ -124,7 +119,7 @@ stalwart-cli get Enterprise
 ### Update
 
 ```sh
-stalwart-cli update Enterprise --field logo='updated value'
+stalwart-cli update Enterprise --field apiKey='{"@type":"None"}'
 ```
 
 

@@ -2,7 +2,7 @@
 title: License Agreement
 description: Stalwart Enterprise License 3.0 (SELv3) Agreement.
 order: 1
-lastUpdated: December 5, 2026
+lastUpdated: December 7, 2026
 ---
 
 # Stalwart Enterprise License 3.0 (SELv3) Agreement
@@ -40,6 +40,8 @@ This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limi
 1.11. "Business Day" refers to any day other than a Saturday, a Sunday or a public holiday in Vitoria-Gasteiz, Spain.
 
 1.12. "Community Edition" refers to the edition of Stalwart Server that Licensor makes available under an open source license and that does not require a License Key.
+
+1.13. "Authorized Partner" refers to a reseller or distributor authorized by Licensor to resell Subscriptions, including a reseller appointed by such a distributor and authorized by Licensor under its agreement with that distributor.
 
 ## 2. ELIGIBILITY AND END USERS
 
@@ -117,7 +119,7 @@ This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limi
 
 7.7. Licensee shall keep accurate records of the number of Mailboxes provisioned and, upon Licensor's written request made no more than once in any twelve (12) month period, shall certify that number in writing. Where Licensor has reasonable grounds to believe that the certified number is inaccurate, Licensor may, on at least thirty (30) days' written notice, have an independent auditor bound by confidentiality obligations verify the number of Mailboxes, during normal business hours and without unreasonably disrupting Licensee's operations. Licensee shall pay any shortfall in fees revealed by the verification at Licensor's then-current rates, and shall bear the reasonable costs of the verification only if the shortfall exceeds five percent (5%) of the fees paid for the period verified.
 
-7.8. Where Licensee purchases a Subscription through a reseller authorized by Licensor, Sections 7.2 to 7.6 do not apply to that Subscription: the fees, invoicing and payment terms are agreed between Licensee and the reseller, and the Subscription renews when Licensor receives the reseller's payment for the renewal. Any refund or service credit owed under this Agreement in respect of that Subscription is paid or applied by Licensor to the reseller, for the account of Licensee, based on the fees the reseller paid to Licensor for that Subscription.
+7.8. Where Licensee purchases a Subscription through an Authorized Partner, Sections 7.2 to 7.6 do not apply to that Subscription: the fees, invoicing and payment terms are agreed between Licensee and the Authorized Partner from which it purchased, and the Subscription renews when Licensor receives payment for the renewal from that Authorized Partner or from the distributor through which it orders. Any refund or service credit owed under this Agreement in respect of that Subscription is paid or applied by Licensor to the Authorized Partner that paid Licensor for that Subscription, for the account of Licensee, based on the fees paid to Licensor for that Subscription.
 
 ## 8. SUPPORT AND SERVICE LEVELS
 
@@ -129,7 +131,7 @@ This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limi
 
 8.4. If Licensor fails to meet the initial response time of a Severity 1 or Severity 2 request under an SLA Plan, Licensee shall be entitled to a service credit equal to five percent (5%) of the annual fee of that SLA Plan for each such failure, up to a maximum of twenty-five percent (25%) of that fee per subscription year, applied to Licensee's next invoice. If Licensor fails to meet three (3) or more such response times within any period of twelve (12) consecutive months, Licensee may terminate the SLA Plan and receive a prorated refund of the unused portion of its fee. Without prejudice to Section 12.3, the service credits and the termination right set forth in this Section 8.4 are Licensee's sole and exclusive remedies for any failure to meet a response time.
 
-8.5. Where Licensee purchased its Subscription through an authorized reseller that provides first-line support, Licensee shall direct its support requests to that reseller, and Licensor provides Premium Support and any Incident Pack or SLA Plan through that reseller.
+8.5. Where Licensee purchased its Subscription through an Authorized Partner and first-line support is provided by that Authorized Partner or by the distributor through which it orders, Licensee shall direct its support requests to the Authorized Partner designated for that purpose, and Licensor provides Premium Support and any Incident Pack or SLA Plan through that Authorized Partner.
 
 8.6. The Software is self-hosted by Licensee. Licensor does not provide hosting services and makes no guarantees regarding uptime, availability, or performance of Licensee's self-hosted deployment.
 
@@ -173,7 +175,7 @@ This Agreement is entered into by and between Stalwart Labs S.L., a Spanish limi
 
 12.1. Licensor shall not be liable for any loss of profits (*lucro cesante*), loss of revenue, business or goodwill, business interruption, loss or corruption of data, or cost of substitute goods or services, nor for any damage that was not foreseeable when this Agreement was entered into, in each case whether arising directly or indirectly, or for any damage resulting from any unauthorized access to or use of Licensee's servers or of any personal information stored therein. Licensee is responsible for maintaining adequate back-ups of the data processed with the Software.
 
-12.2. Licensor's total aggregate liability arising out of or in connection with this Agreement, whether in contract, in tort or otherwise, and including amounts payable to Licensee or to third parties under Section 13.2 (but excluding Licensor's own costs of conducting the defense), shall be limited to the total Subscription fees paid by or on behalf of Licensee to Licensor, including fees paid by an authorized reseller for Licensee's Subscription, in the twelve (12) months immediately preceding the event giving rise to the claim.
+12.2. Licensor's total aggregate liability arising out of or in connection with this Agreement, whether in contract, in tort or otherwise, and including amounts payable to Licensee or to third parties under Section 13.2 (but excluding Licensor's own costs of conducting the defense), shall be limited to the total Subscription fees paid by or on behalf of Licensee to Licensor, including fees paid by an Authorized Partner for Licensee's Subscription, in the twelve (12) months immediately preceding the event giving rise to the claim.
 
 12.3. The limitations and exclusions in this Agreement do not apply to liability for (a) intentional misconduct (*dolo*) or fraud; (b) gross negligence (*culpa grave*); (c) death or personal injury; or (d) any other liability that cannot be limited or excluded under applicable law, including liability towards natural persons under Directive (EU) 2024/2853 on liability for defective products and the laws implementing it.
 
@@ -261,7 +263,7 @@ If any provision of this Agreement is held to be invalid or unenforceable, the r
 
 23.1. This Agreement constitutes the entire agreement between Licensor and Licensee with respect to the subject matter hereof and supersedes all prior or contemporaneous understandings regarding such subject matter. Except as provided in Section 23.2, no amendment to or modification of this Agreement will be binding unless made in writing and signed or electronically accepted by both parties.
 
-23.2. Licensor may amend this Agreement with effect from the start of a billing cycle by giving Licensee at least thirty (30) days' notice. If Licensee does not accept the amendment, it may cancel the Subscription under Section 7.2 before that billing cycle starts, and the amendment will not apply to it.
+23.2. Licensor may amend this Agreement with effect from the start of a billing cycle by giving Licensee at least thirty (30) days' notice. If Licensee does not accept the amendment, it may cancel the Subscription under Section 7.2 or, where Section 7.8 applies, by notifying Licensor or the Authorized Partner from which it purchased, before that billing cycle starts, and the amendment will not apply to it.
 
 23.3. This Agreement is concluded in English. Any translation is provided for convenience only, and the English version prevails in the event of any inconsistency.
 

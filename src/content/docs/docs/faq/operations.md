@@ -101,9 +101,9 @@ Many of the events that explain a failure are logged at the `debug` level, so a 
 
 The WebUI's log view reads the files of the first enabled Log tracer, so it needs one to exist. Without one, the request fails with `No log tracers configured on the server`. See [Logs](/docs/telemetry/management#logs).
 
-### Why does my alert email arrive every five minutes?
+### Why does my alert notify only once?
 
-Alert conditions are evaluated every five minutes, and earlier evaluations are not remembered. A notification is therefore produced at every evaluation for as long as the condition holds. Write conditions on rates or thresholds that clear once the problem is gone. Alerts are an Enterprise feature. See [Evaluation schedule](/docs/telemetry/alerts#evaluation-schedule).
+An alert notifies when its condition becomes true and then stays silent until the condition has been false at one of the evaluations, which run every five minutes. A condition on a counter, which never decreases, therefore notifies once and fires again only after a restart. Write conditions on gauges or thresholds that clear once the problem is gone. Alerts are an Enterprise feature. See [Evaluation schedule](/docs/telemetry/alerts#evaluation-schedule).
 
 ### Why is the dashboard history empty?
 

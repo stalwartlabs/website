@@ -28,6 +28,8 @@ Whichever DNS mode is chosen, the read-only [`dnsZoneFile`](/docs/ref/object/dom
 
 Other mail servers and certificate authorities send reports about a domain: DMARC results, TLS failures and CAA problems. The domain's DMARC, TLS reporting and CAA records publish the address that receives them. That address is [`reportAddressUri`](/docs/ref/object/domain#reportaddressuri), which is <!-- default:Domain.reportAddressUri -->`mailto:postmaster`<!-- /default --> unless it is changed. Setting it to null publishes no report address.
 
+[`branding`](/docs/ref/object/domain#branding) gives the sign-in pages served under the domain's names, and the calendar emails of its accounts, the domain's own name, logo, colours and footer, as described in [Branding](/docs/server/branding).
+
 Finally, [`enable`](/docs/ref/object/domain#enable) can be turned off to stop accepting mail for the domain without deleting it.
 
 Accounts belong to a domain. An account's address is its name in its domain, while its aliases may be in any hosted domain.
@@ -85,4 +87,3 @@ The following domain settings are available in the [Enterprise edition](/docs/se
 - [`memberTenantId`](/docs/ref/object/domain#membertenantid) assigns the domain to a [tenant](/docs/auth/authorization/tenants), whose administrators then manage it.
 - [`directoryId`](/docs/ref/object/domain#directoryid) selects the [directory](/docs/install/directory) in which the domain's accounts are looked up. When it is unset, the server's default directory is used.
 - [`allowScimProvisioning`](/docs/ref/object/domain#allowscimprovisioning) lets an identity provider create, update, suspend and delete the domain's accounts over [SCIM](/docs/auth/scim/). SCIM then becomes the only authority for those accounts. Sign-ins through the directory no longer change them, and a user who signs in before being provisioned is refused. [Provisioning models](/docs/auth/scim/provisioning) compares SCIM with provisioning at sign-in.
-- [`logo`](/docs/ref/object/domain#logo) sets the logo shown in the WebUI to users of the domain, as an `https` URL or a base64-encoded image.

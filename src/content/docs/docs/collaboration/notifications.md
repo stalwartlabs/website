@@ -49,7 +49,7 @@ The following configuration keeps alarm emails enabled, sets the interval to 30 
 
 ## Sender details
 
-Alarm emails are sent with the display name in [`fromName`](/docs/ref/object/calendar-alarm#fromname), <!-- default:CalendarAlarm.fromName -->`Stalwart Calendar`<!-- /default --> by default. The sender address is set through [`fromAddress`](/docs/ref/object/calendar-alarm#fromaddress). When it is unset, the address is generated as `calendar-notification@<user_domain>`, where `<user_domain>` is the domain of the account receiving the notification.
+Alarm emails are sent with the display name in [`fromName`](/docs/ref/object/calendar-alarm#fromname), <!-- default:CalendarAlarm.fromName -->`Stalwart Calendar`<!-- /default --> by default. While it keeps that default, the display name of the account's [brand](#branding) is used instead when the brand sets one. The sender address is set through [`fromAddress`](/docs/ref/object/calendar-alarm#fromaddress). When it is unset, the address is generated as `calendar-notification@<user_domain>`, where `<user_domain>` is the domain of the account receiving the notification.
 
 The following override sends alarm emails under the organisation's own name and address:
 
@@ -60,21 +60,9 @@ The following override sends alarm emails under the organisation's own name and 
 }
 ```
 
-## Branding and templating
+## Branding
 
-:::tip[Enterprise feature]
-This feature is available in the [Enterprise edition](/docs/server/enterprise) of Stalwart.
-:::
-
-The appearance and content of alarm emails can be aligned with the organisation's branding, through a custom template and a logo.
-
-### Template
-
-Stalwart ships with a built-in HTML template for alarm emails. Setting [`template`](/docs/ref/object/calendar-alarm#template) on the CalendarAlarm singleton to a custom HTML string replaces it. The template is standard HTML, with its own styles, logos and layout, and it supports placeholders for event-specific information, such as the event summary, time, location and alarm details.
-
-### Logo
-
-The alarm email template includes a logo. It is the system-wide branding logo configured for the server, unless it is overridden for a tenant or a domain. Different user groups, business units or hosted domains can therefore display their own logo in alarm emails. [Branding](/docs/management/webui/branding) describes the overrides.
+Alarm emails are rendered from a built-in template and carry the [brand](/docs/server/branding) of the account that owns the alarm, that is, of its domain, its tenant or the server. The brand supplies the logo, the accent colour, the footer text and links, and the "Powered by Stalwart" mark unless the brand hides it. Its display name also becomes the sender name of the email while `fromName` keeps its default.
 
 ## Event notifications
 
