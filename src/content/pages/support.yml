@@ -194,7 +194,7 @@ sections:
     bullets:
       - "**Covered.** Defects in Stalwart, configuration and usage questions, upgrade guidance, and troubleshooting of performance, delivery and interoperability problems."
       - "**Covered as far as Stalwart is concerned.** Interaction with storage backends, directories, identity providers, proxies and mail clients."
-      - "**Not covered.** Installation and initial configuration (see [Onboarding](/services)), operating systems and third-party software, modified builds, custom development and versions that are no longer supported."
+      - "**Not covered.** Installation and initial configuration (see [Onboarding](/services)), operating systems and third-party software, modified builds, custom development, versions that are no longer supported, and the Exchange protocol components (Exchange ActiveSync, Exchange Web Services, MAPI over HTTP, Exchange Autodiscover and the Offline Address Book), which are licensed under the AGPL-3.0 and not under the Enterprise License; questions about them are answered in the community area of the portal, on the same basis as for Community users."
       - "**Supported versions.** The supported versions and their end-of-support dates are listed in the [Vulnerability Disclosure Policy](/legal/security#supported-versions)."
       - "**Security advisories.** Customers on an SLA plan are notified of security fixes under embargo before public disclosure."
       - "**Security vulnerabilities.** Suspected vulnerabilities in Stalwart are reported to security@stalw.art as described in the [Vulnerability Disclosure Policy](/legal/security), not through the support portal."

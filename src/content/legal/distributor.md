@@ -2,7 +2,7 @@
 title: Distributor Agreement
 description: Software Distributor Agreement for distributors of Stalwart Enterprise subscriptions that appoint their own resellers, contracting with Stalwart Labs S.L.
 order: 12
-lastUpdated: December 7, 2026
+lastUpdated: December 8, 2026
 ---
 
 # Software Distributor Agreement
@@ -25,7 +25,7 @@ Stalwart and Distributor may collectively be referred to as the "Parties" and in
 
 ## 1. DEFINITIONS
 
-1.1. "Products" refers to the Stalwart Server Enterprise Edition software, licensed on a subscription basis, including all updates, modifications, and accompanying documentation released during an active subscription term.
+1.1. "Products" refers to the Stalwart Server Enterprise Edition software, licensed on a subscription basis, including all updates, modifications, and accompanying documentation released during an active subscription term, but excluding the Exchange Components as defined in the Master License Agreement.
 
 1.2. "Reseller" refers to any third party through which Distributor supplies subscriptions to the Products to End Customers, whether or not appointed in accordance with Section 3.
 
@@ -81,7 +81,7 @@ Stalwart and Distributor may collectively be referred to as the "Parties" and in
 
 4.2. Distributor shall ensure, directly or through its Resellers, that each End Customer expressly accepts the Master License Agreement (for example, by signing an order form that incorporates it or by ticking an acceptance box) after having been given the opportunity to review and download it, and prior to delivery of the Products, including under a trial License Key. Neither Distributor nor any Reseller shall deliver License Keys, grant access to the Products, or provision any End Customer account until the End Customer has accepted the Master License Agreement. Distributor shall send, or ensure that its Reseller sends, the End Customer a copy of the Master License Agreement, in a form that it can store and reproduce, keep or ensure that its Reseller keeps records evidencing each End Customer's acceptance and the version accepted, and provide them to Stalwart with each order or upon request.
 
-4.3. Neither Distributor nor any Reseller shall modify, amend, or waive any terms of the Master License Agreement on behalf of Stalwart, or make any representation or warranty regarding the Products beyond those in the Master License Agreement. Any End Customer requesting modifications to the Master License Agreement must be referred to Stalwart for direct negotiation.
+4.3. Neither Distributor nor any Reseller shall modify, amend, or waive any terms of the Master License Agreement on behalf of Stalwart, or make any representation or warranty regarding the Products beyond those in the Master License Agreement, including any representation that the Exchange Components are licensed, warranted, supported or indemnified under the Master License Agreement or by Stalwart. Any End Customer requesting modifications to the Master License Agreement must be referred to Stalwart for direct negotiation.
 
 4.4. Distributor may request, for itself or on behalf of a Reseller, trial License Keys for prospective End Customers, specifying the information listed in Section 7.1 other than the subscription term. Distributor shall request a trial License Key only after the prospective End Customer has accepted the Master License Agreement under Section 4.2. Stalwart issues trial License Keys at its discretion, free of charge, for the period it specifies. A trial License Key that is not followed by an order expires at the end of that period.
 
@@ -105,7 +105,7 @@ Stalwart and Distributor may collectively be referred to as the "Parties" and in
 
 6.3. Escalations to Stalwart shall include a detailed description of the issue, steps taken to diagnose, relevant logs or configuration details, and the End Customer's environment information.
 
-6.4. Stalwart shall use commercially reasonable efforts to respond to properly escalated Tier-2 issues within a timeframe consistent with the severity of the issue. Where an Incident Pack or SLA Plan has been purchased for an End Customer, Stalwart provides it through Distributor or the relevant Reseller, in accordance with the Master License Agreement, and the response times of that Incident Pack or SLA Plan apply to properly escalated requests.
+6.4. Stalwart shall use commercially reasonable efforts to respond to properly escalated Tier-2 issues concerning the Products within a timeframe consistent with the severity of the issue. Where an Incident Pack or SLA Plan has been purchased for an End Customer, Stalwart provides it through Distributor or the relevant Reseller, in accordance with the Master License Agreement, and the response times of that Incident Pack or SLA Plan apply to properly escalated requests.
 
 6.5. Where an End Customer contacts Stalwart directly with a Tier-1 inquiry, Stalwart may refer the End Customer to Distributor or the relevant Reseller.
 
@@ -191,13 +191,13 @@ Stalwart and Distributor may collectively be referred to as the "Parties" and in
 
 11.1. Neither Party shall be liable to the other for any loss of profits (*lucro cesante*), loss of revenue, business or goodwill, loss or corruption of data, or for any damage that was not foreseeable when this Agreement was entered into, whether arising directly or indirectly, in connection with this Agreement. This Section does not limit Distributor's obligation to pay the amounts due under this Agreement, nor Distributor's liability for breach of Sections 3.2, 3.4, 4.2, 4.5, 8, 10 or 12, including for the subscription fees that would have been payable for any use or supply of the Products in breach of those Sections.
 
-11.2. Stalwart's total aggregate liability to Distributor arising out of or in connection with this Agreement, whether in contract, in tort or otherwise, and including amounts payable under Section 11.5 (but excluding Stalwart's own costs of conducting the defense), shall not exceed the total fees paid by Distributor to Stalwart in the twelve (12) months immediately preceding the event giving rise to the claim.
+11.2. Stalwart's total aggregate liability to Distributor arising out of or in connection with this Agreement, whether in contract, in tort or otherwise, and including amounts payable under Section 11.5, shall not exceed the total fees paid by Distributor to Stalwart in the twelve (12) months immediately preceding the event giving rise to the claim.
 
 11.3. The limitations and exclusions in this Agreement do not apply to liability for (a) intentional misconduct (*dolo*) or fraud; (b) gross negligence (*culpa grave*); (c) death or personal injury; or (d) any other liability that cannot be limited or excluded under applicable law, including liability towards natural persons under Directive (EU) 2024/2853 on liability for defective products and the laws implementing it.
 
 11.4. Each Party shall compensate the other for the damages and losses that the other Party actually suffers, including reasonable and documented legal costs and any amounts it is ordered to pay or pays under a settlement approved by the compensating Party, as a result of any third-party claim arising from a breach of this Agreement or of applicable law by the compensating Party. For the purposes of this Section, a breach by a Reseller of obligations equivalent to those of this Agreement, or of applicable law in connection with the Products, is treated as a breach by Distributor. The Party seeking compensation shall notify the other Party of the claim promptly, and the compensating Party may assume the defense of the claim, but may not settle it in a manner that imposes any obligation or admission on the other Party without that Party's prior written consent. Third-party claims that the Products infringe intellectual property rights are governed exclusively by Section 11.5.
 
-11.5. Stalwart's obligations towards End Customers in respect of third-party claims that the Products infringe intellectual property rights are set forth in the intellectual property infringement provisions of the Master License Agreement (at the Effective Date, Sections 13.2 to 13.5). Stalwart shall also defend and compensate Distributor, on the same conditions and subject to the same exclusions, against any third-party claim that the Products, as provided by Stalwart, infringe a patent, copyright, trademark or trade secret of that third party, brought against Distributor, and shall compensate Distributor for its liability towards a Reseller in respect of such a claim brought against that Reseller, in each case as a result of the distribution or resale of the Products in accordance with this Agreement.
+11.5. Stalwart's obligations towards End Customers in respect of third-party claims that the Products infringe intellectual property rights are set forth in the intellectual property infringement provisions of the Master License Agreement (at the Effective Date, Sections 13.2 to 13.6). Stalwart shall also defend and compensate Distributor, on the conditions and subject to the exclusions of those provisions of the Master License Agreement, read as if Distributor were the Licensee, except that Sections 11.2 and 11.3 of this Agreement apply in place of the limitations of liability referred to in them, against any third-party claim that the Products, as provided by Stalwart, infringe a patent, copyright, trademark or trade secret of that third party, brought against Distributor, and shall compensate Distributor for its liability towards a Reseller in respect of such a claim brought against that Reseller, in each case as a result of the distribution or resale of the Products in accordance with this Agreement. The reasonable and documented amounts that Stalwart pays to third parties to conduct the defense of a claim under this Section count towards the limit set forth in Section 11.2, and Stalwart's internal costs do not; this sentence is separable from Section 11.2. Refunds and credits under Sections 7.11 and 7.12 do not count towards that limit.
 
 ## 12. CONFIDENTIALITY
 

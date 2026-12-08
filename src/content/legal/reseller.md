@@ -2,7 +2,7 @@
 title: Reseller Agreement
 description: Software Reseller Agreement for resellers of Stalwart Enterprise subscriptions, contracting with Stalwart Labs S.L.
 order: 11
-lastUpdated: December 5, 2026
+lastUpdated: December 8, 2026
 ---
 
 # Software Reseller Agreement
@@ -25,7 +25,7 @@ Stalwart and Reseller may collectively be referred to as the "Parties" and indiv
 
 ## 1. DEFINITIONS
 
-1.1. "Products" refers to the Stalwart Server Enterprise Edition software, licensed on a subscription basis, including all updates, modifications, and accompanying documentation released during an active subscription term.
+1.1. "Products" refers to the Stalwart Server Enterprise Edition software, licensed on a subscription basis, including all updates, modifications, and accompanying documentation released during an active subscription term, but excluding the Exchange Components as defined in the Master License Agreement.
 
 1.2. "End Customer" refers to any third party to whom Reseller sells or provisions a subscription to the Products.
 
@@ -59,7 +59,7 @@ Stalwart and Reseller may collectively be referred to as the "Parties" and indiv
 
 3.2. Reseller shall ensure that each End Customer expressly accepts the Master License Agreement (for example, by signing an order form that incorporates it or by ticking an acceptance box) after having been given the opportunity to review and download it, and prior to delivery of the Products. Reseller shall not deliver License Keys, grant access to the Products, or provision any End Customer account until the End Customer has accepted the Master License Agreement. Reseller shall send the End Customer a copy of the Master License Agreement, in a form that it can store and reproduce, keep records evidencing each End Customer's acceptance and the version accepted, and provide them to Stalwart with each order or upon request.
 
-3.3. Reseller shall not modify, amend, or waive any terms of the Master License Agreement on behalf of Stalwart. Any End Customer requesting modifications to the Master License Agreement must be referred to Stalwart for direct negotiation.
+3.3. Reseller shall not modify, amend, or waive any terms of the Master License Agreement on behalf of Stalwart, or make any representation or warranty regarding the Products beyond those in the Master License Agreement, including any representation that the Exchange Components are licensed, warranted, supported or indemnified under the Master License Agreement or by Stalwart. Any End Customer requesting modifications to the Master License Agreement must be referred to Stalwart for direct negotiation.
 
 3.4. Upon non-renewal or expiration of an End Customer's subscription, the Products will revert to the Community Edition functionality, in accordance with the Master License Agreement.
 
@@ -85,7 +85,7 @@ Stalwart and Reseller may collectively be referred to as the "Parties" and indiv
 
 (c) Escalations to Stalwart shall include a detailed description of the issue, steps taken to diagnose, relevant logs or configuration details, and the End Customer's environment information.
 
-(d) Stalwart shall use commercially reasonable efforts to respond to properly escalated Tier-2 issues within a timeframe consistent with the severity of the issue.
+(d) Stalwart shall use commercially reasonable efforts to respond to properly escalated Tier-2 issues concerning the Products within a timeframe consistent with the severity of the issue.
 
 5.2. **Where Stalwart provides all support (10% discount model):**
 
@@ -167,13 +167,13 @@ Stalwart and Reseller may collectively be referred to as the "Parties" and indiv
 
 10.1. Neither Party shall be liable to the other for any loss of profits (*lucro cesante*), loss of revenue, business or goodwill, loss or corruption of data, or for any damage that was not foreseeable when this Agreement was entered into, whether arising directly or indirectly, in connection with this Agreement. This Section does not limit Reseller's obligation to pay the amounts due under this Agreement.
 
-10.2. Stalwart's total aggregate liability to Reseller arising out of or in connection with this Agreement, whether in contract, in tort or otherwise, and including amounts payable under Section 10.5 (but excluding Stalwart's own costs of conducting the defense), shall not exceed the total fees paid by Reseller to Stalwart in the twelve (12) months immediately preceding the event giving rise to the claim.
+10.2. Stalwart's total aggregate liability to Reseller arising out of or in connection with this Agreement, whether in contract, in tort or otherwise, and including amounts payable under Section 10.5, shall not exceed the total fees paid by Reseller to Stalwart in the twelve (12) months immediately preceding the event giving rise to the claim.
 
 10.3. The limitations and exclusions in this Agreement do not apply to liability for (a) intentional misconduct (*dolo*) or fraud; (b) gross negligence (*culpa grave*); (c) death or personal injury; or (d) any other liability that cannot be limited or excluded under applicable law, including liability towards natural persons under Directive (EU) 2024/2853 on liability for defective products and the laws implementing it.
 
 10.4. Each Party shall compensate the other for the damages and losses that the other Party actually suffers, including reasonable and documented legal costs and any amounts it is ordered to pay or pays under a settlement approved by the compensating Party, as a result of any third-party claim arising from a breach of this Agreement or of applicable law by the compensating Party. The Party seeking compensation shall notify the other Party of the claim promptly, and the compensating Party may assume the defense of the claim, but may not settle it in a manner that imposes any obligation or admission on the other Party without that Party's prior written consent. Third-party claims that the Products infringe intellectual property rights are governed exclusively by Section 10.5.
 
-10.5. Stalwart's obligations towards End Customers in respect of third-party claims that the Products infringe intellectual property rights are set forth in the intellectual property infringement provisions of the Master License Agreement (at the Effective Date, Sections 13.2 to 13.5). Stalwart shall also defend and compensate Reseller, on the same conditions and subject to the same exclusions, against any third-party claim that the Products, as provided by Stalwart, infringe a patent, copyright, trademark or trade secret of that third party, brought against Reseller as a result of its resale of the Products in accordance with this Agreement.
+10.5. Stalwart's obligations towards End Customers in respect of third-party claims that the Products infringe intellectual property rights are set forth in the intellectual property infringement provisions of the Master License Agreement (at the Effective Date, Sections 13.2 to 13.6). Stalwart shall also defend and compensate Reseller against any third-party claim that the Products, as provided by Stalwart, infringe a patent, copyright, trademark or trade secret of that third party, brought against Reseller as a result of its resale of the Products in accordance with this Agreement, on the conditions and subject to the exclusions of those provisions of the Master License Agreement, read as if Reseller were the Licensee, except that Sections 10.2 and 10.3 of this Agreement apply in place of the limitations of liability referred to in them. The reasonable and documented amounts that Stalwart pays to third parties to conduct the defense of a claim under this Section count towards the limit set forth in Section 10.2, and Stalwart's internal costs do not; this sentence is separable from Section 10.2. Refunds and credits under Sections 6.10 and 6.11 do not count towards that limit.
 
 ## 11. CONFIDENTIALITY
 
